@@ -1,5 +1,9 @@
 ; ------------------------------------------------------------------------------
 
+.include "attack_pal.inc"
+
+; ------------------------------------------------------------------------------
+
 .export AttackTiles2bpp, AttackTiles3bpp, AttackTilesMode7
 .export AttackGfx2bpp, AttackGfx3bpp, AttackGfxMode7
 .export AttackPal
