@@ -1,0 +1,1120 @@
+{
+  "version": 8,
+  "current": 38,
+  "entries": [
+    {
+      "kind": "file",
+      "name": "banon.4bpp",
+      "path": "../gfx/portrait/banon/banon.4bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/portrait/banon/banon.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "celes.4bpp",
+      "path": "../gfx/portrait/celes/celes.4bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/portrait/celes/celes.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "cyan.4bpp",
+      "path": "../gfx/portrait/cyan/cyan.4bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/portrait/cyan/cyan.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "edgar.4bpp",
+      "path": "../gfx/portrait/edgar/edgar.4bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/portrait/edgar/edgar.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "gau.4bpp",
+      "path": "../gfx/portrait/gau/gau.4bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/portrait/gau/gau.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "ghost.4bpp",
+      "path": "../gfx/portrait/ghost/ghost.4bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/portrait/ghost/ghost.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "gogo.4bpp",
+      "path": "../gfx/portrait/gogo/gogo.4bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/portrait/gogo/gogo.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "imp.4bpp",
+      "path": "../gfx/portrait/imp/imp.4bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/portrait/imp/imp.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "leo.4bpp",
+      "path": "../gfx/portrait/leo/leo.4bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/portrait/leo/leo.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "locke.4bpp",
+      "path": "../gfx/portrait/locke/locke.4bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/portrait/locke/locke.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "mog.4bpp",
+      "path": "../gfx/portrait/mog/mog.4bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/portrait/mog/mog.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "relm.4bpp",
+      "path": "../gfx/portrait/relm/relm.4bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/portrait/relm/relm.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "sabin.4bpp",
+      "path": "../gfx/portrait/sabin/sabin.4bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/portrait/sabin/sabin.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "setzer.4bpp",
+      "path": "../gfx/portrait/setzer/setzer.4bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/portrait/setzer/setzer.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "shadow.4bpp",
+      "path": "../gfx/portrait/shadow/shadow.4bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/portrait/shadow/shadow.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "soldier.4bpp",
+      "path": "../gfx/portrait/soldier/soldier.4bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/portrait/soldier/soldier.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "strago.4bpp",
+      "path": "../gfx/portrait/strago/strago.4bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/portrait/strago/strago.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "terra.4bpp",
+      "path": "../gfx/portrait/terra/terra.4bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/portrait/terra/terra.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "umaro.4bpp",
+      "path": "../gfx/portrait/umaro/umaro.4bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/portrait/umaro/umaro.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "banon.pal",
+      "path": "../gfx/portrait/banon/banon.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "celes.pal",
+      "path": "../gfx/portrait/celes/celes.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "cyan.pal",
+      "path": "../gfx/portrait/cyan/cyan.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "edgar.pal",
+      "path": "../gfx/portrait/edgar/edgar.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "gau.pal",
+      "path": "../gfx/portrait/gau/gau.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "ghost.pal",
+      "path": "../gfx/portrait/ghost/ghost.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "gogo.pal",
+      "path": "../gfx/portrait/gogo/gogo.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "imp.pal",
+      "path": "../gfx/portrait/imp/imp.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "leo.pal",
+      "path": "../gfx/portrait/leo/leo.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "locke.pal",
+      "path": "../gfx/portrait/locke/locke.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "mog.pal",
+      "path": "../gfx/portrait/mog/mog.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "relm.pal",
+      "path": "../gfx/portrait/relm/relm.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "sabin.pal",
+      "path": "../gfx/portrait/sabin/sabin.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "setzer.pal",
+      "path": "../gfx/portrait/setzer/setzer.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "shadow.pal",
+      "path": "../gfx/portrait/shadow/shadow.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "soldier.pal",
+      "path": "../gfx/portrait/soldier/soldier.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "strago.pal",
+      "path": "../gfx/portrait/strago/strago.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "terra.pal",
+      "path": "../gfx/portrait/terra/terra.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "umaro.pal",
+      "path": "../gfx/portrait/umaro/umaro.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "portrait_1.obj",
+      "path": "../gfx/portrait/portrait_1.obj",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.sprite-map",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 17,
+        "base_index": -96
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "frame_width": 144,
+        "frame_height": 144,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/portrait/terra/terra.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "portrait_2.obj",
+      "path": "../gfx/portrait/portrait_2.obj",
+      "content_kind": "tilemap",
+      "palette_row_base": -1,
+      "tilemap_preset_id": "preset.tilemap.sprite-map",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 9,
+        "base_index": -128
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/portrait/locke/locke.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "portrait_3.obj",
+      "path": "../gfx/portrait/portrait_3.obj",
+      "content_kind": "tilemap",
+      "palette_row_base": -2,
+      "tilemap_preset_id": "preset.tilemap.sprite-map",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 2,
+        "base_index": -160
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/portrait/cyan/cyan.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "portrait_4.obj",
+      "path": "../gfx/portrait/portrait_4.obj",
+      "content_kind": "tilemap",
+      "palette_row_base": -3,
+      "tilemap_preset_id": "preset.tilemap.sprite-map",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 14,
+        "base_index": -192
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/portrait/shadow/shadow.pal",
+        "offset": 0
+      }
+    }
+  ]
+}

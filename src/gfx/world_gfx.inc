@@ -5,4 +5,4 @@
 .global MagitekTrainPalPtr, WorldGfx2Ptr, WorldTilemap2Ptr, WorldTilemap3Ptr
 .global WorldGfx3Ptr, WorldChocoGfx1Ptr, VectorApproachPalPtr, WorldEsperTerraPalPtr
 .global WorldAnimSpriteGfxPtr, WorldMiscSpriteGfxPtr, WorldChocoGfx2Ptr
-.global MinimapGfx1Ptr, MinimapGfx2Ptr, AirshipGfx2Ptr, EndingAirshipPalPtr
+.global MinimapGfx1Ptr, MinimapGfx2Ptr, AirshipGfx2Ptr, FalconEndingPalPtr

@@ -3212,13 +3212,13 @@ LoadCharGfx:
 
 LoadStatusPal:
 @3e4d:  clr_ax
-@3e4f:  lda     f:_c2c689,x
+@3e4f:  lda     f:StatusPal,x
         sta     near w7e7e00::_12::Color12,x
-        lda     f:_c2c689+8,x
+        lda     f:StatusPal+8,x
         sta     near w7e7e00::_13::Color12,x
-        lda     f:_c2c689+16,x
+        lda     f:StatusPal+16,x
         sta     near w7e7e00::_14::Color12,x
-        lda     f:_c2c689+24,x
+        lda     f:StatusPal+24,x
         sta     near w7e7e00::_15::Color12,x
         inx
         cpx     #8

@@ -313,8 +313,11 @@ SummonMagicListText:
 .else
 
 MagicListText:
-        .byte   $ff,$ff,$04,$21,$0f,$00,$ff,$ff,$04,$21,$0f,$00,$ff,$ff,$04,$21
-        .byte   $0f,$00,$05,$09,$00
+; "  {color:0x21}{attack:0}  {color:0x21}{attack:0}  {color:0x21}{attack:0}{tab:9}{0}"
+        .byte   $ff,$ff,$04,$21,$0f,$00
+        .byte   $ff,$ff,$04,$21,$0f,$00
+        .byte   $ff,$ff,$04,$21,$0f,$00
+        .byte   $05,$09,$00
         sizeof_MagicListText = * - MagicListText
 
 LoreListText:
@@ -504,14 +507,19 @@ MenuTextPtrs:
 
 .if ::LANG_EN
 
-; menu text region $1f: clear battle commands
+; menu text region $1f: battle commands (short)
         array_label MENU_TEXT, MENU_TEXT::CMD_SHORT
-        .byte   $05,$06,$04,$21,$0d,$00,$05,$05,$01,$ff,$ff,$04,$21,$0d,$00,$16
-        .byte   $16,$16,$ff,$ff,$04,$21,$0d,$00,$ff,$01,$16,$05,$06,$04,$21,$0d
-        .byte   $00,$05,$05,$01,$05,$13,$00
+        .byte   $05,$06,$04,$21,$0d,$00,$05,$05,$01
+        .byte   $ff,$ff,$04,$21,$0d,$00,$16,$16,$16,$ff,$ff,$04,$21,$0d,$00,$ff,$01
+        .byte   $16,$05,$06,$04,$21,$0d,$00,$05,$05,$01
+        .byte   $05,$13,$00
 
-; menu text region $20:
+; menu text region $20: battle commands (control)
         array_label MENU_TEXT, MENU_TEXT::CONTROL
+        ; " {color:0x21}{control:0} {0x16}{n}"
+        ; " {color:0x21}{control:0} {0x16}{n}"
+        ; " {color:0x21}{control:0} {0x16}{n}"
+        ; " {color:0x21}{control:0} {0x16}{0}"
         .byte   $ff,$04,$21,$11,$00,$ff,$16,$01
         .byte   $ff,$04,$21,$11,$00,$ff,$16,$01
         .byte   $ff,$04,$21,$11,$00,$ff,$16,$01
@@ -519,12 +527,13 @@ MenuTextPtrs:
 
 .else
 
-; menu text region $1f: blank battle commands
+; menu text region $1f: battle commands (short)
         array_label MENU_TEXT, MENU_TEXT::CMD_SHORT
         .byte   $05,$06,$04,$21,$0d,$00,$05,$05,$01,$ff,$ff,$04,$21,$0d,$00,$16
         .byte   $16,$16,$ff,$ff,$04,$21,$0d,$00,$ff,$01,$16,$05,$06,$04,$21,$0d
         .byte   $00,$05,$05,$01,$05,$11,$00
 
+; menu text region $20: battle commands (control)
         array_label MENU_TEXT, MENU_TEXT::CONTROL
         .byte   $ff,$ff,$04,$21,$0f,$00,$ff,$ff,$01
         .byte   $ff,$ff,$04,$21,$0f,$00,$ff,$ff,$01
@@ -533,7 +542,7 @@ MenuTextPtrs:
 
 .endif
 
-; menu text region $04: battle command names
+; menu text region $04: battle commands (window)
         array_label MENU_TEXT, MENU_TEXT::CMD_WINDOW
         .byte   $ff,$ff,$04,$21,$0d,$00,$ff,$01
         .byte   $ff,$ff,$04,$21,$0d,$00,$ff,$01

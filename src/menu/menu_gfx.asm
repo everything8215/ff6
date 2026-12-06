@@ -225,7 +225,7 @@ LoadFontPal:
         xba
         sta     hCGDATA
         inx2
-        cpx     #$00a0
+        cpx     #32 * 5
         bne     @6bee
         rts
 
@@ -296,7 +296,7 @@ LoadGrayCharPal:
         sta     hCGDATA
         iny2
         inx2
-        cpx     #$0020
+        cpx     #$0020                  ; load 16 colors, only need 12
         bne     @6c67
         rts
 
@@ -306,7 +306,7 @@ LoadGrayCharPal:
 
 LoadMiscMenuSpritePal:
 @6c84:  ldx     zZero
-        lda     #$ec
+        lda     #$ec                    ; sprite palette 6, color 12
         sta     hCGADD
 @6c8b:  longa
         lda     f:StatusIconPal,x
@@ -316,20 +316,20 @@ LoadMiscMenuSpritePal:
         xba
         sta     hCGDATA
         inx2
-        cpx     #8
+        cpx     #8                      ; load 4 colors
         bne     @6c8b
         ldx     zZero
-        lda     #$fc
+        lda     #$fc                    ; sprite palette 7, color 12
         sta     hCGADD
 @6cac:  longa
-        lda     f:GrayscalePal+$18,x   ; cursor palette
+        lda     f:CursorPal,x
         sta     $7e3241,x
         shorta
         sta     hCGDATA
         xba
         sta     hCGDATA
         inx2
-        cpx     #8
+        cpx     #8                      ; load 4 colors
         bne     @6cac
         rts
 

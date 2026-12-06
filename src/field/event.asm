@@ -64,7 +64,7 @@ EventCmdTbl:
         lda     $58
         bne     :+                      ; ignore frame check reloading same map
         lda     $47
-        and     #$03
+        and     #%11
         bne     ContinueEvent
 :       jsr     _c0714a                 ; sort objects every 4 frames
 
@@ -3396,6 +3396,7 @@ EventCmd_8c:
 ; ------------------------------------------------------------------------------
 
 ; mp add/subtract constants
+; all zero, only 7 values (hp table has 8 values)
 MPTbl:
 @af95:  .word   0,0,0,0,0,0,0
 
@@ -5196,7 +5197,7 @@ EventCmd_aa:
         phd
         phb
         php
-        jsl     EndingAirshipScene2_ext
+        jsl     FalconEnding_ext
         plp
         plb
         pld

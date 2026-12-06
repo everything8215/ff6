@@ -233,11 +233,8 @@ MonsterSpriteMap_0c_Slot6:              monster_sprite_map 12,8,4,8
 ; battle status/cursor/text palette for sprites
 ; each of these gets copied to the last 4 colors after the 12-color character palettes
 ; this effectively creates an extra 16-color palette
-_c2c689:
-@c689:  .word   $1463,$7ffe,$6314,$4e6f
-        .word   $1463,$4bf6,$2bff,$26cd
-        .word   $1463,$527b,$4615,$41f0
-        .word   $43fd,$3ff1,$03e0,$02e0
+StatusPal:
+        .incbin "assets/gfx/status.pal"
 
 ; ------------------------------------------------------------------------------
 

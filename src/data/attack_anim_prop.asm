@@ -260,7 +260,7 @@ AttackAnimProp:
 
 ; 20: ULTIMA
         attack_anim_prop ULTIMA
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script ULTIMA_BG1
         bg1_pal 110
         bg3_script ULTIMA_BG3
@@ -273,7 +273,7 @@ AttackAnimProp:
 
 ; 21: QUAKE
         attack_anim_prop QUAKE
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script QUAKE_BG1
         bg1_pal 101
         sfx QUAKE
@@ -284,7 +284,7 @@ AttackAnimProp:
 
 ; 22: TORNADO
         attack_anim_prop TORNADO
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script TORNADO_BG1
         bg1_pal 80
         sfx TORNADO
@@ -460,7 +460,7 @@ AttackAnimProp:
 
 ; 37: SHELL
         attack_anim_prop SHELL
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script SHELL_BG1
         bg1_pal 92
         sfx SHELL
@@ -472,7 +472,7 @@ AttackAnimProp:
 
 ; 38: VANISH
         attack_anim_prop VANISH
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         sprite_pal 255
         bg1_script VANISH_BG1
         bg1_pal 227
@@ -522,7 +522,7 @@ AttackAnimProp:
 
 ; 42: WARP
         attack_anim_prop WARP
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script WARP_BG1
         sfx WARP
         init_fn 16
@@ -933,7 +933,7 @@ AttackAnimProp:
 
 ; 74: PHANTOM
         attack_anim_prop PHANTOM
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         sprite_pal 10
         bg1_script PHANTOM_BG1
         sfx PHANTOM
@@ -1025,7 +1025,7 @@ AttackAnimProp:
 
 ; 81: FIRE_SKEAN
         attack_anim_prop FIRE_SKEAN
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script FIRE_SKEAN_BG1
         bg1_pal 56
         sfx FIRAGA
@@ -1053,7 +1053,7 @@ AttackAnimProp:
 
 ; 83: BOLT_EDGE
         attack_anim_prop BOLT_EDGE
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script BOLT_EDGE_BG1
         bg1_pal 123
         bg3_script BOLT_EDGE_BG3
@@ -1243,7 +1243,7 @@ AttackAnimProp:
 
 ; 99: SPIRALER
         attack_anim_prop SPIRALER
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script SPIRALER_BG1
         bg1_pal 9
         sfx TORNADO
@@ -1288,7 +1288,7 @@ AttackAnimProp:
 
 ; 103: RAGE
         attack_anim_prop RAGE
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script RAGE_BG1
         bg1_pal 143
         bg3_script RAGE_BG3
@@ -1315,7 +1315,7 @@ AttackAnimProp:
 
 ; 105: SAND_STORM
         attack_anim_prop SAND_STORM
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script SAND_STORM_BG1
         bg1_pal 207
         sfx SAND_STORM
@@ -1326,7 +1326,7 @@ AttackAnimProp:
 
 ; 106: ANTLION
         attack_anim_prop ANTLION
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script ANTLION_BG1
         bg1_pal 141
         sfx LIFESHAVER
@@ -1404,7 +1404,7 @@ AttackAnimProp:
 
 ; 113: SNARE
         attack_anim_prop SNARE
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         sprite_pal 139
         bg1_script SNARE_BG1
         bg1_pal 139
@@ -1663,7 +1663,7 @@ AttackAnimProp:
 
 ; 134: BIO_BLAST
         attack_anim_prop BIO_BLAST
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         sprite_pal 157
         bg1_script BIO_BLAST_BG1
         bg1_pal 153
@@ -1720,7 +1720,7 @@ AttackAnimProp:
 
 ; 139: CONDEMNED
         attack_anim_prop CONDEMNED
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script CONDEMNED_BG1
         bg1_pal 166
         bg3_script CONDEMNED_BG3
@@ -1744,7 +1744,7 @@ AttackAnimProp:
 
 ; 141: CLEANSWEEP
         attack_anim_prop CLEANSWEEP
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         sprite_pal 208
         bg1_script CLEANSWEEP_BG1
         bg1_pal 120
@@ -1757,7 +1757,7 @@ AttackAnimProp:
 
 ; 142: AQUA_RAKE
         attack_anim_prop AQUA_RAKE
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         sprite_pal 185
         bg1_script AQUA_RAKE_BG1
         bg1_pal 185
@@ -1808,7 +1808,7 @@ AttackAnimProp:
 
 ; 146: REVENGE
         attack_anim_prop REVENGE
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script UNARMED_HIT_BG1
         bg1_pal 16
         sfx REVENGE
@@ -1905,7 +1905,7 @@ AttackAnimProp:
 
 ; 154: FORCEFIELD
         attack_anim_prop FORCEFIELD
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg3_script FORCEFIELD_BG3
         bg3_pal 78
         sfx FORCE_FIELD
@@ -1927,7 +1927,7 @@ AttackAnimProp:
 
 ; 156: SOUR_MOUTH
         attack_anim_prop SOUR_MOUTH
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg3_script BIO_BLASTER_BG3
         bg3_pal 234
         sfx BIO_BLASTER
@@ -1938,7 +1938,7 @@ AttackAnimProp:
 
 ; 157: PEP_UP
         attack_anim_prop PEP_UP
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script PEP_UP_BG1
         sfx FLASH
         init_fn 16
@@ -1987,7 +1987,7 @@ AttackAnimProp:
 
 ; 161: GRANDTRAIN
         attack_anim_prop GRANDTRAIN
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script GRANDTRAIN_BG1
         bg1_pal 89
         bg3_script GRANDTRAIN_BG3
@@ -2024,7 +2024,7 @@ AttackAnimProp:
 
 ; 164: CLEAR
         attack_anim_prop CLEAR
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg3_script CLEAR_BG3
         bg3_pal 164
         sfx IMP_SONG
@@ -2045,7 +2045,7 @@ AttackAnimProp:
 
 ; 166: CHOKESMOKE
         attack_anim_prop CHOKESMOKE
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         sprite_pal 226
         bg1_script CHOKESMOKE_BG1
         bg1_pal 226
@@ -2079,7 +2079,7 @@ AttackAnimProp:
 
 ; 169: ACID_RAIN
         attack_anim_prop ACID_RAIN
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script FLASH_RAIN_BG1
         bg1_pal 168
         sfx ACID_RAIN
@@ -2101,7 +2101,7 @@ AttackAnimProp:
 
 ; 171: MEGAZERK
         attack_anim_prop MEGAZERK
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script MEGAZERK_BG1
         sfx BERSERK
         init_fn 16
@@ -2134,7 +2134,7 @@ AttackAnimProp:
 
 ; 174: SLIMER
         attack_anim_prop SLIMER
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script SLIMER_BG1
         bg1_pal 157
         sfx SLIMER
@@ -2290,7 +2290,7 @@ AttackAnimProp:
 
 ; 187: ABSOLUTE0
         attack_anim_prop ABSOLUTE0
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script ABSOLUTE0_BG1
         bg1_pal 120
         sfx DRAIN
@@ -2323,7 +2323,7 @@ AttackAnimProp:
 
 ; 190: FLASH_RAIN
         attack_anim_prop FLASH_RAIN
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script FLASH_RAIN_BG1
         bg1_pal 51
         bg3_script FLASH_RAIN_BG3
@@ -2392,7 +2392,7 @@ AttackAnimProp:
 
 ; 196: MIND_BLAST
         attack_anim_prop MIND_BLAST
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script MIND_BLAST_BG1
         bg1_pal 99
         bg3_script MIND_BLAST_BG3
@@ -2558,7 +2558,7 @@ AttackAnimProp:
 
 ; 210: TRAIN
         attack_anim_prop TRAIN
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         sprite_pal 56
         bg1_script TRAIN_BG1
         bg1_pal 127
@@ -2634,7 +2634,7 @@ AttackAnimProp:
 
 ; 216: BOMBLET
         attack_anim_prop BOMBLET
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         end_attack_anim_prop
 
 ; ------------------------------------------------------------------------------
@@ -2652,7 +2652,7 @@ AttackAnimProp:
 
 ; 218: ZINGER
         attack_anim_prop ZINGER
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script ZINGER_BG1
         sfx SFX_173
         init_fn 226
@@ -2693,7 +2693,7 @@ AttackAnimProp:
 
 ; 222: GONER
         attack_anim_prop GONER
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script GONER_BG1
         bg1_pal 174
         bg3_script GONER_BG3
@@ -2816,7 +2816,7 @@ AttackAnimProp:
 
 ; 233: SCAR_BEAM
         attack_anim_prop SCAR_BEAM
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         sprite_pal 158
         bg1_script HARVESTER_BG1
         bg1_pal 56
@@ -2841,7 +2841,7 @@ AttackAnimProp:
 
 ; 235: LIFESHAVER
         attack_anim_prop LIFESHAVER
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script LIFESHAVER_BG1
         bg1_pal 205
         sfx LIFESHAVER
@@ -2912,7 +2912,7 @@ AttackAnimProp:
 
 ; 242: BACK_BLADE
         attack_anim_prop BACK_BLADE
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg3_script BACK_BLADE_BG3
         bg3_pal 123
         sfx CLEAVE
@@ -2923,7 +2923,7 @@ AttackAnimProp:
 
 ; 243: SHADOWFANG
         attack_anim_prop SHADOWFANG
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script SHADOWFANG_BG1
         bg1_pal 53
         sfx CLAW
@@ -2934,7 +2934,7 @@ AttackAnimProp:
 
 ; 244: ROYALSHOCK
         attack_anim_prop ROYALSHOCK
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script ROYALSHOCK_BG1
         bg1_pal 51
         sfx DRAIN
@@ -2970,7 +2970,7 @@ AttackAnimProp:
 
 ; 247: SABRESOUL
         attack_anim_prop SABRESOUL
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script SABRESOUL_BG1
         sfx REVERSE_POLARITY
         init_fn 167
@@ -2992,7 +2992,7 @@ AttackAnimProp:
 
 ; 249: RED_CARD
         attack_anim_prop RED_CARD
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         end_attack_anim_prop
 
 ; ------------------------------------------------------------------------------
@@ -3011,7 +3011,7 @@ AttackAnimProp:
 
 ; 251: X_METEO
         attack_anim_prop X_METEO
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script X_METEO_BG1
         bg1_pal 100
         sfx FIRAGA
@@ -3044,7 +3044,7 @@ AttackAnimProp:
 
 ; 254: LAGOMORPH
         attack_anim_prop LAGOMORPH
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script LAGOMORPH_BG1
         bg1_pal 149
         sfx LAGOMORPH
@@ -3273,7 +3273,7 @@ AttackAnimProp:
 
 ; 278: POSSESS
         attack_anim_prop POSSESS
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script POSSESS_BG1
         sfx PHANTOM
         init_fn 247
@@ -3466,7 +3466,7 @@ AttackAnimProp:
 
 ; 297: JUMP_MONSTER_DOWN
         attack_anim_prop JUMP_MONSTER_DOWN
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script JUMP_MONSTER_DOWN_BG1
         sfx SFX_228
         init_fn 16
@@ -3486,7 +3486,7 @@ AttackAnimProp:
 
 ; 299: JUMP_MONSTER_MISS
         attack_anim_prop JUMP_MONSTER_MISS
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script JUMP_MONSTER_MISS_SPRITE
         sfx SFX_228
         init_fn 16
@@ -3705,7 +3705,7 @@ AttackAnimProp:
 
 ; 320: THROW_FIRE_SKEAN
         attack_anim_prop THROW_FIRE_SKEAN
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script FIRE_SKEAN_BG1
         bg1_pal 56
         sfx FIRAGA
@@ -3729,7 +3729,7 @@ AttackAnimProp:
 
 ; 322: THROW_BOLT_EDGE
         attack_anim_prop THROW_BOLT_EDGE
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script BOLT_EDGE_BG1
         bg1_pal 123
         bg3_script BOLT_EDGE_BG3
@@ -3742,7 +3742,7 @@ AttackAnimProp:
 
 ; 323: THROW_INVIZ_EDGE
         attack_anim_prop THROW_INVIZ_EDGE
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         sprite_pal 143
         bg1_script INVIZ_EDGE_BG1
         bg1_pal 143
@@ -3786,7 +3786,7 @@ AttackAnimProp:
 
 ; 327: THROW_UNUSED
         attack_anim_prop THROW_UNUSED
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         sprite_pal 24
         sfx EVENT_JUMP
         end_attack_anim_prop
@@ -4108,7 +4108,7 @@ AttackAnimProp:
 
 ; 358: WARP_STONE
         attack_anim_prop WARP_STONE
-        sprite_script ATTACK_ANIM_SCRIPT_638
+        sprite_script DUMMY_SPRITE
         bg1_script WARP_BG1
         sfx WARP
         init_fn 16

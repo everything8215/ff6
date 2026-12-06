@@ -1,9 +1,5 @@
 ; ------------------------------------------------------------------------------
 
-.include "attack_pal.inc"
-
-; ------------------------------------------------------------------------------
-
 .export AttackTiles2bpp, AttackTiles3bpp, AttackTilesMode7
 .export AttackGfx2bpp, AttackGfx3bpp, AttackGfxMode7
 .export AttackPal
@@ -23,7 +19,7 @@ AttackTiles3bpp:
 ; d2/6000
 AttackPal:
 .repeat AttackPal::COUNT, i
-        .incbin .sprintf("assets/gfx/attack_pal/pal_%04x.pal", i)
+        .incbin .sprintf("assets/gfx/attack_pal/pal_%d.pal", i)
 .endrep
 
 ; ------------------------------------------------------------------------------

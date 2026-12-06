@@ -31,6 +31,7 @@ WorldAnimSpritePtrs:
 .repeat $6c, i
         .addr   .ident(.sprintf("WorldAnimSprite_%02x", i)) - WorldAnimSprites
 .endrep
+        calc_size WorldAnimSpritePtrs
 
 ; ------------------------------------------------------------------------------
 
@@ -318,6 +319,8 @@ WorldAnimSprite_12:
 ; ------------------------------------------------------------------------------
 
 ; $13-$25: chocobo
+
+; running straight
 WorldAnimSprite_13:
 @5b88:  .byte   22
         .byte   $f8,$00,$bc,$13
@@ -468,7 +471,7 @@ WorldAnimSprite_18:
         .byte   $f8,$12,$a0,$93
         .byte   $00,$12,$a0,$d3
 
-; $19: chocobo (turning right)
+; $19: chocobo (turning left)
 WorldAnimSprite_19:
 @5d9e:  .byte   27
         .byte   $fc,$fe,$bc,$13
@@ -649,7 +652,7 @@ WorldAnimSprite_1e:
         .byte   $f8,$12,$a0,$93
         .byte   $00,$12,$a0,$d3
 
-; $1f: chocobo (turning left)
+; $1f: chocobo (turning right)
 WorldAnimSprite_1f:
 @602c:  .byte   27
         .byte   $fc,$fe,$bc,$53
@@ -934,6 +937,7 @@ WorldAnimSprite_2d:
 
 ; ------------------------------------------------------------------------------
 
+; figaro castle
 WorldAnimSprite_2e:
 @63db:  .byte   23
         .byte   $08,$00,$41,$15
@@ -1016,6 +1020,7 @@ WorldAnimSprite_32:
 
 ; ------------------------------------------------------------------------------
 
+; sand from figaro castle submerging/emerging
 WorldAnimSprite_33:
 @64e4:  .byte   4
         .byte   $00,$00,$65,$15
@@ -1391,7 +1396,7 @@ WorldAnimSprite_55:
 
 ; ------------------------------------------------------------------------------
 
-; $56-$59: smoking airship
+; $56-$59: water splash (falcon emerging)
 WorldAnimSprite_56:
 @68cb:  .byte   6
         .byte   $f8,$f8,$b1,$15
@@ -1462,6 +1467,7 @@ WorldAnimSprite_59:
 
 ; ------------------------------------------------------------------------------
 
+; airship smoke
 WorldAnimSprite_5a:
 WorldAnimSprite_5b:
 @69af:  .byte   1
@@ -1665,5 +1671,7 @@ WorldAnimSprite_6b:
 
         .byte   $ec,$f8,$7c,$55
         .byte   $ec,$00,$7c,$d5
+
+        calc_size WorldAnimSprites
 
 ; ------------------------------------------------------------------------------

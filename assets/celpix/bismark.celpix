@@ -1,0 +1,93 @@
+{
+  "version": 8,
+  "current": 2,
+  "entries": [
+    {
+      "kind": "file",
+      "name": "bismark.3bpp",
+      "path": "../gfx/monster_gfx/bismark.3bpp",
+      "palette_row_base": 0,
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-3bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/monster_gfx/bismark.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "bismark.pal",
+      "path": "../gfx/monster_gfx/bismark.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "frame_0.bin",
+      "path": "../data/btlgfx/attack_anim_frames/bismark_sprite/frame_0.bin",
+      "compression_id": "compression.attack-frame",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.attack-frame",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 0
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-3bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/monster_gfx/bismark.pal",
+        "offset": 0
+      }
+    }
+  ]
+}

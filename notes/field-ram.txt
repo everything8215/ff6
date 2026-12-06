@@ -330,8 +330,8 @@ $0520-$0540 Location Properties
       $0538 aabb-def
             a: BG3 Map Width Index
             b: BG3 Map Height Index
-            d: <unused> (copied to $0592)
-            e: <unused> (copied to $0592)
+            d: <unused>
+            e: <unused> (copied to $0592 and $0593)
             f: <unused> (copied to $0591)
       $0539 Palette Index
       $053A Palette Animation Index
@@ -414,9 +414,9 @@ $0570-$057F Multiple Choice XY Positions (8 items, 2 bytes each)
     + $058B BG1 VRAM Map Location ($4800 or $4C00)
     + $058D BG2 VRAM Map Location ($5000 or $5400)
     + $058F BG3 VRAM Map Location ($5800 or $5C00)
-      $0591 -
-      $0592 -
-      $0593 -
+      $0591 map properties byte 24, bit 0 (no effect)
+      $0592 map properties byte 24, bit 1 (no effect)
+      $0593 map properties byte 24, bit 1 (no effect)
 $0594-$05C3 Event Stack for subroutines (up to 15 events)
 $05C4-$05F3 Event Loop Count (3 bytes each)
 $05F4-$0623 Event Stack for loops (up to 16 loops)

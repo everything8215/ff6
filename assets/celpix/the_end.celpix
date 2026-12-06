@@ -1,0 +1,162 @@
+{
+  "version": 8,
+  "current": 3,
+  "entries": [
+    {
+      "kind": "file",
+      "name": "the_end_1.4bpp",
+      "path": "../gfx/the_end/the_end_1.4bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 3,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/the_end/the_end.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "the_end_2.4bpp",
+      "path": "../gfx/the_end/the_end_2.4bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 3,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/the_end/the_end.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "the_end.pal",
+      "path": "../gfx/the_end/the_end.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "composite",
+      "name": "combined",
+      "pieces": [
+        {
+          "entry_index": 0,
+          "measured": 3328
+        },
+        {
+          "entry_index": 1,
+          "measured": 256
+        }
+      ],
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "palette_regions": [
+          [
+            0,
+            832,
+            1
+          ],
+          [
+            832,
+            192,
+            4
+          ],
+          [
+            1024,
+            832,
+            1
+          ],
+          [
+            2048,
+            832,
+            1
+          ],
+          [
+            3072,
+            896,
+            3
+          ],
+          [
+            4096,
+            896,
+            3
+          ],
+          [
+            5120,
+            896,
+            3
+          ],
+          [
+            6144,
+            896,
+            3
+          ]
+        ]
+      },
+      "palette": {
+        "path": "../gfx/the_end/the_end.pal",
+        "offset": 0
+      }
+    }
+  ]
+}

@@ -39,15 +39,15 @@ StatusSpriteOffsetTbl:
 
 ; ------------------------------------------------------------------------------
 
-; sprite data for character status sprites (none, poison, muddle, dark, berserk/rage, mute, psyche/sleep)
+; sprite data for character status sprites
 StatusSpriteData:
-@e3da:  .byte   $00,$f8,$20,$0a
-        .byte   $00,$f8,$22,$0a
-        .byte   $ff,$fa,$24,$08
-        .byte   $00,$f8,$26,$0c
-        .byte   $f8,$f8,$28,$08
-        .byte   $f0,$f8,$2a,$08
-        .byte   $00,$10,$2c,$0c
+@e3da:  .byte   $00,$f8,$20,$0a  ; poison (sprite palette 5)
+        .byte   $00,$f8,$22,$0a  ; confuse (sprite palette 5)
+        .byte   $ff,$fa,$24,$08  ; blind (sprite palette 4)
+        .byte   $00,$f8,$26,$0c  ; berserk/rage (sprite palette 6)
+        .byte   $f8,$f8,$28,$08  ; silence (sprite palette 4)
+        .byte   $f0,$f8,$2a,$08  ; sleep (sprite palette 4)
+        .byte   $00,$10,$2c,$0c  ; character shadow (sprite palette 6)
 
 ; sprite data for character status sprites (character kneeling)
         .byte   $00,$fd,$20,$0a

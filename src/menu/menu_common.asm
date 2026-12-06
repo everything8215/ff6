@@ -1367,10 +1367,10 @@ CursorTaskTbl:
 CursorTask_00:
 @07c0:  ldx     zTaskOffset
         longa
-        lda     #near CursorAnimData
+        lda     #near CursorAnim
         sta     near wTaskProp::AnimPtr,x
         shorta
-        lda     #^CursorAnimData
+        lda     #^CursorAnim
         sta     near wTaskProp::AnimBank,x
         jsr     InitAnimTask
         inc     near wTaskProp::State,x                 ; increment task state
@@ -1424,10 +1424,10 @@ FlashingCursorTask_02:
         lda     #$01
         tsb     z46                     ; flashing cursor task is active
         longa
-        lda     #near FlashingCursorAnimData
+        lda     #near FlashingCursorAnim
         sta     near wTaskProp::AnimPtr,x
         shorta
-        lda     #^FlashingCursorAnimData
+        lda     #^FlashingCursorAnim
         sta     near wTaskProp::AnimBank,x
         jsr     InitAnimTask
         lda     #$01
@@ -1510,33 +1510,28 @@ FlashingCursorTask_03:
 ; ------------------------------------------------------------------------------
 
 ; animation data (cursor)
-CursorAnimData:
-@088d:  .addr   CursorSpriteData
-        .byte   $fe
+CursorAnim:
+@088d:  anim_frame_stop CursorSprite
 
 ; ------------------------------------------------------------------------------
 
 ; sprite data (cursor)
-CursorSpriteData:
-@0890:  .byte   1
-        .byte   $80,$00,$00,$3e
+CursorSprite:
+        .incbin "assets/gfx/menu_sprite/cursor.obj"
 
 ; ------------------------------------------------------------------------------
 
 ; sprite data (flashing cursor)
-HiddenCursorSpriteData:
+HiddenCursorSprite:
 @0895:  .byte   0
 
 ; ------------------------------------------------------------------------------
 
 ; animation data (flashing cursor)
-FlashingCursorAnimData:
-@0896:  .addr   CursorSpriteData
-        .byte   2
-        .addr   HiddenCursorSpriteData
-        .byte   2
-        .addr   CursorSpriteData
-        .byte   $ff
+FlashingCursorAnim:
+@0896:  anim_frame CursorSprite, 2
+        anim_frame HiddenCursorSprite, 2
+        anim_frame_loop CursorSprite
 
 ; ------------------------------------------------------------------------------
 
@@ -1590,10 +1585,10 @@ MultiCursorTask_00:
         lda     #$08                    ; activate multi-cursor
         tsb     z46
         longa
-        lda     #near FlashingCursorAnimData
+        lda     #near FlashingCursorAnim
         sta     near wTaskProp::AnimPtr,x
         shorta
-        lda     #^FlashingCursorAnimData
+        lda     #^FlashingCursorAnim
         sta     near wTaskProp::AnimBank,x
         jsr     InitAnimTask
         inc     near wTaskProp::State,x                 ; increment task state
@@ -1682,10 +1677,10 @@ ScrollArrowTaskTbl:
 ScrollArrowTask_00:
 @094f:  ldx     zTaskOffset
         longa
-        lda     #near ScrollArrowAnimData_00
+        lda     #near ScrollArrowAnim0
         sta     near wTaskProp::AnimPtr,x
         shorta
-        lda     #^ScrollArrowAnimData_00
+        lda     #^ScrollArrowAnim0
         sta     near wTaskProp::AnimBank,x
         inc     near wTaskProp::State,x                 ; increment task state
         jsr     InitAnimTask
@@ -1745,7 +1740,7 @@ ScrollArrowTask_01:
         txy
         tax
         longa
-        lda     f:ScrollArrowAnimDataTbl,x
+        lda     f:ScrollArrowAnimTbl,x
         sta     near wTaskProp::AnimPtr,y
         shorta
         jsr     UpdateAnimTask
@@ -1757,64 +1752,47 @@ ScrollArrowTask_01:
 ; ------------------------------------------------------------------------------
 
 ; pointers to animation data
-ScrollArrowAnimDataTbl:
-@09db:  .addr   ScrollArrowAnimData_00
-        .addr   ScrollArrowAnimData_01
-        .addr   ScrollArrowAnimData_02
-        .addr   ScrollArrowAnimData_03
+ScrollArrowAnimTbl:
+@09db:  .addr   ScrollArrowAnim0
+        .addr   ScrollArrowAnim1
+        .addr   ScrollArrowAnim2
+        .addr   ScrollArrowAnim3
 
 ; ------------------------------------------------------------------------------
 
 ; can scroll both up and down
-ScrollArrowAnimData_00:
-ScrollArrowAnimData_03:
-@09e3:  .addr   ScrollArrowSpriteDataNone
-        .byte   $10
-        .addr   ScrollArrowSpriteDataBoth
-        .byte   $10
-        .addr   ScrollArrowSpriteDataNone
-        .byte   $ff
+ScrollArrowAnim0:
+ScrollArrowAnim3:
+@09e3:  anim_frame ScrollArrowSpriteNone, 16
+        anim_frame ScrollArrowSpriteBoth, 16
+        anim_frame_loop ScrollArrowSpriteNone
 
 ; can scroll up only
-ScrollArrowAnimData_01:
-@09ec:  .addr   ScrollArrowSpriteDataNone
-        .byte   $10
-        .addr   ScrollArrowSpriteDataUp
-        .byte   $10
-        .addr   ScrollArrowSpriteDataNone
-        .byte   $ff
+ScrollArrowAnim1:
+@09ec:  anim_frame ScrollArrowSpriteNone, 16
+        anim_frame ScrollArrowSpriteUp, 16
+        anim_frame_loop ScrollArrowSpriteNone
 
 ; can scroll down only
-ScrollArrowAnimData_02:
-@09f5:  .addr   ScrollArrowSpriteDataNone
-        .byte   $10
-        .addr   ScrollArrowSpriteDataDown
-        .byte   $10
-        .addr   ScrollArrowSpriteDataNone
-        .byte   $ff
+ScrollArrowAnim2:
+@09f5:  anim_frame ScrollArrowSpriteNone, 16
+        anim_frame ScrollArrowSpriteDown, 16
+        anim_frame_loop ScrollArrowSpriteNone
 
 ; ------------------------------------------------------------------------------
 
 ; sprite data
-ScrollArrowSpriteDataNone:
-@09fe:  .byte   2
-        .byte   $00,$00,$02,$3e
-        .byte   $00,$08,$02,$be
+ScrollArrowSpriteNone:
+        .incbin "assets/gfx/menu_sprite/scroll_arrow_0.obj"
 
-ScrollArrowSpriteDataBoth:
-@0a07:  .byte   2
-        .byte   $00,$00,$12,$3e
-        .byte   $00,$08,$12,$be
+ScrollArrowSpriteBoth:
+        .incbin "assets/gfx/menu_sprite/scroll_arrow_1.obj"
 
-ScrollArrowSpriteDataUp:
-@0a10:  .byte   2
-        .byte   $00,$00,$12,$3e
-        .byte   $00,$08,$02,$be
+ScrollArrowSpriteUp:
+        .incbin "assets/gfx/menu_sprite/scroll_arrow_2.obj"
 
-ScrollArrowSpriteDataDown:
-@0a19:  .byte   2
-        .byte   $00,$00,$02,$3e
-        .byte   $00,$08,$12,$be
+ScrollArrowSpriteDown:
+        .incbin "assets/gfx/menu_sprite/scroll_arrow_3.obj"
 
 ; ------------------------------------------------------------------------------
 
@@ -1935,11 +1913,11 @@ GetPortraitAnimDataPtr:
         lsr2
         tax
         longa
-        lda     f:PortraitAnimDataTbl,x
+        lda     f:PortraitAnimTbl,x
         ply
         sta     near wTaskProp::AnimPtr,y
         shorta
-        lda     #^Portrait1AnimData
+        lda     #^Portrait1Anim
         sta     near wTaskProp::AnimBank,y
         plx
         rts
@@ -1947,11 +1925,11 @@ GetPortraitAnimDataPtr:
 ; ------------------------------------------------------------------------------
 
 ; pointers to portrait animation data
-PortraitAnimDataTbl:
-@0ae9:  .addr   Portrait1AnimData
-        .addr   Portrait2AnimData
-        .addr   Portrait3AnimData
-        .addr   Portrait4AnimData
+PortraitAnimTbl:
+@0ae9:  .addr   Portrait1Anim
+        .addr   Portrait2Anim
+        .addr   Portrait3Anim
+        .addr   Portrait4Anim
 
 ; ------------------------------------------------------------------------------
 
@@ -2082,100 +2060,44 @@ PortraitTaskTbl:
 ; ------------------------------------------------------------------------------
 
 ; portrait slot 1 animation data
-Portrait1AnimData:
-@0b8c:  .addr   Portrait1SpriteData
-        .byte   $fe
+Portrait1Anim:
+        anim_frame_stop Portrait1Sprite
 
 ; ------------------------------------------------------------------------------
 
 ; portrait slot 1 sprite data
-Portrait1SpriteData:
-@0b8f:  .byte   13
-        .byte   $80,$00,$60,$20
-        .byte   $90,$00,$62,$20
-        .byte   $80,$10,$64,$20
-        .byte   $90,$10,$66,$20
-        .byte   $20,$00,$68,$20
-        .byte   $20,$08,$69,$20
-        .byte   $20,$10,$6a,$20
-        .byte   $20,$18,$6b,$20
-        .byte   $20,$20,$6c,$20
-        .byte   $00,$20,$6d,$20
-        .byte   $08,$20,$6e,$20
-        .byte   $10,$20,$6f,$20
-        .byte   $18,$20,$78,$20
+Portrait1Sprite:
+        .incbin "assets/gfx/portrait/portrait_1.obj"
 
 ; ------------------------------------------------------------------------------
 
-Portrait2AnimData:
-@0bc4:  .addr   Portrait2SpriteData
-        .byte   $fe
+Portrait2Anim:
+        anim_frame_stop Portrait2Sprite
 
 ; ------------------------------------------------------------------------------
 
-Portrait2SpriteData:
-@0bc7:  .byte   13
-        .byte   $80,$00,$80,$22
-        .byte   $90,$00,$82,$22
-        .byte   $80,$10,$84,$22
-        .byte   $90,$10,$86,$22
-        .byte   $20,$00,$88,$22
-        .byte   $20,$08,$89,$22
-        .byte   $20,$10,$8a,$22
-        .byte   $20,$18,$8b,$22
-        .byte   $20,$20,$8c,$22
-        .byte   $00,$20,$8d,$22
-        .byte   $08,$20,$8e,$22
-        .byte   $10,$20,$8f,$22
-        .byte   $18,$20,$98,$22
+Portrait2Sprite:
+        .incbin "assets/gfx/portrait/portrait_2.obj"
 
 ; ------------------------------------------------------------------------------
 
-Portrait3AnimData:
-@0bfc:  .addr   Portrait3SpriteData
-        .byte   $fe
+Portrait3Anim:
+        anim_frame_stop Portrait3Sprite
 
 ; ------------------------------------------------------------------------------
 
-Portrait3SpriteData:
-@0bff:  .byte   13
-        .byte   $80,$00,$a0,$24
-        .byte   $90,$00,$a2,$24
-        .byte   $80,$10,$a4,$24
-        .byte   $90,$10,$a6,$24
-        .byte   $20,$00,$a8,$24
-        .byte   $20,$08,$a9,$24
-        .byte   $20,$10,$aa,$24
-        .byte   $20,$18,$ab,$24
-        .byte   $20,$20,$ac,$24
-        .byte   $00,$20,$ad,$24
-        .byte   $08,$20,$ae,$24
-        .byte   $10,$20,$af,$24
-        .byte   $18,$20,$b8,$24
+Portrait3Sprite:
+        .incbin "assets/gfx/portrait/portrait_3.obj"
 
 ; ------------------------------------------------------------------------------
 
-Portrait4AnimData:
-@0c34:  .addr   Portrait4SpriteData
-        .byte   $fe
+Portrait4Anim:
+        anim_frame_stop Portrait4Sprite
 
 ; ------------------------------------------------------------------------------
 
-Portrait4SpriteData:
-@0c37:  .byte   13
-        .byte   $80,$00,$c0,$26
-        .byte   $90,$00,$c2,$26
-        .byte   $80,$10,$c4,$26
-        .byte   $90,$10,$c6,$26
-        .byte   $20,$00,$c8,$26
-        .byte   $20,$08,$c9,$26
-        .byte   $20,$10,$ca,$26
-        .byte   $20,$18,$cb,$26
-        .byte   $20,$20,$cc,$26
-        .byte   $00,$20,$cd,$26
-        .byte   $08,$20,$ce,$26
-        .byte   $10,$20,$cf,$26
-        .byte   $18,$20,$d8,$26
+Portrait4Sprite:
+        .incbin "assets/gfx/portrait/portrait_4.obj"
 
 ; ------------------------------------------------------------------------------
 
@@ -2900,7 +2822,7 @@ FadePalTask_01:
 .a16
 
 UpdateFadePal:
-@1037:  ldx     #16                     ; 16 colors
+@1037:  ldx     #16                     ; 16 colors (even for 4-color bg3 palettes)
         ldy     zZero
 @103c:  lda     [ze0],y                 ; $e7 = current color value (destination)
         sta     ze7
@@ -3204,7 +3126,7 @@ UpdateAnimData:
         cmp     #$ff
         bne     @124c                   ; branch if not $ff (repeat)
         stz     near wTaskProp::w7e36c9,x          ; reset animation data offset
-        jsr     SetAnimDur
+        jsr     SetAnimDur              ; set the animation counter to zero to force update
         bra     @1239
 @124c:  lda     near wTaskProp::AnimCounter,x     ; frame counter
         bne     @125f                   ; decrement and return if not zero

@@ -2044,7 +2044,9 @@ ShopCharSpriteTask_01:
         ldx     zTaskOffset
         longa_clc
         lda     near wTaskProp::SpeedX_H,x
-        adc     #9                      ; add 9 to sprite data pointer to get the jumping animation
+
+; add 9 to sprite data pointer to get the jumping animation
+        adc     #PartyCharAltAnim0 - PartyCharAnim0
         bra     @c190
 @c189:  ldx     zTaskOffset
         longa

@@ -4880,26 +4880,6 @@ ResetThreadData:
 
 .pushseg
 
-.segment "attack_anim_frames"
-
-; d1/0141
-AttackAnimFrames:
-        fixed_block $e997
-        .incbin "assets/data/btlgfx/attack_anim_frames.bin"
-        ATTACK_ANIM_FRAMES::END := * - AttackAnimFrames
-        end_fixed_block
-
-; ------------------------------------------------------------------------------
-
-.segment "attack_anim_frames_ptrs"
-
-; d4/df3c
-AttackAnimFramesPtrs:
-        ptr_tbl ATTACK_ANIM_FRAMES
-        end_ptr ATTACK_ANIM_FRAMES
-
-; ------------------------------------------------------------------------------
-
 .segment "attack_anim_script"
 
 ; d0/0000

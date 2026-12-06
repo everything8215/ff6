@@ -26,7 +26,7 @@ EndingCutscene_ext:
 OptimizeCharEquip_ext:
 @0015:  jmp     OptimizeCharEquip
 
-EndingAirshipScene_ext:
-@0018:  jmp     EndingAirshipScene
+LoadFalconEndingGfx_ext:
+@0018:  jmp     LoadFalconEndingGfx
 
 ; ------------------------------------------------------------------------------

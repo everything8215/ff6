@@ -58,6 +58,54 @@ MENU_MAC = 1
         _cursor_pos xy_pos
 .endmac
 
+.enum ENDING_CTRL_INPUT
+        ZOOM_IN                         = $8000  ; A
+        PITCH_UP                        = $4000  ; X
+        ROTATE_LEFT                     = $2000  ; L
+        ROTATE_RIGHT                    = $1000  ; R
+        MOVE_FORWARD                    = $0800  ; up
+        MOVE_BACK                       = $0400  ; down
+        MOVE_LEFT                       = $0200  ; left
+        MOVE_RIGHT                      = $0100  ; right
+        ZOOM_OUT                        = $0080  ; B
+        PITCH_DOWN                      = $0040  ; Y
+        SELECT                          = $0020  ; select (no effect)
+        START                           = $0010  ; start (no effect)
+.endenum
+
+; do the specified control input for a specified number of frames
+.mac credits_scroll ctrl_input, duration
+        make_bitmask .word, 0, ENDING_CTRL_INPUT, ctrl_input
+        .byte duration
+.endmac
+
+.mac credits_scroll_stop ctrl_input, duration
+        credits_scroll {ctrl_input}, $fe
+.endmac
+
+.mac credits_scroll_loop ctrl_input, duration
+        credits_scroll {ctrl_input}, $ff
+.endmac
+
+; show the specified animation frame for a specified number of frames
+.mac anim_frame frame_addr, duration
+        .addr frame_addr
+        .byte duration
+.endmac
+
+; show the specified frame until the animation task is terminated
+; duration is unused
+.mac anim_frame_stop frame_addr, duration
+        anim_frame frame_addr, $fe
+.endmac
+
+; loop back to the start of the animation
+; the specified frame never actually gets displayed
+; duration is unused
+.mac anim_frame_loop frame_addr, duration
+        anim_frame frame_addr, $ff
+.endmac
+
 ; ------------------------------------------------------------------------------
 
 .endif

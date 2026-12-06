@@ -17,6 +17,7 @@
 .include "src/common/hardware.inc"
 .include "src/common/macros.inc"
 .include "src/common/code_ext.inc"
+.include "src/menu/menu.mac"
 
 ; ------------------------------------------------------------------------------
 
@@ -24,7 +25,7 @@
 
 ; ------------------------------------------------------------------------------
 
-.import MapGfxPtrs, RuinCutsceneGfx, TitleOpeningGfx, RNGTbl
+.import MapGfxPtrs, TitleOpeningGfx, RNGTbl
 
 ; ------------------------------------------------------------------------------
 
@@ -231,9 +232,8 @@ CutsceneNMI:
 
 CutsceneIRQ:
 @7264:  rti
-
-.a8
-.i16
+        .a8
+        .i16
 
 ; ------------------------------------------------------------------------------
 
@@ -385,15 +385,21 @@ FadePalTask:
 @735a:  tax
         jmp     (near FadePalTaskTbl,x)
 
+.enum FADE_PAL_TASK
+        INIT
+        SUSTAIN
+
+        COUNT
+.endenum
+
 FadePalTaskTbl:
-@735e:  .addr   FadePalTask_00
-        .addr   FadePalTask_01
+        ptr_tbl FADE_PAL_TASK
 
 ; ------------------------------------------------------------------------------
 
 ; [ init palette fade in ]
 
-FadePalTask_00:
+        array_label FADE_PAL_TASK, FADE_PAL_TASK::INIT
 @7362:  ldx     $1d
         lda     #$1f
         sta     $3600,x
@@ -406,7 +412,7 @@ FadePalTask_00:
 
 ; [ update palette fade in ]
 
-FadePalTask_01:
+        array_label FADE_PAL_TASK, FADE_PAL_TASK::SUSTAIN
 @7371:  ldx     $1d
         lda     $3900,x
         bne     @73a3
@@ -522,8 +528,7 @@ UpdateFadeColor:
         ora     $ef
         sta     $e7
         rts
-
-.a8
+        .a8
 
 ; ------------------------------------------------------------------------------
 
@@ -532,7 +537,7 @@ WhitePal:
 @7445:  .word   $0000,$7fff,$7fff,$7fff,$7fff,$7fff,$7fff,$7fff
         .word   $7fff,$7fff,$7fff,$7fff,$7fff,$7fff,$7fff,$7fff
 
-        ; black color palette
+; black color palette
 BlackPal:
 @7465:  .word   $0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
         .word   $0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
@@ -689,9 +694,9 @@ InitAnimTask:
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ update palette animation task ]
 
-_7e7575:
+UpdatePalAnimTask:
 @7575:  phx
         jsr     UpdateAnimData
         shorti
@@ -775,13 +780,13 @@ UpdateAnimSprites:
         ldy     $00
         lda     $21
         beq     @765c
-        lda     ($e7),y
+        lda     ($e7),y                 ; number of sprites
         sta     $e6
         beq     @765c
         iny
 @75f9:  lda     ($e7),y
         sta     $e0
-        bpl     @7611
+        bpl     @7611                   ; branch if not large sprite size
         clr_a
         lda     $23
         tax
@@ -816,12 +821,12 @@ UpdateAnimSprites:
         longa
         inc     $0c
 @7640:  longa
-        lda     $e0
+        lda     $e0                     ; (x,y) position
         sta     ($0a)
         inc     $0a
         inc     $0a
         lda     $e2
-        sta     ($0a)
+        sta     ($0a)                   ; tile index and sprite flags
         inc     $0a
         inc     $0a
         shorta
@@ -1028,7 +1033,7 @@ InitHWRegs:
         sta     hVTIMEH
         sta     hMDMAEN
         sta     hHDMAEN
-        lda     #$63
+        lda     #$63                    ; 16x16 and 32x32 sprites
         sta     hOBJSEL
         ldx     $00
         stx     hOAMADDL
@@ -1116,7 +1121,7 @@ ClearVRAM:
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ clear hdma data ]
 
 _7e7864:
 @7864:  clr_ax
@@ -1160,61 +1165,66 @@ _7e7870:
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ init title screen scrolling hdma ]
 
-_7e7897:
+InitTitleHDMA:
 @7897:  phb
         lda     #$00
         pha
         plb
         lda     #$43
-        sta     $4320
-        sta     $4330
-        sta     $4340
+        sta     hDMA2::CTRL
+        sta     hDMA3::CTRL
+        sta     hDMA4::CTRL
         lda     #^*
-        sta     $4324
-        sta     $4334
-        sta     $4344
+        sta     hDMA2::ADDR_B
+        sta     hDMA3::ADDR_B
+        sta     hDMA4::ADDR_B
         lda     #^*
-        sta     $4327
-        sta     $4337
-        sta     $4347
+        sta     hDMA2::HDMA_B
+        sta     hDMA3::HDMA_B
+        sta     hDMA4::HDMA_B
         lda     #<hBG1HOFS
-        sta     $4321
-        ldy     #near _7e78e4
-        sty     $4322
+        sta     hDMA2::HREG
+        ldy     #near TitleBG1ScrollHDMATbl
+        sty     hDMA2::ADDR
         lda     #<hBG2HOFS
-        sta     $4331
-        ldy     #near _7e78eb
-        sty     $4332
+        sta     hDMA3::HREG
+        ldy     #near TitleBG2ScrollHDMATbl
+        sty     hDMA3::ADDR
         lda     #<hBG3HOFS
-        sta     $4341
-        ldy     #near _7e78f2
-        sty     $4342
-        lda     #$1c
+        sta     hDMA4::HREG
+        ldy     #near TitleBG3ScrollHDMATbl
+        sty     hDMA4::ADDR
+        lda     #BIT_2 | BIT_3 | BIT_4
         tsb     $31
         plb
         rts
 
 ; ------------------------------------------------------------------------------
 
-_7e78e4:
-@78e4:  .byte   $e4,$00,$3d
-        .byte   $fb,$90,$3e
-        .byte   $00
+; title screen bg1 h-scroll hdma table
+TitleBG1ScrollHDMATbl:
+        hdma_addr 100 | $80, $3d00
+        hdma_addr 123 | $80, $3e90
+        hdma_end
 
-_7e78eb:
-@78eb:  .byte   $e4,$80,$40
-        .byte   $fb,$10,$42
-        .byte   $00
+; title screen bg2 h-scroll hdma table
+TitleBG2ScrollHDMATbl:
+        hdma_addr 100 | $80, $4080
+        hdma_addr 123 | $80, $4210
+        hdma_end
 
-_7e78f2:
-@78f2:  .byte   $e4,$00,$44
-        .byte   $fb,$90,$45
-        .byte   $00
+; title screen bg3 h-scroll hdma table
+TitleBG3ScrollHDMATbl:
+        hdma_addr 100 | $80, $4400
+        hdma_addr 123 | $80, $4590
+        hdma_end
+
+; ------------------------------------------------------------------------------
 
 ; ???
-@78f9:  .byte   $68
+@78f9:  pla
 
 ; ------------------------------------------------------------------------------
 
@@ -1224,9 +1234,9 @@ _7e78f2:
 
 LoadTitleGfx:
 @78fa:  jsr     DecodeTitleOpeningGfx
-        ldy     #$7930                  ; source = $7f7930 (flames tile layout, bg3)
+        ldy     #near IntroFlamesBG3Tiles
         sty     $e7
-        lda     #$7f
+        lda     #^IntroFlamesBG3Tiles
         sta     $e9
 .if LANG_EN
         ldy     #$0200                  ; size = $0200
@@ -1238,11 +1248,7 @@ LoadTitleGfx:
         sty     $ed
         ldy     #$1900
         jsr     TfrVRAM
-.if LANG_EN
-        ldy     #$7b30                  ; source = $7f7b30 (flames graphics, bg3)
-.else
-        ldy     #$7af0
-.endif
+        ldy     #near IntroFlamesBG3Gfx
         sty     $e7
         lda     #$7f
         sta     $e9
@@ -1252,11 +1258,7 @@ LoadTitleGfx:
         stz     $ee
         ldy     #$2000
         jsr     TfrVRAM
-.if LANG_EN
-        ldy     #$81e0                  ; source = $7f81e0 (flames tile layout, bg2)
-.else
-        ldy     #$81a0
-.endif
+        ldy     #near IntroFlamesTiles
         sty     $e7
         lda     #$7f
         sta     $e9
@@ -1270,21 +1272,21 @@ LoadTitleGfx:
         sty     $ed
         ldy     #$1100
         jsr     TfrVRAM
-        ldy     #$1bc0                  ; source = $7f1bc0 (intro tile layout, bg1)
+        ldy     #near IntroTiles
         sty     $e7
-        lda     #$7f
+        lda     #^IntroTiles
         sta     $e9
-        ldy     #$1800                  ; size = $1800
+        ldy     #sizeof_IntroTiles
         sty     $eb
         stz     $ed
         stz     $ee
         ldy     #$0000
         jsr     TfrVRAM
-        ldy     #$33c0                  ; source $7f33c0 (intro graphics)
+        ldy     #near IntroBGGfx
         sty     $e7
-        lda     #$7f
+        lda     #^IntroBGGfx
         sta     $e9
-        ldy     #$4200                  ; size = $4200
+        ldy     #sizeof_IntroBGGfx
         sty     $eb
         stz     $ed
         stz     $ee
@@ -1307,31 +1309,23 @@ LoadTitleGfx:
         stz     $ee
         ldy     #$3000                  ; destination = $3000 (vram)
         jsr     TfrVRAM
-.if LANG_EN
-        ldy     #$83e0                  ; source = $7f83e0 (flames graphics, 4bpp)
-.else
-        ldy     #$8360
-.endif
+        ldy     #near IntroFlamesGfx
         sty     $e7
         lda     #$7f
         sta     $e9
-        ldy     #$0800                  ; size = $0800
+        ldy     #sizeof_IntroFlamesGfx
         sty     $eb
         stz     $ed
         stz     $ee
         ldy     #$2800
         jsr     TfrVRAM
         jsr     _7e7a33
-.if LANG_EN
-        ldy     #$8be0                  ; source = $7f8be0
-.else
-        ldy     #$8b60
-.endif
+        ldy     #near TitleTiles
         sty     $e7
         lda     #$7f
         sta     $e9
 .if LANG_EN
-        ldy     #$0200                  ; size = $0200
+        ldy     #sizeof_TitleTiles
         sty     $eb
         ldy     #$0777
 .else
@@ -1342,19 +1336,11 @@ LoadTitleGfx:
         sty     $ed
         ldy     #$0500
         jsr     TfrVRAM
-.if LANG_EN
-        ldy     #$8de0                  ; source = $7f8de0
-.else
-        ldy     #$8ce0
-.endif
+        ldy     #near TitleBGGfx
         sty     $e7
         lda     #$7f
         sta     $e9
-.if LANG_EN
-        ldy     #$1110                  ; size = $1110
-.else
-        ldy     #$0c00
-.endif
+        ldy     #sizeof_TitleBGGfx
         sty     $eb
         stz     $ed
         stz     $ee
@@ -1364,19 +1350,11 @@ LoadTitleGfx:
         ldy     #$6800
 .endif
         jsr     TfrVRAM
-.if LANG_EN
-        ldy     #$9ef0                  ; source = $7f9ef0
-.else
-        ldy     #$98e0
-.endif
+        ldy     #near TitleSpriteGfx
         sty     $e7
         lda     #$7f
         sta     $e9
-.if LANG_EN
-        ldy     #$0fb8                  ; size = $0fb8
-.else
-        ldy     #$1160
-.endif
+        ldy     #sizeof_TitleSpriteGfx
         sty     $eb
         ldy     #$7000
         jsr     TfrVRAM
@@ -1461,70 +1439,24 @@ _7e7a4c:
 ; ------------------------------------------------------------------------------
 
 TitleTextAnim1:
-@7a5c:  .addr   TitleTextSprite1
-        .byte   $fe
+        anim_frame_stop TitleTextSprite1
 
 TitleTextAnim2:
-@7a5f:  .addr   TitleTextSprite2
-        .byte   $fe
-
-.if LANG_EN
+        anim_frame_stop TitleTextSprite2
 
 ; "(c)1994 Square"
 ; "Co.,Ltd"
 ; "Licensed by"
+
+; in the Japanese version this is actually the red magitek armor
 TitleTextSprite1:
-@7a62:  .byte   13
-        .byte   $00,$00,$00,$33
-        .byte   $10,$00,$02,$33
-        .byte   $20,$00,$04,$33
-        .byte   $30,$00,$06,$33
-        .byte   $40,$00,$08,$33
-        .byte   $58,$00,$2a,$33
-        .byte   $68,$00,$2c,$33
-        .byte   $78,$00,$2e,$33
-        .byte   $00,$10,$20,$33
-        .byte   $10,$10,$22,$33
-        .byte   $20,$10,$24,$33
-        .byte   $30,$10,$26,$33
-        .byte   $40,$10,$28,$33
+        .incbin "assets/gfx/title/copyright_0.obj"
 
 ; "Nintendo"
+
+; in the Japanese version this one is the copyright
 TitleTextSprite2:
-@7a97:  .byte   4
-        .byte   $00,$10,$40,$33
-        .byte   $10,$10,$42,$33
-        .byte   $20,$10,$44,$33
-        .byte   $30,$10,$46,$33
-
-.else
-
-TitleTextSprite1:
-@79fc:  .byte   13
-        .byte   $a8,$00,$00,$31
-        .byte   $88,$20,$04,$31
-        .byte   $a8,$20,$08,$31
-        .byte   $48,$00,$0c,$31
-        .byte   $58,$00,$0e,$31
-        .byte   $48,$20,$2c,$31
-        .byte   $48,$10,$2e,$31
-        .byte   $00,$40,$40,$31
-        .byte   $10,$40,$42,$31
-        .byte   $20,$40,$44,$31
-        .byte   $30,$40,$46,$31
-        .byte   $40,$40,$48,$31
-        .byte   $18,$10,$4a,$31
-
-TitleTextSprite2:
-@7a31:  .byte   6
-        .byte   $00,$00,$80,$33
-        .byte   $10,$00,$82,$33
-        .byte   $28,$00,$84,$33
-        .byte   $38,$00,$86,$33
-        .byte   $48,$00,$88,$33
-        .byte   $58,$00,$8a,$33
-
-.endif
+        .incbin "assets/gfx/title/copyright_1.obj"
 
 ; ------------------------------------------------------------------------------
 
@@ -1534,40 +1466,48 @@ TitleTextSprite2:
 
 LoadOpeningGfx:
 @7aa8:  jsr     DecodeTitleOpeningGfx
-        ldy     #$0940      ; source = $7f0940 (snow graphics)
+
+; opening graphics, only a few tiles, most are from map bg graphics
+        ldy     #near OpeningBGGfx
         sty     $e7
-        lda     #$7f
+        lda     #^OpeningBGGfx
         sta     $e9
         ldy     #$b000      ; destination = $7fb000
         sty     $eb
         lda     #$7f
         sta     $ed
-        ldy     #$0400      ; size $0400
+        ldy     #$0400      ; size $0400 (copies some tilemap data too)
         sty     $ef
         jsr     CopyData
-        ldy     #$0000      ; source = $7f0000 (magitek sprite graphics)
+
+; sprite graphics
+        ldy     #near OpeningSpriteGfx
         sty     $e7
-        lda     #$7f
+        lda     #^OpeningSpriteGfx
         sta     $e9
-        ldy     #$0940      ; size = $0940
+        ldy     #sizeof_OpeningSpriteGfx
         sty     $eb
         stz     $ed
         stz     $ee
         ldy     #$6400      ; destination = $6400 (vram)
         jsr     TfrVRAM
-        ldy     #$53c0      ; source = $7f53c0
+
+; intro bg graphics (town part only)
+        ldy     #near IntroBGGfx + $2000
         sty     $e7
-        lda     #$7f
+        lda     #^(IntroBGGfx + $2000)
         sta     $e9
-        ldy     #$2200      ; size = $2200
+        ldy     #sizeof_IntroBGGfx - $2000
         sty     $eb
         stz     $ed
         stz     $ee
         ldy     #$4000      ; destination = $4000 (vram)
         jsr     TfrVRAM
-        ldy     #$23c0      ; source = $7f23c0
+
+; intro bg tiles (town part only)
+        ldy     #near IntroTiles + $0800
         sty     $e7
-        lda     #$7f
+        lda     #^(IntroTiles + $0800)
         sta     $e9
         ldy     #$0800      ; size = $0800
         sty     $eb
@@ -1575,12 +1515,14 @@ LoadOpeningGfx:
         sty     $ed
         ldy     #$7c00      ; destination = $7c00 (vram)
         jsr     TfrVRAM
-        jsr     _7e7b2a
-        ldy     #$75c0      ; source = $7f75c0
+        jsr     ReplaceCloudTilesAboveTown
+
+; font graphics
+        ldy     #near OpeningFontGfx
         sty     $e7
-        lda     #$7f
+        lda     #^OpeningFontGfx
         sta     $e9
-        ldy     #$0370      ; size = $0370
+        ldy     #sizeof_OpeningFontGfx
         sty     $eb
         stz     $ed
         stz     $ee
@@ -1590,15 +1532,18 @@ LoadOpeningGfx:
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ overwrite cloud tiles above town ]
 
-_7e7b2a:
-boxfull:
+; the tilemap for the town is the same as the one used in the intro,
+; but for the opening credits scene, this replaces all the clouds above
+; the town with blank tiles
+
+ReplaceCloudTilesAboveTown:
 @7b2a:  longa
-        lda     #$7c00      ; destination = $7c00 (vram)
+        lda     #$7c00          ; destination = $7c00 (vram)
         sta     f:hVMADDL
-        ldx     #$0220
-        lda     #$3e87
+        ldx     #$0220          ; clear top 17 rows of tiles
+        lda     #$3e87          ; tile $0287 (blank tile)
 @7b39:  sta     f:hVMDATAL
         dex
         bne     @7b39
@@ -1609,72 +1554,118 @@ boxfull:
 
 .if !LANG_EN
 
-_7e7ae5:
-@7ae5:  .word   $294a,$1448,$104a,$106a,$106c,$084e,$0451,$0453
-        .word   $0056,$0078,$009a,$7c1f,$7c1f,$7c1f,$7c1f,$0821
+; red gradient for magitek armor -> sprite palette 0
+TitleRedArmorPal:
+        .incbin "assets/gfx/title/red_armor.pal"
 
 .endif
 
-_7e7b43:
-.if LANG_EN
-
-; intro/splash color palettes
-@7b43:  .word   $0000,$0000,$24e8,$2086,$1063,$77bd,$4b5c,$2afa
-        .word   $0000,$2676,$21d4,$15b2,$0000,$0ceb,$1088,$1063
-
-.else
-
-@7b05:  .word   $0000,$6f5a,$5ab5,$4610,$39cd,$1ce7,$0453,$66de
-        .word   $565b,$45b4,$352e,$0000,$0000,$0000,$0000,$0000
-
-.endif
+; title copyright text -> sprite palette 1, 2
+TitleSpritePal:
+        .incbin "assets/gfx/title/sprite.pal"
 
 ; dark palette
-_7e7b63:
-@7b63:  .word   $1063,$1063,$1063,$1063,$1063,$1063,$1063,$1063
-        .word   $1063,$1063,$1063,$1063,$1063,$1063,$1063,$1063
+TitleDarkPal:
+        .incbin "assets/gfx/title/dark.pal"
 
-; flames palette (bg palette 0)
-FlamesPal:
-@7b83:  .word   $1063,$6f9f,$575f,$46ff,$367e,$261e,$3219,$21bb
-        .word   $159b,$1d76,$1136,$10f1,$08b0,$08ad,$088b,$0050
+; flames palette -> bg palette 0
+TitleFlamesPal:
+        .incbin "assets/gfx/title/flames.pal"
 
-; bg palettes for intro state 3 (bg palette 1)
+; bg palettes for intro state 3 -> bg palette 1
 _7e7ba3:
 .if LANG_EN
-@7ba3:  .word   $0000,$1063,$77bd,$0000
+        .incbin "assets/gfx/title/light_bg3.pal"
 .else
-        .word   $2108,$1063,$1063,$1063
+        .incbin "assets/gfx/title/dark_bg3.pal"
 .endif
-        .word   $0000,$261e,$159b,$10f1 ; flames palette (bg3 palette 5)
-        .word   $0000,$0000,$0000,$0000
-        .word   $0000,$0000,$0000,$0000
 
-; bg3 palettes for intro state 0 (bg palette 1)
-_7e7bc3:
-@7bc3:  .word   $2108,$1063,$1063,$1063
-        .word   $0000,$261e,$159b,$10f1
-        .word   $0000,$0000,$0000,$0000
-        .word   $0000,$0000,$0000,$0000
+; bg3 palettes for intro state 0 -> bg palette 1
+TitlePalBG3:
+        .incbin "assets/gfx/title/dark_bg3.pal"
 
-; intro palette for upper clouds (bg palette 5)
-_7e7be3:
-@7be3:  .word   $0000,$1cc6,$1ca5,$1c85,$1884,$1464,$1063,$0000
-        .word   $1063,$0000,$261e,$159b,$10f1,$565b,$45b4,$352e
+; intro palette for upper clouds -> bg palette 5
+TitleUpperCloudsPal:
+        .incbin "assets/gfx/title/upper_clouds.pal"
 
-; intro palette for lower clouds (bg palette 6)
-_7e7c03:
-@7c03:  .word   $0000,$66de,$565b,$45b4,$352e,$3108,$2ce8,$28c7
-        .word   $24a6,$1ca5,$1884,$1464,$1063,$21bb,$1136,$737f
+; intro palette for lower clouds -> bg palette 6
+TitleLowerCloudsPal:
+        .incbin "assets/gfx/title/lower_clouds.pal"
 
-; intro palette for lower clouds (bg palette 2 and 3)
-_7e7c23:
-@7c23:  .word   $0000,$66de,$565b,$45b4,$352e,$3108,$2ce8,$28c7
-        .word   $24a6,$1ca5,$1884,$1464,$1063,$737f,$737f,$737f
+; intro palette for lower clouds -> bg palette 2 and 3
+TitleMainCloudsPal:
+        .incbin "assets/gfx/title/main_clouds.pal"
 
-; narshe palette (lights on), bg palette 7
-TownPal1:
-@7c43:  .word   $0000,$367e,$1136,$0c42,$0841,$45cd,$3d6a,$3528
-        .word   $2528,$2ce7,$24e6,$20c5,$18c5,$18a3,$1483,$1063
+; narshe palette (lights on) -> bg palette 7
+TitleTownPal1:
+        .incbin "assets/gfx/title/town_1.pal"
+
+; ------------------------------------------------------------------------------
+
+.pushseg
+.segment "title_intro_gfx_wram"
+
+; 7f/0000
+OpeningSpriteGfx:
+        .incbin "assets/gfx/opening/sprite.4bpp"
+        calc_size OpeningSpriteGfx
+
+; 7f/0940
+OpeningBGGfx:
+        .incbin "assets/gfx/opening/bg.4bpp"
+        calc_size OpeningBGGfx
+
+; 7f/0bc0
+OpeningTiles:
+        .incbin "assets/gfx/opening/bg.scr"
+
+; 7f/1bc0
+IntroTiles:
+        .incbin "assets/gfx/title/bg.scr"
+        calc_size IntroTiles
+
+; 7f/33c0
+IntroBGGfx:
+        .incbin "assets/gfx/title/bg.4bpp"
+        calc_size IntroBGGfx
+
+; 7f/75c0
+OpeningFontGfx:
+        .incbin "assets/gfx/opening/font.2bpp"
+        calc_size OpeningFontGfx
+
+; 7f/7930
+IntroFlamesBG3Tiles:
+        .incbin "assets/gfx/title/flames_bg3.scr"
+
+; 7f/7b30
+IntroFlamesBG3Gfx:
+        .incbin "assets/gfx/title/flames_bg3.2bpp"
+
+; 7f/81e0
+IntroFlamesTiles:
+        .incbin "assets/gfx/title/flames.scr"
+
+; 7f/83e0
+IntroFlamesGfx:
+        .incbin "assets/gfx/title/flames.4bpp"
+        calc_size IntroFlamesGfx
+
+; 7f/8be0
+TitleTiles:
+        .incbin "assets/gfx/title/game_title.scr"
+        calc_size TitleTiles
+
+; 7f/8de0
+TitleBGGfx:
+        .incbin "assets/gfx/title/game_title.4bpp"
+        calc_size TitleBGGfx
+
+; 7f/9ef0
+TitleSpriteGfx:
+        .incbin "assets/gfx/title/sprite.4bpp"
+        calc_size TitleSpriteGfx
+
+.popseg
 
 ; ------------------------------------------------------------------------------

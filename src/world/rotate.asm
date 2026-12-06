@@ -376,6 +376,10 @@ TfrBG3Tilemap:
 
 ; [ update mode 7 rotation ]
 
+; used for world map (chocobo, airship, serpent trench)
+; all world map cutscene animations
+; not used for ending credits or floating continent
+
 UpdateMode7Rot:
 @3a80:  longa
         longi
@@ -461,7 +465,7 @@ UpdateMode7Rot:
         ldy     #$00
 @3b3e:  lda     $97
         sta     hWRDIVL
-        ldx     $9a
+        ldx     $99+1
         stx     hWRDIVB
         lda     $99
         clc
@@ -505,7 +509,7 @@ UpdateMode7Rot:
         bmi     @3bfa
         lda     $97
         sta     hWRDIVL
-        ldx     $9a
+        ldx     $99+1
         stx     hWRDIVB
         lda     $99
         clc
@@ -547,7 +551,7 @@ UpdateMode7Rot:
 @3bfd:  ldy     #$00
 @3bff:  lda     $97
         sta     hWRDIVL
-        ldx     $9a
+        ldx     $99+1
         stx     hWRDIVB
         lda     $99
         clc
@@ -592,7 +596,7 @@ UpdateMode7Rot:
         bmi     @3cc3
         lda     $97
         sta     hWRDIVL
-        ldx     $9a
+        ldx     $99+1
         stx     hWRDIVB
         lda     $99
         clc
@@ -635,7 +639,7 @@ UpdateMode7Rot:
 @3cc6:  ldy     #$00
 @3cc8:  lda     $97
         sta     hWRDIVL
-        ldx     $9a
+        ldx     $99+1
         stx     hWRDIVB
         lda     $99
         clc
@@ -680,7 +684,7 @@ UpdateMode7Rot:
         bmi     @3d8c
         lda     $97
         sta     hWRDIVL
-        ldx     $9a
+        ldx     $99+1
         stx     hWRDIVB
         lda     $99
         clc
@@ -723,7 +727,7 @@ UpdateMode7Rot:
 @3d8f:  ldy     #$00
 @3d91:  lda     $97
         sta     hWRDIVL
-        ldx     $9a
+        ldx     $99+1
         stx     hWRDIVB
         lda     $99
         clc
@@ -767,7 +771,7 @@ UpdateMode7Rot:
         bmi     @3e4d
         lda     $97
         sta     hWRDIVL
-        ldx     $9a
+        ldx     $99+1
         stx     hWRDIVB
         lda     $99
         clc
@@ -811,6 +815,16 @@ UpdateMode7Rot:
 ; ------------------------------------------------------------------------------
 
 ; [ update mode 7 variables ]
+
+; this version does not do any rotation (M7B = M7C = 0)
+
+; used for character on world map (and airship lift-off), opening credits
+
+;                     $8b
+;  M7A = M7D =  ---------------
+;                $8d + $95 * n
+
+; where n is the scanlie
 
 UpdateMode7Vars:
 @3e51:  longa
@@ -857,6 +871,8 @@ UpdateMode7Vars:
 @3ea8:  php
         sta     hWRDIVL
         stx     hWRDIVB
+
+; rotation angle is unused in this subroutine
         lda     a:$0073
         cmp     #180
         bcc     @3eba
@@ -890,18 +906,18 @@ UpdateMode7Vars:
         ldx     $66
 @3ef8:  lda     $97
         sta     hWRDIVL
-        lda     $9a
+        lda     $99+1
         sta     hWRDIVB
         lda     $99
         clc
         adc     $95
         sta     $99
-        lda     #$0000
-        sta     $04c0,y
-        sta     $0680,y
+        lda     #0
+        sta     $04c0,y                 ; m7b
+        sta     $0680,y                 ; m7c
         lda     hRDDIVL
-        sta     $0300,y
-        sta     $0840,y
+        sta     $0300,y                 ; m7a
+        sta     $0840,y                 ; m7d
         iny2
         dex
         bne     @3ef8
@@ -911,18 +927,18 @@ UpdateMode7Vars:
         bmi     @3f4e
         lda     $97
         sta     hWRDIVL
-        lda     $9a
+        lda     $99+1
         sta     hWRDIVB
         lda     $99
         clc
         adc     $95
         sta     $99
-        lda     #$0000
-        sta     $05bc,y
-        sta     $077c,y
+        lda     #0
+        sta     $05bc,y                 ; m7b
+        sta     $077c,y                 ; m7c
         lda     hRDDIVL
-        sta     $03fc,y
-        sta     $093c,y
+        sta     $03fc,y                 ; m7a
+        sta     $093c,y                 ; m7d
         iny2
         bra     @3f24
 @3f4e:  rts

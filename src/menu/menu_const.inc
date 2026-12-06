@@ -242,41 +242,41 @@
         CLOUDS_1                        ; = $02 // 2
         FADE_ENDING                     ; = $03 // 3
         CLOUDS_2                        ; = $04 // 4
-        CLOUDS_3                        ; = $05 // 5
+        CLOUDS_3                        ; = $05 // 5 (credits scene 1)
         ENDING_STATE_6                  ; = $06 // 6
         ENDING_STATE_7                  ; = $07 // 7
         ENDING_STATE_8                  ; = $08 // 8
 
-        TINY_AIRSHIP_1                  ; = $09 // 9
+        TINY_AIRSHIP_1                  ; = $09 // 9 (credits scene 2)
         TINY_AIRSHIP_2                  ; = $0a // 10
         TINY_AIRSHIP_3                  ; = $0b // 11
 
-        SEA_BOAT_1                      ; = $0c // 12
+        SEA_BOAT_1                      ; = $0c // 12 (credits scene 3)
         SEA_BOAT_2                      ; = $0d // 13
         ENDING_STATE_14                 ; = $0e // 14
         ENDING_STATE_15                 ; = $0f // 15
 
-        SEA_AIRSHIP_1                   ; = $10 // 16
+        SEA_AIRSHIP_1                   ; = $10 // 16 (credits scene 4)
         SEA_AIRSHIP_2                   ; = $11 // 17
         ENDING_STATE_18                 ; = $12 // 18
         ENDING_STATE_19                 ; = $13 // 19
 
-        LAND_BIRDS_1                    ; = $14 // 20
+        LAND_BIRDS_1                    ; = $14 // 20 (credits scene 5)
         LAND_BIRDS_2                    ; = $15 // 21
         ENDING_STATE_22                 ; = $16 // 22
         ENDING_STATE_23                 ; = $17 // 23
 
-        LAND_1                          ; = $18 // 24
+        LAND_1                          ; = $18 // 24 (credits scene 6)
         ENDING_STATE_25                 ; = $19 // 25
         ENDING_STATE_26                 ; = $1a // 26
         ENDING_STATE_27                 ; = $1b // 27
 
-        BIG_AIRSHIP                     ; = $1c // 28
+        BIG_AIRSHIP_1                   ; = $1c // 28 (credits scene 7)
         ENDING_STATE_29                 ; = $1d // 29
         ENDING_STATE_30                 ; = $1e // 30
         ENDING_STATE_31                 ; = $1f // 31
 
-        BIG_JET_1                       ; = $20 // 32
+        BIG_JET_1                       ; = $20 // 32 (credits scene 8)
         BIG_JET_2                       ; = $21 // 33
         ENDING_STATE_34                 ; = $22 // 34
         ENDING_STATE_35                 ; = $23 // 35

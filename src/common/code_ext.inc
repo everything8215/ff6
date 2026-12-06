@@ -21,7 +21,7 @@ CODE_EXT_INC = 1
 ; menu module
 .global OpenMenu_ext, UpdateCtrlBattle_ext, InitCtrl_ext, UpdateCtrlField_ext
 .global IncGameTime_ext, LoadSavedGame_ext, EndingCutscene_ext
-.global OptimizeCharEquip_ext, EndingAirshipScene_ext
+.global OptimizeCharEquip_ext, LoadFalconEndingGfx_ext
 
 ; sound module
 .global InitSound_ext, ExecSound_ext
@@ -30,6 +30,6 @@ CODE_EXT_INC = 1
 ; world module
 .global LoadWorld_ext, UpdateMode7Vars_ext, UpdateMode7Rot_ext
 .global PushMode7Vars_ext, PopMode7Vars_ext, UpdateMode7Circle_ext
-.global MagitekTrain_ext, EndingAirshipScene2_ext
+.global MagitekTrain_ext, FalconEnding_ext
 
 .endif

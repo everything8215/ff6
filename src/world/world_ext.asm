@@ -21,7 +21,7 @@ UpdateMode7Circle_ext:
 MagitekTrain_ext:
 @0012:  jmp     MagitekTrain
 
-EndingAirshipScene2_ext:
-@0015:  jmp     EndingAirshipScene2
+FalconEnding_ext:
+@0015:  jmp     FalconEnding
 
 ; ------------------------------------------------------------------------------

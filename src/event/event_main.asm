@@ -6737,7 +6737,7 @@ _ca2b8f:
         ending SEA_AIRSHIP_1
         ending LAND_BIRDS_1
         ending LAND_1
-        ending BIG_AIRSHIP
+        ending BIG_AIRSHIP_1
         load_map 17, {19, 8}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         load_pal 6, AIRSHIP_PARALLAX
         call _ca36fe
@@ -8406,7 +8406,7 @@ _ca36b1:
         fade_out
         wait_fade
         wait_obj CAMERA
-        cutscene FALCON
+        cutscene FALCON_ENDING
         ending BIG_JET_1
         cutscene THE_END
         return
@@ -113280,6 +113280,9 @@ DebugEvent:
         set_switch      $016f
         set_switch      $0170
         set_switch      $0279
+
+        ; cutscene FALCON_ENDING
+        ; ending AND_YOU_1
 
         set_parent_map 0, {85, 110}, UP
         load_map $4b, {2, 28}, RIGHT, NO_FADE_IN

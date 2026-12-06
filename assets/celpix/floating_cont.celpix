@@ -1,0 +1,91 @@
+{
+  "version": 8,
+  "current": 1,
+  "entries": [
+    {
+      "kind": "file",
+      "name": "floating_cont.4bpp",
+      "path": "../gfx/floating_cont.4bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/floating_cont.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "floating_cont.scr",
+      "path": "../gfx/floating_cont.scr",
+      "content_kind": "tilemap",
+      "palette_row_base": 0,
+      "tilemap_preset_id": "preset.tilemap.snes-mode7",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 0
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 32,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/floating_cont.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "floating_cont.pal",
+      "path": "../gfx/floating_cont.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    }
+  ]
+}

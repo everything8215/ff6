@@ -1,8 +1,17 @@
 .include "src/btlgfx/attack_anim_script.inc"
+.include "src/btlgfx/attack_anim_frames.inc"
 
 .export AttackGfxProp
 
 .include "attack_gfx_prop.mac"
+
+; ------------------------------------------------------------------------------
+
+.segment "attack_anim_frames"
+
+; d1/0141
+AttackAnimFrames:
+        fixed_block $e997
 
 ; ------------------------------------------------------------------------------
 
@@ -16,9 +25,8 @@ AttackGfxProp:
 ; 0: THICK_DIAG_HIT_BG1
         attack_gfx_prop THICK_DIAG_HIT_BG1
         is_2bpp
-        frames 13
+        inc_anim_frames "thick_diag_hit_bg1", 0, 13
         tile_offset 32
-        frame_offset 0
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -27,9 +35,8 @@ AttackGfxProp:
 ; 1: THIN_DIAG_HIT_BG1
         attack_gfx_prop THIN_DIAG_HIT_BG1
         is_2bpp
-        frames 8
+        inc_anim_frames "thin_diag_hit_bg1", 0, 8
         tile_offset 34
-        frame_offset 13
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -38,9 +45,8 @@ AttackGfxProp:
 ; 2: STAB_HIT_1_BG1
         attack_gfx_prop STAB_HIT_1_BG1
         is_2bpp
-        frames 5
+        inc_anim_frames "stab_hit_1_bg1", 0, 5
         tile_offset 36
-        frame_offset 21
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -49,9 +55,8 @@ AttackGfxProp:
 ; 3: STAB_HIT_2_BG1
         attack_gfx_prop STAB_HIT_2_BG1
         is_2bpp
-        frames 6
+        inc_anim_frames "stab_hit_2_bg1", 0, 6
         tile_offset 36
-        frame_offset 26
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -60,9 +65,8 @@ AttackGfxProp:
 ; 4: STAB_HIT_3_BG1
         attack_gfx_prop STAB_HIT_3_BG1
         is_2bpp
-        frames 4
+        inc_anim_frames "stab_hit_3_bg1", 0, 4
         tile_offset 38
-        frame_offset 32
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -71,9 +75,8 @@ AttackGfxProp:
 ; 5: HORZ_HIT_BG1
         attack_gfx_prop HORZ_HIT_BG1
         is_2bpp
-        frames 11
+        inc_anim_frames "horz_hit_bg1", 0, 11
         tile_offset 44
-        frame_offset 36
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -82,9 +85,8 @@ AttackGfxProp:
 ; 6: KATANA_HIT_BG1
         attack_gfx_prop KATANA_HIT_BG1
         is_2bpp
-        frames 9
+        inc_anim_frames "katana_hit_bg1", 0, 9
         tile_offset 41
-        frame_offset 47
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -93,9 +95,8 @@ AttackGfxProp:
 ; 7: CLAW_HIT_BG1
         attack_gfx_prop CLAW_HIT_BG1
         is_2bpp
-        frames 13
+        inc_anim_frames "claw_hit_bg1", 0, 13
         tile_offset 40
-        frame_offset 56
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -104,9 +105,8 @@ AttackGfxProp:
 ; 8: UNARMED_HIT_BG1
         attack_gfx_prop UNARMED_HIT_BG1
         is_2bpp
-        frames 15
+        inc_anim_frames "unarmed_hit_bg1", 0, 15
         tile_offset 43
-        frame_offset 69
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -115,9 +115,8 @@ AttackGfxProp:
 ; 9: ROD_HIT_BG1
         attack_gfx_prop ROD_HIT_BG1
         is_2bpp
-        frames 12
+        inc_anim_frames "rod_hit_bg1", 0, 12
         tile_offset 43
-        frame_offset 84
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -126,8 +125,8 @@ AttackGfxProp:
 ; 10: CARDS_HIT_SPRITE
         attack_gfx_prop CARDS_HIT_SPRITE
         is_2bpp
+        inc_anim_frames "cards_hit_sprite", 0
         tile_offset 34
-        frame_offset 96
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -135,8 +134,8 @@ AttackGfxProp:
 ; 11: DARTS_HIT_SPRITE
         attack_gfx_prop DARTS_HIT_SPRITE
         is_2bpp
+        inc_anim_frames "darts_hit_sprite", 0
         tile_offset 34
-        frame_offset 97
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -144,8 +143,8 @@ AttackGfxProp:
 ; 12: SHURIKEN_HIT_SPRITE
         attack_gfx_prop SHURIKEN_HIT_SPRITE
         is_2bpp
+        inc_anim_frames "shuriken_hit_sprite", 0
         tile_offset 34
-        frame_offset 98
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -153,8 +152,8 @@ AttackGfxProp:
 ; 13: NINJA_STAR_HIT_SPRITE
         attack_gfx_prop NINJA_STAR_HIT_SPRITE
         is_2bpp
+        inc_anim_frames "ninja_star_hit_sprite", 0
         tile_offset 34
-        frame_offset 99
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -162,18 +161,16 @@ AttackGfxProp:
 ; 14: ATTACK_ANIM_SCRIPT_14
         attack_gfx_prop ATTACK_ANIM_SCRIPT_14
         is_2bpp
+        inc_anim_frames "attack_anim_script_14", 0
         tile_offset 34
-        frame_offset 100
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 15: BOOMERANG_SPRITE
         attack_gfx_prop BOOMERANG_SPRITE
-        is_3bpp
-        frames 6
+        inc_anim_frames "boomerang_sprite", 0, 6
         tile_offset 44
-        frame_offset 101
         frame_size {2, 1}
         end_attack_gfx_prop
 
@@ -181,10 +178,8 @@ AttackGfxProp:
 
 ; 16: CARDS_SPRITE
         attack_gfx_prop CARDS_SPRITE
-        is_3bpp
-        frames 6
+        inc_anim_frames "cards_sprite", 0, 6
         tile_offset 41
-        frame_offset 107
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -192,10 +187,8 @@ AttackGfxProp:
 
 ; 17: DOOM_DARTS_SPRITE
         attack_gfx_prop DOOM_DARTS_SPRITE
-        is_3bpp
-        frames 6
+        inc_anim_frames "doom_darts_sprite", 0, 6
         tile_offset 41
-        frame_offset 113
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -203,20 +196,16 @@ AttackGfxProp:
 
 ; 18: DICE_SPRITE
         attack_gfx_prop DICE_SPRITE
-        is_3bpp
-        frames 8
+        inc_anim_frames "dice_sprite", 0, 8
         tile_offset 39
-        frame_offset 119
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 19: DARTS_SPRITE
         attack_gfx_prop DARTS_SPRITE
-        is_3bpp
-        frames 6
+        inc_anim_frames "darts_sprite", 0, 6
         tile_offset 61
-        frame_offset 127
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -224,10 +213,8 @@ AttackGfxProp:
 
 ; 20: TRUMP_SPRITE
         attack_gfx_prop TRUMP_SPRITE
-        is_3bpp
-        frames 6
+        inc_anim_frames "trump_sprite", 0, 6
         tile_offset 61
-        frame_offset 133
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -235,10 +222,8 @@ AttackGfxProp:
 
 ; 21: FULL_MOON_SPRITE
         attack_gfx_prop FULL_MOON_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "full_moon_sprite", 0, 4
         tile_offset 61
-        frame_offset 139
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -246,10 +231,8 @@ AttackGfxProp:
 
 ; 22: CHOCO_BRUSH_SPRITE
         attack_gfx_prop CHOCO_BRUSH_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "choco_brush_sprite", 0, 4
         tile_offset 32
-        frame_offset 143
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -257,10 +240,8 @@ AttackGfxProp:
 
 ; 23: SHORT_BRUSH_SPRITE
         attack_gfx_prop SHORT_BRUSH_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "short_brush_sprite", 0, 4
         tile_offset 32
-        frame_offset 147
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -268,10 +249,8 @@ AttackGfxProp:
 
 ; 24: DAVINCI_BRUSH_SPRITE
         attack_gfx_prop DAVINCI_BRUSH_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "davinci_brush_sprite", 0, 4
         tile_offset 36
-        frame_offset 151
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -279,10 +258,8 @@ AttackGfxProp:
 
 ; 25: FLAIL_SPRITE
         attack_gfx_prop FLAIL_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "flail_sprite", 0, 4
         tile_offset 37
-        frame_offset 155
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -290,21 +267,17 @@ AttackGfxProp:
 
 ; 26: HAWK_EYE_SPRITE
         attack_gfx_prop HAWK_EYE_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "hawk_eye_sprite", 0, 4
         tile_offset 32
-        frame_offset 159
         frame_size {3, 3}
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
-; 27: ATTACK_ANIM_SCRIPT_27
-        attack_gfx_prop ATTACK_ANIM_SCRIPT_27
-        is_3bpp
-        frames 4
+; 27: UNUSED_KATANA_SPRITE
+        attack_gfx_prop UNUSED_KATANA_SPRITE
+        inc_anim_frames "unused_katana_sprite", 0, 4
         tile_offset 33
-        frame_offset 163
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -312,10 +285,8 @@ AttackGfxProp:
 
 ; 28: SHORT_KATANA_SPRITE
         attack_gfx_prop SHORT_KATANA_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "short_katana_sprite", 0, 4
         tile_offset 33
-        frame_offset 167
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -323,10 +294,8 @@ AttackGfxProp:
 
 ; 29: LONG_KATANA_SPRITE
         attack_gfx_prop LONG_KATANA_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "long_katana_sprite", 0, 4
         tile_offset 50
-        frame_offset 171
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -334,10 +303,8 @@ AttackGfxProp:
 
 ; 30: MYSTIC_SWORD_SPRITE
         attack_gfx_prop MYSTIC_SWORD_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "mystic_sword_sprite", 0, 4
         tile_offset 37
-        frame_offset 175
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -345,10 +312,8 @@ AttackGfxProp:
 
 ; 31: SOUL_SABRE_SPRITE
         attack_gfx_prop SOUL_SABRE_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "soul_sabre_sprite", 0, 4
         tile_offset 37
-        frame_offset 179
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -356,10 +321,8 @@ AttackGfxProp:
 
 ; 32: BONE_CLUB_SPRITE
         attack_gfx_prop BONE_CLUB_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "bone_club_sprite", 0, 4
         tile_offset 32
-        frame_offset 183
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -367,10 +330,8 @@ AttackGfxProp:
 
 ; 33: NINJA_SWORD_ALT_SPRITE
         attack_gfx_prop NINJA_SWORD_ALT_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "ninja_sword_alt_sprite", 0, 4
         tile_offset 33
-        frame_offset 187
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -378,10 +339,8 @@ AttackGfxProp:
 
 ; 34: NINJA_SWORD_SPRITE
         attack_gfx_prop NINJA_SWORD_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "ninja_sword_sprite", 0, 4
         tile_offset 33
-        frame_offset 191
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -389,10 +348,8 @@ AttackGfxProp:
 
 ; 35: MAIN_GAUCHE_SPRITE
         attack_gfx_prop MAIN_GAUCHE_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "main_gauche_sprite", 0, 4
         tile_offset 33
-        frame_offset 195
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -400,29 +357,24 @@ AttackGfxProp:
 
 ; 36: UNARMED_SPRITE
         attack_gfx_prop UNARMED_SPRITE
-        is_3bpp
+        inc_anim_frames "unarmed_sprite", 0
         tile_offset 50
-        frame_offset 199
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 37: ATTACK_ANIM_SCRIPT_37
         attack_gfx_prop ATTACK_ANIM_SCRIPT_37
-        is_3bpp
-        frames 3
+        inc_anim_frames "attack_anim_script_37", 0, 3
         tile_offset 50
-        frame_offset 200
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 38: AIR_LANCET_SPRITE
         attack_gfx_prop AIR_LANCET_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "air_lancet_sprite", 0, 4
         tile_offset 33
-        frame_offset 203
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -430,10 +382,8 @@ AttackGfxProp:
 
 ; 39: KNIFE_SPRITE
         attack_gfx_prop KNIFE_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "knife_sprite", 0, 4
         tile_offset 33
-        frame_offset 207
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -441,10 +391,8 @@ AttackGfxProp:
 
 ; 40: ROD_SPRITE
         attack_gfx_prop ROD_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "rod_sprite", 0, 4
         tile_offset 35
-        frame_offset 211
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -452,10 +400,8 @@ AttackGfxProp:
 
 ; 41: SHORT_SWORD_SPRITE
         attack_gfx_prop SHORT_SWORD_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "short_sword_sprite", 0, 4
         tile_offset 33
-        frame_offset 215
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -463,10 +409,8 @@ AttackGfxProp:
 
 ; 42: THUNDERBLADE_SPRITE
         attack_gfx_prop THUNDERBLADE_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "thunderblade_sprite", 0, 4
         tile_offset 33
-        frame_offset 219
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -474,10 +418,8 @@ AttackGfxProp:
 
 ; 43: RUNE_BLADE_SPRITE
         attack_gfx_prop RUNE_BLADE_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "rune_blade_sprite", 0, 4
         tile_offset 33
-        frame_offset 223
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -485,10 +427,8 @@ AttackGfxProp:
 
 ; 44: FLAME_SABRE_SPRITE
         attack_gfx_prop FLAME_SABRE_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "flame_sabre_sprite", 0, 4
         tile_offset 33
-        frame_offset 227
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -496,10 +436,8 @@ AttackGfxProp:
 
 ; 45: SPEAR_SPRITE
         attack_gfx_prop SPEAR_SPRITE
-        is_3bpp
-        frames 2
+        inc_anim_frames "spear_sprite", 0, 2
         tile_offset 40
-        frame_offset 231
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -507,10 +445,8 @@ AttackGfxProp:
 
 ; 46: TRIDENT_SPRITE
         attack_gfx_prop TRIDENT_SPRITE
-        is_3bpp
-        frames 2
+        inc_anim_frames "trident_sprite", 0, 2
         tile_offset 40
-        frame_offset 233
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -518,10 +454,8 @@ AttackGfxProp:
 
 ; 47: SHURIKEN_SPRITE
         attack_gfx_prop SHURIKEN_SPRITE
-        is_3bpp
-        frames 5
+        inc_anim_frames "shuriken_sprite", 0, 5
         tile_offset 41
-        frame_offset 235
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -529,10 +463,8 @@ AttackGfxProp:
 
 ; 48: NINJA_STAR_SPRITE
         attack_gfx_prop NINJA_STAR_SPRITE
-        is_3bpp
-        frames 5
+        inc_anim_frames "ninja_star_sprite", 0, 5
         tile_offset 61
-        frame_offset 240
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -540,10 +472,8 @@ AttackGfxProp:
 
 ; 49: CLAW_ALT_SPRITE
         attack_gfx_prop CLAW_ALT_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "claw_alt_sprite", 0, 4
         tile_offset 41
-        frame_offset 245
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -551,10 +481,8 @@ AttackGfxProp:
 
 ; 50: CLAW_LEFT_SPRITE
         attack_gfx_prop CLAW_LEFT_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "claw_left_sprite", 0, 4
         tile_offset 40
-        frame_offset 249
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -562,10 +490,8 @@ AttackGfxProp:
 
 ; 51: CLAW_RIGHT_SPRITE
         attack_gfx_prop CLAW_RIGHT_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "claw_right_sprite", 0, 4
         tile_offset 40
-        frame_offset 253
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -574,8 +500,8 @@ AttackGfxProp:
 ; 52: FULL_MOON_HIT_SPRITE
         attack_gfx_prop FULL_MOON_HIT_SPRITE
         is_2bpp
+        inc_anim_frames "full_moon_hit_sprite", 0
         tile_offset 34
-        frame_offset 257
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -583,18 +509,16 @@ AttackGfxProp:
 ; 53: BOOMERANG_HIT_SPRITE
         attack_gfx_prop BOOMERANG_HIT_SPRITE
         is_2bpp
+        inc_anim_frames "boomerang_hit_sprite", 0
         tile_offset 34
-        frame_offset 258
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 54: ATMA_WEAPON_1_SPRITE
         attack_gfx_prop ATMA_WEAPON_1_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "atma_weapon_1_sprite", 0, 4
         tile_offset 52
-        frame_offset 259
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -602,10 +526,8 @@ AttackGfxProp:
 
 ; 55: ATMA_WEAPON_2_SPRITE
         attack_gfx_prop ATMA_WEAPON_2_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "atma_weapon_2_sprite", 0, 4
         tile_offset 51
-        frame_offset 263
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -613,10 +535,8 @@ AttackGfxProp:
 
 ; 56: ATMA_WEAPON_3_SPRITE
         attack_gfx_prop ATMA_WEAPON_3_SPRITE
-        is_3bpp
-        frames 7
+        inc_anim_frames "atma_weapon_3_sprite", 0, 7
         tile_offset 43
-        frame_offset 267
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -624,18 +544,16 @@ AttackGfxProp:
 
 ; 57: GIL_TOSS_SPRITE
         attack_gfx_prop GIL_TOSS_SPRITE
-        is_3bpp
+        inc_anim_frames "gil_toss_sprite", 0
         tile_offset 33
-        frame_offset 274
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 58: GIL_TOSS_EXTRA
         attack_gfx_prop GIL_TOSS_EXTRA
-        is_3bpp
+        inc_anim_frames "gil_toss_extra", 0
         tile_offset 32
-        frame_offset 275
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -643,9 +561,8 @@ AttackGfxProp:
 ; 59: CHAR_GFX_BG1
         attack_gfx_prop CHAR_GFX_BG1
         is_2bpp
-        frames 4
+        inc_anim_frames "char_gfx_bg1", 0, 4
         tile_offset 32
-        frame_offset 276
         frame_size {1, 2}
         end_attack_gfx_prop
 
@@ -654,9 +571,8 @@ AttackGfxProp:
 ; 60: DOOM_BG1
         attack_gfx_prop DOOM_BG1
         is_2bpp
-        frames 4
+        inc_anim_frames "doom_bg1", 0, 4
         tile_offset 32
-        frame_offset 280
         frame_size {1, 2}
         end_attack_gfx_prop
 
@@ -665,9 +581,8 @@ AttackGfxProp:
 ; 61: TRIPLE_HORZ_HIT_BG1
         attack_gfx_prop TRIPLE_HORZ_HIT_BG1
         is_2bpp
-        frames 7
+        inc_anim_frames "triple_horz_hit_bg1", 0, 7
         tile_offset 45
-        frame_offset 284
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -676,9 +591,8 @@ AttackGfxProp:
 ; 62: THIN_HORZ_HIT_BG1
         attack_gfx_prop THIN_HORZ_HIT_BG1
         is_2bpp
-        frames 7
+        inc_anim_frames "thin_horz_hit_bg1", 0, 7
         tile_offset 45
-        frame_offset 291
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -686,9 +600,8 @@ AttackGfxProp:
 
 ; 63: JUMP_HAWK_EYE_SPRITE
         attack_gfx_prop JUMP_HAWK_EYE_SPRITE
-        is_3bpp
+        inc_anim_frames "jump_hawk_eye_sprite", 0
         tile_offset 32
-        frame_offset 298
         frame_size {1, 2}
         end_attack_gfx_prop
 
@@ -696,27 +609,24 @@ AttackGfxProp:
 
 ; 64: UNARMED_BLOCK_SPRITE
         attack_gfx_prop UNARMED_BLOCK_SPRITE
-        is_3bpp
+        inc_anim_frames "unarmed_block_sprite", 0
         tile_offset 32
-        frame_offset 299
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 65: MONSTER_ATTACK_SPRITE
         attack_gfx_prop MONSTER_ATTACK_SPRITE
-        is_3bpp
+        inc_anim_frames "monster_attack_sprite", 0
         tile_offset 32
-        frame_offset 300
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 66: ATTACK_ANIM_SCRIPT_66
         attack_gfx_prop ATTACK_ANIM_SCRIPT_66
-        is_3bpp
+        inc_anim_frames "attack_anim_script_66", 0
         tile_offset 1
-        frame_offset 301
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -724,9 +634,8 @@ AttackGfxProp:
 
 ; 67: DOG_BLOCK_SPRITE
         attack_gfx_prop DOG_BLOCK_SPRITE
-        is_3bpp
+        inc_anim_frames "dog_block_sprite", 0
         tile_offset 228
-        frame_offset 302
         frame_size {1, 2}
         end_attack_gfx_prop
 
@@ -734,9 +643,8 @@ AttackGfxProp:
 
 ; 68: GOLEM_BLOCK_SPRITE
         attack_gfx_prop GOLEM_BLOCK_SPRITE
-        is_3bpp
+        inc_anim_frames "golem_block_sprite", 0
         tile_offset 4
-        frame_offset 303
         frame_size {1, 2}
         end_attack_gfx_prop
 
@@ -744,46 +652,40 @@ AttackGfxProp:
 
 ; 69: KNIFE_BLOCK_SPRITE
         attack_gfx_prop KNIFE_BLOCK_SPRITE
-        is_3bpp
+        inc_anim_frames "knife_block_sprite", 0
         tile_offset 4
-        frame_offset 304
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 70: SWORD_BLOCK_SPRITE
         attack_gfx_prop SWORD_BLOCK_SPRITE
-        is_3bpp
+        inc_anim_frames "sword_block_sprite", 0
         tile_offset 4
-        frame_offset 305
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 71: CAPE_BLOCK_SPRITE
         attack_gfx_prop CAPE_BLOCK_SPRITE
-        is_3bpp
-        frames 2
+        inc_anim_frames "cape_block_sprite", 0, 2
         tile_offset 4
-        frame_offset 306
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 72: SHIELD_BLOCK_SPRITE
         attack_gfx_prop SHIELD_BLOCK_SPRITE
-        is_3bpp
+        inc_anim_frames "shield_block_sprite", 0
         tile_offset 1
-        frame_offset 308
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 73: BIO_BLASTER_SPRITE
         attack_gfx_prop BIO_BLASTER_SPRITE
-        is_3bpp
+        inc_anim_frames "bio_blaster_sprite", 0
         tile_offset 48
-        frame_offset 309
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -792,8 +694,8 @@ AttackGfxProp:
 ; 74: BIO_BLASTER_BG3
         attack_gfx_prop BIO_BLASTER_BG3
         is_2bpp
+        inc_anim_frames "bio_blaster_bg3", 0
         tile_offset 59
-        frame_offset 310
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -801,10 +703,8 @@ AttackGfxProp:
 
 ; 75: AUTOCROSSBOW_BG1
         attack_gfx_prop AUTOCROSSBOW_BG1
-        is_3bpp
-        frames 2
+        inc_anim_frames "autocrossbow_bg1", 0, 2
         tile_offset 45
-        frame_offset 311
         frame_size {2, 1}
         end_attack_gfx_prop
 
@@ -812,10 +712,8 @@ AttackGfxProp:
 
 ; 76: AUTOCROSSBOW_SPRITE
         attack_gfx_prop AUTOCROSSBOW_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "autocrossbow_sprite", 0, 4
         tile_offset 45
-        frame_offset 313
         frame_size {2, 1}
         end_attack_gfx_prop
 
@@ -823,9 +721,8 @@ AttackGfxProp:
 
 ; 77: NOISEBLASTER_SPRITE
         attack_gfx_prop NOISEBLASTER_SPRITE
-        is_3bpp
+        inc_anim_frames "noiseblaster_sprite", 0
         tile_offset 62
-        frame_offset 317
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -833,18 +730,16 @@ AttackGfxProp:
 
 ; 78: NOISEBLASTER_EXTRA
         attack_gfx_prop NOISEBLASTER_EXTRA
-        is_3bpp
+        inc_anim_frames "noiseblaster_extra", 0
         tile_offset 62
-        frame_offset 318
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 79: DRILL_SPRITE
         attack_gfx_prop DRILL_SPRITE
-        is_3bpp
+        inc_anim_frames "drill_sprite", 0
         tile_offset 47
-        frame_offset 319
         frame_size {4, 3}
         end_attack_gfx_prop
 
@@ -852,10 +747,8 @@ AttackGfxProp:
 
 ; 80: CHAIN_SAW_SPRITE
         attack_gfx_prop CHAIN_SAW_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "chain_saw_sprite", 0, 4
         tile_offset 45
-        frame_offset 320
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -863,9 +756,8 @@ AttackGfxProp:
 
 ; 81: CHAIN_SAW_ALT_SPRITE
         attack_gfx_prop CHAIN_SAW_ALT_SPRITE
-        is_3bpp
+        inc_anim_frames "chain_saw_alt_sprite", 0
         tile_offset 45
-        frame_offset 324
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -873,9 +765,8 @@ AttackGfxProp:
 
 ; 82: FLASH_TOOL_SPRITE
         attack_gfx_prop FLASH_TOOL_SPRITE
-        is_3bpp
+        inc_anim_frames "flash_tool_sprite", 0
         tile_offset 48
-        frame_offset 325
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -883,10 +774,8 @@ AttackGfxProp:
 
 ; 83: DEBILITATOR_SPRITE
         attack_gfx_prop DEBILITATOR_SPRITE
-        is_3bpp
-        frames 6
+        inc_anim_frames "debilitator_sprite", 0, 6
         tile_offset 48
-        frame_offset 326
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -894,9 +783,8 @@ AttackGfxProp:
 
 ; 84: DEBILITATOR_BG1
         attack_gfx_prop DEBILITATOR_BG1
-        is_3bpp
+        inc_anim_frames "debilitator_bg1", 0
         tile_offset 48
-        frame_offset 332
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -905,8 +793,8 @@ AttackGfxProp:
 ; 85: DEBILITATOR_BG3
         attack_gfx_prop DEBILITATOR_BG3
         is_2bpp
+        inc_anim_frames "debilitator_bg3", 0
         tile_offset 54
-        frame_offset 333
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -914,19 +802,16 @@ AttackGfxProp:
 
 ; 86: DEBILITATOR_EXTRA
         attack_gfx_prop DEBILITATOR_EXTRA
-        is_3bpp
+        inc_anim_frames "debilitator_extra", 0
         tile_offset 48
-        frame_offset 334
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 87: AIR_ANCHOR_SPRITE
         attack_gfx_prop AIR_ANCHOR_SPRITE
-        is_3bpp
-        frames 2
+        inc_anim_frames "air_anchor_sprite", 0, 2
         tile_offset 46
-        frame_offset 335
         frame_size {2, 1}
         end_attack_gfx_prop
 
@@ -934,9 +819,8 @@ AttackGfxProp:
 
 ; 88: AIR_ANCHOR_EXTRA
         attack_gfx_prop AIR_ANCHOR_EXTRA
-        is_3bpp
+        inc_anim_frames "air_anchor_extra", 0
         tile_offset 46
-        frame_offset 337
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -944,8 +828,8 @@ AttackGfxProp:
 ; 89: STUNNER_BG1
         attack_gfx_prop STUNNER_BG1
         is_2bpp
+        inc_anim_frames "stunner_bg1", 0
         tile_offset 32
-        frame_offset 338
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -953,10 +837,8 @@ AttackGfxProp:
 
 ; 90: VALIANTKNIFE_SPRITE
         attack_gfx_prop VALIANTKNIFE_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "valiantknife_sprite", 0, 4
         tile_offset 135
-        frame_offset 339
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -964,10 +846,8 @@ AttackGfxProp:
 
 ; 91: FALCHION_SPRITE
         attack_gfx_prop FALCHION_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "falchion_sprite", 0, 4
         tile_offset 135
-        frame_offset 343
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -975,10 +855,8 @@ AttackGfxProp:
 
 ; 92: ILLUMINA_SPRITE
         attack_gfx_prop ILLUMINA_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "illumina_sprite", 0, 4
         tile_offset 133
-        frame_offset 347
         frame_size {3, 4}
         end_attack_gfx_prop
 
@@ -986,10 +864,8 @@ AttackGfxProp:
 
 ; 93: AURA_LANCE_SPRITE
         attack_gfx_prop AURA_LANCE_SPRITE
-        is_3bpp
-        frames 2
+        inc_anim_frames "aura_lance_sprite", 0, 2
         tile_offset 40
-        frame_offset 351
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -997,19 +873,16 @@ AttackGfxProp:
 
 ; 94: CLAW_PUNCH_SPRITE
         attack_gfx_prop CLAW_PUNCH_SPRITE
-        is_3bpp
+        inc_anim_frames "claw_punch_sprite", 0
         tile_offset 44
-        frame_offset 353
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 95: PUNISHER_SPRITE
         attack_gfx_prop PUNISHER_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "punisher_sprite", 0, 4
         tile_offset 35
-        frame_offset 354
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -1017,10 +890,8 @@ AttackGfxProp:
 
 ; 96: IMP_HALBERD_SPRITE
         attack_gfx_prop IMP_HALBERD_SPRITE
-        is_3bpp
-        frames 2
+        inc_anim_frames "imp_halberd_sprite", 0, 2
         tile_offset 40
-        frame_offset 358
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -1028,10 +899,8 @@ AttackGfxProp:
 
 ; 97: SCIMITAR_SPRITE
         attack_gfx_prop SCIMITAR_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "scimitar_sprite", 0, 4
         tile_offset 132
-        frame_offset 360
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -1039,28 +908,24 @@ AttackGfxProp:
 
 ; 98: ATTACK_ANIM_SCRIPT_98
         attack_gfx_prop ATTACK_ANIM_SCRIPT_98
-        is_3bpp
+        inc_anim_frames "attack_anim_script_98", 0
         tile_offset 32
-        frame_offset 364
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 99: JUMP_UNUSED_SPRITE
         attack_gfx_prop JUMP_UNUSED_SPRITE
-        is_3bpp
+        inc_anim_frames "jump_unused_sprite", 0
         tile_offset 1
-        frame_offset 365
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 100: THROW_HAWK_EYE_SPRITE
         attack_gfx_prop THROW_HAWK_EYE_SPRITE
-        is_3bpp
-        frames 5
+        inc_anim_frames "throw_hawk_eye_sprite", 0, 5
         tile_offset 32
-        frame_offset 366
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -1068,20 +933,16 @@ AttackGfxProp:
 
 ; 101: PUMMEL_SPRITE
         attack_gfx_prop PUMMEL_SPRITE
-        is_3bpp
-        frames 3
+        inc_anim_frames "pummel_sprite", 0, 3
         tile_offset 50
-        frame_offset 371
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 102: AURABOLT_BG1
         attack_gfx_prop AURABOLT_BG1
-        is_3bpp
-        frames 14
+        inc_anim_frames "aurabolt_bg1", 0, 14
         tile_offset 55
-        frame_offset 374
         frame_size {16, 2}
         end_attack_gfx_prop
 
@@ -1090,8 +951,9 @@ AttackGfxProp:
 ; 103: AURABOLT_BG3
         attack_gfx_prop AURABOLT_BG3
         is_2bpp
+        frame_terminator
+        labeled_anim_frame AURABOLT_BG3, "aurabolt_bg3", 0
         tile_offset 57
-        frame_offset 388
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -1099,28 +961,24 @@ AttackGfxProp:
 
 ; 104: AURABOLT_SPRITE
         attack_gfx_prop AURABOLT_SPRITE
-        is_3bpp
+        inc_anim_frames "aurabolt_sprite", 0
         tile_offset 32
-        frame_offset 389
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 105: SUPLEX_SPRITE
         attack_gfx_prop SUPLEX_SPRITE
-        is_3bpp
+        inc_anim_frames "suplex_sprite", 0
         tile_offset 55
-        frame_offset 390
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 106: FIRE_DANCE_SPRITE
         attack_gfx_prop FIRE_DANCE_SPRITE
-        is_3bpp
-        frames 2
+        inc_anim_frames "fire_dance_sprite", 0, 2
         tile_offset 53
-        frame_offset 391
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -1128,9 +986,8 @@ AttackGfxProp:
 
 ; 107: FIRE_DANCE_BG1
         attack_gfx_prop FIRE_DANCE_BG1
-        is_3bpp
+        inc_anim_frames "fire_dance_bg1", 0
         tile_offset 32
-        frame_offset 393
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -1138,9 +995,8 @@ AttackGfxProp:
 ; 108: AIR_BLADE_SPRITE
         attack_gfx_prop AIR_BLADE_SPRITE
         is_2bpp
-        frames 24
+        inc_anim_frames "air_blade_sprite", 0, 24
         tile_offset 46
-        frame_offset 394
         frame_size {4, 2}
         end_attack_gfx_prop
 
@@ -1148,9 +1004,9 @@ AttackGfxProp:
 
 ; 109: AIR_BLADE_BG1
         attack_gfx_prop AIR_BLADE_BG1
-        is_3bpp
+        frame_terminator
+        labeled_anim_frame AIR_BLADE_BG1, "air_blade_bg1", 0
         tile_offset 88
-        frame_offset 418
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -1158,9 +1014,8 @@ AttackGfxProp:
 
 ; 110: MANTRA_BG1
         attack_gfx_prop MANTRA_BG1
-        is_3bpp
+        inc_anim_frames "mantra_bg1", 0
         tile_offset 57
-        frame_offset 419
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -1168,18 +1023,16 @@ AttackGfxProp:
 
 ; 111: BUM_RUSH_SPRITE
         attack_gfx_prop BUM_RUSH_SPRITE
-        is_3bpp
+        inc_anim_frames "bum_rush_sprite", 0
         tile_offset 55
-        frame_offset 420
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 112: SPIRALER_BG1
         attack_gfx_prop SPIRALER_BG1
-        is_3bpp
+        inc_anim_frames "spiraler_bg1", 0
         tile_offset 57
-        frame_offset 421
         frame_size {10, 10}
         end_attack_gfx_prop
 
@@ -1187,20 +1040,16 @@ AttackGfxProp:
 
 ; 113: ARISE_SPRITE
         attack_gfx_prop ARISE_SPRITE
-        is_3bpp
-        frames 16
+        inc_anim_frames "arise_sprite", 0, 16
         tile_offset 12
-        frame_offset 422
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 114: SKETCH_CMD_SPRITE
         attack_gfx_prop SKETCH_CMD_SPRITE
-        is_3bpp
-        frames 8
+        inc_anim_frames "sketch_cmd_sprite", 0, 8
         tile_offset 35
-        frame_offset 438
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -1208,9 +1057,8 @@ AttackGfxProp:
 
 ; 115: BLACK_MAGIC_CMD_BG1
         attack_gfx_prop BLACK_MAGIC_CMD_BG1
-        is_3bpp
+        inc_anim_frames "black_magic_cmd_bg1", 0
         tile_offset 60
-        frame_offset 446
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -1218,9 +1066,8 @@ AttackGfxProp:
 
 ; 116: WHITE_MAGIC_CMD_BG1
         attack_gfx_prop WHITE_MAGIC_CMD_BG1
-        is_3bpp
+        inc_anim_frames "white_magic_cmd_bg1", 0
         tile_offset 59
-        frame_offset 447
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -1228,37 +1075,32 @@ AttackGfxProp:
 
 ; 117: WHITE_MAGIC_CMD_SPRITE
         attack_gfx_prop WHITE_MAGIC_CMD_SPRITE
-        is_3bpp
-        frames 3
+        inc_anim_frames "white_magic_cmd_sprite", 0, 3
         tile_offset 112
-        frame_offset 448
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 118: SUMMON_CMD_SPRITE
         attack_gfx_prop SUMMON_CMD_SPRITE
-        is_3bpp
+        inc_anim_frames "summon_cmd_sprite", 0
         tile_offset 54
-        frame_offset 451
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 119: SUMMON_CMD_BG1
         attack_gfx_prop SUMMON_CMD_BG1
-        is_3bpp
+        inc_anim_frames "summon_cmd_bg1", 0
         tile_offset 32
-        frame_offset 452
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 120: LORE_CMD_BG1
         attack_gfx_prop LORE_CMD_BG1
-        is_3bpp
+        inc_anim_frames "lore_cmd_bg1", 0
         tile_offset 60
-        frame_offset 453
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -1266,9 +1108,8 @@ AttackGfxProp:
 
 ; 121: MORPH_CMD_BG1
         attack_gfx_prop MORPH_CMD_BG1
-        is_3bpp
+        inc_anim_frames "morph_cmd_bg1", 0
         tile_offset 59
-        frame_offset 454
         frame_size {2, 3}
         end_attack_gfx_prop
 
@@ -1276,27 +1117,24 @@ AttackGfxProp:
 
 ; 122: REVERT_CMD_SPRITE
         attack_gfx_prop REVERT_CMD_SPRITE
-        is_3bpp
+        inc_anim_frames "revert_cmd_sprite", 0
         tile_offset 32
-        frame_offset 455
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 123: STEAL_CMD_SPRITE
         attack_gfx_prop STEAL_CMD_SPRITE
-        is_3bpp
+        inc_anim_frames "steal_cmd_sprite", 0
         tile_offset 32
-        frame_offset 456
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 124: BUSHIDO_CMD_BG1
         attack_gfx_prop BUSHIDO_CMD_BG1
-        is_3bpp
+        inc_anim_frames "bushido_cmd_bg1", 0
         tile_offset 58
-        frame_offset 457
         frame_size {3, 2}
         end_attack_gfx_prop
 
@@ -1304,10 +1142,8 @@ AttackGfxProp:
 
 ; 125: BLITZ_CMD_SPRITE
         attack_gfx_prop BLITZ_CMD_SPRITE
-        is_3bpp
-        frames 8
+        inc_anim_frames "blitz_cmd_sprite", 0, 8
         tile_offset 109
-        frame_offset 458
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -1315,10 +1151,8 @@ AttackGfxProp:
 
 ; 126: RUNIC_CMD_SPRITE
         attack_gfx_prop RUNIC_CMD_SPRITE
-        is_3bpp
-        frames 6
+        inc_anim_frames "runic_cmd_sprite", 0, 6
         tile_offset 106
-        frame_offset 466
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -1326,19 +1160,16 @@ AttackGfxProp:
 
 ; 127: DANCE_CMD_SPRITE
         attack_gfx_prop DANCE_CMD_SPRITE
-        is_3bpp
+        inc_anim_frames "dance_cmd_sprite", 0
         tile_offset 32
-        frame_offset 472
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 128: SHOCK_CMD_SPRITE
         attack_gfx_prop SHOCK_CMD_SPRITE
-        is_3bpp
-        frames 11
+        inc_anim_frames "shock_cmd_sprite", 0, 11
         tile_offset 115
-        frame_offset 473
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -1346,9 +1177,8 @@ AttackGfxProp:
 
 ; 129: SHOCK_CMD_BG1
         attack_gfx_prop SHOCK_CMD_BG1
-        is_3bpp
+        inc_anim_frames "shock_cmd_bg1", 0
         tile_offset 112
-        frame_offset 484
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -1356,55 +1186,48 @@ AttackGfxProp:
 
 ; 130: JUMP_UNARMED_SPRITE
         attack_gfx_prop JUMP_UNARMED_SPRITE
-        is_3bpp
+        inc_anim_frames "jump_unarmed_sprite", 0
         tile_offset 32
-        frame_offset 485
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 131: JUMP_MONSTER_UP_BG1
         attack_gfx_prop JUMP_MONSTER_UP_BG1
-        is_3bpp
+        inc_anim_frames "jump_monster_up_bg1", 0
         tile_offset 32
-        frame_offset 486
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 132: JUMP_MONSTER_DOWN_BG1
         attack_gfx_prop JUMP_MONSTER_DOWN_BG1
-        is_3bpp
+        inc_anim_frames "jump_monster_down_bg1", 0
         tile_offset 32
-        frame_offset 487
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 133: JUMP_CHAR_MISS_SPRITE
         attack_gfx_prop JUMP_CHAR_MISS_SPRITE
-        is_3bpp
+        inc_anim_frames "jump_char_miss_sprite", 0
         tile_offset 32
-        frame_offset 488
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 134: JUMP_MONSTER_MISS_SPRITE
         attack_gfx_prop JUMP_MONSTER_MISS_SPRITE
-        is_3bpp
+        inc_anim_frames "jump_monster_miss_sprite", 0
         tile_offset 32
-        frame_offset 489
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 135: JUMP_THICK_KNIFE_SPRITE
         attack_gfx_prop JUMP_THICK_KNIFE_SPRITE
-        is_3bpp
-        frames 5
+        inc_anim_frames "jump_thick_knife_sprite", 0, 5
         tile_offset 128
-        frame_offset 490
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -1412,10 +1235,8 @@ AttackGfxProp:
 
 ; 136: JUMP_THIN_KNIFE_SPRITE
         attack_gfx_prop JUMP_THIN_KNIFE_SPRITE
-        is_3bpp
-        frames 5
+        inc_anim_frames "jump_thin_knife_sprite", 0, 5
         tile_offset 128
-        frame_offset 495
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -1423,10 +1244,8 @@ AttackGfxProp:
 
 ; 137: JUMP_SWORD_SPRITE
         attack_gfx_prop JUMP_SWORD_SPRITE
-        is_3bpp
-        frames 2
+        inc_anim_frames "jump_sword_sprite", 0, 2
         tile_offset 128
-        frame_offset 500
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -1434,10 +1253,8 @@ AttackGfxProp:
 
 ; 138: JUMP_KATANA_SPRITE
         attack_gfx_prop JUMP_KATANA_SPRITE
-        is_3bpp
-        frames 2
+        inc_anim_frames "jump_katana_sprite", 0, 2
         tile_offset 128
-        frame_offset 502
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -1445,10 +1262,8 @@ AttackGfxProp:
 
 ; 139: JUMP_ROD_SPRITE
         attack_gfx_prop JUMP_ROD_SPRITE
-        is_3bpp
-        frames 2
+        inc_anim_frames "jump_rod_sprite", 0, 2
         tile_offset 128
-        frame_offset 504
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -1456,10 +1271,8 @@ AttackGfxProp:
 
 ; 140: JUMP_SPEAR_SPRITE
         attack_gfx_prop JUMP_SPEAR_SPRITE
-        is_3bpp
-        frames 2
+        inc_anim_frames "jump_spear_sprite", 0, 2
         tile_offset 129
-        frame_offset 506
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -1467,10 +1280,8 @@ AttackGfxProp:
 
 ; 141: THROW_THICK_KNIFE_SPRITE
         attack_gfx_prop THROW_THICK_KNIFE_SPRITE
-        is_3bpp
-        frames 5
+        inc_anim_frames "throw_thick_knife_sprite", 0, 5
         tile_offset 128
-        frame_offset 508
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -1478,10 +1289,8 @@ AttackGfxProp:
 
 ; 142: THROW_THIN_KNIFE_SPRITE
         attack_gfx_prop THROW_THIN_KNIFE_SPRITE
-        is_3bpp
-        frames 5
+        inc_anim_frames "throw_thin_knife_sprite", 0, 5
         tile_offset 128
-        frame_offset 513
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -1489,10 +1298,8 @@ AttackGfxProp:
 
 ; 143: THROW_SWORD_SPRITE
         attack_gfx_prop THROW_SWORD_SPRITE
-        is_3bpp
-        frames 2
+        inc_anim_frames "throw_sword_sprite", 0, 2
         tile_offset 128
-        frame_offset 518
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -1500,10 +1307,8 @@ AttackGfxProp:
 
 ; 144: THROW_KATANA_SPRITE
         attack_gfx_prop THROW_KATANA_SPRITE
-        is_3bpp
-        frames 2
+        inc_anim_frames "throw_katana_sprite", 0, 2
         tile_offset 128
-        frame_offset 520
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -1511,10 +1316,8 @@ AttackGfxProp:
 
 ; 145: THROW_ROD_SPRITE
         attack_gfx_prop THROW_ROD_SPRITE
-        is_3bpp
-        frames 2
+        inc_anim_frames "throw_rod_sprite", 0, 2
         tile_offset 128
-        frame_offset 522
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -1522,10 +1325,8 @@ AttackGfxProp:
 
 ; 146: THROW_SPEAR_SPRITE
         attack_gfx_prop THROW_SPEAR_SPRITE
-        is_3bpp
-        frames 2
+        inc_anim_frames "throw_spear_sprite", 0, 2
         tile_offset 129
-        frame_offset 524
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -1533,10 +1334,8 @@ AttackGfxProp:
 
 ; 147: ATTACK_ANIM_SCRIPT_147
         attack_gfx_prop ATTACK_ANIM_SCRIPT_147
-        is_3bpp
-        frames 2
+        inc_anim_frames "attack_anim_script_147", 0, 2
         tile_offset 59
-        frame_offset 526
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -1545,9 +1344,8 @@ AttackGfxProp:
 ; 148: ATTACK_ANIM_SCRIPT_148
         attack_gfx_prop ATTACK_ANIM_SCRIPT_148
         is_2bpp
-        frames 5
+        inc_anim_frames "attack_anim_script_148", 0, 5
         tile_offset 9
-        frame_offset 528
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -1555,9 +1353,8 @@ AttackGfxProp:
 ; 149: ATTACK_ANIM_SCRIPT_149
         attack_gfx_prop ATTACK_ANIM_SCRIPT_149
         is_2bpp
-        frames 6
+        inc_anim_frames "attack_anim_script_149", 0, 6
         tile_offset 9
-        frame_offset 533
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -1565,8 +1362,8 @@ AttackGfxProp:
 ; 150: ATTACK_ANIM_SCRIPT_150
         attack_gfx_prop ATTACK_ANIM_SCRIPT_150
         is_2bpp
+        labeled_anim_frame REGEN_BG3, "regen_bg3", 0
         tile_offset 59
-        frame_offset 539
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -1575,9 +1372,8 @@ AttackGfxProp:
 ; 151: ATTACK_ANIM_SCRIPT_151
         attack_gfx_prop ATTACK_ANIM_SCRIPT_151
         is_2bpp
-        frames 5
+        inc_anim_frames "attack_anim_script_151", 0, 5
         tile_offset 8
-        frame_offset 540
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -1585,9 +1381,8 @@ AttackGfxProp:
 ; 152: ATTACK_ANIM_SCRIPT_152
         attack_gfx_prop ATTACK_ANIM_SCRIPT_152
         is_2bpp
-        frames 15
+        inc_anim_frames "attack_anim_script_152", 0, 15
         tile_offset 13
-        frame_offset 545
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -1595,10 +1390,8 @@ AttackGfxProp:
 
 ; 153: FLARE_BG1
         attack_gfx_prop FLARE_BG1
-        is_3bpp
-        frames 14
+        inc_anim_frames "flare_bg1", 0, 14
         tile_offset 172
-        frame_offset 560
         frame_size {10, 10}
         end_attack_gfx_prop
 
@@ -1606,20 +1399,16 @@ AttackGfxProp:
 
 ; 154: RAISE_SPRITE
         attack_gfx_prop RAISE_SPRITE
-        is_3bpp
-        frames 16
+        inc_anim_frames "raise_sprite", 0, 16
         tile_offset 12
-        frame_offset 574
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 155: RERAISE_SPRITE
         attack_gfx_prop RERAISE_SPRITE
-        is_3bpp
-        frames 13
+        inc_anim_frames "reraise_sprite", 0, 13
         tile_offset 12
-        frame_offset 590
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -1627,20 +1416,16 @@ AttackGfxProp:
 
 ; 156: POISONA_SPRITE
         attack_gfx_prop POISONA_SPRITE
-        is_3bpp
-        frames 8
+        inc_anim_frames "poisona_sprite", 0, 8
         tile_offset 2
-        frame_offset 603
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 157: REMEDY_SPRITE
         attack_gfx_prop REMEDY_SPRITE
-        is_3bpp
-        frames 23
+        inc_anim_frames "remedy_sprite", 0, 23
         tile_offset 106
-        frame_offset 611
         frame_size {4, 10}
         end_attack_gfx_prop
 
@@ -1648,9 +1433,9 @@ AttackGfxProp:
 
 ; 158: REMEDY_BG1
         attack_gfx_prop REMEDY_BG1
-        is_3bpp
+        frame_terminator
+        labeled_anim_frame REMEDY_BG1, "remedy_bg1", 0
         tile_offset 86
-        frame_offset 634
         frame_size {16, 16}
         end_attack_gfx_prop
 
@@ -1659,9 +1444,8 @@ AttackGfxProp:
 ; 159: REGEN_SPRITE
         attack_gfx_prop REGEN_SPRITE
         is_2bpp
-        frames 9
+        inc_anim_frames "regen_sprite", 0, 9
         tile_offset 9
-        frame_offset 635
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -1669,18 +1453,16 @@ AttackGfxProp:
 ; 160: ATTACK_ANIM_SCRIPT_160
         attack_gfx_prop ATTACK_ANIM_SCRIPT_160
         is_2bpp
-        frames 8
+        inc_anim_frames "attack_anim_script_160", 0, 8
         tile_offset 9
-        frame_offset 644
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 161: ATTACK_ANIM_SCRIPT_161
         attack_gfx_prop ATTACK_ANIM_SCRIPT_161
-        is_3bpp
+        inc_anim_frames "attack_anim_script_161", 0
         tile_offset 86
-        frame_offset 652
         frame_size {5, 5}
         end_attack_gfx_prop
 
@@ -1689,18 +1471,16 @@ AttackGfxProp:
 ; 162: SCAN_SPRITE
         attack_gfx_prop SCAN_SPRITE
         is_2bpp
-        frames 8
+        inc_anim_frames "scan_sprite", 0, 8
         tile_offset 27
-        frame_offset 653
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 163: SCAN_BG1
         attack_gfx_prop SCAN_BG1
-        is_3bpp
+        inc_anim_frames "scan_bg1", 0
         tile_offset 86
-        frame_offset 661
         frame_size {5, 5}
         end_attack_gfx_prop
 
@@ -1708,10 +1488,8 @@ AttackGfxProp:
 
 ; 164: SLOW_SPRITE
         attack_gfx_prop SLOW_SPRITE
-        is_3bpp
-        frames 5
+        inc_anim_frames "slow_sprite", 0, 5
         tile_offset 206
-        frame_offset 662
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -1719,8 +1497,8 @@ AttackGfxProp:
 ; 165: RASP_BG3
         attack_gfx_prop RASP_BG3
         is_2bpp
+        inc_anim_frames "rasp_bg3", 0
         tile_offset 59
-        frame_offset 667
         frame_size {6, 6}
         end_attack_gfx_prop
 
@@ -1729,19 +1507,16 @@ AttackGfxProp:
 ; 166: RASP_SPRITE
         attack_gfx_prop RASP_SPRITE
         is_2bpp
-        frames 5
+        inc_anim_frames "rasp_sprite", 0, 5
         tile_offset 8
-        frame_offset 668
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 167: STEP_MINE_BG1
         attack_gfx_prop STEP_MINE_BG1
-        is_3bpp
-        frames 4
+        inc_anim_frames "step_mine_bg1", 0, 4
         tile_offset 192
-        frame_offset 673
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -1749,10 +1524,8 @@ AttackGfxProp:
 
 ; 168: SLEEP_SPRITE
         attack_gfx_prop SLEEP_SPRITE
-        is_3bpp
-        frames 8
+        inc_anim_frames "sleep_sprite", 0, 8
         tile_offset 160
-        frame_offset 677
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -1760,10 +1533,8 @@ AttackGfxProp:
 
 ; 169: SAFE_SPRITE
         attack_gfx_prop SAFE_SPRITE
-        is_3bpp
-        frames 6
+        inc_anim_frames "safe_sprite", 0, 6
         tile_offset 231
-        frame_offset 685
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -1771,20 +1542,16 @@ AttackGfxProp:
 
 ; 170: CONFUSE_SPRITE
         attack_gfx_prop CONFUSE_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "confuse_sprite", 0, 4
         tile_offset 12
-        frame_offset 691
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 171: CONFUSE_BG1
         attack_gfx_prop CONFUSE_BG1
-        is_3bpp
-        frames 4
+        inc_anim_frames "confuse_bg1", 0, 4
         tile_offset 12
-        frame_offset 695
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -1792,10 +1559,8 @@ AttackGfxProp:
 
 ; 172: HASTE_SPRITE
         attack_gfx_prop HASTE_SPRITE
-        is_3bpp
-        frames 19
+        inc_anim_frames "haste_sprite", 0, 19
         tile_offset 121
-        frame_offset 699
         frame_size {9, 5}
         end_attack_gfx_prop
 
@@ -1804,8 +1569,9 @@ AttackGfxProp:
 ; 173: HASTE_BG3
         attack_gfx_prop HASTE_BG3
         is_2bpp
+        frame_terminator
+        labeled_anim_frame HASTE_BG3, "haste_bg3", 0
         tile_offset 60
-        frame_offset 718
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -1813,10 +1579,8 @@ AttackGfxProp:
 
 ; 174: STOP_SPRITE
         attack_gfx_prop STOP_SPRITE
-        is_3bpp
-        frames 20
+        inc_anim_frames "stop_sprite", 0, 20
         tile_offset 121
-        frame_offset 719
         frame_size {5, 5}
         end_attack_gfx_prop
 
@@ -1825,9 +1589,9 @@ AttackGfxProp:
 ; 175: CRUSADER_BG3
         attack_gfx_prop CRUSADER_BG3
         is_2bpp
-        frames 9
+        inc_anim_frames "crusader_bg3", 0, 8
+        reuse_anim_frame AURABOLT_BG3
         tile_offset 13
-        frame_offset 739
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -1836,9 +1600,8 @@ AttackGfxProp:
 ; 176: BERSERK_SPRITE
         attack_gfx_prop BERSERK_SPRITE
         is_2bpp
-        frames 12
+        inc_anim_frames "berserk_sprite", 0, 12
         tile_offset 21
-        frame_offset 748
         frame_size {10, 10}
         end_attack_gfx_prop
 
@@ -1846,10 +1609,8 @@ AttackGfxProp:
 
 ; 177: FLOAT_SPRITE
         attack_gfx_prop FLOAT_SPRITE
-        is_3bpp
-        frames 9
+        inc_anim_frames "float_sprite", 0, 9
         tile_offset 12
-        frame_offset 760
         frame_size {4, 3}
         end_attack_gfx_prop
 
@@ -1857,10 +1618,8 @@ AttackGfxProp:
 
 ; 178: IMP_SPRITE
         attack_gfx_prop IMP_SPRITE
-        is_3bpp
-        frames 6
+        inc_anim_frames "imp_sprite", 0, 6
         tile_offset 245
-        frame_offset 769
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -1869,8 +1628,8 @@ AttackGfxProp:
 ; 179: IMP_BG1
         attack_gfx_prop IMP_BG1
         is_2bpp
+        inc_anim_frames "imp_bg1", 0
         tile_offset 59
-        frame_offset 775
         frame_size {7, 7}
         end_attack_gfx_prop
 
@@ -1879,9 +1638,8 @@ AttackGfxProp:
 ; 180: REFLECT_SPRITE
         attack_gfx_prop REFLECT_SPRITE
         is_2bpp
-        frames 4
+        inc_anim_frames "reflect_sprite", 0, 4
         tile_offset 0
-        frame_offset 776
         frame_size {5, 3}
         end_attack_gfx_prop
 
@@ -1889,9 +1647,8 @@ AttackGfxProp:
 
 ; 181: SHELL_BG1
         attack_gfx_prop SHELL_BG1
-        is_3bpp
+        inc_anim_frames "shell_bg1", 0
         tile_offset 81
-        frame_offset 780
         frame_size {6, 6}
         end_attack_gfx_prop
 
@@ -1900,18 +1657,16 @@ AttackGfxProp:
 ; 182: TEKBARRIER_SPRITE
         attack_gfx_prop TEKBARRIER_SPRITE
         is_2bpp
-        frames 11
+        inc_anim_frames "tekbarrier_sprite", 0, 11
         tile_offset 1
-        frame_offset 781
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 183: TEKBARRIER_BG1
         attack_gfx_prop TEKBARRIER_BG1
-        is_3bpp
+        inc_anim_frames "tekbarrier_bg1", 0
         tile_offset 81
-        frame_offset 792
         frame_size {6, 6}
         end_attack_gfx_prop
 
@@ -1920,8 +1675,8 @@ AttackGfxProp:
 ; 184: TEKBARRIER_BG3
         attack_gfx_prop TEKBARRIER_BG3
         is_2bpp
+        inc_anim_frames "tekbarrier_bg3", 0
         tile_offset 59
-        frame_offset 793
         frame_size {7, 7}
         end_attack_gfx_prop
 
@@ -1929,10 +1684,8 @@ AttackGfxProp:
 
 ; 185: VANISH_BG1
         attack_gfx_prop VANISH_BG1
-        is_3bpp
-        frames 15
+        inc_anim_frames "vanish_bg1", 0, 15
         tile_offset 272
-        frame_offset 794
         frame_size {5, 5}
         end_attack_gfx_prop
 
@@ -1941,18 +1694,16 @@ AttackGfxProp:
 ; 186: DRAIN_SPRITE
         attack_gfx_prop DRAIN_SPRITE
         is_2bpp
-        frames 8
+        inc_anim_frames "drain_sprite", 0, 8
         tile_offset 9
-        frame_offset 809
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 187: DRAIN_BG1
         attack_gfx_prop DRAIN_BG1
-        is_3bpp
+        inc_anim_frames "drain_bg1", 0
         tile_offset 86
-        frame_offset 817
         frame_size {5, 5}
         end_attack_gfx_prop
 
@@ -1960,19 +1711,16 @@ AttackGfxProp:
 
 ; 188: WARP_BG1
         attack_gfx_prop WARP_BG1
-        is_3bpp
+        inc_anim_frames "warp_bg1", 0
         tile_offset 32
-        frame_offset 818
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 189: QUICK_SPRITE
         attack_gfx_prop QUICK_SPRITE
-        is_3bpp
-        frames 13
+        inc_anim_frames "quick_sprite", 0, 13
         tile_offset 16
-        frame_offset 819
         frame_size {5, 5}
         end_attack_gfx_prop
 
@@ -1980,20 +1728,16 @@ AttackGfxProp:
 
 ; 190: DISPEL_SPRITE
         attack_gfx_prop DISPEL_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "dispel_sprite", 0, 4
         tile_offset 4
-        frame_offset 832
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 191: DISPEL_BG1
         attack_gfx_prop DISPEL_BG1
-        is_3bpp
-        frames 5
+        inc_anim_frames "dispel_bg1", 0, 5
         tile_offset 4
-        frame_offset 836
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -2002,8 +1746,9 @@ AttackGfxProp:
 ; 192: REGEN_BG3
         attack_gfx_prop REGEN_BG3
         is_2bpp
+        reuse_anim_frame REGEN_BG3
+        ; inc_anim_frames "regen_bg3", 0
         tile_offset 59
-        frame_offset 841
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -2011,10 +1756,8 @@ AttackGfxProp:
 
 ; 193: FIRE_SPRITE
         attack_gfx_prop FIRE_SPRITE
-        is_3bpp
-        frames 5
+        inc_anim_frames "fire_sprite", 0, 5
         tile_offset 28
-        frame_offset 842
         frame_size {2, 3}
         end_attack_gfx_prop
 
@@ -2022,10 +1765,8 @@ AttackGfxProp:
 
 ; 194: FIRA_SPRITE
         attack_gfx_prop FIRA_SPRITE
-        is_3bpp
-        frames 5
+        inc_anim_frames "fira_sprite", 0, 5
         tile_offset 141
-        frame_offset 847
         frame_size {6, 6}
         end_attack_gfx_prop
 
@@ -2033,10 +1774,8 @@ AttackGfxProp:
 
 ; 195: FIRA_BG1
         attack_gfx_prop FIRA_BG1
-        is_3bpp
-        frames 5
+        inc_anim_frames "fira_bg1", 0, 5
         tile_offset 142
-        frame_offset 852
         frame_size {6, 6}
         end_attack_gfx_prop
 
@@ -2044,20 +1783,16 @@ AttackGfxProp:
 
 ; 196: FIRAGA_SPRITE
         attack_gfx_prop FIRAGA_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "firaga_sprite", 0, 4
         tile_offset 231
-        frame_offset 857
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 197: FIRAGA_BG1
         attack_gfx_prop FIRAGA_BG1
-        is_3bpp
-        frames 7
+        inc_anim_frames "firaga_bg1", 0, 7
         tile_offset 136
-        frame_offset 861
         frame_size {6, 5}
         end_attack_gfx_prop
 
@@ -2066,9 +1801,8 @@ AttackGfxProp:
 ; 198: THUNDER_SPRITE
         attack_gfx_prop THUNDER_SPRITE
         is_2bpp
-        frames 16
+        inc_anim_frames "thunder_sprite", 0, 16
         tile_offset 20
-        frame_offset 868
         frame_size {10, 9}
         end_attack_gfx_prop
 
@@ -2076,21 +1810,25 @@ AttackGfxProp:
 
 ; 199: THUNDARA_SPRITE
         attack_gfx_prop THUNDARA_SPRITE
-        is_3bpp
-        frames 27
+        inc_anim_frames "thundara_sprite", 0, 27
         tile_offset 147
-        frame_offset 884
         frame_size {6, 10}
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
+        blank_anim_frame
+        blank_anim_frame
+        blank_anim_frame
+        blank_anim_frame
+        blank_anim_frame
+
+; ------------------------------------------------------------------------------
+
 ; 200: THUNDARA_BG1
         attack_gfx_prop THUNDARA_BG1
-        is_3bpp
-        frames 5
+        inc_anim_frames "thundara_bg1", 0, 5
         tile_offset 147
-        frame_offset 916
         frame_size {6, 10}
         end_attack_gfx_prop
 
@@ -2098,10 +1836,8 @@ AttackGfxProp:
 
 ; 201: BIO_SPRITE
         attack_gfx_prop BIO_SPRITE
-        is_3bpp
-        frames 7
+        inc_anim_frames "bio_sprite", 0, 7
         tile_offset 156
-        frame_offset 921
         frame_size {3, 5}
         end_attack_gfx_prop
 
@@ -2109,9 +1845,8 @@ AttackGfxProp:
 
 ; 202: BIO_BG1
         attack_gfx_prop BIO_BG1
-        is_3bpp
+        inc_anim_frames "bio_bg1", 0
         tile_offset 154
-        frame_offset 928
         frame_size {6, 6}
         end_attack_gfx_prop
 
@@ -2119,9 +1854,9 @@ AttackGfxProp:
 
 ; 203: GRANDTRAIN_BG1
         attack_gfx_prop GRANDTRAIN_BG1
-        is_3bpp
+        frame_terminator
+        labeled_anim_frame GRANDTRAIN_BG1, "grandtrain_bg1", 0
         tile_offset 64
-        frame_offset 929
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -2129,10 +1864,8 @@ AttackGfxProp:
 
 ; 204: POISON_SPRITE
         attack_gfx_prop POISON_SPRITE
-        is_3bpp
-        frames 27
+        inc_anim_frames "poison_sprite", 0, 27
         tile_offset 8
-        frame_offset 930
         frame_size {4, 5}
         end_attack_gfx_prop
 
@@ -2140,9 +1873,8 @@ AttackGfxProp:
 
 ; 205: DOOM_SPRITE
         attack_gfx_prop DOOM_SPRITE
-        is_3bpp
+        inc_anim_frames "doom_sprite", 0
         tile_offset 0
-        frame_offset 957
         frame_size {2, 4}
         end_attack_gfx_prop
 
@@ -2150,10 +1882,8 @@ AttackGfxProp:
 
 ; 206: METEOR_SPRITE
         attack_gfx_prop METEOR_SPRITE
-        is_3bpp
-        frames 9
+        inc_anim_frames "meteor_sprite", 0, 9
         tile_offset 74
-        frame_offset 958
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -2161,9 +1891,9 @@ AttackGfxProp:
 
 ; 207: METEOR_BG1
         attack_gfx_prop METEOR_BG1
-        is_3bpp
+        reuse_anim_frame GRANDTRAIN_BG1
+        ; inc_anim_frames "meteor_bg1", 0
         tile_offset 64
-        frame_offset 967
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -2172,8 +1902,8 @@ AttackGfxProp:
 ; 208: METEOR_BG3
         attack_gfx_prop METEOR_BG3
         is_2bpp
+        labeled_anim_frame METEOR_BG3, "meteor_bg3", 0
         tile_offset 53
-        frame_offset 968
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -2181,9 +1911,8 @@ AttackGfxProp:
 
 ; 209: QUAKE_BG1
         attack_gfx_prop QUAKE_BG1
-        is_3bpp
+        inc_anim_frames "quake_bg1", 0
         tile_offset 27
-        frame_offset 969
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -2192,8 +1921,9 @@ AttackGfxProp:
 ; 210: DEZONE_BG3
         attack_gfx_prop DEZONE_BG3
         is_2bpp
+        reuse_anim_frame METEOR_BG3
+        ; inc_anim_frames "dezone_bg3", 0
         tile_offset 53
-        frame_offset 970
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -2201,10 +1931,8 @@ AttackGfxProp:
 
 ; 211: DEMI_SPRITE
         attack_gfx_prop DEMI_SPRITE
-        is_3bpp
-        frames 8
+        inc_anim_frames "demi_sprite", 0, 8
         tile_offset 231
-        frame_offset 971
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -2213,8 +1941,9 @@ AttackGfxProp:
 ; 212: GRANDTRAIN_BG3
         attack_gfx_prop GRANDTRAIN_BG3
         is_2bpp
+        reuse_anim_frame METEOR_BG3
+        ; inc_anim_frames "grandtrain_bg3", 0
         tile_offset 53
-        frame_offset 979
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -2222,9 +1951,8 @@ AttackGfxProp:
 
 ; 213: SAFE_BG1
         attack_gfx_prop SAFE_BG1
-        is_3bpp
+        inc_anim_frames "safe_bg1", 0
         tile_offset 79
-        frame_offset 980
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -2232,19 +1960,16 @@ AttackGfxProp:
 
 ; 214: SLOW_2_BG1
         attack_gfx_prop SLOW_2_BG1
-        is_3bpp
+        inc_anim_frames "slow_2_bg1", 0
         tile_offset 32
-        frame_offset 981
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 215: FLARE_SPRITE
         attack_gfx_prop FLARE_SPRITE
-        is_3bpp
-        frames 15
+        inc_anim_frames "flare_sprite", 0, 15
         tile_offset 19
-        frame_offset 982
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -2252,9 +1977,8 @@ AttackGfxProp:
 
 ; 216: DEZONE_SPRITE
         attack_gfx_prop DEZONE_SPRITE
-        is_3bpp
+        inc_anim_frames "dezone_sprite", 0
         tile_offset 32
-        frame_offset 997
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -2262,8 +1986,8 @@ AttackGfxProp:
 ; 217: MELTDOWN_BG3
         attack_gfx_prop MELTDOWN_BG3
         is_2bpp
+        inc_anim_frames "meltdown_bg3", 0
         tile_offset 59
-        frame_offset 998
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -2271,19 +1995,16 @@ AttackGfxProp:
 
 ; 218: MELTDOWN_SPRITE
         attack_gfx_prop MELTDOWN_SPRITE
-        is_3bpp
+        inc_anim_frames "meltdown_sprite", 0
         tile_offset 32
-        frame_offset 999
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 219: SKETCH_CMD_BG1
         attack_gfx_prop SKETCH_CMD_BG1
-        is_3bpp
-        frames 2
+        inc_anim_frames "sketch_cmd_bg1", 0, 2
         tile_offset 32
-        frame_offset 1000
         frame_size {8, 8}
         end_attack_gfx_prop
 
@@ -2291,10 +2012,8 @@ AttackGfxProp:
 
 ; 220: BLIZZARD_SPRITE
         attack_gfx_prop BLIZZARD_SPRITE
-        is_3bpp
-        frames 20
+        inc_anim_frames "blizzard_sprite", 0, 20
         tile_offset 169
-        frame_offset 1002
         frame_size {6, 10}
         end_attack_gfx_prop
 
@@ -2302,10 +2021,8 @@ AttackGfxProp:
 
 ; 221: BLIZZARD_BG1
         attack_gfx_prop BLIZZARD_BG1
-        is_3bpp
-        frames 6
+        inc_anim_frames "blizzard_bg1", 0, 6
         tile_offset 164
-        frame_offset 1022
         frame_size {6, 10}
         end_attack_gfx_prop
 
@@ -2313,10 +2030,8 @@ AttackGfxProp:
 
 ; 222: BLIZZARA_SPRITE
         attack_gfx_prop BLIZZARA_SPRITE
-        is_3bpp
-        frames 24
+        inc_anim_frames "blizzara_sprite", 0, 24
         tile_offset 175
-        frame_offset 1028
         frame_size {7, 7}
         end_attack_gfx_prop
 
@@ -2324,9 +2039,8 @@ AttackGfxProp:
 
 ; 223: BLIZZARA_BG1
         attack_gfx_prop BLIZZARA_BG1
-        is_3bpp
+        inc_anim_frames "blizzara_bg1", 0
         tile_offset 177
-        frame_offset 1052
         frame_size {7, 7}
         end_attack_gfx_prop
 
@@ -2334,10 +2048,8 @@ AttackGfxProp:
 
 ; 224: BLIZZAGA_SPRITE
         attack_gfx_prop BLIZZAGA_SPRITE
-        is_3bpp
-        frames 23
+        inc_anim_frames "blizzaga_sprite", 0, 23
         tile_offset 101
-        frame_offset 1053
         frame_size {10, 10}
         end_attack_gfx_prop
 
@@ -2345,9 +2057,8 @@ AttackGfxProp:
 
 ; 225: BLIZZAGA_BG1
         attack_gfx_prop BLIZZAGA_BG1
-        is_3bpp
+        inc_anim_frames "blizzaga_bg1", 0
         tile_offset 181
-        frame_offset 1076
         frame_size {10, 11}
         end_attack_gfx_prop
 
@@ -2355,19 +2066,16 @@ AttackGfxProp:
 
 ; 226: BREAK_SPRITE
         attack_gfx_prop BREAK_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "break_sprite", 0, 4
         tile_offset 160
-        frame_offset 1077
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 227: BREAK_BG1
         attack_gfx_prop BREAK_BG1
-        is_3bpp
+        inc_anim_frames "break_bg1", 0
         tile_offset 177
-        frame_offset 1081
         frame_size {7, 7}
         end_attack_gfx_prop
 
@@ -2375,20 +2083,16 @@ AttackGfxProp:
 
 ; 228: HOLY_SPRITE
         attack_gfx_prop HOLY_SPRITE
-        is_3bpp
-        frames 9
+        inc_anim_frames "holy_sprite", 0, 9
         tile_offset 231
-        frame_offset 1082
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 229: HOLY_BG1
         attack_gfx_prop HOLY_BG1
-        is_3bpp
-        frames 14
+        inc_anim_frames "holy_bg1", 0, 14
         tile_offset 172
-        frame_offset 1091
         frame_size {10, 10}
         end_attack_gfx_prop
 
@@ -2397,8 +2101,8 @@ AttackGfxProp:
 ; 230: HOLY_BG3
         attack_gfx_prop HOLY_BG3
         is_2bpp
+        inc_anim_frames "holy_bg3", 0
         tile_offset 0
-        frame_offset 1105
         frame_size {16, 16}
         end_attack_gfx_prop
 
@@ -2406,9 +2110,8 @@ AttackGfxProp:
 
 ; 231: ULTIMA_BG1
         attack_gfx_prop ULTIMA_BG1
-        is_3bpp
+        inc_anim_frames "ultima_bg1", 0
         tile_offset 86
-        frame_offset 1106
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -2417,8 +2120,8 @@ AttackGfxProp:
 ; 232: ULTIMA_BG3
         attack_gfx_prop ULTIMA_BG3
         is_2bpp
+        inc_anim_frames "ultima_bg3", 0
         tile_offset 25
-        frame_offset 1107
         frame_size {16, 16}
         end_attack_gfx_prop
 
@@ -2426,9 +2129,8 @@ AttackGfxProp:
 
 ; 233: TORNADO_BG1
         attack_gfx_prop TORNADO_BG1
-        is_3bpp
+        inc_anim_frames "tornado_bg1", 0
         tile_offset 57
-        frame_offset 1108
         frame_size {12, 12}
         end_attack_gfx_prop
 
@@ -2436,10 +2138,8 @@ AttackGfxProp:
 
 ; 234: THUNDAGA_SPRITE
         attack_gfx_prop THUNDAGA_SPRITE
-        is_3bpp
-        frames 11
+        inc_anim_frames "thundaga_sprite", 0, 11
         tile_offset 147
-        frame_offset 1109
         frame_size {7, 10}
         end_attack_gfx_prop
 
@@ -2447,10 +2147,8 @@ AttackGfxProp:
 
 ; 235: THUNDAGA_BG1
         attack_gfx_prop THUNDAGA_BG1
-        is_3bpp
-        frames 14
+        inc_anim_frames "thundaga_bg1", 0, 14
         tile_offset 172
-        frame_offset 1120
         frame_size {8, 10}
         end_attack_gfx_prop
 
@@ -2458,10 +2156,8 @@ AttackGfxProp:
 
 ; 236: CURE_SPRITE
         attack_gfx_prop CURE_SPRITE
-        is_3bpp
-        frames 26
+        inc_anim_frames "cure_sprite", 0, 26
         tile_offset 160
-        frame_offset 1134
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -2469,9 +2165,8 @@ AttackGfxProp:
 
 ; 237: SLEEP_BG1
         attack_gfx_prop SLEEP_BG1
-        is_3bpp
+        inc_anim_frames "sleep_bg1", 0
         tile_offset 160
-        frame_offset 1160
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -2479,10 +2174,8 @@ AttackGfxProp:
 
 ; 238: IFRIT_SPRITE
         attack_gfx_prop IFRIT_SPRITE
-        is_3bpp
-        frames 6
+        inc_anim_frames "ifrit_sprite", 0, 6
         tile_offset 0
-        frame_offset 1161
         frame_size {3, 4}
         end_attack_gfx_prop
 
@@ -2490,10 +2183,8 @@ AttackGfxProp:
 
 ; 239: IFRIT_BG1
         attack_gfx_prop IFRIT_BG1
-        is_3bpp
-        frames 12
+        inc_anim_frames "ifrit_bg1", 0, 12
         tile_offset 186
-        frame_offset 1167
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -2502,9 +2193,8 @@ AttackGfxProp:
 ; 240: IFRIT_BG3
         attack_gfx_prop IFRIT_BG3
         is_2bpp
-        frames 9
+        inc_anim_frames "ifrit_bg3", 0, 9
         tile_offset 64
-        frame_offset 1179
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -2512,10 +2202,8 @@ AttackGfxProp:
 
 ; 241: SPIN_EDGE_BG1
         attack_gfx_prop SPIN_EDGE_BG1
-        is_3bpp
-        frames 5
+        inc_anim_frames "spin_edge_bg1", 0, 5
         tile_offset 133
-        frame_offset 1188
         frame_size {3, 1}
         end_attack_gfx_prop
 
@@ -2523,18 +2211,20 @@ AttackGfxProp:
 
 ; 242: MONSTER_FIGHT_BG1
         attack_gfx_prop MONSTER_FIGHT_BG1
-        is_3bpp
+        blank_anim_frame
         tile_offset 192
-        frame_offset 1193
         end_attack_gfx_prop
+
+; ------------------------------------------------------------------------------
+
+        blank_anim_frame
 
 ; ------------------------------------------------------------------------------
 
 ; 243: TERRATO_BG1
         attack_gfx_prop TERRATO_BG1
-        is_3bpp
+        inc_anim_frames "terrato_bg1", 0
         tile_offset 27
-        frame_offset 1195
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -2543,9 +2233,8 @@ AttackGfxProp:
 ; 244: TERRATO_BG3
         attack_gfx_prop TERRATO_BG3
         is_2bpp
-        frames 7
+        inc_anim_frames "terrato_bg3", 0, 7
         tile_offset 79
-        frame_offset 1196
         frame_size {16, 15}
         end_attack_gfx_prop
 
@@ -2553,9 +2242,8 @@ AttackGfxProp:
 
 ; 245: TERRATO_SPRITE
         attack_gfx_prop TERRATO_SPRITE
-        is_3bpp
+        inc_anim_frames "terrato_sprite", 0
         tile_offset 0
-        frame_offset 1203
         frame_size {6, 4}
         end_attack_gfx_prop
 
@@ -2563,10 +2251,20 @@ AttackGfxProp:
 
 ; 246: BISMARK_BG1
         attack_gfx_prop BISMARK_BG1
-        is_3bpp
-        frames 15
+        frame_terminator
+        labeled_anim_frame BISMARK_BG1_FRAME_0, "bismark_bg1", 0
+        labeled_anim_frame BISMARK_BG1_FRAME_1, "bismark_bg1", 1
+        labeled_anim_frame BISMARK_BG1_FRAME_2, "bismark_bg1", 2
+        labeled_anim_frame BISMARK_BG1_FRAME_3, "bismark_bg1", 3
+        labeled_anim_frame BISMARK_BG1_FRAME_4, "bismark_bg1", 4
+        labeled_anim_frame BISMARK_BG1_FRAME_5, "bismark_bg1", 5
+        labeled_anim_frame BISMARK_BG1_FRAME_6, "bismark_bg1", 6
+        labeled_anim_frame BISMARK_BG1_FRAME_7, "bismark_bg1", 7
+        labeled_anim_frame BISMARK_BG1_FRAME_8, "bismark_bg1", 8
+        labeled_anim_frame BISMARK_BG1_FRAME_9, "bismark_bg1", 9
+        labeled_anim_frame BISMARK_BG1_FRAME_10, "bismark_bg1", 10
+        inc_anim_frames "bismark_bg1", 11, 15
         tile_offset 192
-        frame_offset 1204
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -2574,9 +2272,8 @@ AttackGfxProp:
 
 ; 247: BISMARK_EXTRA
         attack_gfx_prop BISMARK_EXTRA
-        is_3bpp
+        inc_anim_frames "bismark_extra", 0
         tile_offset 192
-        frame_offset 1219
         frame_size {6, 3}
         end_attack_gfx_prop
 
@@ -2584,9 +2281,8 @@ AttackGfxProp:
 
 ; 248: BISMARK_SPRITE
         attack_gfx_prop BISMARK_SPRITE
-        is_3bpp
+        inc_anim_frames "bismark_sprite", 0
         tile_offset 192
-        frame_offset 1220
         frame_size {6, 3}
         end_attack_gfx_prop
 
@@ -2594,10 +2290,8 @@ AttackGfxProp:
 
 ; 249: WALL_SPRITE
         attack_gfx_prop WALL_SPRITE
-        is_3bpp
-        frames 8
+        inc_anim_frames "wall_sprite", 0, 8
         tile_offset 82
-        frame_offset 1221
         frame_size {5, 5}
         end_attack_gfx_prop
 
@@ -2605,9 +2299,8 @@ AttackGfxProp:
 
 ; 250: WALL_BG1
         attack_gfx_prop WALL_BG1
-        is_3bpp
+        inc_anim_frames "wall_bg1", 0
         tile_offset 69
-        frame_offset 1229
         frame_size {4, 3}
         end_attack_gfx_prop
 
@@ -2616,9 +2309,8 @@ AttackGfxProp:
 ; 251: RAMUH_BG3
         attack_gfx_prop RAMUH_BG3
         is_2bpp
-        frames 6
+        inc_anim_frames "ramuh_bg3", 0, 6
         tile_offset 68
-        frame_offset 1230
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -2627,9 +2319,8 @@ AttackGfxProp:
 ; 252: RAMUH_BG1
         attack_gfx_prop RAMUH_BG1
         is_2bpp
-        frames 9
+        inc_anim_frames "ramuh_bg1", 0, 9
         tile_offset 87
-        frame_offset 1236
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -2638,8 +2329,8 @@ AttackGfxProp:
 ; 253: RAMUH_SPRITE
         attack_gfx_prop RAMUH_SPRITE
         is_2bpp
+        inc_anim_frames "ramuh_sprite", 0
         tile_offset 64
-        frame_offset 1245
         frame_size {3, 4}
         end_attack_gfx_prop
 
@@ -2647,10 +2338,10 @@ AttackGfxProp:
 
 ; 254: SHIVA_BG1
         attack_gfx_prop SHIVA_BG1
-        is_3bpp
-        frames 5
+        frame_terminator
+        labeled_anim_frame SHIVA_BG1, "shiva_bg1", 0
+        inc_anim_frames "shiva_bg1", 1, 5
         tile_offset 85
-        frame_offset 1246
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -2659,9 +2350,8 @@ AttackGfxProp:
 ; 255: SHIVA_BG3
         attack_gfx_prop SHIVA_BG3
         is_2bpp
-        frames 7
+        inc_anim_frames "shiva_bg3", 0, 7
         tile_offset 68
-        frame_offset 1251
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -2669,9 +2359,8 @@ AttackGfxProp:
 
 ; 256: SHIVA_SPRITE
         attack_gfx_prop SHIVA_SPRITE
-        is_3bpp
+        inc_anim_frames "shiva_sprite", 0
         tile_offset 206
-        frame_offset 1258
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -2680,9 +2369,8 @@ AttackGfxProp:
 ; 257: SIREN_SPRITE
         attack_gfx_prop SIREN_SPRITE
         is_2bpp
-        frames 4
+        inc_anim_frames "siren_sprite", 0, 4
         tile_offset 91
-        frame_offset 1259
         frame_size {7, 9}
         end_attack_gfx_prop
 
@@ -2691,8 +2379,9 @@ AttackGfxProp:
 ; 258: SIREN_BG3
         attack_gfx_prop SIREN_BG3
         is_2bpp
+        frame_terminator
+        labeled_anim_frame SIREN_BG3, "siren_bg3", 0
         tile_offset 91
-        frame_offset 1263
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -2701,8 +2390,8 @@ AttackGfxProp:
 ; 259: SIREN_BG1
         attack_gfx_prop SIREN_BG1
         is_2bpp
+        inc_anim_frames "siren_bg1", 0
         tile_offset 91
-        frame_offset 1264
         frame_size {2, 4}
         end_attack_gfx_prop
 
@@ -2710,10 +2399,8 @@ AttackGfxProp:
 
 ; 260: ALEXANDR_SPRITE
         attack_gfx_prop ALEXANDR_SPRITE
-        is_3bpp
-        frames 12
+        inc_anim_frames "alexandr_sprite", 0, 12
         tile_offset 196
-        frame_offset 1265
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -2722,9 +2409,8 @@ AttackGfxProp:
 ; 261: ALEXANDR_BG3
         attack_gfx_prop ALEXANDR_BG3
         is_2bpp
-        frames 9
+        inc_anim_frames "alexandr_bg3", 0, 9
         tile_offset 83
-        frame_offset 1277
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -2732,9 +2418,8 @@ AttackGfxProp:
 
 ; 262: ALEXANDR_BG1
         attack_gfx_prop ALEXANDR_BG1
-        is_3bpp
+        inc_anim_frames "alexandr_bg1", 0
         tile_offset 0
-        frame_offset 1286
         frame_size {6, 8}
         end_attack_gfx_prop
 
@@ -2742,9 +2427,8 @@ AttackGfxProp:
 
 ; 263: ALEXANDR_EXTRA
         attack_gfx_prop ALEXANDR_EXTRA
-        is_3bpp
+        inc_anim_frames "alexandr_extra", 0
         tile_offset 196
-        frame_offset 1287
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -2752,10 +2436,8 @@ AttackGfxProp:
 
 ; 264: CARBUNKL_BG1
         attack_gfx_prop CARBUNKL_BG1
-        is_3bpp
-        frames 6
+        inc_anim_frames "carbunkl_bg1", 0, 6
         tile_offset 196
-        frame_offset 1288
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -2763,9 +2445,8 @@ AttackGfxProp:
 
 ; 265: CARBUNKL_SPRITE
         attack_gfx_prop CARBUNKL_SPRITE
-        is_3bpp
+        inc_anim_frames "carbunkl_sprite", 0
         tile_offset 196
-        frame_offset 1294
         frame_size {2, 3}
         end_attack_gfx_prop
 
@@ -2774,8 +2455,10 @@ AttackGfxProp:
 ; 266: KIRIN_BG1
         attack_gfx_prop KIRIN_BG1
         is_2bpp
+        reuse_anim_frame REGEN_BG3
+        ; reuse_anim_frame ATTACK_ANIM_SCRIPT_150, 0
+        ; inc_anim_frames "kirin_bg1", 0
         tile_offset 59
-        frame_offset 1295
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -2783,9 +2466,8 @@ AttackGfxProp:
 
 ; 267: KIRIN_SPRITE
         attack_gfx_prop KIRIN_SPRITE
-        is_3bpp
+        inc_anim_frames "kirin_sprite", 0
         tile_offset 0
-        frame_offset 1296
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -2793,9 +2475,8 @@ AttackGfxProp:
 
 ; 268: UNICORN_BG1
         attack_gfx_prop UNICORN_BG1
-        is_3bpp
+        inc_anim_frames "unicorn_bg1", 0
         tile_offset 85
-        frame_offset 1297
         frame_size {10, 10}
         end_attack_gfx_prop
 
@@ -2804,9 +2485,8 @@ AttackGfxProp:
 ; 269: UNICORN_BG3
         attack_gfx_prop UNICORN_BG3
         is_2bpp
-        frames 9
+        inc_anim_frames "unicorn_bg3", 0, 9
         tile_offset 13
-        frame_offset 1298
         frame_size {10, 10}
         end_attack_gfx_prop
 
@@ -2815,8 +2495,8 @@ AttackGfxProp:
 ; 270: UNICORN_SPRITE
         attack_gfx_prop UNICORN_SPRITE
         is_2bpp
+        inc_anim_frames "unicorn_sprite", 0
         tile_offset 13
-        frame_offset 1307
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -2825,9 +2505,8 @@ AttackGfxProp:
 ; 271: PHOENIX_BG3
         attack_gfx_prop PHOENIX_BG3
         is_2bpp
-        frames 4
+        inc_anim_frames "phoenix_bg3", 0, 4
         tile_offset 75
-        frame_offset 1308
         frame_size {4, 5}
         end_attack_gfx_prop
 
@@ -2835,9 +2514,8 @@ AttackGfxProp:
 
 ; 272: PHOENIX_BG1
         attack_gfx_prop PHOENIX_BG1
-        is_3bpp
+        inc_anim_frames "phoenix_bg1", 0
         tile_offset 209
-        frame_offset 1312
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -2846,8 +2524,8 @@ AttackGfxProp:
 ; 273: PHOENIX_SPRITE
         attack_gfx_prop PHOENIX_SPRITE
         is_2bpp
+        inc_anim_frames "phoenix_sprite", 0
         tile_offset 75
-        frame_offset 1313
         frame_size {4, 5}
         end_attack_gfx_prop
 
@@ -2856,9 +2534,8 @@ AttackGfxProp:
 ; 274: SRAPHIM_SPRITE
         attack_gfx_prop SRAPHIM_SPRITE
         is_2bpp
-        frames 14
+        inc_anim_frames "sraphim_sprite", 0, 14
         tile_offset 9
-        frame_offset 1314
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -2867,8 +2544,8 @@ AttackGfxProp:
 ; 275: SRAPHIM_BG3
         attack_gfx_prop SRAPHIM_BG3
         is_2bpp
+        inc_anim_frames "sraphim_bg3", 0
         tile_offset 92
-        frame_offset 1328
         frame_size {16, 16}
         end_attack_gfx_prop
 
@@ -2877,8 +2554,8 @@ AttackGfxProp:
 ; 276: SRAPHIM_BG1
         attack_gfx_prop SRAPHIM_BG1
         is_2bpp
+        inc_anim_frames "sraphim_bg1", 0
         tile_offset 91
-        frame_offset 1329
         frame_size {3, 4}
         end_attack_gfx_prop
 
@@ -2886,9 +2563,9 @@ AttackGfxProp:
 
 ; 277: STARLET_BG1
         attack_gfx_prop STARLET_BG1
-        is_3bpp
+        reuse_anim_frame GRANDTRAIN_BG1
+        ; inc_anim_frames "starlet_bg1", 0
         tile_offset 64
-        frame_offset 1330
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -2896,9 +2573,8 @@ AttackGfxProp:
 
 ; 278: STARLET_SPRITE
         attack_gfx_prop STARLET_SPRITE
-        is_3bpp
+        inc_anim_frames "starlet_sprite", 0
         tile_offset 64
-        frame_offset 1331
         frame_size {6, 6}
         end_attack_gfx_prop
 
@@ -2906,10 +2582,8 @@ AttackGfxProp:
 
 ; 279: BAHAMUT_SPRITE
         attack_gfx_prop BAHAMUT_SPRITE
-        is_3bpp
-        frames 8
+        inc_anim_frames "bahamut_sprite", 0, 8
         tile_offset 234
-        frame_offset 1332
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -2918,8 +2592,8 @@ AttackGfxProp:
 ; 280: BAHAMUT_BG3
         attack_gfx_prop BAHAMUT_BG3
         is_2bpp
+        inc_anim_frames "bahamut_bg3", 0
         tile_offset 27
-        frame_offset 1340
         frame_size {16, 16}
         end_attack_gfx_prop
 
@@ -2927,9 +2601,8 @@ AttackGfxProp:
 
 ; 281: BAHAMUT_BG1
         attack_gfx_prop BAHAMUT_BG1
-        is_3bpp
+        inc_anim_frames "bahamut_bg1", 0
         tile_offset 207
-        frame_offset 1341
         frame_size {6, 8}
         end_attack_gfx_prop
 
@@ -2937,9 +2610,9 @@ AttackGfxProp:
 
 ; 282: MADUIN_BG1
         attack_gfx_prop MADUIN_BG1
-        is_3bpp
+        reuse_anim_frame GRANDTRAIN_BG1
+        ; inc_anim_frames "maduin_bg1", 0
         tile_offset 69
-        frame_offset 1342
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -2948,9 +2621,8 @@ AttackGfxProp:
 ; 283: MADUIN_BG3
         attack_gfx_prop MADUIN_BG3
         is_2bpp
-        frames 9
+        inc_anim_frames "maduin_bg3", 0, 9
         tile_offset 13
-        frame_offset 1343
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -2958,9 +2630,8 @@ AttackGfxProp:
 
 ; 284: MADUIN_SPRITE
         attack_gfx_prop MADUIN_SPRITE
-        is_3bpp
+        inc_anim_frames "maduin_sprite", 0
         tile_offset 69
-        frame_offset 1352
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -2968,18 +2639,16 @@ AttackGfxProp:
 
 ; 285: PALIDOR_SPRITE
         attack_gfx_prop PALIDOR_SPRITE
-        is_3bpp
+        inc_anim_frames "palidor_sprite", 0
         tile_offset 96
-        frame_offset 1353
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 286: PALIDOR_BG1
         attack_gfx_prop PALIDOR_BG1
-        is_3bpp
+        inc_anim_frames "palidor_bg1", 0
         tile_offset 96
-        frame_offset 1354
         frame_size {6, 4}
         end_attack_gfx_prop
 
@@ -2987,9 +2656,8 @@ AttackGfxProp:
 
 ; 287: ODIN_BG1
         attack_gfx_prop ODIN_BG1
-        is_3bpp
+        inc_anim_frames "odin_bg1", 0
         tile_offset 33
-        frame_offset 1355
         frame_size {4, 5}
         end_attack_gfx_prop
 
@@ -2997,9 +2665,8 @@ AttackGfxProp:
 
 ; 288: ODIN_SPRITE
         attack_gfx_prop ODIN_SPRITE
-        is_3bpp
+        inc_anim_frames "odin_sprite", 0
         tile_offset 33
-        frame_offset 1356
         frame_size {4, 5}
         end_attack_gfx_prop
 
@@ -3007,9 +2674,8 @@ AttackGfxProp:
 
 ; 289: FENRIR_BG1
         attack_gfx_prop FENRIR_BG1
-        is_3bpp
+        inc_anim_frames "fenrir_bg1", 0
         tile_offset 91
-        frame_offset 1357
         frame_size {3, 5}
         end_attack_gfx_prop
 
@@ -3017,9 +2683,8 @@ AttackGfxProp:
 
 ; 290: FENRIR_SPRITE
         attack_gfx_prop FENRIR_SPRITE
-        is_3bpp
+        inc_anim_frames "fenrir_sprite", 0
         tile_offset 91
-        frame_offset 1358
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -3027,9 +2692,8 @@ AttackGfxProp:
 
 ; 291: ATTACK_ANIM_SCRIPT_291
         attack_gfx_prop ATTACK_ANIM_SCRIPT_291
-        is_3bpp
+        inc_anim_frames "attack_anim_script_291", 0
         tile_offset 91
-        frame_offset 1359
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -3037,10 +2701,8 @@ AttackGfxProp:
 
 ; 292: SUN_BATH_SPRITE
         attack_gfx_prop SUN_BATH_SPRITE
-        is_3bpp
-        frames 5
+        inc_anim_frames "sun_bath_sprite", 0, 5
         tile_offset 160
-        frame_offset 1360
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -3048,9 +2710,8 @@ AttackGfxProp:
 
 ; 293: SUN_BATH_EXTRA
         attack_gfx_prop SUN_BATH_EXTRA
-        is_3bpp
+        inc_anim_frames "sun_bath_extra", 0
         tile_offset 160
-        frame_offset 1365
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -3059,9 +2720,8 @@ AttackGfxProp:
 ; 294: RAGE_BG1
         attack_gfx_prop RAGE_BG1
         is_2bpp
-        frames 3
+        inc_anim_frames "rage_bg1", 0, 3
         tile_offset 92
-        frame_offset 1366
         frame_size {11, 10}
         end_attack_gfx_prop
 
@@ -3070,9 +2730,8 @@ AttackGfxProp:
 ; 295: RAGE_BG3
         attack_gfx_prop RAGE_BG3
         is_2bpp
-        frames 3
+        inc_anim_frames "rage_bg3", 0, 3
         tile_offset 92
-        frame_offset 1369
         frame_size {11, 10}
         end_attack_gfx_prop
 
@@ -3080,10 +2739,8 @@ AttackGfxProp:
 
 ; 296: HARVESTER_SPRITE
         attack_gfx_prop HARVESTER_SPRITE
-        is_3bpp
-        frames 10
+        inc_anim_frames "harvester_sprite", 0, 10
         tile_offset 160
-        frame_offset 1372
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -3091,9 +2748,8 @@ AttackGfxProp:
 
 ; 297: HARVESTER_BG1
         attack_gfx_prop HARVESTER_BG1
-        is_3bpp
+        inc_anim_frames "harvester_bg1", 0
         tile_offset 166
-        frame_offset 1382
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -3101,9 +2757,9 @@ AttackGfxProp:
 
 ; 298: SAND_STORM_BG1
         attack_gfx_prop SAND_STORM_BG1
-        is_3bpp
+        reuse_anim_frame AIR_BLADE_BG1
+        ; inc_anim_frames "sand_storm_bg1", 0
         tile_offset 88
-        frame_offset 1383
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -3111,9 +2767,8 @@ AttackGfxProp:
 
 ; 299: ANTLION_BG1
         attack_gfx_prop ANTLION_BG1
-        is_3bpp
+        inc_anim_frames "antlion_bg1", 0
         tile_offset 216
-        frame_offset 1384
         frame_size {8, 10}
         end_attack_gfx_prop
 
@@ -3122,9 +2777,8 @@ AttackGfxProp:
 ; 300: ELF_FIRE_SPRITE
         attack_gfx_prop ELF_FIRE_SPRITE
         is_2bpp
-        frames 4
+        inc_anim_frames "elf_fire_sprite", 0, 4
         tile_offset 92
-        frame_offset 1385
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -3132,8 +2786,8 @@ AttackGfxProp:
 ; 301: HARVESTER_BG3
         attack_gfx_prop HARVESTER_BG3
         is_2bpp
+        inc_anim_frames "harvester_bg3", 0
         tile_offset 92
-        frame_offset 1389
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -3142,9 +2796,8 @@ AttackGfxProp:
 ; 302: WIND_SLASH_SPRITE
         attack_gfx_prop WIND_SLASH_SPRITE
         is_2bpp
-        frames 23
+        inc_anim_frames "wind_slash_sprite", 0, 23
         tile_offset 44
-        frame_offset 1390
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -3152,9 +2805,9 @@ AttackGfxProp:
 
 ; 303: WIND_SLASH_BG1
         attack_gfx_prop WIND_SLASH_BG1
-        is_3bpp
+        reuse_anim_frame AIR_BLADE_BG1
+        ; inc_anim_frames "wind_slash_bg1", 0
         tile_offset 88
-        frame_offset 1413
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -3163,9 +2816,8 @@ AttackGfxProp:
 ; 304: SPECTER_BG1
         attack_gfx_prop SPECTER_BG1
         is_2bpp
-        frames 2
+        inc_anim_frames "specter_bg1", 0, 2
         tile_offset 92
-        frame_offset 1414
         frame_size {1, 2}
         end_attack_gfx_prop
 
@@ -3174,9 +2826,8 @@ AttackGfxProp:
 ; 305: SPECTER_SPRITE
         attack_gfx_prop SPECTER_SPRITE
         is_2bpp
-        frames 8
+        inc_anim_frames "specter_sprite", 0, 8
         tile_offset 92
-        frame_offset 1416
         frame_size {1, 2}
         end_attack_gfx_prop
 
@@ -3184,19 +2835,17 @@ AttackGfxProp:
 
 ; 306: LAND_SLIDE_SPRITE
         attack_gfx_prop LAND_SLIDE_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "land_slide_sprite", 0, 4
         tile_offset 24
-        frame_offset 1424
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 307: WAVECANNON_BG1
         attack_gfx_prop WAVECANNON_BG1
-        is_3bpp
+        reuse_anim_frame GONER_BG1
+        ; inc_anim_frames "wavecannon_bg1", 0
         tile_offset 92
-        frame_offset 1428
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -3205,9 +2854,8 @@ AttackGfxProp:
 ; 308: SONIC_BOOM_SPRITE
         attack_gfx_prop SONIC_BOOM_SPRITE
         is_2bpp
-        frames 24
+        inc_anim_frames "sonic_boom_sprite", 0, 24
         tile_offset 46
-        frame_offset 1429
         frame_size {4, 2}
         end_attack_gfx_prop
 
@@ -3215,10 +2863,8 @@ AttackGfxProp:
 
 ; 309: EL_NINO_SPRITE
         attack_gfx_prop EL_NINO_SPRITE
-        is_3bpp
-        frames 6
+        inc_anim_frames "el_nino_sprite", 0, 6
         tile_offset 192
-        frame_offset 1453
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -3226,9 +2872,8 @@ AttackGfxProp:
 
 ; 310: EL_NINO_BG1
         attack_gfx_prop EL_NINO_BG1
-        is_3bpp
+        inc_anim_frames "el_nino_bg1", 0
         tile_offset 192
-        frame_offset 1459
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -3236,10 +2881,8 @@ AttackGfxProp:
 
 ; 311: PLASMA_SPRITE
         attack_gfx_prop PLASMA_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "plasma_sprite", 0, 4
         tile_offset 212
-        frame_offset 1460
         frame_size {2, 10}
         end_attack_gfx_prop
 
@@ -3247,9 +2890,8 @@ AttackGfxProp:
 
 ; 312: CAVE_IN_SPRITE
         attack_gfx_prop CAVE_IN_SPRITE
-        is_3bpp
+        inc_anim_frames "cave_in_sprite", 0
         tile_offset 216
-        frame_offset 1464
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -3257,10 +2899,8 @@ AttackGfxProp:
 
 ; 313: SNOWBALL_SPRITE
         attack_gfx_prop SNOWBALL_SPRITE
-        is_3bpp
-        frames 7
+        inc_anim_frames "snowball_sprite", 0, 7
         tile_offset 234
-        frame_offset 1465
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -3268,9 +2908,8 @@ AttackGfxProp:
 
 ; 314: SURGE_BG1
         attack_gfx_prop SURGE_BG1
-        is_3bpp
+        inc_anim_frames "surge_bg1", 0
         tile_offset 168
-        frame_offset 1472
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -3279,8 +2918,8 @@ AttackGfxProp:
 ; 315: SURGE_BG3
         attack_gfx_prop SURGE_BG3
         is_2bpp
+        inc_anim_frames "surge_bg3", 0
         tile_offset 2
-        frame_offset 1473
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -3289,17 +2928,16 @@ AttackGfxProp:
 ; 316: SURGE_SPRITE
         attack_gfx_prop SURGE_SPRITE
         is_2bpp
+        inc_anim_frames "surge_sprite", 0
         tile_offset 3
-        frame_offset 1474
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 317: COKATRICE_SPRITE
         attack_gfx_prop COKATRICE_SPRITE
-        is_3bpp
+        inc_anim_frames "cokatrice_sprite", 0
         tile_offset 219
-        frame_offset 1475
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -3308,9 +2946,8 @@ AttackGfxProp:
 ; 318: COKATRICE_BG1
         attack_gfx_prop COKATRICE_BG1
         is_2bpp
-        frames 4
+        inc_anim_frames "cokatrice_bg1", 0, 4
         tile_offset 43
-        frame_offset 1476
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -3318,10 +2955,8 @@ AttackGfxProp:
 
 ; 319: WOMBAT_SPRITE
         attack_gfx_prop WOMBAT_SPRITE
-        is_3bpp
-        frames 2
+        inc_anim_frames "wombat_sprite", 0, 2
         tile_offset 219
-        frame_offset 1480
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -3329,9 +2964,8 @@ AttackGfxProp:
 ; 320: WOMBAT_BG1
         attack_gfx_prop WOMBAT_BG1
         is_2bpp
-        frames 4
+        inc_anim_frames "wombat_bg1", 0, 4
         tile_offset 43
-        frame_offset 1482
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -3339,10 +2973,8 @@ AttackGfxProp:
 
 ; 321: WHUMP_SPRITE
         attack_gfx_prop WHUMP_SPRITE
-        is_3bpp
-        frames 2
+        inc_anim_frames "whump_sprite", 0, 2
         tile_offset 219
-        frame_offset 1486
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -3350,9 +2982,8 @@ AttackGfxProp:
 ; 322: WHUMP_BG1
         attack_gfx_prop WHUMP_BG1
         is_2bpp
-        frames 4
+        inc_anim_frames "whump_bg1", 0, 4
         tile_offset 43
-        frame_offset 1488
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -3360,18 +2991,16 @@ AttackGfxProp:
 
 ; 323: LEAP_CMD_SPRITE
         attack_gfx_prop LEAP_CMD_SPRITE
-        is_3bpp
+        inc_anim_frames "leap_cmd_sprite", 0
         tile_offset 219
-        frame_offset 1492
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 324: TAPIR_BG1
         attack_gfx_prop TAPIR_BG1
-        is_3bpp
+        inc_anim_frames "tapir_bg1", 0
         tile_offset 219
-        frame_offset 1493
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -3380,9 +3009,8 @@ AttackGfxProp:
 ; 325: TAPIR_SPRITE
         attack_gfx_prop TAPIR_SPRITE
         is_2bpp
-        frames 8
+        inc_anim_frames "tapir_sprite", 0, 8
         tile_offset 10
-        frame_offset 1494
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -3390,20 +3018,16 @@ AttackGfxProp:
 
 ; 326: POIS_FROG_BG1
         attack_gfx_prop POIS_FROG_BG1
-        is_3bpp
-        frames 3
+        inc_anim_frames "pois_frog_bg1", 0, 3
         tile_offset 220
-        frame_offset 1502
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 327: POIS_FROG_SPRITE
         attack_gfx_prop POIS_FROG_SPRITE
-        is_3bpp
-        frames 27
+        inc_anim_frames "pois_frog_sprite", 0, 27
         tile_offset 8
-        frame_offset 1505
         frame_size {4, 5}
         end_attack_gfx_prop
 
@@ -3411,10 +3035,8 @@ AttackGfxProp:
 
 ; 328: ICE_RABBIT_BG1
         attack_gfx_prop ICE_RABBIT_BG1
-        is_3bpp
-        frames 2
+        inc_anim_frames "ice_rabbit_bg1", 0, 2
         tile_offset 220
-        frame_offset 1532
         frame_size {1, 2}
         end_attack_gfx_prop
 
@@ -3423,9 +3045,8 @@ AttackGfxProp:
 ; 329: ICE_RABBIT_SPRITE
         attack_gfx_prop ICE_RABBIT_SPRITE
         is_2bpp
-        frames 7
+        inc_anim_frames "ice_rabbit_sprite", 0, 7
         tile_offset 9
-        frame_offset 1534
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -3433,10 +3054,8 @@ AttackGfxProp:
 
 ; 330: LAGOMORPH_BG1
         attack_gfx_prop LAGOMORPH_BG1
-        is_3bpp
-        frames 2
+        inc_anim_frames "lagomorph_bg1", 0, 2
         tile_offset 220
-        frame_offset 1541
         frame_size {1, 2}
         end_attack_gfx_prop
 
@@ -3444,9 +3063,8 @@ AttackGfxProp:
 
 ; 331: FIRE_BEAM_BG1
         attack_gfx_prop FIRE_BEAM_BG1
-        is_3bpp
+        inc_anim_frames "fire_beam_bg1", 0
         tile_offset 209
-        frame_offset 1543
         frame_size {16, 3}
         end_attack_gfx_prop
 
@@ -3455,9 +3073,8 @@ AttackGfxProp:
 ; 332: FIRE_BEAM_BG3
         attack_gfx_prop FIRE_BEAM_BG3
         is_2bpp
-        frames 9
+        inc_anim_frames "fire_beam_bg3", 0, 9
         tile_offset 17
-        frame_offset 1544
         frame_size {16, 3}
         end_attack_gfx_prop
 
@@ -3465,10 +3082,8 @@ AttackGfxProp:
 
 ; 333: FIRE_BEAM_SPRITE
         attack_gfx_prop FIRE_BEAM_SPRITE
-        is_3bpp
-        frames 6
+        inc_anim_frames "fire_beam_sprite", 0, 6
         tile_offset 172
-        frame_offset 1553
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -3476,10 +3091,8 @@ AttackGfxProp:
 
 ; 334: WILD_BEAR_SPRITE
         attack_gfx_prop WILD_BEAR_SPRITE
-        is_3bpp
-        frames 3
+        inc_anim_frames "wild_bear_sprite", 0, 3
         tile_offset 218
-        frame_offset 1559
         frame_size {2, 1}
         end_attack_gfx_prop
 
@@ -3487,9 +3100,8 @@ AttackGfxProp:
 
 ; 335: WILD_BEAR_BG1
         attack_gfx_prop WILD_BEAR_BG1
-        is_3bpp
+        inc_anim_frames "wild_bear_bg1", 0
         tile_offset 86
-        frame_offset 1562
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -3497,10 +3109,8 @@ AttackGfxProp:
 
 ; 336: KITTY_SPRITE
         attack_gfx_prop KITTY_SPRITE
-        is_3bpp
-        frames 9
+        inc_anim_frames "kitty_sprite", 0, 9
         tile_offset 206
-        frame_offset 1563
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -3508,10 +3118,8 @@ AttackGfxProp:
 
 ; 337: KITTY_BG1
         attack_gfx_prop KITTY_BG1
-        is_3bpp
-        frames 5
+        inc_anim_frames "kitty_bg1", 0, 5
         tile_offset 219
-        frame_offset 1572
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -3519,9 +3127,8 @@ AttackGfxProp:
 
 ; 338: SNARE_BG1
         attack_gfx_prop SNARE_BG1
-        is_3bpp
+        inc_anim_frames "snare_bg1", 0
         tile_offset 187
-        frame_offset 1577
         frame_size {8, 10}
         end_attack_gfx_prop
 
@@ -3530,9 +3137,8 @@ AttackGfxProp:
 ; 339: CURA_SPRITE
         attack_gfx_prop CURA_SPRITE
         is_2bpp
-        frames 14
+        inc_anim_frames "cura_sprite", 0, 14
         tile_offset 9
-        frame_offset 1578
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -3540,10 +3146,8 @@ AttackGfxProp:
 
 ; 340: BOLT_BEAM_BG1
         attack_gfx_prop BOLT_BEAM_BG1
-        is_3bpp
-        frames 6
+        inc_anim_frames "bolt_beam_bg1", 0, 6
         tile_offset 150
-        frame_offset 1592
         frame_size {16, 3}
         end_attack_gfx_prop
 
@@ -3552,8 +3156,8 @@ AttackGfxProp:
 ; 341: BOLT_BEAM_BG3
         attack_gfx_prop BOLT_BEAM_BG3
         is_2bpp
+        inc_anim_frames "bolt_beam_bg3", 0
         tile_offset 17
-        frame_offset 1598
         frame_size {16, 3}
         end_attack_gfx_prop
 
@@ -3561,10 +3165,8 @@ AttackGfxProp:
 
 ; 342: BOLT_BEAM_SPRITE
         attack_gfx_prop BOLT_BEAM_SPRITE
-        is_3bpp
-        frames 6
+        inc_anim_frames "bolt_beam_sprite", 0, 6
         tile_offset 172
-        frame_offset 1599
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -3572,9 +3174,8 @@ AttackGfxProp:
 
 ; 343: ICE_BEAM_BG1
         attack_gfx_prop ICE_BEAM_BG1
-        is_3bpp
+        inc_anim_frames "ice_beam_bg1", 0
         tile_offset 168
-        frame_offset 1605
         frame_size {16, 3}
         end_attack_gfx_prop
 
@@ -3582,9 +3183,8 @@ AttackGfxProp:
 
 ; 344: BIO_BLAST_BG1
         attack_gfx_prop BIO_BLAST_BG1
-        is_3bpp
+        inc_anim_frames "bio_blast_bg1", 0
         tile_offset 79
-        frame_offset 1606
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -3592,10 +3192,8 @@ AttackGfxProp:
 
 ; 345: ATTACK_ANIM_SCRIPT_345
         attack_gfx_prop ATTACK_ANIM_SCRIPT_345
-        is_3bpp
-        frames 7
+        inc_anim_frames "attack_anim_script_345", 0, 7
         tile_offset 232
-        frame_offset 1607
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -3603,20 +3201,16 @@ AttackGfxProp:
 
 ; 346: GRAV_BOMB_SPRITE
         attack_gfx_prop GRAV_BOMB_SPRITE
-        is_3bpp
-        frames 13
+        inc_anim_frames "grav_bomb_sprite", 0, 13
         tile_offset 231
-        frame_offset 1614
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 347: GRAV_BOMB_BG1
         attack_gfx_prop GRAV_BOMB_BG1
-        is_3bpp
-        frames 12
+        inc_anim_frames "grav_bomb_bg1", 0, 12
         tile_offset 224
-        frame_offset 1627
         frame_size {5, 4}
         end_attack_gfx_prop
 
@@ -3625,8 +3219,8 @@ AttackGfxProp:
 ; 348: CONFUSER_BG3
         attack_gfx_prop CONFUSER_BG3
         is_2bpp
+        inc_anim_frames "confuser_bg3", 0
         tile_offset 28
-        frame_offset 1639
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -3634,30 +3228,32 @@ AttackGfxProp:
 
 ; 349: CONFUSER_BG1
         attack_gfx_prop CONFUSER_BG1
-        is_3bpp
+        inc_anim_frames "confuser_bg1", 0
         tile_offset 28
-        frame_offset 1640
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 350: XFER_SPRITE
         attack_gfx_prop XFER_SPRITE
-        is_3bpp
-        frames 3
+        inc_anim_frames "xfer_sprite", 0, 3
         tile_offset 167
-        frame_offset 1641
         frame_size {1, 2}
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
+; these 3 frames have terminators even though they are never re-used
+; this is the only place this occurs
+
 ; 351: XFER_BG3
         attack_gfx_prop XFER_BG3
         is_2bpp
-        frames 3
+        frame_terminator
+        labeled_anim_frame XFER_BG3_FRAME_0, "xfer_bg3", 0
+        labeled_anim_frame XFER_BG3_FRAME_1, "xfer_bg3", 1
+        labeled_anim_frame XFER_BG3_FRAME_2, "xfer_bg3", 2
         tile_offset 5
-        frame_offset 1644
         frame_size {8, 16}
         end_attack_gfx_prop
 
@@ -3665,10 +3261,8 @@ AttackGfxProp:
 
 ; 352: EXPLODER_SPRITE
         attack_gfx_prop EXPLODER_SPRITE
-        is_3bpp
-        frames 8
+        inc_anim_frames "exploder_sprite", 0, 8
         tile_offset 234
-        frame_offset 1647
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -3676,10 +3270,8 @@ AttackGfxProp:
 
 ; 353: EXPLODER_BG1
         attack_gfx_prop EXPLODER_BG1
-        is_3bpp
-        frames 5
+        inc_anim_frames "exploder_bg1", 0, 5
         tile_offset 96
-        frame_offset 1655
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -3687,10 +3279,8 @@ AttackGfxProp:
 
 ; 354: FIRE_BALL_SPRITE
         attack_gfx_prop FIRE_BALL_SPRITE
-        is_3bpp
-        frames 8
+        inc_anim_frames "fire_ball_sprite", 0, 8
         tile_offset 16
-        frame_offset 1660
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -3698,10 +3288,8 @@ AttackGfxProp:
 
 ; 355: ATOMIC_RAY_SPRITE
         attack_gfx_prop ATOMIC_RAY_SPRITE
-        is_3bpp
-        frames 9
+        inc_anim_frames "atomic_ray_sprite", 0, 9
         tile_offset 206
-        frame_offset 1668
         frame_size {4, 10}
         end_attack_gfx_prop
 
@@ -3709,10 +3297,8 @@ AttackGfxProp:
 
 ; 356: ATOMIC_RAY_BG1
         attack_gfx_prop ATOMIC_RAY_BG1
-        is_3bpp
-        frames 15
+        inc_anim_frames "atomic_ray_bg1", 0, 15
         tile_offset 206
-        frame_offset 1677
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -3721,9 +3307,8 @@ AttackGfxProp:
 ; 357: TEK_LASER_BG1
         attack_gfx_prop TEK_LASER_BG1
         is_2bpp
-        frames 10
+        inc_anim_frames "tek_laser_bg1", 0, 10
         tile_offset 45
-        frame_offset 1692
         frame_size {16, 1}
         end_attack_gfx_prop
 
@@ -3731,10 +3316,8 @@ AttackGfxProp:
 
 ; 358: TEK_LASER_SPRITE
         attack_gfx_prop TEK_LASER_SPRITE
-        is_3bpp
-        frames 21
+        inc_anim_frames "tek_laser_sprite", 0, 21
         tile_offset 206
-        frame_offset 1702
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -3742,10 +3325,8 @@ AttackGfxProp:
 
 ; 359: DIFFUSER_SPRITE
         attack_gfx_prop DIFFUSER_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "diffuser_sprite", 0, 4
         tile_offset 206
-        frame_offset 1723
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -3753,10 +3334,8 @@ AttackGfxProp:
 
 ; 360: DIFFUSER_BG1
         attack_gfx_prop DIFFUSER_BG1
-        is_3bpp
-        frames 12
+        inc_anim_frames "diffuser_bg1", 0, 12
         tile_offset 169
-        frame_offset 1727
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -3765,9 +3344,8 @@ AttackGfxProp:
 ; 361: DIFFUSER_BG3
         attack_gfx_prop DIFFUSER_BG3
         is_2bpp
-        frames 3
+        inc_anim_frames "diffuser_bg3", 0, 3
         tile_offset 13
-        frame_offset 1739
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -3775,10 +3353,8 @@ AttackGfxProp:
 
 ; 362: SNOWSTORM_SPRITE
         attack_gfx_prop SNOWSTORM_SPRITE
-        is_3bpp
-        frames 21
+        inc_anim_frames "snowstorm_sprite", 0, 21
         tile_offset 173
-        frame_offset 1742
         frame_size {7, 7}
         end_attack_gfx_prop
 
@@ -3786,9 +3362,9 @@ AttackGfxProp:
 
 ; 363: SNOWSTORM_BG1
         attack_gfx_prop SNOWSTORM_BG1
-        is_3bpp
+        reuse_anim_frame SHIVA_BG1
+        ; inc_anim_frames "snowstorm_bg1", 0
         tile_offset 85
-        frame_offset 1763
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -3796,9 +3372,9 @@ AttackGfxProp:
 
 ; 364: FLASH_RAIN_BG1
         attack_gfx_prop FLASH_RAIN_BG1
-        is_3bpp
+        reuse_anim_frame REMEDY_BG1
+        ; inc_anim_frames "flash_rain_bg1", 0
         tile_offset 86
-        frame_offset 1764
         frame_size {16, 16}
         end_attack_gfx_prop
 
@@ -3807,9 +3383,8 @@ AttackGfxProp:
 ; 365: FLASH_RAIN_BG3
         attack_gfx_prop FLASH_RAIN_BG3
         is_2bpp
-        frames 4
+        inc_anim_frames "flash_rain_bg3", 0, 4
         tile_offset 88
-        frame_offset 1765
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -3817,38 +3392,32 @@ AttackGfxProp:
 
 ; 366: WALLCHANGE_SPRITE
         attack_gfx_prop WALLCHANGE_SPRITE
-        is_3bpp
+        inc_anim_frames "wallchange_sprite", 0
         tile_offset 234
-        frame_offset 1769
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 367: ESCAPE_SPRITE
         attack_gfx_prop ESCAPE_SPRITE
-        is_3bpp
+        inc_anim_frames "escape_sprite", 0
         tile_offset 234
-        frame_offset 1770
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 368: DREAD_SPRITE
         attack_gfx_prop DREAD_SPRITE
-        is_3bpp
-        frames 11
+        inc_anim_frames "dread_sprite", 0, 11
         tile_offset 206
-        frame_offset 1771
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 369: IMP_SONG_SPRITE
         attack_gfx_prop IMP_SONG_SPRITE
-        is_3bpp
-        frames 14
+        inc_anim_frames "imp_song_sprite", 0, 14
         tile_offset 6
-        frame_offset 1782
         frame_size {6, 3}
         end_attack_gfx_prop
 
@@ -3857,8 +3426,9 @@ AttackGfxProp:
 ; 370: IMP_SONG_BG1
         attack_gfx_prop IMP_SONG_BG1
         is_2bpp
+        reuse_anim_frame SIREN_BG3
+        ; inc_anim_frames "imp_song_bg1", 0
         tile_offset 91
-        frame_offset 1796
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -3867,8 +3437,8 @@ AttackGfxProp:
 ; 371: CLEAR_BG3
         attack_gfx_prop CLEAR_BG3
         is_2bpp
+        inc_anim_frames "clear_bg3", 0
         tile_offset 92
-        frame_offset 1797
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -3876,10 +3446,8 @@ AttackGfxProp:
 
 ; 372: VIRITE_SPRITE
         attack_gfx_prop VIRITE_SPRITE
-        is_3bpp
-        frames 6
+        inc_anim_frames "virite_sprite", 0, 6
         tile_offset 6
-        frame_offset 1798
         frame_size {4, 2}
         end_attack_gfx_prop
 
@@ -3887,10 +3455,8 @@ AttackGfxProp:
 
 ; 373: CHOKESMOKE_BG1
         attack_gfx_prop CHOKESMOKE_BG1
-        is_3bpp
-        frames 12
+        inc_anim_frames "chokesmoke_bg1", 0, 12
         tile_offset 118
-        frame_offset 1804
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -3898,36 +3464,32 @@ AttackGfxProp:
 
 ; 374: SCHILLER_SPRITE
         attack_gfx_prop SCHILLER_SPRITE
-        is_3bpp
+        inc_anim_frames "schiller_sprite", 0
         tile_offset 6
-        frame_offset 1816
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 375: LULLABY_SPRITE
         attack_gfx_prop LULLABY_SPRITE
-        is_3bpp
+        inc_anim_frames "lullaby_sprite", 0
         tile_offset 27
-        frame_offset 1817
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 376: MEGAZERK_BG1
         attack_gfx_prop MEGAZERK_BG1
-        is_3bpp
+        inc_anim_frames "megazerk_bg1", 0
         tile_offset 206
-        frame_offset 1818
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 377: SLIMER_BG1
         attack_gfx_prop SLIMER_BG1
-        is_3bpp
+        inc_anim_frames "slimer_bg1", 0
         tile_offset 57
-        frame_offset 1819
         frame_size {5, 5}
         end_attack_gfx_prop
 
@@ -3935,19 +3497,16 @@ AttackGfxProp:
 
 ; 378: DELTA_HIT_SPRITE
         attack_gfx_prop DELTA_HIT_SPRITE
-        is_3bpp
-        frames 5
+        inc_anim_frames "delta_hit_sprite", 0, 5
         tile_offset 206
-        frame_offset 1820
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 379: DELTA_HIT_BG1
         attack_gfx_prop DELTA_HIT_BG1
-        is_3bpp
+        inc_anim_frames "delta_hit_bg1", 0
         tile_offset 209
-        frame_offset 1825
         frame_size {8, 8}
         end_attack_gfx_prop
 
@@ -3955,28 +3514,24 @@ AttackGfxProp:
 
 ; 380: RUN_AWAY_SPRITE
         attack_gfx_prop RUN_AWAY_SPRITE
-        is_3bpp
+        inc_anim_frames "run_away_sprite", 0
         tile_offset 33
-        frame_offset 1826
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 381: BLASTER_SPRITE
         attack_gfx_prop BLASTER_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "blaster_sprite", 0, 4
         tile_offset 244
-        frame_offset 1827
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 382: CONDEMNED_BG1
         attack_gfx_prop CONDEMNED_BG1
-        is_3bpp
+        inc_anim_frames "condemned_bg1", 0
         tile_offset 0
-        frame_offset 1831
         frame_size {4, 5}
         end_attack_gfx_prop
 
@@ -3985,8 +3540,8 @@ AttackGfxProp:
 ; 383: CONDEMNED_BG3
         attack_gfx_prop CONDEMNED_BG3
         is_2bpp
+        inc_anim_frames "condemned_bg3", 0
         tile_offset 28
-        frame_offset 1832
         frame_size {4, 5}
         end_attack_gfx_prop
 
@@ -3994,10 +3549,19 @@ AttackGfxProp:
 
 ; 384: CLEANSWEEP_BG1
         attack_gfx_prop CLEANSWEEP_BG1
-        is_3bpp
-        frames 15
+        reuse_anim_frame BISMARK_BG1_FRAME_0
+        reuse_anim_frame BISMARK_BG1_FRAME_1
+        reuse_anim_frame BISMARK_BG1_FRAME_2
+        reuse_anim_frame BISMARK_BG1_FRAME_3
+        reuse_anim_frame BISMARK_BG1_FRAME_4
+        reuse_anim_frame BISMARK_BG1_FRAME_5
+        reuse_anim_frame BISMARK_BG1_FRAME_6
+        reuse_anim_frame BISMARK_BG1_FRAME_7
+        reuse_anim_frame BISMARK_BG1_FRAME_8
+        reuse_anim_frame BISMARK_BG1_FRAME_9
+        reuse_anim_frame BISMARK_BG1_FRAME_10
+        inc_anim_frames "cleansweep_bg1", 11, 15
         tile_offset 192
-        frame_offset 1833
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -4005,10 +3569,8 @@ AttackGfxProp:
 
 ; 385: WAVECANNON_SPRITE
         attack_gfx_prop WAVECANNON_SPRITE
-        is_3bpp
-        frames 9
+        inc_anim_frames "wavecannon_sprite", 0, 9
         tile_offset 234
-        frame_offset 1848
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -4017,9 +3579,8 @@ AttackGfxProp:
 ; 386: ATTACK_ANIM_SCRIPT_386
         attack_gfx_prop ATTACK_ANIM_SCRIPT_386
         is_2bpp
-        frames 11
+        inc_anim_frames "attack_anim_script_386", 0, 11
         tile_offset 8
-        frame_offset 1857
         frame_size {6, 6}
         end_attack_gfx_prop
 
@@ -4027,9 +3588,9 @@ AttackGfxProp:
 
 ; 387: TRAIN_BG1
         attack_gfx_prop TRAIN_BG1
-        is_3bpp
+        reuse_anim_frame GRANDTRAIN_BG1
+        ; inc_anim_frames "train_bg1", 0
         tile_offset 69
-        frame_offset 1868
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -4038,8 +3599,9 @@ AttackGfxProp:
 ; 388: TRAIN_BG3
         attack_gfx_prop TRAIN_BG3
         is_2bpp
+        reuse_anim_frame REGEN_BG3
+        ; inc_anim_frames "train_bg3", 0
         tile_offset 60
-        frame_offset 1869
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -4047,10 +3609,8 @@ AttackGfxProp:
 
 ; 389: L5_DOOM_SPRITE
         attack_gfx_prop L5_DOOM_SPRITE
-        is_3bpp
-        frames 8
+        inc_anim_frames "l5_doom_sprite", 0, 8
         tile_offset 277
-        frame_offset 1870
         frame_size {2, 3}
         end_attack_gfx_prop
 
@@ -4058,10 +3618,8 @@ AttackGfxProp:
 
 ; 390: L4_FLARE_SPRITE
         attack_gfx_prop L4_FLARE_SPRITE
-        is_3bpp
-        frames 27
+        inc_anim_frames "l4_flare_sprite", 0, 27
         tile_offset 171
-        frame_offset 1878
         frame_size {11, 11}
         end_attack_gfx_prop
 
@@ -4069,10 +3627,8 @@ AttackGfxProp:
 
 ; 391: L4_FLARE_BG1
         attack_gfx_prop L4_FLARE_BG1
-        is_3bpp
-        frames 16
+        inc_anim_frames "l4_flare_bg1", 0, 16
         tile_offset 171
-        frame_offset 1905
         frame_size {11, 11}
         end_attack_gfx_prop
 
@@ -4080,10 +3636,8 @@ AttackGfxProp:
 
 ; 392: BLOW_FISH_SPRITE
         attack_gfx_prop BLOW_FISH_SPRITE
-        is_3bpp
-        frames 2
+        inc_anim_frames "blow_fish_sprite", 0, 2
         tile_offset 171
-        frame_offset 1921
         frame_size {2, 3}
         end_attack_gfx_prop
 
@@ -4091,10 +3645,8 @@ AttackGfxProp:
 
 ; 393: PEARL_LORE_SPRITE
         attack_gfx_prop PEARL_LORE_SPRITE
-        is_3bpp
-        frames 5
+        inc_anim_frames "pearl_lore_sprite", 0, 5
         tile_offset 231
-        frame_offset 1923
         frame_size {10, 10}
         end_attack_gfx_prop
 
@@ -4102,10 +3654,8 @@ AttackGfxProp:
 
 ; 394: PEARL_LORE_BG1
         attack_gfx_prop PEARL_LORE_BG1
-        is_3bpp
-        frames 14
+        inc_anim_frames "pearl_lore_bg1", 0, 14
         tile_offset 172
-        frame_offset 1928
         frame_size {10, 10}
         end_attack_gfx_prop
 
@@ -4113,20 +3663,16 @@ AttackGfxProp:
 
 ; 395: STEP_MINE_SPRITE
         attack_gfx_prop STEP_MINE_SPRITE
-        is_3bpp
-        frames 5
+        inc_anim_frames "step_mine_sprite", 0, 5
         tile_offset 244
-        frame_offset 1942
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 396: TEKMISSILE_SPRITE
         attack_gfx_prop TEKMISSILE_SPRITE
-        is_3bpp
-        frames 5
+        inc_anim_frames "tekmissile_sprite", 0, 5
         tile_offset 10
-        frame_offset 1947
         frame_size {2, 3}
         end_attack_gfx_prop
 
@@ -4134,9 +3680,8 @@ AttackGfxProp:
 
 ; 397: AERO_BG1
         attack_gfx_prop AERO_BG1
-        is_3bpp
+        inc_anim_frames "aero_bg1", 0
         tile_offset 57
-        frame_offset 1952
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -4145,8 +3690,9 @@ AttackGfxProp:
 ; 398: SLOW_BG3
         attack_gfx_prop SLOW_BG3
         is_2bpp
+        reuse_anim_frame HASTE_BG3
+        ; inc_anim_frames "slow_bg3", 0
         tile_offset 60
-        frame_offset 1953
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -4154,10 +3700,8 @@ AttackGfxProp:
 
 ; 399: AQUA_RAKE_BG1
         attack_gfx_prop AQUA_RAKE_BG1
-        is_3bpp
-        frames 15
+        inc_anim_frames "aqua_rake_bg1", 0, 15
         tile_offset 192
-        frame_offset 1954
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -4165,9 +3709,8 @@ AttackGfxProp:
 
 ; 400: L4_FLARE_EXTRA
         attack_gfx_prop L4_FLARE_EXTRA
-        is_3bpp
+        inc_anim_frames "l4_flare_extra", 0
         tile_offset 171
-        frame_offset 1969
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -4175,8 +3718,8 @@ AttackGfxProp:
 ; 401: AERO_BG3
         attack_gfx_prop AERO_BG3
         is_2bpp
+        inc_anim_frames "aero_bg3", 0
         tile_offset 26
-        frame_offset 1970
         frame_size {8, 10}
         end_attack_gfx_prop
 
@@ -4184,19 +3727,16 @@ AttackGfxProp:
 
 ; 402: RIPPLER_SPRITE
         attack_gfx_prop RIPPLER_SPRITE
-        is_3bpp
-        frames 5
+        inc_anim_frames "rippler_sprite", 0, 5
         tile_offset 244
-        frame_offset 1971
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 403: RIPPLER_BG1
         attack_gfx_prop RIPPLER_BG1
-        is_3bpp
+        inc_anim_frames "rippler_bg1", 0
         tile_offset 228
-        frame_offset 1976
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -4204,9 +3744,8 @@ AttackGfxProp:
 
 ; 404: STONE_SPRITE
         attack_gfx_prop STONE_SPRITE
-        is_3bpp
+        inc_anim_frames "stone_sprite", 0
         tile_offset 24
-        frame_offset 1977
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -4214,9 +3753,8 @@ AttackGfxProp:
 ; 405: STONE_BG1
         attack_gfx_prop STONE_BG1
         is_2bpp
-        frames 4
+        inc_anim_frames "stone_bg1", 0, 4
         tile_offset 43
-        frame_offset 1978
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -4225,9 +3763,8 @@ AttackGfxProp:
 ; 406: ENTWINE_SPRITE
         attack_gfx_prop ENTWINE_SPRITE
         is_2bpp
-        frames 19
+        inc_anim_frames "entwine_sprite", 0, 19
         tile_offset 46
-        frame_offset 1982
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -4235,10 +3772,8 @@ AttackGfxProp:
 
 ; 407: CYCLONIC_SPRITE
         attack_gfx_prop CYCLONIC_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "cyclonic_sprite", 0, 4
         tile_offset 98
-        frame_offset 2001
         frame_size {2, 4}
         end_attack_gfx_prop
 
@@ -4246,9 +3781,8 @@ AttackGfxProp:
 
 ; 408: CYCLONIC_BG1
         attack_gfx_prop CYCLONIC_BG1
-        is_3bpp
+        inc_anim_frames "cyclonic_bg1", 0
         tile_offset 241
-        frame_offset 2005
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -4256,46 +3790,40 @@ AttackGfxProp:
 
 ; 409: DISCHORD_SPRITE
         attack_gfx_prop DISCHORD_SPRITE
-        is_3bpp
+        inc_anim_frames "dischord_sprite", 0
         tile_offset 228
-        frame_offset 2006
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 410: R_POLARITY_BG1
         attack_gfx_prop R_POLARITY_BG1
-        is_3bpp
+        inc_anim_frames "r_polarity_bg1", 0
         tile_offset 228
-        frame_offset 2007
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 411: R_POLARITY_SPRITE
         attack_gfx_prop R_POLARITY_SPRITE
-        is_3bpp
+        inc_anim_frames "r_polarity_sprite", 0
         tile_offset 228
-        frame_offset 2008
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 412: PEP_UP_BG1
         attack_gfx_prop PEP_UP_BG1
-        is_3bpp
+        inc_anim_frames "pep_up_bg1", 0
         tile_offset 228
-        frame_offset 2009
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 413: NET_SPRITE
         attack_gfx_prop NET_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "net_sprite", 0, 4
         tile_offset 241
-        frame_offset 2010
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -4303,9 +3831,8 @@ AttackGfxProp:
 
 ; 414: WHITE_WIND_BG1
         attack_gfx_prop WHITE_WIND_BG1
-        is_3bpp
+        inc_anim_frames "white_wind_bg1", 0
         tile_offset 171
-        frame_offset 2014
         frame_size {16, 16}
         end_attack_gfx_prop
 
@@ -4313,10 +3840,8 @@ AttackGfxProp:
 
 ; 415: QUASAR_SPRITE
         attack_gfx_prop QUASAR_SPRITE
-        is_3bpp
-        frames 29
+        inc_anim_frames "quasar_sprite", 0, 29
         tile_offset 24
-        frame_offset 2015
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -4324,9 +3849,8 @@ AttackGfxProp:
 
 ; 416: QUASAR_BG1
         attack_gfx_prop QUASAR_BG1
-        is_3bpp
+        inc_anim_frames "quasar_bg1", 0
         tile_offset 201
-        frame_offset 2044
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -4335,8 +3859,8 @@ AttackGfxProp:
 ; 417: QUASAR_BG3
         attack_gfx_prop QUASAR_BG3
         is_2bpp
+        inc_anim_frames "quasar_bg3", 0
         tile_offset 28
-        frame_offset 2045
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -4344,9 +3868,9 @@ AttackGfxProp:
 
 ; 418: GONER_BG1
         attack_gfx_prop GONER_BG1
-        is_3bpp
+        frame_terminator
+        labeled_anim_frame GONER_BG1, "goner_bg1", 0
         tile_offset 92
-        frame_offset 2046
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -4355,9 +3879,8 @@ AttackGfxProp:
 ; 419: GONER_BG3
         attack_gfx_prop GONER_BG3
         is_2bpp
-        frames 8
+        inc_anim_frames "goner_bg3", 0, 8
         tile_offset 96
-        frame_offset 2047
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -4365,10 +3888,8 @@ AttackGfxProp:
 
 ; 420: FLARE_STAR_SPRITE
         attack_gfx_prop FLARE_STAR_SPRITE
-        is_3bpp
-        frames 21
+        inc_anim_frames "flare_star_sprite", 0, 21
         tile_offset 206
-        frame_offset 2055
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -4376,9 +3897,8 @@ AttackGfxProp:
 
 ; 421: FLARE_STAR_BG1
         attack_gfx_prop FLARE_STAR_BG1
-        is_3bpp
+        inc_anim_frames "flare_star_bg1", 0
         tile_offset 28
-        frame_offset 2076
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -4387,8 +3907,9 @@ AttackGfxProp:
 ; 422: FLARE_STAR_BG3
         attack_gfx_prop FLARE_STAR_BG3
         is_2bpp
+        reuse_anim_frame METEOR_BG3
+        ; inc_anim_frames "flare_star_bg3", 0
         tile_offset 53
-        frame_offset 2077
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -4396,10 +3917,8 @@ AttackGfxProp:
 
 ; 423: AERO_SPRITE
         attack_gfx_prop AERO_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "aero_sprite", 0, 4
         tile_offset 98
-        frame_offset 2078
         frame_size {2, 4}
         end_attack_gfx_prop
 
@@ -4407,65 +3926,56 @@ AttackGfxProp:
 
 ; 424: ATTACK_ANIM_SCRIPT_424
         attack_gfx_prop ATTACK_ANIM_SCRIPT_424
-        is_3bpp
+        inc_anim_frames "attack_anim_script_424", 0
         tile_offset 24
-        frame_offset 2082
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 425: STEP_FORWARD_MAGITEK_SPRITE
         attack_gfx_prop STEP_FORWARD_MAGITEK_SPRITE
-        is_3bpp
+        inc_anim_frames "step_forward_magitek_sprite", 0
         tile_offset 24
-        frame_offset 2083
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 426: MIND_BLAST_BG1
         attack_gfx_prop MIND_BLAST_BG1
-        is_3bpp
+        inc_anim_frames "mind_blast_bg1", 0
         tile_offset 154
-        frame_offset 2084
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 427: MIND_BLAST_BG3
         attack_gfx_prop MIND_BLAST_BG3
-        is_3bpp
+        inc_anim_frames "mind_blast_bg3", 0
         tile_offset 154
-        frame_offset 2085
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 428: S_CROSS_SPRITE
         attack_gfx_prop S_CROSS_SPRITE
-        is_3bpp
-        frames 5
+        inc_anim_frames "s_cross_sprite", 0, 5
         tile_offset 234
-        frame_offset 2086
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 429: S_CROSS_BG1
         attack_gfx_prop S_CROSS_BG1
-        is_3bpp
+        inc_anim_frames "s_cross_bg1", 0
         tile_offset 234
-        frame_offset 2091
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 430: TERRA_TRITOCH_SPRITE
         attack_gfx_prop TERRA_TRITOCH_SPRITE
-        is_3bpp
-        frames 8
+        inc_anim_frames "terra_tritoch_sprite", 0, 8
         tile_offset 234
-        frame_offset 2092
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -4473,9 +3983,8 @@ AttackGfxProp:
 
 ; 431: TERRA_TRITOCH_BG1
         attack_gfx_prop TERRA_TRITOCH_BG1
-        is_3bpp
+        inc_anim_frames "terra_tritoch_bg1", 0
         tile_offset 259
-        frame_offset 2100
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -4484,9 +3993,8 @@ AttackGfxProp:
 ; 432: TERRA_TRITOCH_BG3
         attack_gfx_prop TERRA_TRITOCH_BG3
         is_2bpp
-        frames 9
+        inc_anim_frames "terra_tritoch_bg3", 0, 9
         tile_offset 88
-        frame_offset 2101
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -4495,8 +4003,9 @@ AttackGfxProp:
 ; 433: FORCEFIELD_BG3
         attack_gfx_prop FORCEFIELD_BG3
         is_2bpp
+        reuse_anim_frame AURABOLT_BG3
+        ; inc_anim_frames "forcefield_bg3", 0
         tile_offset 57
-        frame_offset 2110
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -4505,9 +4014,8 @@ AttackGfxProp:
 ; 434: BIG_GUARD_SPRITE
         attack_gfx_prop BIG_GUARD_SPRITE
         is_2bpp
-        frames 11
+        inc_anim_frames "big_guard_sprite", 0, 11
         tile_offset 8
-        frame_offset 2111
         frame_size {6, 6}
         end_attack_gfx_prop
 
@@ -4515,9 +4023,8 @@ AttackGfxProp:
 
 ; 435: BIG_GUARD_BG1
         attack_gfx_prop BIG_GUARD_BG1
-        is_3bpp
+        inc_anim_frames "big_guard_bg1", 0
         tile_offset 73
-        frame_offset 2122
         frame_size {6, 6}
         end_attack_gfx_prop
 
@@ -4525,9 +4032,8 @@ AttackGfxProp:
 
 ; 436: DISASTER_SPRITE
         attack_gfx_prop DISASTER_SPRITE
-        is_3bpp
+        inc_anim_frames "disaster_sprite", 0
         tile_offset 0
-        frame_offset 2123
         frame_size {2, 3}
         end_attack_gfx_prop
 
@@ -4535,9 +4041,8 @@ AttackGfxProp:
 
 ; 437: DISASTER_BG1
         attack_gfx_prop DISASTER_BG1
-        is_3bpp
+        inc_anim_frames "disaster_bg1", 0
         tile_offset 0
-        frame_offset 2124
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -4545,10 +4050,8 @@ AttackGfxProp:
 
 ; 438: OVERCAST_SPRITE
         attack_gfx_prop OVERCAST_SPRITE
-        is_3bpp
-        frames 11
+        inc_anim_frames "overcast_sprite", 0, 11
         tile_offset 12
-        frame_offset 2125
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -4556,18 +4059,16 @@ AttackGfxProp:
 
 ; 439: OVERCAST_BG1
         attack_gfx_prop OVERCAST_BG1
-        is_3bpp
+        inc_anim_frames "overcast_bg1", 0
         tile_offset 12
-        frame_offset 2136
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 440: ABSOLUTE0_BG1
         attack_gfx_prop ABSOLUTE0_BG1
-        is_3bpp
+        inc_anim_frames "absolute0_bg1", 0
         tile_offset 177
-        frame_offset 2137
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -4575,18 +4076,16 @@ AttackGfxProp:
 
 ; 441: FIFTY_GS_SPRITE
         attack_gfx_prop FIFTY_GS_SPRITE
-        is_3bpp
+        inc_anim_frames "fifty_gs_sprite", 0
         tile_offset 224
-        frame_offset 2138
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 442: FIFTY_GS_BG1
         attack_gfx_prop FIFTY_GS_BG1
-        is_3bpp
+        inc_anim_frames "fifty_gs_bg1", 0
         tile_offset 224
-        frame_offset 2139
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -4594,17 +4093,17 @@ AttackGfxProp:
 ; 443: MAGNITUDE8_SPRITE
         attack_gfx_prop MAGNITUDE8_SPRITE
         is_2bpp
+        inc_anim_frames "magnitude8_sprite", 0
         tile_offset 60
-        frame_offset 2140
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 444: BLIZZARD_FIST_BG1
         attack_gfx_prop BLIZZARD_FIST_BG1
-        is_3bpp
+        reuse_anim_frame SHIVA_BG1
+        ; inc_anim_frames "blizzard_fist_bg1", 0
         tile_offset 85
-        frame_offset 2141
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -4613,8 +4112,8 @@ AttackGfxProp:
 ; 445: BLIZZARD_FIST_BG3
         attack_gfx_prop BLIZZARD_FIST_BG3
         is_2bpp
+        inc_anim_frames "blizzard_fist_bg3", 0
         tile_offset 28
-        frame_offset 2142
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -4622,10 +4121,8 @@ AttackGfxProp:
 
 ; 446: MUTE_SPRITE
         attack_gfx_prop MUTE_SPRITE
-        is_3bpp
-        frames 5
+        inc_anim_frames "mute_sprite", 0, 5
         tile_offset 6
-        frame_offset 2143
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -4633,10 +4130,8 @@ AttackGfxProp:
 
 ; 447: MUTE_BG1
         attack_gfx_prop MUTE_BG1
-        is_3bpp
-        frames 2
+        inc_anim_frames "mute_bg1", 0, 2
         tile_offset 2
-        frame_offset 2148
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -4644,10 +4139,8 @@ AttackGfxProp:
 
 ; 448: HEART_BURN_SPRITE
         attack_gfx_prop HEART_BURN_SPRITE
-        is_3bpp
-        frames 11
+        inc_anim_frames "heart_burn_sprite", 0, 11
         tile_offset 124
-        frame_offset 2150
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -4655,9 +4148,8 @@ AttackGfxProp:
 
 ; 449: ATTACK_ANIM_SCRIPT_449
         attack_gfx_prop ATTACK_ANIM_SCRIPT_449
-        is_3bpp
+        inc_anim_frames "attack_anim_script_449", 0
         tile_offset 212
-        frame_offset 2161
         frame_size {5, 11}
         end_attack_gfx_prop
 
@@ -4666,18 +4158,16 @@ AttackGfxProp:
 ; 450: METEO_BG3
         attack_gfx_prop METEO_BG3
         is_2bpp
+        inc_anim_frames "meteo_bg3", 0
         tile_offset 60
-        frame_offset 2162
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 451: LOVE_TOKEN_SPRITE
         attack_gfx_prop LOVE_TOKEN_SPRITE
-        is_3bpp
-        frames 10
+        inc_anim_frames "love_token_sprite", 0, 10
         tile_offset 250
-        frame_offset 2163
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -4685,9 +4175,8 @@ AttackGfxProp:
 
 ; 452: TENTACLE_SPRITE
         attack_gfx_prop TENTACLE_SPRITE
-        is_3bpp
+        inc_anim_frames "tentacle_sprite", 0
         tile_offset 256
-        frame_offset 2173
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -4695,10 +4184,8 @@ AttackGfxProp:
 
 ; 453: METEO_SPRITE
         attack_gfx_prop METEO_SPRITE
-        is_3bpp
-        frames 6
+        inc_anim_frames "meteo_sprite", 0, 6
         tile_offset 234
-        frame_offset 2174
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -4707,9 +4194,8 @@ AttackGfxProp:
 ; 454: SHADOWFANG_BG1
         attack_gfx_prop SHADOWFANG_BG1
         is_2bpp
-        frames 15
+        inc_anim_frames "shadowfang_bg1", 0, 15
         tile_offset 51
-        frame_offset 2180
         frame_size {6, 4}
         end_attack_gfx_prop
 
@@ -4717,9 +4203,8 @@ AttackGfxProp:
 
 ; 455: X_METEO_BG1
         attack_gfx_prop X_METEO_BG1
-        is_3bpp
+        inc_anim_frames "x_meteo_bg1", 0
         tile_offset 24
-        frame_offset 2195
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -4727,10 +4212,8 @@ AttackGfxProp:
 
 ; 456: ATTACK_ANIM_SCRIPT_456
         attack_gfx_prop ATTACK_ANIM_SCRIPT_456
-        is_3bpp
-        frames 3
+        inc_anim_frames "attack_anim_script_456", 0, 3
         tile_offset 50
-        frame_offset 2196
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -4738,9 +4221,8 @@ AttackGfxProp:
 ; 457: RIOT_BLADE_SPRITE
         attack_gfx_prop RIOT_BLADE_SPRITE
         is_2bpp
-        frames 6
+        inc_anim_frames "riot_blade_sprite", 0, 6
         tile_offset 32
-        frame_offset 2199
         frame_size {1, 2}
         end_attack_gfx_prop
 
@@ -4749,9 +4231,8 @@ AttackGfxProp:
 ; 458: ROYALSHOCK_BG1
         attack_gfx_prop ROYALSHOCK_BG1
         is_2bpp
-        frames 10
+        inc_anim_frames "royalshock_bg1", 0, 10
         tile_offset 54
-        frame_offset 2205
         frame_size {2, 10}
         end_attack_gfx_prop
 
@@ -4760,9 +4241,8 @@ AttackGfxProp:
 ; 459: STAR_PRISM_SPRITE
         attack_gfx_prop STAR_PRISM_SPRITE
         is_2bpp
-        frames 5
+        inc_anim_frames "star_prism_sprite", 0, 5
         tile_offset 8
-        frame_offset 2215
         frame_size {1, 5}
         end_attack_gfx_prop
 
@@ -4770,9 +4250,8 @@ AttackGfxProp:
 
 ; 460: TIGERBREAK_BG1
         attack_gfx_prop TIGERBREAK_BG1
-        is_3bpp
+        inc_anim_frames "tigerbreak_bg1", 0
         tile_offset 59
-        frame_offset 2220
         frame_size {4, 3}
         end_attack_gfx_prop
 
@@ -4781,9 +4260,8 @@ AttackGfxProp:
 ; 461: BACK_BLADE_BG3
         attack_gfx_prop BACK_BLADE_BG3
         is_2bpp
-        frames 8
+        inc_anim_frames "back_blade_bg3", 0, 8
         tile_offset 57
-        frame_offset 2221
         frame_size {6, 4}
         end_attack_gfx_prop
 
@@ -4791,9 +4269,8 @@ AttackGfxProp:
 
 ; 462: TERRA_TRITOCH_ALT_BG1
         attack_gfx_prop TERRA_TRITOCH_ALT_BG1
-        is_3bpp
+        inc_anim_frames "terra_tritoch_alt_bg1", 0
         tile_offset 259
-        frame_offset 2229
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -4801,10 +4278,8 @@ AttackGfxProp:
 
 ; 463: DISPATCH_SPRITE
         attack_gfx_prop DISPATCH_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "dispatch_sprite", 0, 4
         tile_offset 50
-        frame_offset 2230
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -4812,10 +4287,8 @@ AttackGfxProp:
 
 ; 464: RETORT_SPRITE
         attack_gfx_prop RETORT_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "retort_sprite", 0, 4
         tile_offset 50
-        frame_offset 2234
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -4823,10 +4296,8 @@ AttackGfxProp:
 
 ; 465: SLASH_SPRITE
         attack_gfx_prop SLASH_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "slash_sprite", 0, 4
         tile_offset 50
-        frame_offset 2238
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -4835,8 +4306,8 @@ AttackGfxProp:
 ; 466: SLASH_BG3
         attack_gfx_prop SLASH_BG3
         is_2bpp
+        inc_anim_frames "slash_bg3", 0
         tile_offset 59
-        frame_offset 2242
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -4844,10 +4315,8 @@ AttackGfxProp:
 
 ; 467: QUADRA_SLAM_SPRITE
         attack_gfx_prop QUADRA_SLAM_SPRITE
-        is_3bpp
-        frames 8
+        inc_anim_frames "quadra_slam_sprite", 0, 8
         tile_offset 50
-        frame_offset 2243
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -4855,10 +4324,8 @@ AttackGfxProp:
 
 ; 468: UNUSED_BUSHIDO_SPRITE
         attack_gfx_prop UNUSED_BUSHIDO_SPRITE
-        is_3bpp
-        frames 8
+        inc_anim_frames "unused_bushido_sprite", 0, 8
         tile_offset 50
-        frame_offset 2251
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -4866,9 +4333,9 @@ AttackGfxProp:
 
 ; 469: UNUSED_BUSHIDO_BG1
         attack_gfx_prop UNUSED_BUSHIDO_BG1
-        is_3bpp
+        reuse_anim_frame AIR_BLADE_BG1
+        ; inc_anim_frames "unused_bushido_bg1", 0
         tile_offset 88
-        frame_offset 2259
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -4876,10 +4343,8 @@ AttackGfxProp:
 
 ; 470: STUNNER_SPRITE
         attack_gfx_prop STUNNER_SPRITE
-        is_3bpp
-        frames 10
+        inc_anim_frames "stunner_sprite", 0, 10
         tile_offset 50
-        frame_offset 2260
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -4887,9 +4352,8 @@ AttackGfxProp:
 
 ; 471: EMPOWERER_BG1
         attack_gfx_prop EMPOWERER_BG1
-        is_3bpp
+        inc_anim_frames "empowerer_bg1", 0
         tile_offset 50
-        frame_offset 2270
         frame_size {4, 3}
         end_attack_gfx_prop
 
@@ -4897,10 +4361,8 @@ AttackGfxProp:
 
 ; 472: EMPOWERER_SPRITE
         attack_gfx_prop EMPOWERER_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "empowerer_sprite", 0, 4
         tile_offset 50
-        frame_offset 2271
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -4908,10 +4370,8 @@ AttackGfxProp:
 
 ; 473: CLEAVE_SPRITE
         attack_gfx_prop CLEAVE_SPRITE
-        is_3bpp
-        frames 7
+        inc_anim_frames "cleave_sprite", 0, 7
         tile_offset 50
-        frame_offset 2275
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -4920,17 +4380,16 @@ AttackGfxProp:
 ; 474: STAR_PRISM_BG1
         attack_gfx_prop STAR_PRISM_BG1
         is_2bpp
+        inc_anim_frames "star_prism_bg1", 0
         tile_offset 8
-        frame_offset 2282
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 475: TIGERBREAK_SPRITE
         attack_gfx_prop TIGERBREAK_SPRITE
-        is_3bpp
+        inc_anim_frames "tigerbreak_sprite", 0
         tile_offset 320
-        frame_offset 2283
         frame_size {4, 2}
         end_attack_gfx_prop
 
@@ -4938,19 +4397,16 @@ AttackGfxProp:
 
 ; 476: SABRESOUL_BG1
         attack_gfx_prop SABRESOUL_BG1
-        is_3bpp
+        inc_anim_frames "sabresoul_bg1", 0
         tile_offset 32
-        frame_offset 2284
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 477: SPIN_EDGE_SPRITE
         attack_gfx_prop SPIN_EDGE_SPRITE
-        is_3bpp
-        frames 3
+        inc_anim_frames "spin_edge_sprite", 0, 3
         tile_offset 133
-        frame_offset 2285
         frame_size {3, 1}
         end_attack_gfx_prop
 
@@ -4958,28 +4414,24 @@ AttackGfxProp:
 
 ; 478: MIRAGER_SPRITE
         attack_gfx_prop MIRAGER_SPRITE
-        is_3bpp
+        inc_anim_frames "mirager_sprite", 0
         tile_offset 32
-        frame_offset 2288
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 479: MIRAGER_BG1
         attack_gfx_prop MIRAGER_BG1
-        is_3bpp
+        inc_anim_frames "mirager_bg1", 0
         tile_offset 32
-        frame_offset 2289
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 480: WILD_FANG_SPRITE
         attack_gfx_prop WILD_FANG_SPRITE
-        is_3bpp
-        frames 5
+        inc_anim_frames "wild_fang_sprite", 0, 5
         tile_offset 215
-        frame_offset 2290
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -4987,19 +4439,16 @@ AttackGfxProp:
 
 ; 481: JUMP_CMD_SPRITE
         attack_gfx_prop JUMP_CMD_SPRITE
-        is_3bpp
+        inc_anim_frames "jump_cmd_sprite", 0
         tile_offset 32
-        frame_offset 2295
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 482: SHRAPNEL_SPRITE
         attack_gfx_prop SHRAPNEL_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "shrapnel_sprite", 0, 4
         tile_offset 153
-        frame_offset 2296
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -5008,9 +4457,8 @@ AttackGfxProp:
 ; 483: SHRAPNEL_BG1
         attack_gfx_prop SHRAPNEL_BG1
         is_2bpp
-        frames 13
+        inc_anim_frames "shrapnel_bg1", 0, 13
         tile_offset 40
-        frame_offset 2300
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -5018,10 +4466,8 @@ AttackGfxProp:
 
 ; 484: TAKEDOWN_SPRITE
         attack_gfx_prop TAKEDOWN_SPRITE
-        is_3bpp
-        frames 3
+        inc_anim_frames "takedown_sprite", 0, 3
         tile_offset 215
-        frame_offset 2313
         frame_size {2, 1}
         end_attack_gfx_prop
 
@@ -5030,9 +4476,8 @@ AttackGfxProp:
 ; 485: TAKEDOWN_BG1
         attack_gfx_prop TAKEDOWN_BG1
         is_2bpp
-        frames 4
+        inc_anim_frames "takedown_bg1", 0, 4
         tile_offset 43
-        frame_offset 2316
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -5040,20 +4485,16 @@ AttackGfxProp:
 
 ; 486: CHARM_SPRITE
         attack_gfx_prop CHARM_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "charm_sprite", 0, 4
         tile_offset 164
-        frame_offset 2320
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 487: EVIL_TOOT_SPRITE
         attack_gfx_prop EVIL_TOOT_SPRITE
-        is_3bpp
-        frames 3
+        inc_anim_frames "evil_toot_sprite", 0, 3
         tile_offset 4
-        frame_offset 2324
         frame_size {6, 6}
         end_attack_gfx_prop
 
@@ -5062,9 +4503,8 @@ AttackGfxProp:
 ; 488: STRAY_SPRITE
         attack_gfx_prop STRAY_SPRITE
         is_2bpp
-        frames 14
+        inc_anim_frames "stray_sprite", 0, 14
         tile_offset 9
-        frame_offset 2327
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -5073,8 +4513,8 @@ AttackGfxProp:
 ; 489: STRAY_BG1
         attack_gfx_prop STRAY_BG1
         is_2bpp
+        inc_anim_frames "stray_bg1", 0
         tile_offset 9
-        frame_offset 2341
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -5082,19 +4522,16 @@ AttackGfxProp:
 
 ; 490: GOLEM_SPRITE
         attack_gfx_prop GOLEM_SPRITE
-        is_3bpp
-        frames 8
+        inc_anim_frames "golem_sprite", 0, 8
         tile_offset 2
-        frame_offset 2342
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 491: GOLEM_BG1
         attack_gfx_prop GOLEM_BG1
-        is_3bpp
+        inc_anim_frames "golem_bg1", 0
         tile_offset 2
-        frame_offset 2350
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -5102,10 +4539,8 @@ AttackGfxProp:
 
 ; 492: RAGNAROK_SPRITE
         attack_gfx_prop RAGNAROK_SPRITE
-        is_3bpp
-        frames 2
+        inc_anim_frames "ragnarok_sprite", 0, 2
         tile_offset 211
-        frame_offset 2351
         frame_size {1, 5}
         end_attack_gfx_prop
 
@@ -5114,9 +4549,8 @@ AttackGfxProp:
 ; 493: RAGNAROK_BG3
         attack_gfx_prop RAGNAROK_BG3
         is_2bpp
-        frames 9
+        inc_anim_frames "ragnarok_bg3", 0, 9
         tile_offset 13
-        frame_offset 2353
         frame_size {10, 10}
         end_attack_gfx_prop
 
@@ -5124,9 +4558,8 @@ AttackGfxProp:
 
 ; 494: RAGNAROK_BG1
         attack_gfx_prop RAGNAROK_BG1
-        is_3bpp
+        inc_anim_frames "ragnarok_bg1", 0
         tile_offset 211
-        frame_offset 2362
         frame_size {5, 6}
         end_attack_gfx_prop
 
@@ -5135,9 +4568,8 @@ AttackGfxProp:
 ; 495: RAIDEN_BG3
         attack_gfx_prop RAIDEN_BG3
         is_2bpp
-        frames 7
+        inc_anim_frames "raiden_bg3", 0, 7
         tile_offset 88
-        frame_offset 2363
         frame_size {12, 10}
         end_attack_gfx_prop
 
@@ -5145,10 +4577,8 @@ AttackGfxProp:
 
 ; 496: TRITOCH_BG1
         attack_gfx_prop TRITOCH_BG1
-        is_3bpp
-        frames 14
+        inc_anim_frames "tritoch_bg1", 0, 14
         tile_offset 172
-        frame_offset 2370
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -5157,9 +4587,8 @@ AttackGfxProp:
 ; 497: TRITOCH_BG3
         attack_gfx_prop TRITOCH_BG3
         is_2bpp
-        frames 9
+        inc_anim_frames "tritoch_bg3", 0, 9
         tile_offset 88
-        frame_offset 2384
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -5167,9 +4596,8 @@ AttackGfxProp:
 
 ; 498: TRITOCH_SPRITE
         attack_gfx_prop TRITOCH_SPRITE
-        is_3bpp
+        inc_anim_frames "tritoch_sprite", 0
         tile_offset 172
-        frame_offset 2393
         frame_size {5, 6}
         end_attack_gfx_prop
 
@@ -5177,9 +4605,8 @@ AttackGfxProp:
 
 ; 499: PHANTOM_BG1
         attack_gfx_prop PHANTOM_BG1
-        is_3bpp
+        inc_anim_frames "phantom_bg1", 0
         tile_offset 172
-        frame_offset 2394
         frame_size {5, 5}
         end_attack_gfx_prop
 
@@ -5187,10 +4614,8 @@ AttackGfxProp:
 
 ; 500: FIRE_SKEAN_BG1
         attack_gfx_prop FIRE_SKEAN_BG1
-        is_3bpp
-        frames 13
+        inc_anim_frames "fire_skean_bg1", 0, 13
         tile_offset 3
-        frame_offset 2395
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -5198,9 +4623,8 @@ AttackGfxProp:
 
 ; 501: WATER_EDGE_SPRITE
         attack_gfx_prop WATER_EDGE_SPRITE
-        is_3bpp
+        inc_anim_frames "water_edge_sprite", 0
         tile_offset 252
-        frame_offset 2408
         frame_size {16, 9}
         end_attack_gfx_prop
 
@@ -5208,9 +4632,8 @@ AttackGfxProp:
 
 ; 502: WATER_EDGE_BG1
         attack_gfx_prop WATER_EDGE_BG1
-        is_3bpp
+        inc_anim_frames "water_edge_bg1", 0
         tile_offset 252
-        frame_offset 2409
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -5219,9 +4642,8 @@ AttackGfxProp:
 ; 503: BOLT_EDGE_BG1
         attack_gfx_prop BOLT_EDGE_BG1
         is_2bpp
-        frames 9
+        inc_anim_frames "bolt_edge_bg1", 0, 9
         tile_offset 88
-        frame_offset 2410
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -5230,9 +4652,8 @@ AttackGfxProp:
 ; 504: SHADOW_EDGE_SPRITE
         attack_gfx_prop SHADOW_EDGE_SPRITE
         is_2bpp
-        frames 4
+        inc_anim_frames "shadow_edge_sprite", 0, 4
         tile_offset 32
-        frame_offset 2419
         frame_size {1, 2}
         end_attack_gfx_prop
 
@@ -5241,9 +4662,8 @@ AttackGfxProp:
 ; 505: BOLT_EDGE_BG3
         attack_gfx_prop BOLT_EDGE_BG3
         is_2bpp
-        frames 9
+        inc_anim_frames "bolt_edge_bg3", 0, 9
         tile_offset 88
-        frame_offset 2423
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -5252,9 +4672,8 @@ AttackGfxProp:
 ; 506: INVIZ_EDGE_BG1
         attack_gfx_prop INVIZ_EDGE_BG1
         is_2bpp
-        frames 3
+        inc_anim_frames "inviz_edge_bg1", 0, 3
         tile_offset 92
-        frame_offset 2432
         frame_size {11, 10}
         end_attack_gfx_prop
 
@@ -5262,20 +4681,16 @@ AttackGfxProp:
 
 ; 507: TONIC_SPRITE
         attack_gfx_prop TONIC_SPRITE
-        is_3bpp
-        frames 7
+        inc_anim_frames "tonic_sprite", 0, 7
         tile_offset 266
-        frame_offset 2435
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 508: POTION_SPRITE
         attack_gfx_prop POTION_SPRITE
-        is_3bpp
-        frames 7
+        inc_anim_frames "potion_sprite", 0, 7
         tile_offset 266
-        frame_offset 2442
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -5283,10 +4698,8 @@ AttackGfxProp:
 
 ; 509: X_POTION_SPRITE
         attack_gfx_prop X_POTION_SPRITE
-        is_3bpp
-        frames 8
+        inc_anim_frames "x_potion_sprite", 0, 8
         tile_offset 265
-        frame_offset 2449
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -5294,10 +4707,8 @@ AttackGfxProp:
 
 ; 510: ELIXIR_SPRITE
         attack_gfx_prop ELIXIR_SPRITE
-        is_3bpp
-        frames 8
+        inc_anim_frames "elixir_sprite", 0, 8
         tile_offset 265
-        frame_offset 2457
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -5305,30 +4716,24 @@ AttackGfxProp:
 
 ; 511: FENIX_DOWN_SPRITE
         attack_gfx_prop FENIX_DOWN_SPRITE
-        is_3bpp
-        frames 9
+        inc_anim_frames "fenix_down_sprite", 0, 9
         tile_offset 160
-        frame_offset 2465
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 512: ANTIDOTE_SPRITE
         attack_gfx_prop ANTIDOTE_SPRITE
-        is_3bpp
-        frames 6
+        inc_anim_frames "antidote_sprite", 0, 6
         tile_offset 2
-        frame_offset 2474
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 513: GREEN_CHERRY_SPRITE
         attack_gfx_prop GREEN_CHERRY_SPRITE
-        is_3bpp
-        frames 8
+        inc_anim_frames "green_cherry_sprite", 0, 8
         tile_offset 267
-        frame_offset 2480
         frame_size {2, 4}
         end_attack_gfx_prop
 
@@ -5336,10 +4741,8 @@ AttackGfxProp:
 
 ; 514: REMEDY_ITEM_SPRITE
         attack_gfx_prop REMEDY_ITEM_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "remedy_item_sprite", 0, 4
         tile_offset 167
-        frame_offset 2488
         frame_size {1, 3}
         end_attack_gfx_prop
 
@@ -5347,20 +4750,16 @@ AttackGfxProp:
 
 ; 515: EYEDROP_SPRITE
         attack_gfx_prop EYEDROP_SPRITE
-        is_3bpp
-        frames 4
+        inc_anim_frames "eyedrop_sprite", 0, 4
         tile_offset 239
-        frame_offset 2492
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 516: ECHO_SCREEN_SPRITE
         attack_gfx_prop ECHO_SCREEN_SPRITE
-        is_3bpp
-        frames 6
+        inc_anim_frames "echo_screen_sprite", 0, 6
         tile_offset 6
-        frame_offset 2496
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -5368,10 +4767,8 @@ AttackGfxProp:
 
 ; 517: SMOKE_BOMB_SPRITE
         attack_gfx_prop SMOKE_BOMB_SPRITE
-        is_3bpp
-        frames 6
+        inc_anim_frames "smoke_bomb_sprite", 0, 6
         tile_offset 6
-        frame_offset 2502
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -5379,10 +4776,8 @@ AttackGfxProp:
 
 ; 518: MEGALIXIR_SPRITE
         attack_gfx_prop MEGALIXIR_SPRITE
-        is_3bpp
-        frames 8
+        inc_anim_frames "megalixir_sprite", 0, 8
         tile_offset 265
-        frame_offset 2508
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -5391,8 +4786,8 @@ AttackGfxProp:
 ; 519: X_POTION_BG3
         attack_gfx_prop X_POTION_BG3
         is_2bpp
+        inc_anim_frames "x_potion_bg3", 0
         tile_offset 4
-        frame_offset 2516
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -5400,17 +4795,16 @@ AttackGfxProp:
 ; 520: N_CROSS_BG3
         attack_gfx_prop N_CROSS_BG3
         is_2bpp
+        inc_anim_frames "n_cross_bg3", 0
         tile_offset 4
-        frame_offset 2517
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 521: SNEEZE_SPRITE
         attack_gfx_prop SNEEZE_SPRITE
-        is_3bpp
+        inc_anim_frames "sneeze_sprite", 0
         tile_offset 83
-        frame_offset 2518
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -5418,20 +4812,16 @@ AttackGfxProp:
 
 ; 522: COLD_DUST_SPRITE
         attack_gfx_prop COLD_DUST_SPRITE
-        is_3bpp
-        frames 8
+        inc_anim_frames "cold_dust_sprite", 0, 8
         tile_offset 160
-        frame_offset 2519
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 523: COLD_DUST_BG1
         attack_gfx_prop COLD_DUST_BG1
-        is_3bpp
-        frames 6
+        inc_anim_frames "cold_dust_bg1", 0, 6
         tile_offset 164
-        frame_offset 2527
         frame_size {6, 10}
         end_attack_gfx_prop
 
@@ -5439,10 +4829,8 @@ AttackGfxProp:
 
 ; 524: HYPERDRIVE_SPRITE
         attack_gfx_prop HYPERDRIVE_SPRITE
-        is_3bpp
-        frames 7
+        inc_anim_frames "hyperdrive_sprite", 0, 7
         tile_offset 275
-        frame_offset 2533
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -5451,8 +4839,9 @@ AttackGfxProp:
 ; 525: HYPERDRIVE_BG1
         attack_gfx_prop HYPERDRIVE_BG1
         is_2bpp
+        reuse_anim_frame AURABOLT_BG3
+        ; inc_anim_frames "hyperdrive_bg1", 0
         tile_offset 13
-        frame_offset 2540
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -5460,20 +4849,16 @@ AttackGfxProp:
 
 ; 526: SUPER_BALL_SPRITE
         attack_gfx_prop SUPER_BALL_SPRITE
-        is_3bpp
-        frames 3
+        inc_anim_frames "super_ball_sprite", 0, 3
         tile_offset 262
-        frame_offset 2541
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 527: PHANTASM_SPRITE
         attack_gfx_prop PHANTASM_SPRITE
-        is_3bpp
-        frames 11
+        inc_anim_frames "phantasm_sprite", 0, 11
         tile_offset 147
-        frame_offset 2544
         frame_size {7, 10}
         end_attack_gfx_prop
 
@@ -5482,9 +4867,8 @@ AttackGfxProp:
 ; 528: PHANTASM_BG3
         attack_gfx_prop PHANTASM_BG3
         is_2bpp
-        frames 2
+        inc_anim_frames "phantasm_bg3", 0, 2
         tile_offset 88
-        frame_offset 2555
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -5492,10 +4876,8 @@ AttackGfxProp:
 
 ; 529: SHOCK_WAVE_SPRITE
         attack_gfx_prop SHOCK_WAVE_SPRITE
-        is_3bpp
-        frames 7
+        inc_anim_frames "shock_wave_sprite", 0, 7
         tile_offset 140
-        frame_offset 2557
         frame_size {8, 6}
         end_attack_gfx_prop
 
@@ -5503,10 +4885,8 @@ AttackGfxProp:
 
 ; 530: SHOCK_WAVE_BG1
         attack_gfx_prop SHOCK_WAVE_BG1
-        is_3bpp
-        frames 8
+        inc_anim_frames "shock_wave_bg1", 0, 8
         tile_offset 142
-        frame_offset 2564
         frame_size {7, 6}
         end_attack_gfx_prop
 
@@ -5515,9 +4895,8 @@ AttackGfxProp:
 ; 531: SOUL_OUT_SPRITE
         attack_gfx_prop SOUL_OUT_SPRITE
         is_2bpp
-        frames 4
+        inc_anim_frames "soul_out_sprite", 0, 4
         tile_offset 92
-        frame_offset 2572
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -5525,9 +4904,8 @@ AttackGfxProp:
 ; 532: SEIZE_SPRITE
         attack_gfx_prop SEIZE_SPRITE
         is_2bpp
-        frames 14
+        inc_anim_frames "seize_sprite", 0, 14
         tile_offset 45
-        frame_offset 2576
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -5535,9 +4913,8 @@ AttackGfxProp:
 
 ; 533: ZINGER_BG1
         attack_gfx_prop ZINGER_BG1
-        is_3bpp
+        inc_anim_frames "zinger_bg1", 0
         tile_offset 167
-        frame_offset 2590
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -5545,9 +4922,8 @@ AttackGfxProp:
 ; 534: SOUL_OUT_BG1
         attack_gfx_prop SOUL_OUT_BG1
         is_2bpp
-        frames 4
+        inc_anim_frames "soul_out_bg1", 0, 4
         tile_offset 32
-        frame_offset 2591
         frame_size {1, 2}
         end_attack_gfx_prop
 
@@ -5555,28 +4931,24 @@ AttackGfxProp:
 
 ; 535: MAGNITUDE8_BG1
         attack_gfx_prop MAGNITUDE8_BG1
-        is_3bpp
+        inc_anim_frames "magnitude8_bg1", 0
         tile_offset 228
-        frame_offset 2595
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 536: REVENGER_SPRITE
         attack_gfx_prop REVENGER_SPRITE
-        is_3bpp
+        inc_anim_frames "revenger_sprite", 0
         tile_offset 228
-        frame_offset 2596
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 537: CRUSADER_SPRITE
         attack_gfx_prop CRUSADER_SPRITE
-        is_3bpp
-        frames 3
+        inc_anim_frames "crusader_sprite", 0, 3
         tile_offset 172
-        frame_offset 2597
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -5584,9 +4956,8 @@ AttackGfxProp:
 
 ; 538: CRUSADER_BG1
         attack_gfx_prop CRUSADER_BG1
-        is_3bpp
+        inc_anim_frames "crusader_bg1", 0
         tile_offset 172
-        frame_offset 2600
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -5594,10 +4965,8 @@ AttackGfxProp:
 
 ; 539: CHOCOBOP_SPRITE
         attack_gfx_prop CHOCOBOP_SPRITE
-        is_3bpp
-        frames 3
+        inc_anim_frames "chocobop_sprite", 0, 3
         tile_offset 263
-        frame_offset 2601
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -5605,9 +4974,9 @@ AttackGfxProp:
 
 ; 540: STORM_BG1
         attack_gfx_prop STORM_BG1
-        is_3bpp
+        reuse_anim_frame SHIVA_BG1
+        ; inc_anim_frames "storm_bg1", 0
         tile_offset 85
-        frame_offset 2604
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -5615,10 +4984,8 @@ AttackGfxProp:
 
 ; 541: H_BOMB_SPRITE
         attack_gfx_prop H_BOMB_SPRITE
-        is_3bpp
-        frames 9
+        inc_anim_frames "h_bomb_sprite", 0, 9
         tile_offset 207
-        frame_offset 2605
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -5626,9 +4993,8 @@ AttackGfxProp:
 
 ; 542: H_BOMB_BG1
         attack_gfx_prop H_BOMB_BG1
-        is_3bpp
+        inc_anim_frames "h_bomb_bg1", 0
         tile_offset 207
-        frame_offset 2614
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -5636,10 +5002,8 @@ AttackGfxProp:
 
 ; 543: SEVEN_FLUSH_SPRITE
         attack_gfx_prop SEVEN_FLUSH_SPRITE
-        is_3bpp
-        frames 12
+        inc_anim_frames "seven_flush_sprite", 0, 12
         tile_offset 268
-        frame_offset 2615
         frame_size {1, 10}
         end_attack_gfx_prop
 
@@ -5647,28 +5011,24 @@ AttackGfxProp:
 
 ; 544: SEVEN_FLUSH_BG1
         attack_gfx_prop SEVEN_FLUSH_BG1
-        is_3bpp
+        inc_anim_frames "seven_flush_bg1", 0
         tile_offset 268
-        frame_offset 2627
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 545: STORM_SPRITE
         attack_gfx_prop STORM_SPRITE
-        is_3bpp
+        inc_anim_frames "storm_sprite", 0
         tile_offset 85
-        frame_offset 2628
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 546: WATER_SPLASH_BG1
         attack_gfx_prop WATER_SPLASH_BG1
-        is_3bpp
-        frames 7
+        inc_anim_frames "water_splash_bg1", 0, 7
         tile_offset 275
-        frame_offset 2629
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -5676,10 +5036,8 @@ AttackGfxProp:
 
 ; 547: WATER_SPLASH_SPRITE
         attack_gfx_prop WATER_SPLASH_SPRITE
-        is_3bpp
-        frames 7
+        inc_anim_frames "water_splash_sprite", 0, 7
         tile_offset 275
-        frame_offset 2636
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -5687,10 +5045,8 @@ AttackGfxProp:
 
 ; 548: CURAGA_SPRITE
         attack_gfx_prop CURAGA_SPRITE
-        is_3bpp
-        frames 8
+        inc_anim_frames "curaga_sprite", 0, 8
         tile_offset 265
-        frame_offset 2643
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -5699,9 +5055,8 @@ AttackGfxProp:
 ; 549: POSSESS_BG1
         attack_gfx_prop POSSESS_BG1
         is_2bpp
-        frames 4
+        inc_anim_frames "possess_bg1", 0, 4
         tile_offset 32
-        frame_offset 2651
         frame_size {1, 2}
         end_attack_gfx_prop
 
@@ -5709,9 +5064,8 @@ AttackGfxProp:
 
 ; 550: UMARO_TACKLE_SPRITE
         attack_gfx_prop UMARO_TACKLE_SPRITE
-        is_3bpp
+        inc_anim_frames "umaro_tackle_sprite", 0
         tile_offset 44
-        frame_offset 2655
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -5719,9 +5073,8 @@ AttackGfxProp:
 ; 551: UMARO_THROW_BG1
         attack_gfx_prop UMARO_THROW_BG1
         is_2bpp
-        frames 4
+        inc_anim_frames "umaro_throw_bg1", 0, 4
         tile_offset 32
-        frame_offset 2656
         frame_size {1, 2}
         end_attack_gfx_prop
 
@@ -5729,10 +5082,8 @@ AttackGfxProp:
 
 ; 552: HEAL_FORCE_SPRITE
         attack_gfx_prop HEAL_FORCE_SPRITE
-        is_3bpp
-        frames 26
+        inc_anim_frames "heal_force_sprite", 0, 26
         tile_offset 160
-        frame_offset 2660
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -5740,10 +5091,8 @@ AttackGfxProp:
 
 ; 553: SMOKE_ENTRY_SPRITE
         attack_gfx_prop SMOKE_ENTRY_SPRITE
-        is_3bpp
-        frames 6
+        inc_anim_frames "smoke_entry_sprite", 0, 6
         tile_offset 6
-        frame_offset 2686
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -5752,8 +5101,8 @@ AttackGfxProp:
 ; 554: CEILING_ENTRY_SPRITE
         attack_gfx_prop CEILING_ENTRY_SPRITE
         is_2bpp
+        inc_anim_frames "ceiling_entry_sprite", 0
         tile_offset 60
-        frame_offset 2692
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -5761,8 +5110,8 @@ AttackGfxProp:
 ; 555: CEILING_EXIT_SPRITE
         attack_gfx_prop CEILING_EXIT_SPRITE
         is_2bpp
+        inc_anim_frames "ceiling_exit_sprite", 0
         tile_offset 60
-        frame_offset 2693
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -5770,8 +5119,8 @@ AttackGfxProp:
 ; 556: SIDE_ENTRY_SPRITE
         attack_gfx_prop SIDE_ENTRY_SPRITE
         is_2bpp
+        inc_anim_frames "side_entry_sprite", 0
         tile_offset 60
-        frame_offset 2694
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -5779,18 +5128,16 @@ AttackGfxProp:
 ; 557: SIDE_EXIT_SPRITE
         attack_gfx_prop SIDE_EXIT_SPRITE
         is_2bpp
+        inc_anim_frames "side_exit_sprite", 0
         tile_offset 60
-        frame_offset 2695
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 558: WATER_ENTRY_SPRITE
         attack_gfx_prop WATER_ENTRY_SPRITE
-        is_3bpp
-        frames 7
+        inc_anim_frames "water_entry_sprite", 0, 7
         tile_offset 275
-        frame_offset 2696
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -5798,10 +5145,8 @@ AttackGfxProp:
 
 ; 559: WATER_EXIT_SPRITE
         attack_gfx_prop WATER_EXIT_SPRITE
-        is_3bpp
-        frames 7
+        inc_anim_frames "water_exit_sprite", 0, 7
         tile_offset 275
-        frame_offset 2703
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -5809,9 +5154,8 @@ AttackGfxProp:
 
 ; 560: EVENT_BAHAMUT_BG1
         attack_gfx_prop EVENT_BAHAMUT_BG1
-        is_3bpp
+        inc_anim_frames "event_bahamut_bg1", 0
         tile_offset 207
-        frame_offset 2710
         frame_size {6, 8}
         end_attack_gfx_prop
 
@@ -5819,9 +5163,8 @@ AttackGfxProp:
 
 ; 561: EVENT_ZONESEEK_BG1
         attack_gfx_prop EVENT_ZONESEEK_BG1
-        is_3bpp
+        inc_anim_frames "event_zoneseek_bg1", 0
         tile_offset 69
-        frame_offset 2711
         frame_size {4, 3}
         end_attack_gfx_prop
 
@@ -5829,9 +5172,8 @@ AttackGfxProp:
 
 ; 562: EVENT_FENRIR_BG1
         attack_gfx_prop EVENT_FENRIR_BG1
-        is_3bpp
+        inc_anim_frames "event_fenrir_bg1", 0
         tile_offset 91
-        frame_offset 2712
         frame_size {3, 5}
         end_attack_gfx_prop
 
@@ -5839,9 +5181,8 @@ AttackGfxProp:
 
 ; 563: EVENT_TERRATO_BG1
         attack_gfx_prop EVENT_TERRATO_BG1
-        is_3bpp
+        inc_anim_frames "event_terrato_bg1", 0
         tile_offset 211
-        frame_offset 2713
         frame_size {6, 4}
         end_attack_gfx_prop
 
@@ -5849,9 +5190,8 @@ AttackGfxProp:
 
 ; 564: EVENT_SHIVA_BG1
         attack_gfx_prop EVENT_SHIVA_BG1
-        is_3bpp
+        inc_anim_frames "event_shiva_bg1", 0
         tile_offset 206
-        frame_offset 2714
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -5859,9 +5199,8 @@ AttackGfxProp:
 
 ; 565: EVENT_KIRIN_BG1
         attack_gfx_prop EVENT_KIRIN_BG1
-        is_3bpp
+        inc_anim_frames "event_kirin_bg1", 0
         tile_offset 0
-        frame_offset 2715
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -5869,9 +5208,8 @@ AttackGfxProp:
 
 ; 566: EVENT_BISMARK_BG1
         attack_gfx_prop EVENT_BISMARK_BG1
-        is_3bpp
+        inc_anim_frames "event_bismark_bg1", 0
         tile_offset 192
-        frame_offset 2716
         frame_size {6, 3}
         end_attack_gfx_prop
 
@@ -5879,9 +5217,8 @@ AttackGfxProp:
 
 ; 567: EVENT_CARBUNKL_BG1
         attack_gfx_prop EVENT_CARBUNKL_BG1
-        is_3bpp
+        inc_anim_frames "event_carbunkl_bg1", 0
         tile_offset 196
-        frame_offset 2717
         frame_size {2, 3}
         end_attack_gfx_prop
 
@@ -5889,9 +5226,8 @@ AttackGfxProp:
 
 ; 568: EVENT_PHANTOM_BG1
         attack_gfx_prop EVENT_PHANTOM_BG1
-        is_3bpp
+        inc_anim_frames "event_phantom_bg1", 0
         tile_offset 172
-        frame_offset 2718
         frame_size {5, 5}
         end_attack_gfx_prop
 
@@ -5899,10 +5235,8 @@ AttackGfxProp:
 
 ; 569: TRANSFORM_MAGICITE_SPRITE
         attack_gfx_prop TRANSFORM_MAGICITE_SPRITE
-        is_3bpp
-        frames 9
+        inc_anim_frames "transform_magicite_sprite", 0, 9
         tile_offset 160
-        frame_offset 2719
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -5910,8 +5244,9 @@ AttackGfxProp:
 ; 570: TRANSFORM_MAGICITE_BG3
         attack_gfx_prop TRANSFORM_MAGICITE_BG3
         is_2bpp
+        reuse_anim_frame METEOR_BG3
+        ; inc_anim_frames "transform_magicite_bg3", 0
         tile_offset 53
-        frame_offset 2728
         frame_size {16, 10}
         end_attack_gfx_prop
 
@@ -5920,8 +5255,8 @@ AttackGfxProp:
 ; 571: FLOAT_ENTRY_SPRITE
         attack_gfx_prop FLOAT_ENTRY_SPRITE
         is_2bpp
+        inc_anim_frames "float_entry_sprite", 0
         tile_offset 60
-        frame_offset 2729
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -5929,8 +5264,8 @@ AttackGfxProp:
 ; 572: FLOAT_EXIT_SPRITE
         attack_gfx_prop FLOAT_EXIT_SPRITE
         is_2bpp
+        inc_anim_frames "float_exit_sprite", 0
         tile_offset 60
-        frame_offset 2730
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -5938,18 +5273,16 @@ AttackGfxProp:
 ; 573: SEIZE_BG1
         attack_gfx_prop SEIZE_BG1
         is_2bpp
+        inc_anim_frames "seize_bg1", 0
         tile_offset 45
-        frame_offset 2731
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 574: SAND_ENTRY_SPRITE
         attack_gfx_prop SAND_ENTRY_SPRITE
-        is_3bpp
-        frames 7
+        inc_anim_frames "sand_entry_sprite", 0, 7
         tile_offset 275
-        frame_offset 2732
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -5957,10 +5290,8 @@ AttackGfxProp:
 
 ; 575: SAND_EXIT_SPRITE
         attack_gfx_prop SAND_EXIT_SPRITE
-        is_3bpp
-        frames 7
+        inc_anim_frames "sand_exit_sprite", 0, 7
         tile_offset 275
-        frame_offset 2739
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -5969,8 +5300,8 @@ AttackGfxProp:
 ; 576: CHADARNOOK_ENTRY_SPRITE
         attack_gfx_prop CHADARNOOK_ENTRY_SPRITE
         is_2bpp
+        inc_anim_frames "chadarnook_entry_sprite", 0
         tile_offset 16
-        frame_offset 2746
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -5978,26 +5309,24 @@ AttackGfxProp:
 ; 577: CHADARNOOK_EXIT_SPRITE
         attack_gfx_prop CHADARNOOK_EXIT_SPRITE
         is_2bpp
+        inc_anim_frames "chadarnook_exit_sprite", 0
         tile_offset 16
-        frame_offset 2747
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 578: RUNIC_ABSORB_SPRITE
         attack_gfx_prop RUNIC_ABSORB_SPRITE
-        is_3bpp
+        inc_anim_frames "runic_absorb_sprite", 0
         tile_offset 128
-        frame_offset 2748
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 579: STEP_FORWARD_BG1
         attack_gfx_prop STEP_FORWARD_BG1
-        is_3bpp
+        inc_anim_frames "step_forward_bg1", 0
         tile_offset 128
-        frame_offset 2749
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -6005,8 +5334,8 @@ AttackGfxProp:
 ; 580: FADE_DOWN_ENTRY_BG3
         attack_gfx_prop FADE_DOWN_ENTRY_BG3
         is_2bpp
+        labeled_anim_frame FADE_DOWN_ENTRY_BG3, "fade_down_entry_bg3", 0
         tile_offset 99
-        frame_offset 2750
         frame_size {9, 13}
         end_attack_gfx_prop
 
@@ -6015,8 +5344,8 @@ AttackGfxProp:
 ; 581: FADE_DOWN_EXIT_BG3
         attack_gfx_prop FADE_DOWN_EXIT_BG3
         is_2bpp
+        labeled_anim_frame FADE_DOWN_EXIT_BG3, "fade_down_exit_bg3", 0
         tile_offset 99
-        frame_offset 2751
         frame_size {9, 13}
         end_attack_gfx_prop
 
@@ -6024,9 +5353,8 @@ AttackGfxProp:
 
 ; 582: LIFESHAVER_BG1
         attack_gfx_prop LIFESHAVER_BG1
-        is_3bpp
+        inc_anim_frames "lifeshaver_bg1", 0
         tile_offset 216
-        frame_offset 2752
         frame_size {8, 10}
         end_attack_gfx_prop
 
@@ -6035,8 +5363,9 @@ AttackGfxProp:
 ; 583: FADE_UP_ENTRY_BG3
         attack_gfx_prop FADE_UP_ENTRY_BG3
         is_2bpp
+        reuse_anim_frame FADE_DOWN_EXIT_BG3
+        ; inc_anim_frames "fade_up_entry_bg3", 0
         tile_offset 99
-        frame_offset 2753
         frame_size {9, 13}
         end_attack_gfx_prop
 
@@ -6045,8 +5374,9 @@ AttackGfxProp:
 ; 584: FADE_UP_EXIT_BG3
         attack_gfx_prop FADE_UP_EXIT_BG3
         is_2bpp
+        reuse_anim_frame FADE_DOWN_ENTRY_BG3
+        ; inc_anim_frames "fade_up_exit_bg3", 0
         tile_offset 99
-        frame_offset 2754
         frame_size {9, 13}
         end_attack_gfx_prop
 
@@ -6055,9 +5385,16 @@ AttackGfxProp:
 ; 585: MATERIALIZE_ENTRY_BG3
         attack_gfx_prop MATERIALIZE_ENTRY_BG3
         is_2bpp
-        frames 8
+        reuse_anim_frame MATERIALIZE_EXIT_BG3_FRAME_7
+        reuse_anim_frame MATERIALIZE_EXIT_BG3_FRAME_6
+        reuse_anim_frame MATERIALIZE_EXIT_BG3_FRAME_5
+        reuse_anim_frame MATERIALIZE_EXIT_BG3_FRAME_4
+        reuse_anim_frame MATERIALIZE_EXIT_BG3_FRAME_3
+        reuse_anim_frame MATERIALIZE_EXIT_BG3_FRAME_2
+        reuse_anim_frame MATERIALIZE_EXIT_BG3_FRAME_1
+        reuse_anim_frame MATERIALIZE_EXIT_BG3_FRAME_0
+        ; inc_anim_frames "materialize_entry_bg3", 0, 8
         tile_offset 16
-        frame_offset 2755
         frame_size {9, 9}
         end_attack_gfx_prop
 
@@ -6066,9 +5403,15 @@ AttackGfxProp:
 ; 586: MATERIALIZE_EXIT_BG3
         attack_gfx_prop MATERIALIZE_EXIT_BG3
         is_2bpp
-        frames 8
+        labeled_anim_frame MATERIALIZE_EXIT_BG3_FRAME_0, "materialize_exit_bg3", 0
+        labeled_anim_frame MATERIALIZE_EXIT_BG3_FRAME_1, "materialize_exit_bg3", 1
+        labeled_anim_frame MATERIALIZE_EXIT_BG3_FRAME_2, "materialize_exit_bg3", 2
+        labeled_anim_frame MATERIALIZE_EXIT_BG3_FRAME_3, "materialize_exit_bg3", 3
+        labeled_anim_frame MATERIALIZE_EXIT_BG3_FRAME_4, "materialize_exit_bg3", 4
+        labeled_anim_frame MATERIALIZE_EXIT_BG3_FRAME_5, "materialize_exit_bg3", 5
+        labeled_anim_frame MATERIALIZE_EXIT_BG3_FRAME_6, "materialize_exit_bg3", 6
+        labeled_anim_frame MATERIALIZE_EXIT_BG3_FRAME_7, "materialize_exit_bg3", 7
         tile_offset 16
-        frame_offset 2763
         frame_size {9, 9}
         end_attack_gfx_prop
 
@@ -6077,9 +5420,9 @@ AttackGfxProp:
 ; 587: HORZ_FADE_ENTRY_BG3
         attack_gfx_prop HORZ_FADE_ENTRY_BG3
         is_2bpp
-        frames 2
+        labeled_anim_frame HORZ_FADE_ENTRY_BG3_FRAME_0, "horz_fade_entry_bg3", 0
+        labeled_anim_frame HORZ_FADE_ENTRY_BG3_FRAME_1, "horz_fade_entry_bg3", 1
         tile_offset 99
-        frame_offset 2771
         frame_size {16, 8}
         end_attack_gfx_prop
 
@@ -6088,9 +5431,10 @@ AttackGfxProp:
 ; 588: HORZ_FADE_EXIT_BG3
         attack_gfx_prop HORZ_FADE_EXIT_BG3
         is_2bpp
-        frames 2
+        reuse_anim_frame HORZ_FADE_ENTRY_BG3_FRAME_0
+        reuse_anim_frame HORZ_FADE_ENTRY_BG3_FRAME_1
+        ; inc_anim_frames "horz_fade_exit_bg3", 0, 2
         tile_offset 99
-        frame_offset 2773
         frame_size {16, 8}
         end_attack_gfx_prop
 
@@ -6099,8 +5443,8 @@ AttackGfxProp:
 ; 589: FLASH_RED_BG1
         attack_gfx_prop FLASH_RED_BG1
         is_2bpp
+        inc_anim_frames "flash_red_bg1", 0
         tile_offset 99
-        frame_offset 2775
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -6108,8 +5452,8 @@ AttackGfxProp:
 ; 590: MOVE_FORWARD_SLOW_SPRITE
         attack_gfx_prop MOVE_FORWARD_SLOW_SPRITE
         is_2bpp
+        inc_anim_frames "move_forward_slow_sprite", 0
         tile_offset 99
-        frame_offset 2776
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -6117,27 +5461,24 @@ AttackGfxProp:
 ; 591: MOVE_BACK_SLOW_SPRITE
         attack_gfx_prop MOVE_BACK_SLOW_SPRITE
         is_2bpp
+        inc_anim_frames "move_back_slow_sprite", 0
         tile_offset 99
-        frame_offset 2777
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 592: DANCE_FAIL_SPRITE
         attack_gfx_prop DANCE_FAIL_SPRITE
-        is_3bpp
+        inc_anim_frames "dance_fail_sprite", 0
         tile_offset 32
-        frame_offset 2778
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 593: SHOAT_BG1
         attack_gfx_prop SHOAT_BG1
-        is_3bpp
-        frames 9
+        inc_anim_frames "shoat_bg1", 0, 9
         tile_offset 206
-        frame_offset 2779
         frame_size {9, 9}
         end_attack_gfx_prop
 
@@ -6145,9 +5486,8 @@ AttackGfxProp:
 
 ; 594: SHOAT_SPRITE
         attack_gfx_prop SHOAT_SPRITE
-        is_3bpp
+        inc_anim_frames "shoat_sprite", 0
         tile_offset 192
-        frame_offset 2788
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -6156,8 +5496,8 @@ AttackGfxProp:
 ; 595: MOVE_FORWARD_8_SPRITE
         attack_gfx_prop MOVE_FORWARD_8_SPRITE
         is_2bpp
+        inc_anim_frames "move_forward_8_sprite", 0
         tile_offset 99
-        frame_offset 2789
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -6165,18 +5505,16 @@ AttackGfxProp:
 ; 596: MOVE_BACK_8_SPRITE
         attack_gfx_prop MOVE_BACK_8_SPRITE
         is_2bpp
+        inc_anim_frames "move_back_8_sprite", 0
         tile_offset 99
-        frame_offset 2790
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 597: KEFKA_LEO_SMOKE_BG1
         attack_gfx_prop KEFKA_LEO_SMOKE_BG1
-        is_3bpp
-        frames 4
+        inc_anim_frames "kefka_leo_smoke_bg1", 0, 4
         tile_offset 280
-        frame_offset 2791
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -6184,10 +5522,8 @@ AttackGfxProp:
 
 ; 598: GESTAHL_LIGHTNING_BG1
         attack_gfx_prop GESTAHL_LIGHTNING_BG1
-        is_3bpp
-        frames 13
+        inc_anim_frames "gestahl_lightning_bg1", 0, 13
         tile_offset 282
-        frame_offset 2795
         frame_size {4, 10}
         end_attack_gfx_prop
 
@@ -6195,9 +5531,8 @@ AttackGfxProp:
 
 ; 599: GESTAHL_BLACK_MAGIC_BG1
         attack_gfx_prop GESTAHL_BLACK_MAGIC_BG1
-        is_3bpp
+        inc_anim_frames "gestahl_black_magic_bg1", 0
         tile_offset 60
-        frame_offset 2808
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -6205,27 +5540,24 @@ AttackGfxProp:
 
 ; 600: CAPTURE_TO_SPRITE
         attack_gfx_prop CAPTURE_TO_SPRITE
-        is_3bpp
+        inc_anim_frames "capture_to_sprite", 0
         tile_offset 32
-        frame_offset 2809
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 601: CAPTURE_FROM_SPRITE
         attack_gfx_prop CAPTURE_FROM_SPRITE
-        is_3bpp
+        inc_anim_frames "capture_from_sprite", 0
         tile_offset 32
-        frame_offset 2810
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 602: UMARO_THROW_SPRITE
         attack_gfx_prop UMARO_THROW_SPRITE
-        is_3bpp
+        inc_anim_frames "umaro_throw_sprite", 0
         tile_offset 32
-        frame_offset 2811
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -6233,8 +5565,8 @@ AttackGfxProp:
 ; 603: DISCARD_SPRITE
         attack_gfx_prop DISCARD_SPRITE
         is_2bpp
+        inc_anim_frames "discard_sprite", 0
         tile_offset 99
-        frame_offset 2812
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -6242,8 +5574,8 @@ AttackGfxProp:
 ; 604: CHARS_RUN_LEFT_BG1
         attack_gfx_prop CHARS_RUN_LEFT_BG1
         is_2bpp
+        inc_anim_frames "chars_run_left_bg1", 0
         tile_offset 99
-        frame_offset 2813
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -6251,17 +5583,16 @@ AttackGfxProp:
 ; 605: CHARS_RUN_RIGHT_BG1
         attack_gfx_prop CHARS_RUN_RIGHT_BG1
         is_2bpp
+        inc_anim_frames "chars_run_right_bg1", 0
         tile_offset 99
-        frame_offset 2814
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 606: ENGULF_BG1
         attack_gfx_prop ENGULF_BG1
-        is_3bpp
+        inc_anim_frames "engulf_bg1", 0
         tile_offset 69
-        frame_offset 2815
         frame_size {8, 4}
         end_attack_gfx_prop
 
@@ -6270,8 +5601,8 @@ AttackGfxProp:
 ; 607: ENGULF_BG3
         attack_gfx_prop ENGULF_BG3
         is_2bpp
+        inc_anim_frames "engulf_bg3", 0
         tile_offset 103
-        frame_offset 2816
         frame_size {8, 4}
         end_attack_gfx_prop
 
@@ -6279,9 +5610,8 @@ AttackGfxProp:
 
 ; 608: ENGULF_SPRITE
         attack_gfx_prop ENGULF_SPRITE
-        is_3bpp
+        inc_anim_frames "engulf_sprite", 0
         tile_offset 69
-        frame_offset 2817
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -6289,8 +5619,8 @@ AttackGfxProp:
 ; 609: CONFUSER_SPRITE
         attack_gfx_prop CONFUSER_SPRITE
         is_2bpp
+        inc_anim_frames "confuser_sprite", 0
         tile_offset 99
-        frame_offset 2818
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -6298,9 +5628,8 @@ AttackGfxProp:
 ; 610: SKETCH_CMD_BG3
         attack_gfx_prop SKETCH_CMD_BG3
         is_2bpp
-        frames 2
+        inc_anim_frames "sketch_cmd_bg3", 0, 2
         tile_offset 99
-        frame_offset 2819
         frame_size {16, 9}
         end_attack_gfx_prop
 
@@ -6308,9 +5637,8 @@ AttackGfxProp:
 
 ; 611: NEEDLE_HIT_BG1
         attack_gfx_prop NEEDLE_HIT_BG1
-        is_3bpp
+        inc_anim_frames "needle_hit_bg1", 0
         tile_offset 171
-        frame_offset 2821
         frame_size {2, 1}
         end_attack_gfx_prop
 
@@ -6318,10 +5646,8 @@ AttackGfxProp:
 
 ; 612: INK_HIT_BG1
         attack_gfx_prop INK_HIT_BG1
-        is_3bpp
-        frames 6
+        inc_anim_frames "ink_hit_bg1", 0, 6
         tile_offset 6
-        frame_offset 2822
         frame_size {4, 2}
         end_attack_gfx_prop
 
@@ -6329,40 +5655,32 @@ AttackGfxProp:
 
 ; 613: HAMMER_HIT_BG1
         attack_gfx_prop HAMMER_HIT_BG1
-        is_3bpp
-        frames 2
+        inc_anim_frames "hammer_hit_bg1", 0, 2
         tile_offset 256
-        frame_offset 2828
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 614: BONE_HIT_BG1
         attack_gfx_prop BONE_HIT_BG1
-        is_3bpp
-        frames 4
+        inc_anim_frames "bone_hit_bg1", 0, 4
         tile_offset 256
-        frame_offset 2830
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 615: WRENCH_HIT_BG1
         attack_gfx_prop WRENCH_HIT_BG1
-        is_3bpp
-        frames 4
+        inc_anim_frames "wrench_hit_bg1", 0, 4
         tile_offset 256
-        frame_offset 2834
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 616: LIGHTNING_HIT_BG1
         attack_gfx_prop LIGHTNING_HIT_BG1
-        is_3bpp
-        frames 6
+        inc_anim_frames "lightning_hit_bg1", 0, 6
         tile_offset 147
-        frame_offset 2838
         frame_size {4, 10}
         end_attack_gfx_prop
 
@@ -6370,9 +5688,8 @@ AttackGfxProp:
 
 ; 617: BEAM_HIT_BG1
         attack_gfx_prop BEAM_HIT_BG1
-        is_3bpp
+        inc_anim_frames "beam_hit_bg1", 0
         tile_offset 212
-        frame_offset 2844
         frame_size {2, 10}
         end_attack_gfx_prop
 
@@ -6380,9 +5697,8 @@ AttackGfxProp:
 
 ; 618: ROBOT_HIT_BG1
         attack_gfx_prop ROBOT_HIT_BG1
-        is_3bpp
+        inc_anim_frames "robot_hit_bg1", 0
         tile_offset 45
-        frame_offset 2845
         frame_size {2, 1}
         end_attack_gfx_prop
 
@@ -6390,10 +5706,8 @@ AttackGfxProp:
 
 ; 619: SLIME_HIT_BG1
         attack_gfx_prop SLIME_HIT_BG1
-        is_3bpp
-        frames 11
+        inc_anim_frames "slime_hit_bg1", 0, 11
         tile_offset 124
-        frame_offset 2846
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -6402,9 +5716,8 @@ AttackGfxProp:
 ; 620: STAR_HIT_BG1
         attack_gfx_prop STAR_HIT_BG1
         is_2bpp
-        frames 4
+        inc_anim_frames "star_hit_bg1", 0, 4
         tile_offset 43
-        frame_offset 2857
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -6413,9 +5726,8 @@ AttackGfxProp:
 ; 621: VERTICAL_HIT_BG1
         attack_gfx_prop VERTICAL_HIT_BG1
         is_2bpp
-        frames 5
+        inc_anim_frames "vertical_hit_bg1", 0, 5
         tile_offset 43
-        frame_offset 2861
         frame_size {1, 4}
         end_attack_gfx_prop
 
@@ -6424,9 +5736,8 @@ AttackGfxProp:
 ; 622: BIT_HIT_BG1
         attack_gfx_prop BIT_HIT_BG1
         is_2bpp
-        frames 12
+        inc_anim_frames "bit_hit_bg1", 0, 12
         tile_offset 43
-        frame_offset 2866
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -6434,10 +5745,8 @@ AttackGfxProp:
 
 ; 623: BUBBLE_HIT_BG1
         attack_gfx_prop BUBBLE_HIT_BG1
-        is_3bpp
-        frames 5
+        inc_anim_frames "bubble_hit_bg1", 0, 5
         tile_offset 192
-        frame_offset 2878
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -6445,39 +5754,32 @@ AttackGfxProp:
 ; 624: MUSIC_HIT_BG1
         attack_gfx_prop MUSIC_HIT_BG1
         is_2bpp
-        frames 2
+        inc_anim_frames "music_hit_bg1", 0, 2
         tile_offset 92
-        frame_offset 2883
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 625: HEART_HIT_BG1
         attack_gfx_prop HEART_HIT_BG1
-        is_3bpp
-        frames 4
+        inc_anim_frames "heart_hit_bg1", 0, 4
         tile_offset 164
-        frame_offset 2885
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 626: WHEEL_HIT_BG1
         attack_gfx_prop WHEEL_HIT_BG1
-        is_3bpp
-        frames 3
+        inc_anim_frames "wheel_hit_bg1", 0, 3
         tile_offset 256
-        frame_offset 2889
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 627: FLOWER_HIT_BG1
         attack_gfx_prop FLOWER_HIT_BG1
-        is_3bpp
-        frames 10
+        inc_anim_frames "flower_hit_bg1", 0, 10
         tile_offset 250
-        frame_offset 2892
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -6485,10 +5787,8 @@ AttackGfxProp:
 
 ; 628: MISSILE_HIT_BG1
         attack_gfx_prop MISSILE_HIT_BG1
-        is_3bpp
-        frames 5
+        inc_anim_frames "missile_hit_bg1", 0, 5
         tile_offset 10
-        frame_offset 2902
         frame_size {2, 1}
         end_attack_gfx_prop
 
@@ -6496,10 +5796,8 @@ AttackGfxProp:
 
 ; 629: NET_HIT_BG1
         attack_gfx_prop NET_HIT_BG1
-        is_3bpp
-        frames 4
+        inc_anim_frames "net_hit_bg1", 0, 4
         tile_offset 241
-        frame_offset 2907
         frame_size {3, 3}
         end_attack_gfx_prop
 
@@ -6507,9 +5805,8 @@ AttackGfxProp:
 
 ; 630: DRILL_HIT_BG1
         attack_gfx_prop DRILL_HIT_BG1
-        is_3bpp
+        inc_anim_frames "drill_hit_bg1", 0
         tile_offset 45
-        frame_offset 2911
         frame_size {2, 1}
         end_attack_gfx_prop
 
@@ -6517,9 +5814,8 @@ AttackGfxProp:
 
 ; 631: BALL_HIT_BG1
         attack_gfx_prop BALL_HIT_BG1
-        is_3bpp
+        inc_anim_frames "ball_hit_bg1", 0
         tile_offset 232
-        frame_offset 2912
         frame_size {2, 2}
         end_attack_gfx_prop
 
@@ -6527,20 +5823,16 @@ AttackGfxProp:
 
 ; 632: THROW_FULL_MOON_SPRITE
         attack_gfx_prop THROW_FULL_MOON_SPRITE
-        is_3bpp
-        frames 2
+        inc_anim_frames "throw_full_moon_sprite", 0, 2
         tile_offset 60
-        frame_offset 2913
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 633: THROW_BOOMERANG_SPRITE
         attack_gfx_prop THROW_BOOMERANG_SPRITE
-        is_3bpp
-        frames 6
+        inc_anim_frames "throw_boomerang_sprite", 0, 6
         tile_offset 44
-        frame_offset 2915
         frame_size {2, 1}
         end_attack_gfx_prop
 
@@ -6548,10 +5840,8 @@ AttackGfxProp:
 
 ; 634: SKULL_HIT_BG1
         attack_gfx_prop SKULL_HIT_BG1
-        is_3bpp
-        frames 9
+        inc_anim_frames "skull_hit_bg1", 0, 9
         tile_offset 284
-        frame_offset 2921
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -6560,8 +5850,8 @@ AttackGfxProp:
 ; 635: BOSS_DEATH_BG1
         attack_gfx_prop BOSS_DEATH_BG1
         is_2bpp
+        inc_anim_frames "boss_death_bg1", 0
         tile_offset 16
-        frame_offset 2930
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -6569,8 +5859,8 @@ AttackGfxProp:
 ; 636: MOVE_FORWARD_64_SPRITE
         attack_gfx_prop MOVE_FORWARD_64_SPRITE
         is_2bpp
+        inc_anim_frames "move_forward_64_sprite", 0
         tile_offset 99
-        frame_offset 2931
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -6578,17 +5868,16 @@ AttackGfxProp:
 ; 637: MOVE_BACK_64_SPRITE
         attack_gfx_prop MOVE_BACK_64_SPRITE
         is_2bpp
+        inc_anim_frames "move_back_64_sprite", 0
         tile_offset 99
-        frame_offset 2932
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
-; 638: ATTACK_ANIM_SCRIPT_638
-        attack_gfx_prop ATTACK_ANIM_SCRIPT_638
-        is_3bpp
+; 638: DUMMY_SPRITE
+        attack_gfx_prop DUMMY_SPRITE
+        inc_anim_frames "dummy_sprite", 0
         tile_offset 32
-        frame_offset 2933
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -6596,9 +5885,8 @@ AttackGfxProp:
 ; 639: FLASH_BG1
         attack_gfx_prop FLASH_BG1
         is_2bpp
-        frames 4
+        inc_anim_frames "flash_bg1", 0, 4
         tile_offset 35
-        frame_offset 2934
         frame_size {4, 4}
         end_attack_gfx_prop
 
@@ -6607,17 +5895,16 @@ AttackGfxProp:
 ; 640: KEFKA_ENTRY_SPRITE
         attack_gfx_prop KEFKA_ENTRY_SPRITE
         is_2bpp
+        inc_anim_frames "kefka_entry_sprite", 0
         tile_offset 16
-        frame_offset 2938
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
 ; 641: KEFKA_HEAD_BG1
         attack_gfx_prop KEFKA_HEAD_BG1
-        is_3bpp
+        inc_anim_frames "kefka_head_bg1", 0
         tile_offset 284
-        frame_offset 2939
         frame_size {16, 9}
         end_attack_gfx_prop
 
@@ -6625,9 +5912,8 @@ AttackGfxProp:
 
 ; 642: MONSTER_GLOW_LONG_BG1
         attack_gfx_prop MONSTER_GLOW_LONG_BG1
-        is_3bpp
+        inc_anim_frames "monster_glow_long_bg1", 0
         tile_offset 284
-        frame_offset 2940
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -6635,8 +5921,8 @@ AttackGfxProp:
 ; 643: MONSTER_GLOW_SHORT_BG1
         attack_gfx_prop MONSTER_GLOW_SHORT_BG1
         is_2bpp
+        inc_anim_frames "monster_glow_short_bg1", 0
         tile_offset 99
-        frame_offset 2941
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -6644,8 +5930,8 @@ AttackGfxProp:
 ; 644: KEFKA_DEATH_BG1
         attack_gfx_prop KEFKA_DEATH_BG1
         is_2bpp
+        inc_anim_frames "kefka_death_bg1", 0
         tile_offset 99
-        frame_offset 2942
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -6653,8 +5939,8 @@ AttackGfxProp:
 ; 645: SUPER_BALL_EXTRA
         attack_gfx_prop SUPER_BALL_EXTRA
         is_2bpp
+        inc_anim_frames "super_ball_extra", 0
         tile_offset 99
-        frame_offset 2943
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -6662,8 +5948,8 @@ AttackGfxProp:
 ; 646: CONTROL_BG1
         attack_gfx_prop CONTROL_BG1
         is_2bpp
+        inc_anim_frames "control_bg1", 0
         tile_offset 99
-        frame_offset 2944
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -6671,8 +5957,8 @@ AttackGfxProp:
 ; 647: BABABREATH_SPRITE
         attack_gfx_prop BABABREATH_SPRITE
         is_2bpp
+        inc_anim_frames "bababreath_sprite", 0
         tile_offset 99
-        frame_offset 2945
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -6680,8 +5966,8 @@ AttackGfxProp:
 ; 648: MONSTER_STEAL_BG1
         attack_gfx_prop MONSTER_STEAL_BG1
         is_2bpp
+        inc_anim_frames "monster_steal_bg1", 0
         tile_offset 99
-        frame_offset 2946
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
@@ -6689,12 +5975,28 @@ AttackGfxProp:
 .if LANG_EN
 ; 649: WATER_EDGE_ALT_BG1
         attack_gfx_prop WATER_EDGE_ALT_BG1
-        is_3bpp
+        inc_anim_frames "water_edge_alt_bg1", 0
         tile_offset 252
-        frame_offset 2947
         frame_size {16, 9}
         end_attack_gfx_prop
 .endif
+
+; ------------------------------------------------------------------------------
+
+.segment "attack_anim_frames"
+
+        ATTACK_ANIM_FRAMES::COUNT = _frame_count
+        ATTACK_ANIM_FRAMES::END := * - AttackAnimFrames
+        end_fixed_block
+
+; ------------------------------------------------------------------------------
+
+.segment "attack_anim_frames_ptrs"
+
+; d4/df3c
+AttackAnimFramesPtrs:
+        ptr_tbl ATTACK_ANIM_FRAMES
+        end_ptr ATTACK_ANIM_FRAMES
 
 ; ------------------------------------------------------------------------------
 

@@ -1,0 +1,29 @@
+{
+  "version": 8,
+  "current": 0,
+  "entries": [
+    {
+      "kind": "file",
+      "name": "map_overlay.1bpp",
+      "path": "../gfx/map_overlay.1bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.1bpp-8x8",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "default",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    }
+  ]
+}

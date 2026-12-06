@@ -219,6 +219,10 @@ ANIM_SCRIPT_MAC = 1
         _blank_frame .set val
 .endmac
 
+.mac anim_script_label label
+        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::label
+.endmac
+
 .mac anim_script layer, speed, align
         set_script_mode BATTLE_ANIM
         set_anim_layer layer

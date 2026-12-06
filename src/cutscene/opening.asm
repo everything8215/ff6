@@ -112,7 +112,7 @@ OpeningLoop:
 @588f:  ldy     #15
         sty     $15
         lda     #0
-        ldy     #near _7e55a0
+        ldy     #near ScreenFadeOutTask
         jsr     CreateTask
 @589c:  ldy     $15
         beq     @58a8
@@ -122,18 +122,24 @@ OpeningLoop:
 @58a8:  jsl     PopMode7Vars_ext
         rts
 
+.enum OPENING_STATE
+        INIT
+        FADE_IN
+        SUSTAIN
+        TERMINATE
+
+        COUNT
+.endenum
+
 ; magitek march jump table
 OpeningStateTbl:
-@58ad:  .addr   OpeningState_00
-        .addr   OpeningState_01
-        .addr   OpeningState_02
-        .addr   OpeningState_03
+        ptr_tbl OPENING_STATE
 
 ; ------------------------------------------------------------------------------
 
 ; [ magitek march $00: init ]
 
-OpeningState_00:
+        array_label OPENING_STATE, OPENING_STATE::INIT
 @58b5:  jsr     InitOpeningMode7Vars
         jsr     InitOpeningHDMA
         phb
@@ -145,6 +151,8 @@ OpeningState_00:
         plb
         jsr     _7e5c45
         jsr     ResetTasks
+
+; clear sprite palettes
         ldx     #$3100
         ldy     #near BlackPal
         jsr     LoadPal
@@ -160,6 +168,8 @@ OpeningState_00:
         ldx     #$31a0
         ldy     #near BlackPal
         jsr     LoadPal
+
+; clear bg palettes
         ldx     #$3000
         ldy     #near BlackPal
         jsr     LoadPal
@@ -197,6 +207,8 @@ OpeningState_00:
         sty     $2b
         stz     $37
         stz     $38
+
+; create magitek armor sprite tasks
         lda     #0
         ldy     #near ArmorOffsetTask
         jsr     CreateTask
@@ -206,91 +218,100 @@ OpeningState_00:
         jsr     CreateArmorTask
         lda     #2
         jsr     CreateArmorTask
+
+; fade in sprite palettes
         ldx     #$3120
         ldy     #near OpeningSnowSpritePal
-        lda     #$01
+        lda     #1
         jsr     CreateFadePalTask
         ldx     #$3160
         ldy     #near OpeningSnowSpritePal
-        lda     #$02
+        lda     #2
         jsr     CreateFadePalTask
         ldx     #$3180
         ldy     #near OpeningSnowSpritePal
-        lda     #$04
+        lda     #4
         jsr     CreateFadePalTask
         ldx     #$31a0
         ldy     #near OpeningSnowSpritePal
-        lda     #$06
+        lda     #6
         jsr     CreateFadePalTask
         ldx     #$3100
         ldy     #near OpeningArmorPal
-        lda     #$03
+        lda     #3
         jsr     CreateFadePalTask
+
+; fade in bg palettes
         ldx     #$3020
         ldy     #near OpeningBGPal1
-        lda     #$02
+        lda     #2
         jsr     CreateFadePalTask
         ldx     #$3040
         ldy     #near OpeningBGPal2
-        lda     #$02
+        lda     #2
         jsr     CreateFadePalTask
         ldx     #$3060
         ldy     #near OpeningBGPal3
-        lda     #$02
+        lda     #2
         jsr     CreateFadePalTask
         ldx     #$30e0
-        ldy     #near TownPal1
-        lda     #$04
+        ldy     #near TitleTownPal1
+        lda     #4
         jsr     CreateFadePalTask
+
+; create snow task
         lda     #0
         ldy     #near OpeningSnowTask
         jsr     CreateTask
         lda     #0
-        ldy     #near _7e5aed
+        ldy     #near OpeningScrollTask
         jsr     CreateTask
         lda     #0
+
+; create tasks for moving magitek armor up initially
         ldy     #near ArmorMoveTask
         jsr     CreateTask
         clr_a
         sta     $3901,x
-        lda     #$01
+        lda     #1
         sta     $3600,x
-        lda     #$5a
+        lda     #90
         sta     $3900,x
         longa
-        lda     #$ffa0
+        lda     #near -96
         sta     $3800,x
         shorta
         lda     #0
         ldy     #near ArmorMoveTask
         jsr     CreateTask
-        lda     #$01
+        lda     #1
         sta     $3901,x
-        lda     #$0a
+        lda     #10
         sta     $3600,x
-        lda     #$28
+        lda     #40
         sta     $3900,x
         longa
-        lda     #$ff60
+        lda     #near -160
         sta     $3800,x
         shorta
         lda     #0
         ldy     #near ArmorMoveTask
         jsr     CreateTask
-        lda     #$02
+        lda     #2
         sta     $3901,x
-        lda     #$07
+        lda     #7
         sta     $3600,x
-        lda     #$2d
+        lda     #45
         sta     $3900,x
         longa
-        lda     #$ff80
+        lda     #near -128
         sta     $3800,x
         shorta
         inc     $19
         lda     #$01
         sta     $32
         jsr     WaitVBlank
+; start credits earlier in the English version because there's two extra lines
 .if LANG_EN
         ldy     #202
 .else
@@ -303,16 +324,19 @@ OpeningState_00:
 
 ; ------------------------------------------------------------------------------
 
-; [ magitek march $01:  ]
+; [ magitek march $01: fade in ]
 
-OpeningState_01:
+; delay before credits start
+
+        array_label OPENING_STATE, OPENING_STATE::FADE_IN
 @5a4c:  ldy     $15
         bne     @5a62
         inc     $19
+; English version is longer because there's two extra lines
 .if LANG_EN
-        ldy     #3300
+        ldy     #55 * 60
 .else
-        ldy     #3060
+        ldy     #51 * 60
 .endif
         sty     $15
         lda     #0
@@ -324,9 +348,9 @@ OpeningState_01:
 
 ; ------------------------------------------------------------------------------
 
-; [ magitek march $02:  ]
+; [ magitek march $02: sustain ]
 
-OpeningState_02:
+        array_label OPENING_STATE, OPENING_STATE::SUSTAIN
 @5a66:  ldy     $15
         bne     @5a6c
         inc     $19
@@ -335,9 +359,9 @@ OpeningState_02:
 
 ; ------------------------------------------------------------------------------
 
-; [ magitek march $03:  ]
+; [ magitek march $03: terminate ]
 
-OpeningState_03:
+        array_label OPENING_STATE, OPENING_STATE::TERMINATE
 @5a70:  lda     #$ff
         sta     $19
         clr_a
@@ -361,22 +385,26 @@ UpdateMode7Pos:
 
 ; ------------------------------------------------------------------------------
 
-; [ task to move magitek armor up ]
+; [ task to move magitek armor up initially ]
 
 ArmorMoveTask:
 @5a92:  tax
         jmp     (near ArmorMoveTaskTbl,x)
 
+.enum ARMOR_MOVE_TASK
+        INIT
+        DELAY
+        SUSTAIN
+
+        COUNT
+.endenum
+
 ArmorMoveTaskTbl:
-@5a96:  .addr   ArmorMoveTask_00
-        .addr   ArmorMoveTask_01
-        .addr   ArmorMoveTask_02
+        ptr_tbl ARMOR_MOVE_TASK
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
-
-ArmorMoveTask_00:
+        array_label ARMOR_MOVE_TASK, ARMOR_MOVE_TASK::INIT
 @5a9c:  ldx     $1d
         inc     $3a00,x
         clr_a
@@ -386,7 +414,7 @@ ArmorMoveTask_00:
         sta     $3401,x
         stz     $3400,x
 
-ArmorMoveTask_01:
+        array_label ARMOR_MOVE_TASK, ARMOR_MOVE_TASK::DELAY
 @5aaf:  ldx     $1d
         lda     $3600,x
         bne     @5ac1
@@ -399,11 +427,7 @@ ArmorMoveTask_01:
         sec
         rts
 
-; ------------------------------------------------------------------------------
-
-; [  ]
-
-ArmorMoveTask_02:
+        array_label ARMOR_MOVE_TASK, ARMOR_MOVE_TASK::SUSTAIN
 @5ac6:  ldx     $1d
         lda     $3600,x
         beq     @5aeb
@@ -428,19 +452,18 @@ ArmorMoveTask_02:
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ bg scrolling task for opening credits ]
 
-_7e5aed:
-scroll_task_open:
+OpeningScrollTask:
 @5aed:  lda     $18
-        and     #$03
+        and     #%11
         bne     @5afb
         longa
         dec     $41
         dec     $27
         shorta
 @5afb:  lda     $18
-        and     #$3f
+        and     #%111111
         bne     @5b06
         ldy     $2b
         iny
@@ -479,26 +502,26 @@ CreateArmorTask:
         lda     ArmorAnimTbl,y          ; y offset
         sta     $3801,x
         iny                             ; next sprite
-        cpy     #$0018
+        cpy     #sizeof_ArmorAnimTbl
         bne     @5b11
         rts
 
 ; ------------------------------------------------------------------------------
 
+.mac armor_anim anim_ptr, x_offset, y_offset
+        .addr anim_ptr
+        .byte <x_offset, <y_offset
+.endmac
+
 ; pointer to each animated sprite of magitek armor
 ArmorAnimTbl:
-@5b45:  .addr   ArmorPelvisAnim
-        .byte   $04,$f8
-        .addr   ArmorBodyAnim
-        .byte   $00,$00
-        .addr   ArmorRightLegAnim
-        .byte   $fd,$e0
-        .addr   ArmorLeftLegAnim
-        .byte   $fb,$e0
-        .addr   ArmorRightArmAnim
-        .byte   $04,$08
-        .addr   ArmorLeftArmAnim
-        .byte   $04,$08
+@5b45:  armor_anim ArmorPelvisAnim, +4, -8
+        armor_anim ArmorBodyAnim, +0, +0
+        armor_anim ArmorLeftLegAnim, -3, -32
+        armor_anim ArmorRightLegAnim, -5, -32
+        armor_anim ArmorLeftArmAnim, +4, +8
+        armor_anim ArmorRightArmAnim, +4, +8
+        calc_size ArmorAnimTbl
 
 ; ------------------------------------------------------------------------------
 
@@ -517,67 +540,67 @@ InitOpeningHDMA:
 ; fixed color
         lda     #$e0
         sta     hCOLDATA
-        stz     $4320
+        stz     hDMA2::CTRL
         lda     #<hCOLDATA
-        sta     $4321
+        sta     hDMA2::HREG
         ldy     #near OpeningFixedColorHDMATbl
-        sty     $4322
+        sty     hDMA2::ADDR
         lda     #^OpeningFixedColorHDMATbl
-        sta     $4324
-        sta     $4327
+        sta     hDMA2::ADDR_B
+        sta     hDMA2::HDMA_B
 
 ; bg mode
-        stz     $4330
+        stz     hDMA3::CTRL
         lda     #<hBGMODE
-        sta     $4331
+        sta     hDMA3::HREG
         ldy     #near OpeningBGModeHDMATbl
-        sty     $4332
+        sty     hDMA3::ADDR
         lda     #^OpeningBGModeHDMATbl
-        sta     $4334
-        sta     $4337
+        sta     hDMA3::ADDR_B
+        sta     hDMA3::HDMA_B
 
 ; color math
         lda     #$01
-        sta     $4340
+        sta     hDMA4::CTRL
         lda     #<hCGSWSEL
-        sta     $4341
+        sta     hDMA4::HREG
         ldy     #near OpeningColorMathHDMATbl
-        sty     $4342
+        sty     hDMA4::ADDR
         lda     #^OpeningColorMathHDMATbl
-        sta     $4344
-        sta     $4347
+        sta     hDMA4::ADDR_B
+        sta     hDMA4::HDMA_B
 
 ; bg3 scroll
-        sta     $4354
-        sta     $4357
+        sta     hDMA5::ADDR_B
+        sta     hDMA5::HDMA_B
         lda     #$02
-        sta     $4350
+        sta     hDMA5::CTRL
         lda     #<hBG3HOFS
-        sta     $4351
+        sta     hDMA5::HREG
         ldy     #near OpeningBG3ScrollHDMATbl
-        sty     $4352
+        sty     hDMA5::ADDR
 
 ; mode7 A & B
         lda     #$43
-        sta     $4360
+        sta     hDMA6::CTRL
         lda     #<hM7A
-        sta     $4361
+        sta     hDMA6::HREG
         ldy     #near OpeningM7ABHDMATbl
-        sty     $4362
+        sty     hDMA6::ADDR
         lda     #^OpeningM7ABHDMATbl
-        sta     $4364
-        sta     $4367
+        sta     hDMA6::ADDR_B
+        sta     hDMA6::HDMA_B
 
 ; mode7 C & D
         lda     #$43
-        sta     $4370
+        sta     hDMA7::CTRL
         lda     #<hM7C
-        sta     $4371
+        sta     hDMA7::HREG
         ldy     #near OpeningM7CDHDMATbl
-        sty     $4372
+        sty     hDMA7::ADDR
         lda     #^OpeningM7CDHDMATbl
-        sta     $4374
-        sta     $4377
+        sta     hDMA7::ADDR_B
+        sta     hDMA7::HDMA_B
 
 ; enable hdma channels 2-7
         lda     #$fc
@@ -590,77 +613,77 @@ InitOpeningHDMA:
 ; bg3 scroll
 OpeningBG3ScrollHDMATbl:
 .if LANG_EN
-@5c01:  .byte   $27,$00,$00
-        .byte   $10,$00,$00
-        .byte   $10,$00,$00
-        .byte   $10,$00,$00
-        .byte   $00
+        hdma_word 39, 0
+        hdma_word 16, 0
+        hdma_word 16, 0
+        hdma_word 16, 0
+        hdma_end
 .else
-@5bb5:  .byte   $27,$ff,$00
-        .byte   $10,$ff,$00
-        .byte   $10,$ff,$00
-        .byte   $10,$ff,$00
-        .byte   $00
+        hdma_word 39, 255
+        hdma_word 16, 255
+        hdma_word 16, 255
+        hdma_word 16, 255
+        hdma_end
 .endif
 
 ; color math
 OpeningColorMathHDMATbl:
-@5c0e:  .byte   $54,$82,$04
-        .byte   $01,$80,$81
-        .byte   $00
+        hdma_2byte 84, {$82, $04}
+        hdma_2byte 1, {$80, $81}
+        hdma_end
 
 ; mode 7 A & B
 OpeningM7ABHDMATbl:
-@5c15:  .byte   $e4,$a0,$3c
-        .byte   $fb,$30,$3e
-        .byte   $00
+        hdma_addr 100 | $80, $3ca0
+        hdma_addr 123 | $80, $3e30
+        hdma_end
 
 ; mode 7 C & D
 OpeningM7CDHDMATbl:
-@5c1c:  .byte   $e4,$20,$40
-        .byte   $fb,$b0,$41
-        .byte   $00
+        hdma_addr 100 | $80, $4020
+        hdma_addr 123 | $80, $41b0
+        hdma_end
 
 ; fixed color
 OpeningFixedColorHDMATbl:
-@5c23:  .byte   $54,$e0
-        .byte   $01,$ed
-        .byte   $01,$eb
-        .byte   $01,$ea
-        .byte   $02,$e9
-        .byte   $03,$e8
-        .byte   $04,$e7
-        .byte   $05,$e6
-        .byte   $06,$e5
-        .byte   $07,$e4
-        .byte   $08,$e3
-        .byte   $0c,$e2
-        .byte   $0f,$e1
-        .byte   $1e,$e0
-        .byte   $00
+@5c23:  hdma_byte 84, $e0
+        hdma_byte 1, $ed
+        hdma_byte 1, $eb
+        hdma_byte 1, $ea
+        hdma_byte 2, $e9
+        hdma_byte 3, $e8
+        hdma_byte 4, $e7
+        hdma_byte 5, $e6
+        hdma_byte 6, $e5
+        hdma_byte 7, $e4
+        hdma_byte 8, $e3
+        hdma_byte 12, $e2
+        hdma_byte 15, $e1
+        hdma_byte 30, $e0
+        hdma_end
 
 ; bg mode
 OpeningBGModeHDMATbl:
-@5c40:  .byte   $54,$09
-        .byte   $01,$07
-        .byte   $00
+        hdma_byte 84, $09
+        hdma_byte 1, 7
+        hdma_end
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ copy mode 7 variables from buffer to hdma data ]
 
 _7e5c45:
 m7data_marge:
 @5c45:  clr_axy
         longa
-@5c4a:  lda     $0300,x
+@5c4a:  lda     $0300,x                 ; m7a
         sta     $3d00,y
-        lda     $0680,x
+        lda     $0680,x                 ; m7c
         sta     $4080,y
         iny2
-        lda     $04c0,x
+        lda     $04c0,x                 ; m7b
         sta     $3d00,y
-        lda     $0840,x
+        lda     $0840,x                 ; m7d
         sta     $4080,y
         iny2
         inx2
@@ -693,19 +716,21 @@ InitOpeningMode7Vars:
         ldy     #$ffff
         sty     $8f
         jsr     _7e5cb1
-        ldy     #$7440
+
+; clear bg3 tilemap for credits text
+        ldy     #$7440                  ; destination: $7440 (vram)
         sty     $10
-        ldy     #$4400
+        ldy     #$4400                  ; source: 7e/4400
         sty     $12
         lda     #$7e
         sta     $14
-        ldy     #$0280
+        ldy     #$0280                  ; size: $0280 bytes
         sty     $0e
         rts
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ clear bg3 tilemap buffer ]
 
 _7e5cb1:
 @5cb1:  clr_ax
@@ -731,35 +756,39 @@ CreateTownLightsThread:
 
 TownLightsThread:
 @5cc6:  lda     $18         ; frame counter
-        and     #$01
+        and     #%1
         bne     @5cd7
         ldx     #$30e0
-        ldy     #near TownPal1
+        ldy     #near TitleTownPal1
         jsr     LoadPal
         bra     @5ce0
 @5cd7:  ldx     #$30e0
-        ldy     #near TownPal2
+        ldy     #near TitleTownPal2
         jsr     LoadPal
 @5ce0:  sec
         rts
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ opening credits text task ]
 
 CreditsTextTask:
 @5ce2:  tax
         jmp     (near CreditsTextTaskTbl,x)
 
+.enum CREDITS_TEXT_TASK
+        INIT
+        SUSTAIN
+
+        COUNT
+.endenum
+
 CreditsTextTaskTbl:
-@5ce6:  .addr   CreditsTextTask_00
-        .addr   CreditsTextTask_01
+        ptr_tbl CREDITS_TEXT_TASK
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
-
-CreditsTextTask_00:
+        array_label CREDITS_TEXT_TASK, CREDITS_TEXT_TASK::INIT
 @5cea:  ldx     $1d
         inc     $3a00,x
         longa
@@ -768,18 +797,14 @@ CreditsTextTask_00:
         shorta
         jsr     InitAnimTask
 
-; ------------------------------------------------------------------------------
-
-; [  ]
-
-CreditsTextTask_01:
+        array_label CREDITS_TEXT_TASK, CREDITS_TEXT_TASK::SUSTAIN
 @5cfc:  ldx     $1d
         lda     $3b01,x
         cmp     #$01
         bne     @5d10
         ldx     #$3000
         ldy     #near OpeningFontPal
-        lda     #$01
+        lda     #1
         jsr     CreateFadePalTask
 @5d10:  ldx     $1d
         lda     $3b01,x
@@ -787,7 +812,7 @@ CreditsTextTask_01:
         bne     @5d24
         ldx     #$3000
         ldy     #near BlackPal
-        lda     #$01
+        lda     #1
         jsr     CreateFadePalTask
 @5d24:  ldx     $1d
         lda     $3b01,x
@@ -816,6 +841,7 @@ CreditsTextTbl:
         .byte   $01
         .addr   CreditsText_01
         .byte   $8b
+
         .addr   CreditsBlankText
         .byte   $01
         .addr   CreditsText_02
@@ -958,14 +984,12 @@ CreditsTextTbl:
 ; empty lines for opening credits text (clears tile data before loading the next string)
 CreditsBlankText:
 @5e19:  .word   $4446
-        .byte   $01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01
-        .byte   $01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$fe
-        .byte   $01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01
-        .byte   $01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$fe
-        .byte   $01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01
-        .byte   $01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$fe
-        .byte   $01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01
-        .byte   $01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$00
+
+        .charmap ' ',$01
+        .byte   "                           ",$fe
+        .byte   "                           ",$fe
+        .byte   "                           ",$fe
+        .byte   "                           ",$00
 
 ; ------------------------------------------------------------------------------
 
@@ -984,11 +1008,13 @@ DrawCreditsText:
         sta     $43
         iny
         clr_a
-        lda     ($e7),y                 ; scroll position
+        lda     ($e7),y                 ; scroll position (which 7e/5f07 value to use)
         iny
         jsr     UpdateOpeningBG3ScrollHDMA
+
+; parse text
 @5ea6:  lda     ($e7),y
-        beq     @5ec1
+        beq     @5ec1                   ; null-terminator
         cmp     #$fe
         beq     @5ec2
         cmp     #$ff
@@ -1005,10 +1031,14 @@ DrawCreditsText:
         iny
         bra     @5ea6
 @5ec1:  rts
+
+; $fe double newline (down 2 rows)
 @5ec2:  longa_clc
         lda     #$0080
         sta     $e0
         bra     @5ed2
+
+; $ff newline (down 1 row)
 @5ecb:  longa_clc
         lda     #$0040
         sta     $e0
@@ -1048,14 +1078,14 @@ UpdateOpeningBG3ScrollHDMA:
 ; ------------------------------------------------------------------------------
 
 _7e5f07:
-@5f07:  .byte   $00,$00,$00,$00
-        .byte   $00,$00,$04,$00
-        .byte   $04,$00,$00,$00
-        .byte   $00,$04,$00,$00
-        .byte   $00,$04,$04,$00
-        .byte   $04,$04,$00,$00
-        .byte   $04,$00,$04,$00
-        .byte   $00,$04,$00,$04
+@5f07:  .byte   0,0,0,0
+        .byte   0,0,4,0
+        .byte   4,0,0,0
+        .byte   0,4,0,0
+        .byte   0,4,4,0
+        .byte   4,4,0,0
+        .byte   4,0,4,0
+        .byte   0,4,0,4
 
 ; ------------------------------------------------------------------------------
 
@@ -1080,14 +1110,14 @@ OpeningSnowTask:
         sta     $3500,x
         shorta
         phx
-        jsr     Rand
+        jsr     TitleRand
         plx
         sta     $3301,x
         and     #$0f
         inc
         sta     $3801,x
         phx
-        jsr     Rand
+        jsr     TitleRand
         plx
         sta     $3401,x
         sta     $3800,x
@@ -1102,14 +1132,14 @@ OpeningSnowTask:
 
 ; snowflake animation pointers
 OpeningSnowAnimTbl:
-@5f6e:  .addr   OpeningSnowAnim1
+@5f6e:  .addr   OpeningSnowAnim0
+        .addr   OpeningSnowAnim1
         .addr   OpeningSnowAnim2
         .addr   OpeningSnowAnim3
         .addr   OpeningSnowAnim4
         .addr   OpeningSnowAnim5
         .addr   OpeningSnowAnim6
-        .addr   OpeningSnowAnim7
-        .addr   OpeningSnowAnim3
+        .addr   OpeningSnowAnim2
 
 ; ------------------------------------------------------------------------------
 
@@ -1119,15 +1149,21 @@ ArmorTask:
 @5f7e:  tax
         jmp     (near ArmorTaskTbl,x)
 
+.enum ARMOR_TASK
+        INIT
+        SUSTAIN
+
+        COUNT
+.endenum
+
 ArmorTaskTbl:
-@5f82:  .addr   ArmorTask_00
-        .addr   ArmorTask_01
+        ptr_tbl ARMOR_TASK
 
 ; ------------------------------------------------------------------------------
 
 ; [ magitek armor task 0: init ]
 
-ArmorTask_00:
+        array_label ARMOR_TASK, ARMOR_TASK::INIT
 @5f86:  ldx     $1d
         inc     $3a00,x                 ; increment thread state
         jsr     InitAnimTask
@@ -1141,7 +1177,7 @@ ArmorTask_00:
 
 ; [ magitek armor task 1: update ]
 
-ArmorTask_01:
+        array_label ARMOR_TASK, ARMOR_TASK::SUSTAIN
 @5f98:  ldx     $1d
         clr_a
         lda     $3900,x                 ; armor index
@@ -1172,15 +1208,21 @@ ArmorOffsetTask:
 @5fc0:  tax
         jmp     (near ArmorOffsetTaskTbl,x)
 
+.enum ARMOR_OFFSET_TASK
+        INIT
+        SUSTAIN
+
+        COUNT
+.endenum
+
 ArmorOffsetTaskTbl:
-@5fc4:  .addr   ArmorOffsetTask_00
-        .addr   ArmorOffsetTask_01
+        ptr_tbl ARMOR_OFFSET_TASK
 
 ; ------------------------------------------------------------------------------
 
 ; [ magitek armor vertical offset state 0: init ]
 
-ArmorOffsetTask_00:
+        array_label ARMOR_OFFSET_TASK, ARMOR_OFFSET_TASK::INIT
 @5fc8:  ldx     $1d
         inc     $3a00,x                 ; increment thread state
         longa
@@ -1196,7 +1238,7 @@ ArmorOffsetTask_00:
 
 ; [ magitek armor vertical offset state 0: update ]
 
-ArmorOffsetTask_01:
+        array_label ARMOR_OFFSET_TASK, ARMOR_OFFSET_TASK::SUSTAIN
 @5fdf:  ldx     $1d
         jsr     UpdateArmorOffset
         clr_a
@@ -1249,319 +1291,201 @@ GetArmorOffsetDur:
 ; vertical offsets for magitek armor animation
 ;   2 bytes each, offset then duration
 ArmorOffsetTbl:
-@6027:  .byte   $01,$04
-        .byte   $02,$08
-        .byte   $01,$04
-        .byte   $00,$04
-        .byte   $00,$ff  ; loop
+@6027:  .byte   1,4
+        .byte   2,8
+        .byte   1,4
+        .byte   0,4
+        .byte   0,$ff  ; loop
 
 ; ------------------------------------------------------------------------------
 
 ; pointers to magitek armor sprite animation data (pelvis)
 ArmorPelvisAnim:
-@6031:  .addr   ArmorPelvisSprite_00
-        .byte   $04
-        .addr   ArmorPelvisSprite_01
-        .byte   $10
-        .addr   ArmorPelvisSprite_02
-        .byte   $04
-        .addr   ArmorPelvisSprite_03
-        .byte   $10
-        .addr   ArmorPelvisSprite_02
-        .byte   $ff
+        anim_frame ArmorPelvisSprite0, 4
+        anim_frame ArmorPelvisSprite1, 16
+        anim_frame ArmorPelvisSprite2, 4
+        anim_frame ArmorPelvisSprite3, 16
+        anim_frame_loop ArmorPelvisSprite2
 
 ; pointers to magitek armor sprite animation data (pelvis)
-ArmorPelvisSprite_00:
-@6040:  .byte   1
-        .byte   $90,$27,$84,$30
+ArmorPelvisSprite0:
+        .incbin "assets/gfx/opening/armor_pelvis_0.obj"
 
-ArmorPelvisSprite_01:
-@6045:  .byte   1
-        .byte   $90,$26,$84,$30
+ArmorPelvisSprite1:
+        .incbin "assets/gfx/opening/armor_pelvis_1.obj"
 
-ArmorPelvisSprite_02:
-@604a:  .byte   1
-        .byte   $90,$27,$84,$70
+ArmorPelvisSprite2:
+        .incbin "assets/gfx/opening/armor_pelvis_2.obj"
 
-ArmorPelvisSprite_03:
-@604f:  .byte   1
-        .byte   $90,$26,$84,$70
+ArmorPelvisSprite3:
+        .incbin "assets/gfx/opening/armor_pelvis_3.obj"
 
 ; ------------------------------------------------------------------------------
 
 ; pointers to magitek armor sprite animation data (body)
 ArmorBodyAnim:
-@6054:  .addr   ArmorBpdySprite_00
-        .byte   $14
-        .addr   ArmorBpdySprite_01
-        .byte   $14
-        .addr   ArmorBpdySprite_01
-        .byte   $ff
+        anim_frame ArmorBodySprite0, 20
+        anim_frame ArmorBodySprite1, 20
+        anim_frame_loop ArmorBodySprite1
 
 ; magitek armor sprite animation data (body)
-ArmorBpdySprite_00:
-@605d:  .byte   4
-        .byte   $90,$08,$6c,$30
-        .byte   $a0,$08,$6e,$30
-        .byte   $90,$18,$80,$30
-        .byte   $a0,$18,$82,$30
+ArmorBodySprite0:
+        .incbin "assets/gfx/opening/armor_body_0.obj"
 
-ArmorBpdySprite_01:
-@606e:  .byte   4
-        .byte   $98,$08,$6c,$70
-        .byte   $88,$08,$6e,$70
-        .byte   $98,$18,$80,$70
-        .byte   $88,$18,$82,$70
-
-; ------------------------------------------------------------------------------
-
-; pointers to magitek armor sprite animation data (right arm)
-ArmorRightArmAnim:
-@607f:  .addr   ArmorRightArmSprite_00
-        .byte   $08
-        .addr   ArmorRightArmSprite_01
-        .byte   $04
-        .addr   ArmorRightArmSprite_02
-        .byte   $04
-        .addr   ArmorRightArmSprite_03
-        .byte   $04
-        .addr   ArmorRightArmSprite_04
-        .byte   $08
-        .addr   ArmorRightArmSprite_05
-        .byte   $04
-        .addr   ArmorRightArmSprite_02
-        .byte   $04
-        .addr   ArmorRightArmSprite_03
-        .byte   $04
-        .addr   ArmorRightArmSprite_03
-        .byte   $ff
-
-; magitek armor sprite animation data (right arm)
-ArmorRightArmSprite_00:
-@609a:  .byte   2
-        .byte   $80,$08,$60,$30
-        .byte   $80,$18,$62,$30
-
-ArmorRightArmSprite_01:
-@60a3:  .byte   $02
-        .byte   $80,$09,$60,$30
-        .byte   $80,$19,$62,$30
-
-ArmorRightArmSprite_02:
-@60ac:  .byte   $02
-        .byte   $80,$09,$64,$30
-        .byte   $80,$19,$66,$30
-
-ArmorRightArmSprite_03:
-@60b5:  .byte   $02
-        .byte   $80,$08,$64,$30
-        .byte   $80,$18,$66,$30
-
-ArmorRightArmSprite_04:
-@60be:  .byte   $02
-        .byte   $80,$08,$68,$30
-        .byte   $80,$18,$6a,$30
-
-ArmorRightArmSprite_05:
-@60c7:  .byte   $02
-        .byte   $80,$09,$68,$30
-        .byte   $80,$19,$6a,$30
+ArmorBodySprite1:
+        .incbin "assets/gfx/opening/armor_body_1.obj"
 
 ; ------------------------------------------------------------------------------
 
 ; pointers to magitek armor sprite animation data (left arm)
 ArmorLeftArmAnim:
-@60d0:  .addr   ArmorLeftArmSprite_04
-        .byte   $08
-        .addr   ArmorLeftArmSprite_05
-        .byte   $04
-        .addr   ArmorLeftArmSprite_02
-        .byte   $04
-        .addr   ArmorLeftArmSprite_03
-        .byte   $04
-        .addr   ArmorLeftArmSprite_00
-        .byte   $08
-        .addr   ArmorLeftArmSprite_01
-        .byte   $04
-        .addr   ArmorLeftArmSprite_02
-        .byte   $04
-        .addr   ArmorLeftArmSprite_03
-        .byte   $04
-        .addr   ArmorLeftArmSprite_03
-        .byte   $ff
+@607f:  anim_frame ArmorLeftArmSprite0, 8
+        anim_frame ArmorLeftArmSprite1, 4
+        anim_frame ArmorLeftArmSprite2, 4
+        anim_frame ArmorLeftArmSprite3, 4
+        anim_frame ArmorLeftArmSprite4, 8
+        anim_frame ArmorLeftArmSprite5, 4
+        anim_frame ArmorLeftArmSprite2, 4
+        anim_frame ArmorLeftArmSprite3, 4
+        anim_frame_loop ArmorLeftArmSprite3
 
 ; magitek armor sprite animation data (left arm)
-ArmorLeftArmSprite_00:
-@60eb:  .byte   2
-        .byte   $a0,$08,$60,$70
-        .byte   $a0,$18,$62,$70
+ArmorLeftArmSprite0:
+        .incbin "assets/gfx/opening/armor_left_arm_0.obj"
 
-ArmorLeftArmSprite_01:
-@60f4:  .byte   2
-        .byte   $a0,$09,$60,$70
-        .byte   $a0,$19,$62,$70
+ArmorLeftArmSprite1:
+        .incbin "assets/gfx/opening/armor_left_arm_1.obj"
 
-ArmorLeftArmSprite_02:
-@60fd:  .byte   2
-        .byte   $a0,$09,$64,$70
-        .byte   $a0,$19,$66,$70
+ArmorLeftArmSprite2:
+        .incbin "assets/gfx/opening/armor_left_arm_2.obj"
 
-ArmorLeftArmSprite_03:
-@6106:  .byte   2
-        .byte   $a0,$08,$64,$70
-        .byte   $a0,$18,$66,$70
+ArmorLeftArmSprite3:
+        .incbin "assets/gfx/opening/armor_left_arm_3.obj"
 
-ArmorLeftArmSprite_04:
-@610f:  .byte   2
-        .byte   $a0,$08,$68,$70
-        .byte   $a0,$18,$6a,$70
+ArmorLeftArmSprite4:
+        .incbin "assets/gfx/opening/armor_left_arm_4.obj"
 
-ArmorLeftArmSprite_05:
-@6118:  .byte   2
-        .byte   $a0,$09,$68,$70
-        .byte   $a0,$19,$6a,$70
+ArmorLeftArmSprite5:
+        .incbin "assets/gfx/opening/armor_left_arm_5.obj"
 
 ; ------------------------------------------------------------------------------
 
-; pointers to magitek armor sprite animation data (right leg)
-ArmorRightLegAnim:
-@6121:  .addr   ArmorRightLegSprite_00
-        .byte   $04
-        .addr   ArmorRightLegSprite_01
-        .byte   $04
-        .addr   ArmorRightLegSprite_02
-        .byte   $04
-        .addr   ArmorRightLegSprite_03
-        .byte   $04
-        .addr   ArmorRightLegSprite_04
-        .byte   $04
-        .addr   ArmorRightLegSprite_05
-        .byte   $08
-        .addr   ArmorRightLegSprite_06
-        .byte   $04
-        .addr   ArmorRightLegSprite_07
-        .byte   $04
-        .addr   ArmorRightLegSprite_08
-        .byte   $04
-        .addr   ArmorRightLegSprite_08
-        .byte   $ff
+; pointers to magitek armor sprite animation data (right arm)
+ArmorRightArmAnim:
+@60d0:  anim_frame ArmorRightArmSprite4, 8
+        anim_frame ArmorRightArmSprite5, 4
+        anim_frame ArmorRightArmSprite2, 4
+        anim_frame ArmorRightArmSprite3, 4
+        anim_frame ArmorRightArmSprite0, 8
+        anim_frame ArmorRightArmSprite1, 4
+        anim_frame ArmorRightArmSprite2, 4
+        anim_frame ArmorRightArmSprite3, 4
+        anim_frame_loop ArmorRightArmSprite3
 
-; magitek armor sprite animation data (right leg)
-ArmorRightLegSprite_00:
-@613f:  .byte   2
-        .byte   $90,$3f,$40,$30
-        .byte   $90,$4f,$42,$30
+; magitek armor sprite animation data (right arm)
+ArmorRightArmSprite0:
+        .incbin "assets/gfx/opening/armor_right_arm_0.obj"
 
-ArmorRightLegSprite_01:
-@6148:  .byte   2
-        .byte   $90,$3d,$40,$30
-        .byte   $90,$4d,$42,$30
+ArmorRightArmSprite1:
+        .incbin "assets/gfx/opening/armor_right_arm_1.obj"
 
-ArmorRightLegSprite_02:
-@6151:  .byte   2
-        .byte   $90,$3f,$44,$30
-        .byte   $90,$4f,$46,$30
+ArmorRightArmSprite2:
+        .incbin "assets/gfx/opening/armor_right_arm_2.obj"
 
-ArmorRightLegSprite_03:
-@615a:  .byte   2
-        .byte   $90,$3e,$44,$30
-        .byte   $90,$4e,$46,$30
+ArmorRightArmSprite3:
+        .incbin "assets/gfx/opening/armor_right_arm_3.obj"
 
-ArmorRightLegSprite_04:
-@6163:  .byte   2
-        .byte   $90,$3d,$48,$30
-        .byte   $90,$4d,$4a,$30
+ArmorRightArmSprite4:
+        .incbin "assets/gfx/opening/armor_right_arm_4.obj"
 
-ArmorRightLegSprite_05:
-@616c:  .byte   2
-        .byte   $90,$3e,$48,$30
-        .byte   $90,$4e,$4a,$30
-
-ArmorRightLegSprite_06:
-@6175:  .byte   2
-        .byte   $90,$3d,$4c,$30
-        .byte   $90,$4d,$4e,$30
-
-ArmorRightLegSprite_07:
-@617e:  .byte   2
-        .byte   $90,$3f,$4c,$30
-        .byte   $90,$4f,$4e,$30
-
-ArmorRightLegSprite_08:
-@6187:  .byte   2
-        .byte   $90,$41,$4c,$30
-        .byte   $90,$51,$4e,$30
+ArmorRightArmSprite5:
+        .incbin "assets/gfx/opening/armor_right_arm_5.obj"
 
 ; ------------------------------------------------------------------------------
 
 ; pointers to magitek armor sprite animation data (left leg)
 ArmorLeftLegAnim:
-@6190:  .addr   ArmorLeftLegSprite_00
-        .byte   $08
-        .addr   ArmorLeftLegSprite_01
-        .byte   $04
-        .addr   ArmorLeftLegSprite_02
-        .byte   $04
-        .addr   ArmorLeftLegSprite_03
-        .byte   $04
-        .addr   ArmorLeftLegSprite_04
-        .byte   $04
-        .addr   ArmorLeftLegSprite_05
-        .byte   $04
-        .addr   ArmorLeftLegSprite_06
-        .byte   $04
-        .addr   ArmorLeftLegSprite_07
-        .byte   $04
-        .addr   ArmorLeftLegSprite_08
-        .byte   $04
-        .addr   ArmorLeftLegSprite_08
-        .byte   $ff
+@6121:  anim_frame ArmorLeftLegSprite0, 4
+        anim_frame ArmorLeftLegSprite1, 4
+        anim_frame ArmorLeftLegSprite2, 4
+        anim_frame ArmorLeftLegSprite3, 4
+        anim_frame ArmorLeftLegSprite4, 4
+        anim_frame ArmorLeftLegSprite5, 8
+        anim_frame ArmorLeftLegSprite6, 4
+        anim_frame ArmorLeftLegSprite7, 4
+        anim_frame ArmorLeftLegSprite8, 4
+        anim_frame_loop ArmorLeftLegSprite8
 
 ; magitek armor sprite animation data (left leg)
-ArmorLeftLegSprite_00:
-@61ae:  .byte   2
-        .byte   $a0,$3e,$48,$70
-        .byte   $a0,$4e,$4a,$70
+ArmorLeftLegSprite0:
+        .incbin "assets/gfx/opening/armor_left_leg_0.obj"
 
-ArmorLeftLegSprite_01:
-@61b7:  .byte   2
-        .byte   $a0,$3d,$4c,$70
-        .byte   $a0,$4d,$4e,$70
+ArmorLeftLegSprite1:
+        .incbin "assets/gfx/opening/armor_left_leg_1.obj"
 
-ArmorLeftLegSprite_02:
-@61c0:  .byte   2
-        .byte   $a0,$3f,$4c,$70
-        .byte   $a0,$4f,$4e,$70
+ArmorLeftLegSprite2:
+        .incbin "assets/gfx/opening/armor_left_leg_2.obj"
 
-ArmorLeftLegSprite_03:
-@61c9:  .byte   2
-        .byte   $a0,$41,$4c,$70
-        .byte   $a0,$51,$4e,$70
+ArmorLeftLegSprite3:
+        .incbin "assets/gfx/opening/armor_left_leg_3.obj"
 
-ArmorLeftLegSprite_04:
-@61d2:  .byte   2
-        .byte   $a0,$3f,$40,$70
-        .byte   $a0,$4f,$42,$70
+ArmorLeftLegSprite4:
+        .incbin "assets/gfx/opening/armor_left_leg_4.obj"
 
-ArmorLeftLegSprite_05:
-@61db:  .byte   2
-        .byte   $a0,$3d,$40,$70
-        .byte   $a0,$4d,$42,$70
+ArmorLeftLegSprite5:
+        .incbin "assets/gfx/opening/armor_left_leg_5.obj"
 
-ArmorLeftLegSprite_06:
-@61e4:  .byte   2
-        .byte   $a0,$3f,$44,$70
-        .byte   $a0,$4f,$46,$70
+ArmorLeftLegSprite6:
+        .incbin "assets/gfx/opening/armor_left_leg_6.obj"
 
-ArmorLeftLegSprite_07:
-@61ed:  .byte   2
-        .byte   $a0,$3e,$44,$70
-        .byte   $a0,$4e,$46,$70
+ArmorLeftLegSprite7:
+        .incbin "assets/gfx/opening/armor_left_leg_7.obj"
 
-ArmorLeftLegSprite_08:
-@61f6:  .byte   2
-        .byte   $a0,$3d,$48,$70
-        .byte   $a0,$4d,$4a,$70
+ArmorLeftLegSprite8:
+        .incbin "assets/gfx/opening/armor_left_leg_8.obj"
+
+; ------------------------------------------------------------------------------
+
+; pointers to magitek armor sprite animation data (right leg)
+ArmorRightLegAnim:
+@6190:  anim_frame ArmorRightLegSprite0, 8
+        anim_frame ArmorRightLegSprite1, 4
+        anim_frame ArmorRightLegSprite2, 4
+        anim_frame ArmorRightLegSprite3, 4
+        anim_frame ArmorRightLegSprite4, 4
+        anim_frame ArmorRightLegSprite5, 4
+        anim_frame ArmorRightLegSprite6, 4
+        anim_frame ArmorRightLegSprite7, 4
+        anim_frame ArmorRightLegSprite8, 4
+        anim_frame_loop ArmorRightLegSprite8
+
+; magitek armor sprite animation data (right leg)
+ArmorRightLegSprite0:
+        .incbin "assets/gfx/opening/armor_right_leg_0.obj"
+
+ArmorRightLegSprite1:
+        .incbin "assets/gfx/opening/armor_right_leg_1.obj"
+
+ArmorRightLegSprite2:
+        .incbin "assets/gfx/opening/armor_right_leg_2.obj"
+
+ArmorRightLegSprite3:
+        .incbin "assets/gfx/opening/armor_right_leg_3.obj"
+
+ArmorRightLegSprite4:
+        .incbin "assets/gfx/opening/armor_right_leg_4.obj"
+
+ArmorRightLegSprite5:
+        .incbin "assets/gfx/opening/armor_right_leg_5.obj"
+
+ArmorRightLegSprite6:
+        .incbin "assets/gfx/opening/armor_right_leg_6.obj"
+
+ArmorRightLegSprite7:
+        .incbin "assets/gfx/opening/armor_right_leg_7.obj"
+
+ArmorRightLegSprite8:
+        .incbin "assets/gfx/opening/armor_right_leg_8.obj"
 
 ; ------------------------------------------------------------------------------
 
@@ -1590,11 +1514,11 @@ InitOpeningGfx:
 ; load map graphics 31 (skip the first $0800 bytes)
         longa_clc
         lda     f:MapGfxPtrs+MAP_GFX::NARSHE_EXT_2*3
-        adc     #.loword(MapGfx+$0800)
+        adc     #near MapGfx + $0800
         sta     $e7
         shorta
         lda     f:MapGfxPtrs+MAP_GFX::NARSHE_EXT_2*3+2
-        adc     #^(MapGfx+$0800)
+        adc     #^(MapGfx + $0800)
         sta     $e9
         ldy     #$a000
         sty     $eb
@@ -1621,15 +1545,15 @@ InitOpeningGfx:
         sty     $ef
         jsr     CopyData
 
-;
-        stz     $e4         ;
+; copy upper portion of tilemap
+        stz     $e4                     ;
         stz     $e5
-        lda     #$80        ; 128 tiles
+        lda     #$80                    ; 128 tiles
         sta     $ed
-        ldx     #$9800
+        ldx     #$9800                  ; copy to upper 128x64 tilemap
         lda     #$7f
         jsr     DrawOpeningBGTiles
-        jsr     _7e62dd
+        jsr     InterlaceOpeningTiles
         ldy     #$b800
         sty     $e7
         lda     #$7f
@@ -1641,15 +1565,15 @@ InitOpeningGfx:
         ldy     #$0000
         jsr     TfrVRAM
 
-;
+; copy lower portion of tilemap
         ldx     #$0080
         stx     $e4
         lda     #$80
         sta     $ed
-        ldx     #$a800
+        ldx     #$a800                  ; copy to lower 128x64 tilemap
         lda     #$7f
         jsr     DrawOpeningBGTiles
-        jsr     _7e62dd
+        jsr     InterlaceOpeningTiles
         ldy     #$b800
         sty     $e7
         lda     #$7f
@@ -1683,21 +1607,20 @@ CopyData:
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ interlace mode 7 bg tiles for opening credits ]
 
-_7e62dd:
-m7scr1_set:
+InterlaceOpeningTiles:
 @62dd:  clr_ax
 @62df:  longa
-        lda     _7e62fb,x
+        lda     OpeningSectorData,x
         tay
         inx2
-        lda     _7e62fb,x
+        lda     OpeningSectorData,x
         sta     $e7
         inx2
         shorta
         phx
-        jsr     _7e631b
+        jsr     InterlaceOpeningTileSector
         plx
         cpx     #$0020
         bne     @62df
@@ -1705,17 +1628,22 @@ m7scr1_set:
 
 ; ------------------------------------------------------------------------------
 
-_7e62fb:
-scrdata1:
-@62fb:  .word   $0000,$0000,$0400,$0040,$0000,$0080,$0400,$00c0
-        .word   $0800,$2000,$0c00,$2040,$0800,$2080,$0c00,$20c0
+; tilemap sector locations for opening mode 7 bg
+OpeningSectorData:
+@62fb:  .word   $0000,$0000
+        .word   $0400,$0040
+        .word   $0000,$0080
+        .word   $0400,$00c0
+        .word   $0800,$2000
+        .word   $0c00,$2040
+        .word   $0800,$2080
+        .word   $0c00,$20c0
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ interlace one sector of the tilemap ]
 
-_7e631b:
-boxscr_set:
+InterlaceOpeningTileSector:
 @631b:  phb
         lda     #$7f
         pha
@@ -1725,7 +1653,7 @@ boxscr_set:
 @6324:  lda     #$20
         sta     $e1
         ldx     $e7
-@632a:  lda     $0bc0,y
+@632a:  lda     near OpeningTiles,y
         sta     $b800,x
         iny
         inx2
@@ -1808,175 +1736,147 @@ DrawOpeningBGTiles:
 ; ------------------------------------------------------------------------------
 
 ; pointers to snowflake sprite animation data
+OpeningSnowAnim0:
+        anim_frame_stop OpeningSnowSprite0
+
 OpeningSnowAnim1:
-@63b4:  .addr   OpeningSnowSprite1
-        .byte   $fe
+        anim_frame_stop OpeningSnowSprite1
 
 OpeningSnowAnim2:
-@63b7:  .addr   OpeningSnowSprite2
-        .byte   $fe
+        anim_frame_stop OpeningSnowSprite2
 
 OpeningSnowAnim3:
-@63ba:  .addr   OpeningSnowSprite3
-        .byte   $fe
+        anim_frame_stop OpeningSnowSprite3
 
 OpeningSnowAnim4:
-@63bd:  .addr   OpeningSnowSprite4
-        .byte   $fe
+        anim_frame_stop OpeningSnowSprite4
 
 OpeningSnowAnim5:
-@63c0:  .addr   OpeningSnowSprite5
-        .byte   $fe
+        anim_frame_stop OpeningSnowSprite5
 
 OpeningSnowAnim6:
-@63c3:  .addr   OpeningSnowSprite6
-        .byte   $fe
-
-OpeningSnowAnim7:
-@63c6:  .addr   OpeningSnowSprite7
-        .byte   $fe
+        anim_frame_stop OpeningSnowSprite6
 
 ; snowflake sprite animation data
+OpeningSnowSprite0:
+        .incbin "assets/gfx/opening/snow_0.obj"
+
 OpeningSnowSprite1:
-@63c9:  .byte   1
-        .byte   $00,$00,$86,$72
+        .incbin "assets/gfx/opening/snow_1.obj"
 
 OpeningSnowSprite2:
-@63ce:  .byte   1
-        .byte   $00,$00,$87,$76
+        .incbin "assets/gfx/opening/snow_2.obj"
 
 OpeningSnowSprite3:
-@63d3:  .byte   1
-        .byte   $00,$00,$88,$78
+        .incbin "assets/gfx/opening/snow_3.obj"
 
 OpeningSnowSprite4:
-@63d8:  .byte   1
-        .byte   $00,$00,$89,$7a
+        .incbin "assets/gfx/opening/snow_4.obj"
 
 OpeningSnowSprite5:
-@63dd:  .byte   4
-        .byte   $08,$08,$87,$72
-        .byte   $00,$00,$86,$36
-        .byte   $00,$10,$86,$78
-        .byte   $20,$00,$86,$32
+        .incbin "assets/gfx/opening/snow_5.obj"
 
 OpeningSnowSprite6:
-@63ee:  .byte   2
-        .byte   $00,$00,$89,$76
-        .byte   $10,$08,$89,$76
-
-OpeningSnowSprite7:
-@63f7:  .byte   2
-        .byte   $00,$00,$86,$7a
-        .byte   $30,$08,$86,$38
+        .incbin "assets/gfx/opening/snow_6.obj"
 
 ; ------------------------------------------------------------------------------
 
 ; magitek march font palette
 OpeningFontPal:
-@6400:  .word   $0000,$7fff,$62f6,$20e6,$0000,$739c,$4e51,$1483
+        .incbin "assets/gfx/opening/font.pal"
 
 ; magitek march background palettes (snow)
 OpeningBGPal1:
-@6410:  .word   $0000,$460b,$3dca,$2948,$2d69,$2949,$356a,$2008
-        .word   $2008,$2008,$2008,$35cd,$31ab,$5670,$566f,$524e
+        .incbin "assets/gfx/opening/bg_1.pal"
 
 OpeningBGPal2:
-@6430:  .word   $0000,$460b,$3dca,$2527,$14c6,$4a0d,$1ce7,$5670
-        .word   $566f,$524e,$39ac,$2d69,$2527,$5670,$566f,$524e
+        .incbin "assets/gfx/opening/bg_2.pal"
 
 OpeningBGPal3:
-@6450:  .word   $0000,$358a,$316a,$2d69,$2948,$2949,$2d69,$4a0d
-        .word   $2008,$2008,$2008,$2008,$2008,$2008,$566f,$566f
+        .incbin "assets/gfx/opening/bg_3.pal"
 
 ; magitek march sprite palette (magitek armor)
 OpeningArmorPal:
-@6470:  .word   $0000,$41ef,$318c,$2d28,$2507,$1ce7,$18c6,$418b
-        .word   $3969,$2d06,$24c5,$3d8a,$3126,$2008,$2008,$2008
+        .incbin "assets/gfx/opening/armor.pal"
 
 ; magitek march sprite palette (snow)
 OpeningSnowSpritePal:
-@6490:  .word   $0000,$62d2,$5a90,$524e
+        .incbin "assets/gfx/opening/snow.pal"
 
 ; narshe palette (lights off)
-TownPal2:
-@6498:  .word   $0000,$1576,$002e,$0c42,$0841,$45cd,$3d6a,$3528
-        .word   $2528,$2ce7,$24e6,$20c5,$18c5,$18a3,$1483,$1063
+TitleTownPal2:
+        .incbin "assets/gfx/opening/town_2.pal"
 
-; palettes for each snow tile
+; palette rows for each bg tile
 OpeningTilePal:
-@64b8:  .byte   0,1,2,1,1,1,1,1,1,2,2,2,2,2,2,3
-        .byte   2,3,3,2,2,2,2,2,2,2,2,1,1,1,1,1
-        .byte   2,2,2,2,2,2,2,2,2,2,2,1,1,1,1,1
-        .byte   2,2,2,2,2,2,2,2,2,2,2,1,1,1,1,1
-        .byte   2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
-        .byte   2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
-        .byte   2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
-        .byte   2,2,2,2,2,2,2,2,5,5,5,5,5,5,5,5
-        .byte   3,3,3,5,5,3,3,3,3,3,3,3,3,3,3,3
-        .byte   2,2,5,5,5,5,3,3,3,3,3,3,3,3,3,3
-        .byte   2,2,3,2,2,2,3,3,3,3,3,3,3,3,3,2
-        .byte   2,3,2,2,2,3,3,2,3,3,3,3,3,4,2,2
-        .byte   2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
-        .byte   2,2,2,2,2,2,2,2,2,2,2,2,0,2,2,2
+        .incbin "assets/gfx/opening/pal_rows.bin"
 
 ; ------------------------------------------------------------------------------
 
-.charmap ' ',$01
+        .charmap ' ',$01
 
-.charmap 'A',$02
-.charmap 'B',$03
-.charmap 'C',$04
-.charmap 'D',$05
-.charmap 'E',$06
-.charmap 'F',$07
-.charmap 'G',$08
-.charmap 'H',$09
-.charmap 'I',$0a
-.charmap 'J',$0b
-.charmap 'K',$0c
-.charmap 'L',$0d
-.charmap 'M',$0e
-.charmap 'N',$0f
-.charmap 'O',$10
-.charmap 'P',$11
-.charmap 'Q',$12
-.charmap 'R',$13
-.charmap 'S',$14
-.charmap 'T',$15
-.charmap 'U',$16
-.charmap 'V',$17
-.charmap 'W',$18
-.charmap 'X',$19
-.charmap 'Y',$1a
-.charmap 'Z',$1b
+        .charmap 'A',$02
+        .charmap 'B',$03
+        .charmap 'C',$04
+        .charmap 'D',$05
+        .charmap 'E',$06
+        .charmap 'F',$07
+        .charmap 'G',$08
+        .charmap 'H',$09
+        .charmap 'I',$0a
+        .charmap 'J',$0b
+        .charmap 'K',$0c
+        .charmap 'L',$0d
+        .charmap 'M',$0e
+        .charmap 'N',$0f
+        .charmap 'O',$10
+        .charmap 'P',$11
+        .charmap 'Q',$12
+        .charmap 'R',$13
+        .charmap 'S',$14
+        .charmap 'T',$15
+        .charmap 'U',$16
+        .charmap 'V',$17
+        .charmap 'W',$18
+        .charmap 'X',$19
+        .charmap 'Y',$1a
+        .charmap 'Z',$1b
 
-.charmap 'a',$1d
-.charmap 'b',$1e
-.charmap 'c',$1f
-.charmap 'd',$20
-.charmap 'e',$21
-.charmap 'f',$22
-.charmap 'g',$23
-.charmap 'h',$24
-.charmap 'i',$25
-.charmap 'j',$26
-.charmap 'k',$27
-.charmap 'l',$28
-.charmap 'm',$29
-.charmap 'n',$2a
-.charmap 'o',$2b
-.charmap 'p',$2c
-.charmap 'q',$2d
-.charmap 'r',$2e
-.charmap 's',$2f
-.charmap 't',$30
-.charmap 'u',$31
-.charmap 'v',$32
-.charmap 'w',$33
-.charmap 'x',$34
-.charmap 'y',$35
-.charmap 'z',$36
+        .charmap 'a',$1d
+        .charmap 'b',$1e
+        .charmap 'c',$1f
+        .charmap 'd',$20
+        .charmap 'e',$21
+        .charmap 'f',$22
+        .charmap 'g',$23
+        .charmap 'h',$24
+        .charmap 'i',$25
+        .charmap 'j',$26
+        .charmap 'k',$27
+        .charmap 'l',$28
+        .charmap 'm',$29
+        .charmap 'n',$2a
+        .charmap 'o',$2b
+        .charmap 'p',$2c
+        .charmap 'q',$2d
+        .charmap 'r',$2e
+        .charmap 's',$2f
+        .charmap 't',$30
+        .charmap 'u',$31
+        .charmap 'v',$32
+        .charmap 'w',$33
+        .charmap 'x',$34
+        .charmap 'y',$35
+        .charmap 'z',$36
+
+; opening credits text format
+; ---------------------------
+;     +$00: destination address
+;      $02: bg tile flags
+;             large text uses palette 0 (brighter)
+;             small text uses palette 1 (darker)
+;      $03: indentation index
+;  $04-...: null-terminated text
 
 ; opening credits text
 CreditsText_00:

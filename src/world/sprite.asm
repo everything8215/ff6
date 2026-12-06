@@ -507,12 +507,12 @@ DrawWorldSprites:
         sta     $58
         lda     $b5d4,x
         sta     $5a
-        lda     $b5d0,x
+        lda     $b5d0,x                 ; animation frame index
         phx
         beq     @4397
         asl
         tay
-        lda     $93d0,y
+        lda     $93d0,y                 ; pointer to animation frame data
         tay
         shorta
         lda     $95d0,y
@@ -605,7 +605,7 @@ UpdateSpriteAnim:
         phx
         asl
         tax
-        jsr     (.loword(UpdateSpriteAnimTbl),x)
+        jsr     (near UpdateSpriteAnimTbl,x)
         plx
 @43d1:  inx2                            ; next character
         cpx     #8
@@ -895,7 +895,7 @@ UpdateSpriteAnim_02:
         bne     @4641                   ; branch if moving forward
 
 ; not moving
-        lda     #$0025
+        lda     #$0025                  ; chocobo standing still
         sta     $7eb650
         shorta
         bra     @4668
@@ -915,9 +915,9 @@ UpdateSpriteAnim_02:
         bra     @467f
 @465d:  lda     $7eb650
         inc
-        cmp     #$19
+        cmp     #$19                    ; 6 frame animation
         bcc     @4668
-        lda     #$13
+        lda     #$13                    ; chocobo going straight
 @4668:  sta     $7eb650
         lda     $7eb650
         clc
@@ -1364,7 +1364,7 @@ UpdateSpriteAnim_05:
         asl
         clc
         adc     $7eb650
-        adc     #$37
+        adc     #$37                    ; ship animation index
         sta     $7eb5d0
         lda     #$80
         sta     $7eb5d2
@@ -1458,6 +1458,8 @@ UpdateSpriteAnim_06:
 ; ------------------------------------------------------------------------------
 
 ; [  ]
+
+; airship going straight only
 
 UpdateSpriteAnim_07:
 @4c5b:  php
@@ -1799,7 +1801,7 @@ UpdateSpriteAnim_0e:
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ small water splash ]
 
 UpdateSpriteAnim_0f:
 @4f69:  php
@@ -2067,7 +2069,7 @@ _ee51a8:
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ draw smoking airship (part 1) ]
 
 UpdateSpriteAnim_10:
 @51c1:  php
@@ -2111,7 +2113,7 @@ UpdateSpriteAnim_10:
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ draw smoking airship (part 2) ]
 
 UpdateSpriteAnim_11:
 @5211:  php
@@ -2365,7 +2367,7 @@ UpdateSpriteAnim_15:
 
 ; ------------------------------------------------------------------------------
 
-; [ draw smoking airship ]
+; [ draw airship with water splashes ]
 
 UpdateSpriteAnim_16:
 @540d:  php
@@ -2740,13 +2742,13 @@ UpdateSpriteAnim_19:
 @571c:  lda     .loword(WorldAnimSpritePtrs),x
         sta     $7e93d0,x
         inx2
-        cpx     #$00d8                  ; 108 frames total
+        cpx     #sizeof_WorldAnimSpritePtrs
         bne     @571c
         ldx     #0
 @572d:  lda     .loword(WorldAnimSprites),x
-        sta     $7e95d0,x
+        sta     $7e95d0,x               ; copy all sprite map data
         inx2
-        cpx     #$13d6
+        cpx     #sizeof_WorldAnimSprites
         bne     @572d
         plb
         plp

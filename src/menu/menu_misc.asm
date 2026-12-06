@@ -42,11 +42,11 @@ LoadPartyPortraitAnimPtr:
         asl
         tax
         longa
-        lda     f:PortraitAnimDataTbl,x
+        lda     f:PortraitAnimTbl,x
         ply
         sta     near wTaskProp::AnimPtr,y
         shorta
-        lda     #^Portrait1AnimData
+        lda     #^Portrait1Anim
         sta     near wTaskProp::AnimBank,y
         plx
         rts

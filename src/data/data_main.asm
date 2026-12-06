@@ -1,3 +1,5 @@
+        .p816
+
         .include "src/common/const.inc"
         .include "src/common/macros.inc"
 
@@ -22,12 +24,7 @@
         .include "magic_prop.asm"
         .include "map_parallax.asm"
         .include "metamorph_prop.asm"
-        .include "monster_align.asm"
-        .include "monster_control.asm"
-        .include "monster_items.asm"
         .include "monster_prop.asm"
-        .include "monster_sketch.asm"
-        .include "monster_rage.asm"
         .include "natural_magic.asm"
         .include "shop_prop.asm"
         .include "weapon_anim_prop.asm"

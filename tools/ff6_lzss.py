@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 
+import binascii
+import os
 import sys
 
 
@@ -152,27 +154,49 @@ def decode_lzss(src):
     return dest[:d]
 
 
+vanilla_path_list = [
+    (0x2B78E490, 'build/jp/vanilla/cutscene.bin.lz'),
+    (0x8F821696, 'build/en/vanilla/cutscene.bin.lz'),
+    (0x116530A9, 'build/jp/vanilla/title_opening.bin.lz'),
+    (0x88E093A0, 'build/en/vanilla/title_opening.bin.lz'),
+    (0xD951C835, 'build/en/vanilla/floating_cont_gfx.bin.lz'),
+    (0xD951C835, 'build/jp/vanilla/floating_cont_gfx.bin.lz'),
+    (0x7AEC9309, 'build/en/vanilla/ruin_cutscene_gfx.bin.lz'),
+    (0x7AEC9309, 'build/jp/vanilla/ruin_cutscene_gfx.bin.lz'),
+    (0x3E255B75, 'build/en/vanilla/credits_gfx.bin.lz'),
+    (0x3E255B75, 'build/jp/vanilla/credits_gfx.bin.lz'),
+]
+
 if __name__ == '__main__':
 
-    # Ensure we have at least one input file and one output file
+    # Ensure we have one input file and one output file
     if len(sys.argv) < 3:
-        print("Usage: python ff6_lz.py <input_file1> [input_file2 ...] <output_file>", file=sys.stderr)
+        print("Usage: python ff6_lz.py <input_file> <output_file>", file=sys.stderr)
         sys.exit(1)
 
-    # The last argument is always the destination
-    dest_path = sys.argv[-1]
+    src_path = sys.argv[1]
+    dest_path = sys.argv[2]
 
-    # All arguments in between the script name and the destination are inputs
-    src_paths = sys.argv[1:-1]
+    with open(src_path, 'rb') as f:
+        src_bytes = bytearray(f.read())
 
-    # Initialize an empty bytearray to pool the inputs
-    combined_bytes = bytearray()
+    # calculate CRC32
+    crc32 = binascii.crc32(src_bytes) & 0xFFFFFFFF
 
-    # Loop through and concatenate all input files
-    for path in src_paths:
-        with open(path, 'rb') as f:
-            combined_bytes.extend(f.read())
+    # check if it matches a vanilla lz file
+    vanilla_match = False
+    for vanilla_crc32, vanilla_path in vanilla_path_list:
+        if crc32 == vanilla_crc32 and os.path.exists(vanilla_path):
+            vanilla_match = True
+            print('Matching CRC32: 0x%08X, copying vanilla lz file' % crc32)
+            with open(vanilla_path, 'rb') as f:
+                lz_bytes = bytearray(f.read())
+            break
+    if not vanilla_match:
+        print('Non-matching CRC32: 0x%08X' % crc32)
+        lz_bytes = encode_lzss(src_bytes)
 
-    # Compress the unified data and write it to the output file
+    # write the lz-encoded data to the destination file
+    os.makedirs(os.path.dirname(dest_path), exist_ok=True)
     with open(dest_path, 'wb') as f:
-        f.write(encode_lzss(combined_bytes))
+        f.write(lz_bytes)

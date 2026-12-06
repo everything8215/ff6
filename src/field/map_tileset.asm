@@ -96,7 +96,15 @@ MapTileset:
         inc_map_tileset OPERA_HOUSE_BG2, "opera_house_bg2"
         inc_map_tileset DARILLS_TOMB_BG1, "darills_tomb_bg1"
         inc_map_tileset DARILLS_TOMB_BG2, "darills_tomb_bg2"
+
+; there's a bug in the japanese version where the end pointer is 8 bytes
+; less than it should be
+
+.if LANG_JP
+        MAP_TILESET::END := * - 8
+.else
         MAP_TILESET::END := *
+.endif
         end_fixed_block
 
 ; ------------------------------------------------------------------------------

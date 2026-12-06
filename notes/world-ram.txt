@@ -131,9 +131,16 @@ $BB-$C1 HDMA table #1 (bg2 h-scroll)
           0B: getting off chocobo (2nd part)
           0C: esper terra (init)
           0D: esper terra
+          0E: falcon emerging from water (1st part)
+          0F: falcon emerging from water (2nd part)
+          10: smoking airship (part 1)
+          11: smoking airship (part 2)
           12: bird (init)
           13: bird
-          16: smoking airship
+          14:
+          15: light of judgment
+          16:
+          17: falcon ending scene
    +$CC character 2 graphic
    +$CE character 3 graphic
    +$D0 character 4 graphic

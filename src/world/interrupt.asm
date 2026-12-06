@@ -812,7 +812,7 @@ UpdateWaterAnim:
 
 ; [ ending airship scene nmi ]
 
-EndingAirshipSceneNMI:
+FalconEndingNMI:
 @ab4d:  php
         phb
         longa

@@ -1,6 +1,7 @@
 .ifndef ATTACK_ANIM_PROP_INC
 ATTACK_ANIM_PROP_INC = 1
 
+; macro to define a pointer to attack animation properties
 .define attack_anim_prop_offset(val) ATTACK_ANIM_PROP::val * 14
 
 .enum ATTACK_ANIM_PROP

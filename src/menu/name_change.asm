@@ -360,14 +360,14 @@ CreateNameChangePortraitTask:
         pha
         plb
         longa
-        lda     #near Portrait1AnimData
+        lda     #near Portrait1Anim
         sta     near wTaskProp::AnimPtr,x
         lda     #$0010
         sta     near wTaskProp::PosX_H,x
         lda     #$0010
         sta     near wTaskProp::PosY_H,x
         shorta
-        lda     #^Portrait1AnimData
+        lda     #^Portrait1Anim
         sta     near wTaskProp::AnimBank,x
         jsr     InitAnimTask
         plb

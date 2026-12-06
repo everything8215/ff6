@@ -1,6 +1,6 @@
 .include "src/gfx/monster_gfx.inc"
 
-.import MonsterStencil
+.import MonsterStencil, MonsterOverlap
 
 ; ------------------------------------------------------------------------------
 
@@ -1250,11 +1250,5 @@ TfrMonsterGfx:
         ldy     #$3000
         lda     #^w7eae3f
         jmp     TfrVRAM
-
-; ------------------------------------------------------------------------------
-
-        .pushseg
-        .include "monster_overlap.asm"
-        .popseg
 
 ; ------------------------------------------------------------------------------

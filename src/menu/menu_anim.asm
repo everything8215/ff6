@@ -19,40 +19,51 @@
 
 ; bg/font palettes
 FontPal:
-        .incbin "assets/gfx/menu_pal/pal_0000.pal"
-        .incbin "assets/gfx/menu_pal/pal_0001.pal"
-        .incbin "assets/gfx/menu_pal/pal_0002.pal"
-        .incbin "assets/gfx/menu_pal/pal_0003.pal"
-        .incbin "assets/gfx/menu_pal/pal_0004.pal"
-        .incbin "assets/gfx/menu_pal/pal_0005.pal"
-        .incbin "assets/gfx/menu_pal/pal_0006.pal"
-        .incbin "assets/gfx/menu_pal/pal_0007.pal"
-        .incbin "assets/gfx/menu_pal/pal_0008.pal"
-        .incbin "assets/gfx/menu_pal/pal_0009.pal"
-        .incbin "assets/gfx/menu_pal/pal_000a.pal"
-        .incbin "assets/gfx/menu_pal/pal_000b.pal"
-        .incbin "assets/gfx/menu_pal/pal_000c.pal"
-        .incbin "assets/gfx/menu_pal/pal_000d.pal"
-        .incbin "assets/gfx/menu_pal/pal_000e.pal"
-        .incbin "assets/gfx/menu_pal/pal_000f.pal"
 
-; config color bar palette
+; bg palette 0
+        .incbin "assets/gfx/menu_pal/pal_0.pal"  ; white (bg3 palette 0)
+        .incbin "assets/gfx/menu_pal/pal_1.pal"  ; gray (bg3 palette 1)
+        .incbin "assets/gfx/menu_pal/pal_2.pal"  ; yellow (bg3 palette 2)
+        .incbin "assets/gfx/menu_pal/pal_3.pal"  ; teal (bg3 palette 3)
+
+; bg palette 1
+        .incbin "assets/gfx/menu_pal/pal_3.pal"  ; teal (bg3 palette 4)
+        .incbin "assets/gfx/menu_pal/pal_5.pal"  ; black/white (bg3 palette 5)
+        .incbin "assets/gfx/menu_pal/pal_6.pal"  ; gray/blue (bg3 palette 6)
+        .incbin "assets/gfx/menu_pal/pal_3.pal"  ; teal (bg3 palette 7)
+
+; bg palette 2 (all 4 are identical)
+        .incbin "assets/gfx/menu_pal/pal_1.pal"  ; gray
+        .incbin "assets/gfx/menu_pal/pal_1.pal"
+        .incbin "assets/gfx/menu_pal/pal_1.pal"
+        .incbin "assets/gfx/menu_pal/pal_1.pal"
+
+; bg palette 3 (last 3 are identical)
+        .incbin "assets/gfx/menu_pal/pal_12.pal"  ; gray/blue (different from bg3 gray/blue)
+        .incbin "assets/gfx/menu_pal/pal_13.pal"  ; white/purple
+        .incbin "assets/gfx/menu_pal/pal_13.pal"
+        .incbin "assets/gfx/menu_pal/pal_13.pal"
+
+; config color bar palette (bg palette 2/4) (all 4 are identical)
 ColorBarPal:
-        .incbin "assets/gfx/menu_pal/pal_0010.pal"
-        .incbin "assets/gfx/menu_pal/pal_0011.pal"
-        .incbin "assets/gfx/menu_pal/pal_0012.pal"
-        .incbin "assets/gfx/menu_pal/pal_0013.pal"
+        .incbin "assets/gfx/menu_pal/pal_16.pal"
+        .incbin "assets/gfx/menu_pal/pal_16.pal"
+        .incbin "assets/gfx/menu_pal/pal_16.pal"
+        .incbin "assets/gfx/menu_pal/pal_16.pal"
 
-; grayscale sprite palette
+; grayscale sprite palette (sprite palette 1, 12 color palette)
 GrayscalePal:
-        .incbin "assets/gfx/menu_pal/pal_0014.pal"
-        .incbin "assets/gfx/menu_pal/pal_0015.pal"
-        .incbin "assets/gfx/menu_pal/pal_0016.pal"
-        .incbin "assets/gfx/menu_pal/pal_0017.pal"  ; cursor palette
+        .incbin "assets/gfx/menu_pal/pal_20.pal"
+        .incbin "assets/gfx/menu_pal/pal_21.pal"
+        .incbin "assets/gfx/menu_pal/pal_22.pal"
 
-; status icon palette
+; cursor palette (sprite palette 6, last 4 colors)
+CursorPal:
+        .incbin "assets/gfx/menu_pal/pal_23.pal"
+
+; status icon palette (sprite palette 7, last 4 colors)
 StatusIconPal:
-        .incbin "assets/gfx/menu_pal/pal_0018.pal"
+        .incbin "assets/gfx/menu_pal/pal_24.pal"
 
 ; ------------------------------------------------------------------------------
 
@@ -93,466 +104,373 @@ ElementSymbols:
 
 ; pointers to character animation data (save menu and party menu)
 PartyCharAnimTbl:
-@e917:  .addr   PartyCharAnim_00
-        .addr   PartyCharAnim_01
-        .addr   PartyCharAnim_02
-        .addr   PartyCharAnim_03
-        .addr   PartyCharAnim_04
-        .addr   PartyCharAnim_05
-        .addr   PartyCharAnim_06
-        .addr   PartyCharAnim_07
-        .addr   PartyCharAnim_08
-        .addr   PartyCharAnim_09
-        .addr   PartyCharAnim_0a
-        .addr   PartyCharAnim_0b
-        .addr   PartyCharAnim_0c
-        .addr   PartyCharAnim_0d
-        .addr   PartyCharAnim_0e
-        .addr   PartyCharAnim_0f
-        .addr   PartyCharAnim_10
-        .addr   PartyCharAnim_11
-        .addr   PartyCharAnim_12
-        .addr   PartyCharAnim_13
-        .addr   PartyCharAnim_14
-        .addr   PartyCharAnim_15
-        .addr   PartyCharAnim_16
+@e917:  .addr   PartyCharAnim0
+        .addr   PartyCharAnim1
+        .addr   PartyCharAnim2
+        .addr   PartyCharAnim3
+        .addr   PartyCharAnim4
+        .addr   PartyCharAnim5
+        .addr   PartyCharAnim6
+        .addr   PartyCharAnim7
+        .addr   PartyCharAnim8
+        .addr   PartyCharAnim9
+        .addr   PartyCharAnim10
+        .addr   PartyCharAnim11
+        .addr   PartyCharAnim12
+        .addr   PartyCharAnim13
+        .addr   PartyCharAnim14
+        .addr   PartyCharAnim15
+        .addr   PartyCharAnim16
+        .addr   PartyCharAnim17
+        .addr   PartyCharAnim18
+        .addr   PartyCharAnim19
+        .addr   PartyCharAnim20
+        .addr   PartyCharAnim21
+        .addr   PartyCharAnim22
 
 ; ------------------------------------------------------------------------------
 
 ; save/party menu character animation data
-PartyCharAnim_00:
-@e945:  .addr   PartyCharSprite_00
-        .byte   $10
-        .addr   PartyCharSprite_00
-        .byte   $10
-        .addr   PartyCharSprite_00
-        .byte   $ff
+PartyCharAnim0:
+@e945:  anim_frame PartyCharSprite0, 16
+        anim_frame PartyCharSprite0, 16
+        anim_frame_loop PartyCharSprite0
 
 ; alternate animation is used for jumping characters on the shop screen
 ; (see ShopCharSpriteTask_01 in src/menu/shop.asm)
-PartyCharAltAnim_00:
-@e94e:  .addr   PartyCharSprite_00
-        .byte   $10
-        .addr   PartyCharAltSprite_00
-        .byte   $10
-        .addr   PartyCharSprite_00
-        .byte   $ff
+PartyCharAltAnim0:
+@e94e:  anim_frame PartyCharSprite0, 16
+        anim_frame PartyCharAltSprite0, 16
+        anim_frame_loop PartyCharSprite0
 
-PartyCharAnim_01:
-@e957:  .addr   PartyCharSprite_01
-        .byte   $10
-        .addr   PartyCharSprite_01
-        .byte   $10
-        .addr   PartyCharSprite_01
-        .byte   $ff
+PartyCharAnim1:
+@e957:  anim_frame PartyCharSprite1, 16
+        anim_frame PartyCharSprite1, 16
+        anim_frame_loop PartyCharSprite1
 
-@e960:  .addr   PartyCharSprite_01
-        .byte   $10
-        .addr   PartyCharAltSprite_01
-        .byte   $10
-        .addr   PartyCharSprite_01
-        .byte   $ff
+@e960:  anim_frame PartyCharSprite1, 16
+        anim_frame PartyCharAltSprite1, 16
+        anim_frame_loop PartyCharSprite1
 
-PartyCharAnim_02:
-@e969:  .addr   PartyCharSprite_02
-        .byte   $10
-        .addr   PartyCharSprite_02
-        .byte   $10
-        .addr   PartyCharSprite_02
-        .byte   $ff
+PartyCharAnim2:
+@e969:  anim_frame PartyCharSprite2, 16
+        anim_frame PartyCharSprite2, 16
+        anim_frame_loop PartyCharSprite2
 
-@e972:  .addr   PartyCharSprite_02
-        .byte   $10
-        .addr   PartyCharAltSprite_02
-        .byte   $10
-        .addr   PartyCharSprite_02
-        .byte   $ff
+@e972:  anim_frame PartyCharSprite2, 16
+        anim_frame PartyCharAltSprite2, 16
+        anim_frame_loop PartyCharSprite2
 
-PartyCharAnim_03:
-@e97b:  .addr   PartyCharSprite_03
-        .byte   $10
-        .addr   PartyCharSprite_03
-        .byte   $10
-        .addr   PartyCharSprite_03
-        .byte   $ff
+PartyCharAnim3:
+@e97b:  anim_frame PartyCharSprite3, 16
+        anim_frame PartyCharSprite3, 16
+        anim_frame_loop PartyCharSprite3
 
-@e984:  .addr   PartyCharSprite_03
-        .byte   $10
-        .addr   PartyCharAltSprite_03
-        .byte   $10
-        .addr   PartyCharSprite_03
-        .byte   $ff
+@e984:  anim_frame PartyCharSprite3, 16
+        anim_frame PartyCharAltSprite3, 16
+        anim_frame_loop PartyCharSprite3
 
-PartyCharAnim_04:
-@e98d:  .addr   PartyCharSprite_04
-        .byte   $10
-        .addr   PartyCharSprite_04
-        .byte   $10
-        .addr   PartyCharSprite_04
-        .byte   $ff
+PartyCharAnim4:
+@e98d:  anim_frame PartyCharSprite4, 16
+        anim_frame PartyCharSprite4, 16
+        anim_frame_loop PartyCharSprite4
 
-@e996:  .addr   PartyCharSprite_04
-        .byte   $10
-        .addr   PartyCharAltSprite_04
-        .byte   $10
-        .addr   PartyCharSprite_04
-        .byte   $ff
+@e996:  anim_frame PartyCharSprite4, 16
+        anim_frame PartyCharAltSprite4, 16
+        anim_frame_loop PartyCharSprite4
 
-PartyCharAnim_05:
-@e99f:  .addr   PartyCharSprite_05
-        .byte   $10
-        .addr   PartyCharSprite_05
-        .byte   $10
-        .addr   PartyCharSprite_05
-        .byte   $ff
+PartyCharAnim5:
+@e99f:  anim_frame PartyCharSprite5, 16
+        anim_frame PartyCharSprite5, 16
+        anim_frame_loop PartyCharSprite5
 
-@e9a8:  .addr   PartyCharSprite_05
-        .byte   $10
-        .addr   PartyCharAltSprite_05
-        .byte   $10
-        .addr   PartyCharSprite_05
-        .byte   $ff
+@e9a8:  anim_frame PartyCharSprite5, 16
+        anim_frame PartyCharAltSprite5, 16
+        anim_frame_loop PartyCharSprite5
 
-PartyCharAnim_06:
-@e9b1:  .addr   PartyCharSprite_06
-        .byte   $10
-        .addr   PartyCharSprite_06
-        .byte   $10
-        .addr   PartyCharSprite_06
-        .byte   $ff
+PartyCharAnim6:
+@e9b1:  anim_frame PartyCharSprite6, 16
+        anim_frame PartyCharSprite6, 16
+        anim_frame_loop PartyCharSprite6
 
-@e9ba:  .addr   PartyCharSprite_06
-        .byte   $10
-        .addr   PartyCharAltSprite_06
-        .byte   $10
-        .addr   PartyCharSprite_06
-        .byte   $ff
+@e9ba:  anim_frame PartyCharSprite6, 16
+        anim_frame PartyCharAltSprite6, 16
+        anim_frame_loop PartyCharSprite6
 
-PartyCharAnim_07:
-@e9c3:  .addr   PartyCharSprite_07
-        .byte   $10
-        .addr   PartyCharSprite_07
-        .byte   $10
-        .addr   PartyCharSprite_07
-        .byte   $ff
+PartyCharAnim7:
+@e9c3:  anim_frame PartyCharSprite7, 16
+        anim_frame PartyCharSprite7, 16
+        anim_frame_loop PartyCharSprite7
 
-@e9cc:  .addr   PartyCharSprite_07
-        .byte   $10
-        .addr   PartyCharAltSprite_07
-        .byte   $10
-        .addr   PartyCharSprite_07
-        .byte   $ff
+@e9cc:  anim_frame PartyCharSprite7, 16
+        anim_frame PartyCharAltSprite7, 16
+        anim_frame_loop PartyCharSprite7
 
-PartyCharAnim_08:
-@e9d5:  .addr   PartyCharSprite_08
-        .byte   $10
-        .addr   PartyCharSprite_08
-        .byte   $10
-        .addr   PartyCharSprite_08
-        .byte   $ff
+PartyCharAnim8:
+@e9d5:  anim_frame PartyCharSprite8, 16
+        anim_frame PartyCharSprite8, 16
+        anim_frame_loop PartyCharSprite8
 
-@e9de:  .addr   PartyCharSprite_08
-        .byte   $10
-        .addr   PartyCharAltSprite_08
-        .byte   $10
-        .addr   PartyCharSprite_08
-        .byte   $ff
+@e9de:  anim_frame PartyCharSprite8, 16
+        anim_frame PartyCharAltSprite8, 16
+        anim_frame_loop PartyCharSprite8
 
-PartyCharAnim_09:
-@e9e7:  .addr   PartyCharSprite_09
-        .byte   $10
-        .addr   PartyCharSprite_09
-        .byte   $10
-        .addr   PartyCharSprite_09
-        .byte   $ff
+PartyCharAnim9:
+@e9e7:  anim_frame PartyCharSprite9, 16
+        anim_frame PartyCharSprite9, 16
+        anim_frame_loop PartyCharSprite9
 
-@e9f0:  .addr   PartyCharSprite_09
-        .byte   $10
-        .addr   PartyCharAltSprite_09
-        .byte   $10
-        .addr   PartyCharSprite_09
-        .byte   $ff
+@e9f0:  anim_frame PartyCharSprite9, 16
+        anim_frame PartyCharAltSprite9, 16
+        anim_frame_loop PartyCharSprite9
 
-PartyCharAnim_0a:
-@e9f9:  .addr   PartyCharSprite_0a
-        .byte   $10
-        .addr   PartyCharSprite_0a
-        .byte   $10
-        .addr   PartyCharSprite_0a
-        .byte   $ff
+PartyCharAnim10:
+@e9f9:  anim_frame PartyCharSprite10, 16
+        anim_frame PartyCharSprite10, 16
+        anim_frame_loop PartyCharSprite10
 
-@ea02:  .addr   PartyCharSprite_0a
-        .byte   $10
-        .addr   PartyCharAltSprite_0a
-        .byte   $10
-        .addr   PartyCharSprite_0a
-        .byte   $ff
+@ea02:  anim_frame PartyCharSprite10, 16
+        anim_frame PartyCharAltSprite10, 16
+        anim_frame_loop PartyCharSprite10
 
-PartyCharAnim_0b:
-@ea0b:  .addr   PartyCharSprite_0b
-        .byte   $10
-        .addr   PartyCharSprite_0b
-        .byte   $10
-        .addr   PartyCharSprite_0b
-        .byte   $ff
+PartyCharAnim11:
+@ea0b:  anim_frame PartyCharSprite11, 16
+        anim_frame PartyCharSprite11, 16
+        anim_frame_loop PartyCharSprite11
 
-@ea14:  .addr   PartyCharSprite_0b
-        .byte   $10
-        .addr   PartyCharAltSprite_0b
-        .byte   $10
-        .addr   PartyCharSprite_0b
-        .byte   $ff
+@ea14:  anim_frame PartyCharSprite11, 16
+        anim_frame PartyCharAltSprite11, 16
+        anim_frame_loop PartyCharSprite11
 
-PartyCharAnim_0c:
-@ea1d:  .addr   PartyCharSprite_0c
-        .byte   $10
-        .addr   PartyCharSprite_0c
-        .byte   $10
-        .addr   PartyCharSprite_0c
-        .byte   $ff
+PartyCharAnim12:
+@ea1d:  anim_frame PartyCharSprite12, 16
+        anim_frame PartyCharSprite12, 16
+        anim_frame_loop PartyCharSprite12
 
-@ea26:  .addr   PartyCharSprite_0c
-        .byte   $10
-        .addr   PartyCharAltSprite_0c
-        .byte   $10
-        .addr   PartyCharSprite_0c
-        .byte   $ff
+@ea26:  anim_frame PartyCharSprite12, 16
+        anim_frame PartyCharAltSprite12, 16
+        anim_frame_loop PartyCharSprite12
 
-PartyCharAnim_0d:
-@ea2f:  .addr   PartyCharSprite_0d
-        .byte   $10
-        .addr   PartyCharSprite_0d
-        .byte   $10
-        .addr   PartyCharSprite_0d
-        .byte   $ff
+PartyCharAnim13:
+@ea2f:  anim_frame PartyCharSprite13, 16
+        anim_frame PartyCharSprite13, 16
+        anim_frame_loop PartyCharSprite13
 
-@ea38:  .addr   PartyCharSprite_0d
-        .byte   $10
-        .addr   PartyCharAltSprite_0d
-        .byte   $10
-        .addr   PartyCharSprite_0d
-        .byte   $ff
+@ea38:  anim_frame PartyCharSprite13, 16
+        anim_frame PartyCharAltSprite13, 16
+        anim_frame_loop PartyCharSprite13
 
-PartyCharAnim_0e:
-@ea41:  .addr   PartyCharSprite_0e
-        .byte   $fe
+PartyCharAnim14:
+@ea41:  anim_frame_stop PartyCharSprite14
 
-PartyCharAnim_0f:
-@ea44:  .addr   PartyCharSprite_0f
-        .byte   $fe
+PartyCharAnim15:
+@ea44:  anim_frame_stop PartyCharSprite15
 
-PartyCharAnim_10:
-@ea47:  .addr   PartyCharSprite_10
-        .byte   $fe
+PartyCharAnim16:
+@ea47:  anim_frame_stop PartyCharSprite16
 
-PartyCharAnim_11:
-@ea4a:  .addr   PartyCharSprite_11
-        .byte   $fe
+PartyCharAnim17:
+@ea4a:  anim_frame_stop PartyCharSprite17
 
-PartyCharAnim_12:
-@ea4d:  .addr   PartyCharSprite_12
-        .byte   $fe
+PartyCharAnim18:
+@ea4d:  anim_frame_stop PartyCharSprite18
 
-PartyCharAnim_13:
-@ea50:  .addr   PartyCharSprite_13
-        .byte   $fe
+PartyCharAnim19:
+@ea50:  anim_frame_stop PartyCharSprite19
 
-PartyCharAnim_14:
-@ea53:  .addr   PartyCharSprite_14
-        .byte   $fe
+PartyCharAnim20:
+@ea53:  anim_frame_stop PartyCharSprite20
 
-PartyCharAnim_15:
-@ea56:  .addr   PartyCharSprite_15
-        .byte   $fe
+PartyCharAnim21:
+@ea56:  anim_frame_stop PartyCharSprite21
 
-PartyCharAnim_16:
-@ea59:  .addr   PartyCharSprite_16
-        .byte   $fe
+PartyCharAnim22:
+@ea59:  anim_frame_stop PartyCharSprite22
 
 ; ------------------------------------------------------------------------------
 
 ; save/party menu character sprite data
-PartyCharSprite_00:
+PartyCharSprite0:
 @ea5c:  .byte   2
         .byte   $80,$01,$00,$39
         .byte   $80,$11,$02,$39
 
-PartyCharAltSprite_00:
+PartyCharAltSprite0:
 @ea65:  .byte   2
         .byte   $80,$00,$04,$39
         .byte   $80,$10,$06,$39
 
-PartyCharSprite_01:
+PartyCharSprite1:
 @ea6e:  .byte   2
         .byte   $80,$01,$08,$37
         .byte   $80,$11,$0a,$37
 
-PartyCharAltSprite_01:
+PartyCharAltSprite1:
 @ea77:  .byte   2
         .byte   $80,$00,$0c,$37
         .byte   $80,$10,$0e,$37
 
-PartyCharSprite_02:
+PartyCharSprite2:
 @ea80:  .byte   2
         .byte   $80,$01,$20,$3d
         .byte   $80,$11,$22,$3d
 
-PartyCharAltSprite_02:
+PartyCharAltSprite2:
 @ea89:  .byte   2
         .byte   $80,$00,$24,$3d
         .byte   $80,$10,$26,$3d
 
-PartyCharSprite_03:
+PartyCharSprite3:
 @ea92:  .byte   2
         .byte   $80,$01,$28,$3d
         .byte   $80,$11,$2a,$3d
 
-PartyCharAltSprite_03:
+PartyCharAltSprite3:
 @ea9b:  .byte   2
         .byte   $80,$00,$2c,$3d
         .byte   $80,$10,$2e,$3d
 
-PartyCharSprite_04:
+PartyCharSprite4:
 @eaa4:  .byte   2
         .byte   $80,$01,$40,$35
         .byte   $80,$11,$42,$35
 
-PartyCharAltSprite_04:
+PartyCharAltSprite4:
 @eaad:  .byte   2
         .byte   $80,$00,$44,$35
         .byte   $80,$10,$46,$35
 
-PartyCharSprite_05:
+PartyCharSprite5:
 @eab6:  .byte   2
         .byte   $80,$01,$48,$35
         .byte   $80,$11,$4a,$35
 
-PartyCharAltSprite_05:
+PartyCharAltSprite5:
 @eabf:  .byte   2
         .byte   $80,$00,$4c,$35
         .byte   $80,$10,$4e,$35
 
-PartyCharSprite_06:
+PartyCharSprite6:
 @eac8:  .byte   2
         .byte   $80,$01,$60,$35
         .byte   $80,$11,$62,$35
 
-PartyCharAltSprite_06:
+PartyCharAltSprite6:
 @ead1:  .byte   2
         .byte   $80,$00,$64,$35
         .byte   $80,$10,$66,$35
 
-PartyCharSprite_07:
+PartyCharSprite7:
 @eada:  .byte   2
         .byte   $80,$01,$68,$3b
         .byte   $80,$11,$6a,$3b
 
-PartyCharAltSprite_07:
+PartyCharAltSprite7:
 @eae3:  .byte   2
         .byte   $80,$00,$6c,$3b
         .byte   $80,$10,$6e,$3b
 
-PartyCharSprite_08:
+PartyCharSprite8:
 @eaec:  .byte   2
         .byte   $80,$01,$80,$3b
         .byte   $80,$11,$82,$3b
 
-PartyCharAltSprite_08:
+PartyCharAltSprite8:
 @eaf5:  .byte   2
         .byte   $80,$00,$84,$3b
         .byte   $80,$10,$86,$3b
 
-PartyCharSprite_09:
+PartyCharSprite9:
 @eafe:  .byte   2
         .byte   $80,$01,$88,$3d
         .byte   $80,$11,$8a,$3d
 
-PartyCharAltSprite_09:
+PartyCharAltSprite9:
 @eb07:  .byte   2
         .byte   $80,$00,$8c,$3d
         .byte   $80,$10,$8e,$3d
 
-PartyCharSprite_0a:
+PartyCharSprite10:
 @eb10:  .byte   2
         .byte   $80,$01,$a0,$3f
         .byte   $80,$11,$a2,$3f
 
-PartyCharAltSprite_0a:
+PartyCharAltSprite10:
 @eb19:  .byte   2
         .byte   $80,$00,$a4,$3f
         .byte   $80,$10,$a6,$3f
 
-PartyCharSprite_0b:
+PartyCharSprite11:
 @eb22:  .byte   2
         .byte   $80,$01,$a8,$3b
         .byte   $80,$11,$aa,$3b
 
-PartyCharAltSprite_0b:
+PartyCharAltSprite11:
 @eb2b:  .byte   2
         .byte   $80,$00,$ac,$3b
         .byte   $80,$10,$ae,$3b
 
-PartyCharSprite_0c:
+PartyCharSprite12:
 @eb34:  .byte   2
         .byte   $80,$01,$c0,$3b
         .byte   $80,$11,$c2,$3b
 
-PartyCharAltSprite_0c:
+PartyCharAltSprite12:
 @eb3d:  .byte   2
         .byte   $80,$00,$c4,$3b
         .byte   $80,$10,$c6,$3b
 
-PartyCharSprite_0d:
+PartyCharSprite13:
 @eb46:  .byte   2
         .byte   $80,$01,$c8,$3f
         .byte   $80,$11,$ca,$3f
 
-PartyCharAltSprite_0d:
+PartyCharAltSprite13:
 @eb4f:  .byte   2
         .byte   $80,$00,$cc,$3f
         .byte   $80,$10,$ce,$3f
 
-PartyCharSprite_0e:
+PartyCharSprite14:
 @eb58:  .byte   2
         .byte   $80,$01,$e0,$37
         .byte   $80,$11,$e2,$37
 
-PartyCharSprite_0f:
+PartyCharSprite15:
 @eb61:  .byte   2
         .byte   $80,$01,$e8,$35
         .byte   $80,$11,$ea,$35
 
-PartyCharSprite_10:
+PartyCharSprite16:
 @eb6a:  .byte   2
         .byte   $80,$01,$04,$35
         .byte   $80,$11,$06,$35
 
-PartyCharSprite_11:
+PartyCharSprite17:
 @eb73:  .byte   2
         .byte   $80,$01,$0c,$3b
         .byte   $80,$11,$0e,$3b
 
-PartyCharSprite_12:
+PartyCharSprite18:
 @eb7c:  .byte   2
         .byte   $80,$01,$24,$39
         .byte   $80,$11,$26,$39
 
-PartyCharSprite_13:
+PartyCharSprite19:
 @eb85:  .byte   2
         .byte   $80,$01,$2c,$37
         .byte   $80,$11,$2e,$37
 
-PartyCharSprite_14:
+PartyCharSprite20:
 @eb8e:  .byte   2
         .byte   $80,$01,$44,$35
         .byte   $80,$11,$46,$35
 
-PartyCharSprite_15:
+PartyCharSprite21:
 @eb97:  .byte   2
         .byte   $80,$01,$4c,$39
         .byte   $80,$11,$4e,$39
 
-PartyCharSprite_16:
+PartyCharSprite22:
 @eba0:  .byte   2
         .byte   $80,$01,$e0,$35
         .byte   $80,$11,$e2,$35
@@ -561,12 +479,10 @@ PartyCharSprite_16:
 
 ; animation data for arrow under characters forced to be in the party
 PartyArrowAnim:
-@eba9:  .addr   PartyArrowSprite
-        .byte   $fe
+@eba9:  anim_frame_stop PartyArrowSprite
 
 PartyArrowSprite:
-@ebac:  .byte   1
-        .byte   $80,$14,$03,$be
+        .incbin "assets/gfx/menu_sprite/party_arrow.obj"
 
 ; ------------------------------------------------------------------------------
 
@@ -588,149 +504,119 @@ ShopEquipIconAnim:
 
 ; "E" (already equipped)
 ShopEquipIconAnim1:
-@ebcd:  .addr   ShopEquipIconSprite1
-        .byte   $08
-        .addr   ShopEquipIconSprite1
-        .byte   $08
-        .addr   ShopEquipIconSprite1
-        .byte   $08
-        .addr   ShopEquipIconSprite1
-        .byte   $ff
+@ebcd:  anim_frame ShopEquipIconSprite0, 8
+        anim_frame ShopEquipIconSprite0, 8
+        anim_frame ShopEquipIconSprite0, 8
+        anim_frame_loop ShopEquipIconSprite0
 
 ; up arrow (better)
 ShopEquipIconAnim2:
-@ebd9:  .addr   ShopEquipIconSprite5
-        .byte   $08
-        .addr   ShopEquipIconSprite4
-        .byte   $08
-        .addr   ShopEquipIconSprite3
-        .byte   $08
-        .addr   ShopEquipIconSprite3
-        .byte   $ff
+@ebd9:  anim_frame ShopEquipIconSprite4, 8
+        anim_frame ShopEquipIconSprite3, 8
+        anim_frame ShopEquipIconSprite2, 8
+        anim_frame_loop ShopEquipIconSprite2
 
 ; down arrow (worse)
 ShopEquipIconAnim3:
-@ebe5:  .addr   ShopEquipIconSprite8
-        .byte   $08
-        .addr   ShopEquipIconSprite7
-        .byte   $08
-        .addr   ShopEquipIconSprite6
-        .byte   $08
-        .addr   ShopEquipIconSprite6
-        .byte   $ff
+@ebe5:  anim_frame ShopEquipIconSprite7, 8
+        anim_frame ShopEquipIconSprite6, 8
+        anim_frame ShopEquipIconSprite5, 8
+        anim_frame_loop ShopEquipIconSprite5
 
 ; equals sign (same)
 ShopEquipIconAnim4:
-@ebf1:  .addr   ShopEquipIconSprite2
-        .byte   $08
-        .addr   ShopEquipIconSprite2
-        .byte   $08
-        .addr   ShopEquipIconSprite2
-        .byte   $08
-        .addr   ShopEquipIconSprite2
-        .byte   $ff
+@ebf1:  anim_frame ShopEquipIconSprite1, 8
+        anim_frame ShopEquipIconSprite1, 8
+        anim_frame ShopEquipIconSprite1, 8
+        anim_frame_loop ShopEquipIconSprite1
+
+ShopEquipIconSprite0:
+        .incbin "assets/gfx/menu_sprite/shop_equip_icon_0.obj"
 
 ShopEquipIconSprite1:
-@ebfd:  .byte   1
-        .byte   $00,$00,$07,$3e
+        .incbin "assets/gfx/menu_sprite/shop_equip_icon_1.obj"
 
 ShopEquipIconSprite2:
-@ec02:  .byte   1
-        .byte   $00,$00,$0f,$3e
+        .incbin "assets/gfx/menu_sprite/shop_equip_icon_2.obj"
 
 ShopEquipIconSprite3:
-@ec07:  .byte   1
-        .byte   $00,$00,$0c,$3e
+        .incbin "assets/gfx/menu_sprite/shop_equip_icon_3.obj"
 
 ShopEquipIconSprite4:
-@ec0c:  .byte   1
-        .byte   $00,$00,$0d,$3e
+        .incbin "assets/gfx/menu_sprite/shop_equip_icon_4.obj"
 
 ShopEquipIconSprite5:
-@ec11:  .byte   1
-        .byte   $00,$00,$0e,$3e
+        .incbin "assets/gfx/menu_sprite/shop_equip_icon_5.obj"
 
 ShopEquipIconSprite6:
-@ec16:  .byte   1
-        .byte   $00,$00,$0c,$be
+        .incbin "assets/gfx/menu_sprite/shop_equip_icon_6.obj"
 
 ShopEquipIconSprite7:
-@ec1b:  .byte   1
-        .byte   $00,$00,$0d,$be
-
-ShopEquipIconSprite8:
-@ec20:  .byte   1
-        .byte   $00,$00,$0e,$be
+        .incbin "assets/gfx/menu_sprite/shop_equip_icon_7.obj"
 
 ; ------------------------------------------------------------------------------
 
 ; pointers to status menu icon animation data
 StatusIconAnimPtrs:
-@ec25:  .addr   StatusIconAnim_00
-        .addr   StatusIconAnim_01
-        .addr   StatusIconAnim_02
-        .addr   StatusIconAnim_03
-        .addr   StatusIconAnim_04
-        .addr   StatusIconAnim_05
-        .addr   StatusIconAnim_06
+@ec25:  .addr   StatusIconAnim0
+        .addr   StatusIconAnim1
+        .addr   StatusIconAnim2
+        .addr   StatusIconAnim3
+        .addr   StatusIconAnim4
+        .addr   StatusIconAnim5
+        .addr   StatusIconAnim6
 
 ; status menu icon animation data
-StatusIconAnim_00:
-@ec33:  .addr   StatusIconSprite_00
-        .byte   $fe
+StatusIconAnim0:
+        anim_frame_stop StatusIconSprite0
 
-StatusIconAnim_01:
-@ec36:  .addr   StatusIconSprite_01
-        .byte   $fe
+StatusIconAnim1:
+        anim_frame_stop StatusIconSprite1
 
-StatusIconAnim_02:
-@ec39:  .addr   StatusIconSprite_02
-        .byte   $fe
+StatusIconAnim2:
+        anim_frame_stop StatusIconSprite2
 
-StatusIconAnim_03:
-@ec3c:  .addr   StatusIconSprite_03
-        .byte   $fe
+StatusIconAnim3:
+        anim_frame_stop StatusIconSprite3
 
-StatusIconAnim_04:
-        .addr   StatusIconSprite_04
-        .byte   $fe
+StatusIconAnim4:
+        anim_frame_stop StatusIconSprite4
 
-StatusIconAnim_05:
-        .addr   StatusIconSprite_05
-        .byte   $fe
+StatusIconAnim5:
+        anim_frame_stop StatusIconSprite5
 
-StatusIconAnim_06:
-        .addr   StatusIconSprite_06
-        .byte   $fe
+StatusIconAnim6:
+        anim_frame_stop StatusIconSprite6
 
 ; status menu icon sprite data
-StatusIconSprite_00:
-        .byte   1
-        .byte   $80,$00,$20,$3c
 
-StatusIconSprite_01:
-        .byte   1
-        .byte   $80,$00,$22,$3c
+; float
+StatusIconSprite0:
+        .incbin "assets/gfx/menu_sprite/status_icon_0.obj"
 
-StatusIconSprite_02:
-        .byte   1
-        .byte   $80,$00,$24,$3c
+; petrify
+StatusIconSprite1:
+        .incbin "assets/gfx/menu_sprite/status_icon_1.obj"
 
-StatusIconSprite_03:
-        .byte   1
-        .byte   $80,$00,$26,$3c
+; imp
+StatusIconSprite2:
+        .incbin "assets/gfx/menu_sprite/status_icon_2.obj"
 
-StatusIconSprite_04:
-        .byte   1
-        .byte   $80,$00,$28,$3c
+; invisible
+StatusIconSprite3:
+        .incbin "assets/gfx/menu_sprite/status_icon_3.obj"
 
-StatusIconSprite_05:
-        .byte   1
-        .byte   $80,$00,$2a,$3c
+; poison
+StatusIconSprite4:
+        .incbin "assets/gfx/menu_sprite/status_icon_4.obj"
 
-StatusIconSprite_06:
-@ec66:  .byte   1
-        .byte   $80,$00,$2c,$3c
+; zombie
+StatusIconSprite5:
+        .incbin "assets/gfx/menu_sprite/status_icon_5.obj"
+
+; blind
+StatusIconSprite6:
+        .incbin "assets/gfx/menu_sprite/status_icon_6.obj"
 
 ; ------------------------------------------------------------------------------
 
@@ -740,262 +626,80 @@ ItemDetailArrowAnimPtrs:
         .addr   ItemDetailArrowAnimShown
 
 ItemDetailArrowAnimShown:
-@ec6f:  .addr   ItemDetailArrowHidden
-        .byte   $10
-        .addr   ItemDetailArrowShown
-        .byte   $10
-        .addr   ItemDetailArrowHidden
-        .byte   $ff
+@ec6f:  anim_frame ItemDetailArrowHidden, 16
+        anim_frame ItemDetailArrowShown, 16
+        anim_frame_loop ItemDetailArrowHidden
 
 ItemDetailArrowAnimHidden:
-@ec78:  .addr   ItemDetailArrowHidden
-        .byte   $10
-        .addr   ItemDetailArrowHidden
-        .byte   $10
-        .addr   ItemDetailArrowHidden
-        .byte   $ff
+@ec78:  anim_frame ItemDetailArrowHidden, 16
+        anim_frame ItemDetailArrowHidden, 16
+        anim_frame_loop ItemDetailArrowHidden
 
 ItemDetailArrowHidden:
 @ec81:  .byte   0
 
 ItemDetailArrowShown:
-@ec82:  .byte   1
-        .byte   $80,$00,$05,$7e
+        .incbin "assets/gfx/menu_sprite/item_detail_arrow.obj"
 
 ; ------------------------------------------------------------------------------
 
 ; colosseum "VS" animation data
 ColosseumVSAnim:
-@ec87:  .addr   ColosseumVSSprite
-        .byte   $fe
+@ec87:  anim_frame_stop ColosseumVSSprite
 
 ; colosseum "VS" sprite data
 ColosseumVSSprite:
-@ec8a:  .byte   2
-        .byte   $80,$00,$08,$3e
-        .byte   $90,$00,$0a,$3e
+        .incbin "assets/gfx/menu_sprite/colosseum_vs.obj"
 
 ; ------------------------------------------------------------------------------
 
 ; double-headed coin animation data (Edgar's ending scene)
+
+; do spinning animation (40 frames total)
+.mac edgar_coin_spin_anim
+        anim_frame EdgarCoinSprite0, 4
+        anim_frame EdgarCoinSprite1, 4
+        anim_frame EdgarCoinSprite2, 4
+        anim_frame EdgarCoinSprite3, 4
+        anim_frame EdgarCoinSprite4, 4
+        anim_frame EdgarCoinSprite5, 4
+        anim_frame EdgarCoinSprite1, 4
+        anim_frame EdgarCoinSprite2, 4
+        anim_frame EdgarCoinSprite3, 4
+        anim_frame EdgarCoinSprite4, 4
+.endmac
+
 EdgarCoinAnim:
-@ec93:  .addr   EdgarCoinSprite1
-        .byte   $04
-        .addr   EdgarCoinSprite2
-        .byte   $04
-        .addr   EdgarCoinSprite3
-        .byte   $04
-        .addr   EdgarCoinSprite4
-        .byte   $04
-        .addr   EdgarCoinSprite5
-        .byte   $04
-        .addr   EdgarCoinSprite6
-        .byte   $04
-        .addr   EdgarCoinSprite2
-        .byte   $04
-        .addr   EdgarCoinSprite3
-        .byte   $04
-        .addr   EdgarCoinSprite4
-        .byte   $04
-        .addr   EdgarCoinSprite5
-        .byte   $04
-        .addr   EdgarCoinSprite1
-        .byte   $04
-        .addr   EdgarCoinSprite2
-        .byte   $04
-        .addr   EdgarCoinSprite3
-        .byte   $04
-        .addr   EdgarCoinSprite4
-        .byte   $04
-        .addr   EdgarCoinSprite5
-        .byte   $04
-        .addr   EdgarCoinSprite6
-        .byte   $04
-        .addr   EdgarCoinSprite2
-        .byte   $04
-        .addr   EdgarCoinSprite3
-        .byte   $04
-        .addr   EdgarCoinSprite4
-        .byte   $04
-        .addr   EdgarCoinSprite5
-        .byte   $04
-        .addr   EdgarCoinSprite1
-        .byte   $04
-        .addr   EdgarCoinSprite2
-        .byte   $04
-        .addr   EdgarCoinSprite3
-        .byte   $04
-        .addr   EdgarCoinSprite4
-        .byte   $04
-        .addr   EdgarCoinSprite5
-        .byte   $04
-        .addr   EdgarCoinSprite6
-        .byte   $04
-        .addr   EdgarCoinSprite2
-        .byte   $04
-        .addr   EdgarCoinSprite3
-        .byte   $04
-        .addr   EdgarCoinSprite4
-        .byte   $04
-        .addr   EdgarCoinSprite5
-        .byte   $04
-        .addr   EdgarCoinSprite1
-        .byte   $04
-        .addr   EdgarCoinSprite2
-        .byte   $04
-        .addr   EdgarCoinSprite3
-        .byte   $04
-        .addr   EdgarCoinSprite4
-        .byte   $04
-        .addr   EdgarCoinSprite5
-        .byte   $04
-        .addr   EdgarCoinSprite6
-        .byte   $04
-        .addr   EdgarCoinSprite2
-        .byte   $04
-        .addr   EdgarCoinSprite3
-        .byte   $04
-        .addr   EdgarCoinSprite4
-        .byte   $04
-        .addr   EdgarCoinSprite5
-        .byte   $04
-        .addr   EdgarCoinSprite1
-        .byte   $04
-        .addr   EdgarCoinSprite2
-        .byte   $04
-        .addr   EdgarCoinSprite3
-        .byte   $04
-        .addr   EdgarCoinSprite4
-        .byte   $04
-        .addr   EdgarCoinSprite5
-        .byte   $04
-        .addr   EdgarCoinSprite6
-        .byte   $04
-        .addr   EdgarCoinSprite2
-        .byte   $04
-        .addr   EdgarCoinSprite3
-        .byte   $04
-        .addr   EdgarCoinSprite4
-        .byte   $04
-        .addr   EdgarCoinSprite5
-        .byte   $04
-        .addr   EdgarCoinSprite1
-        .byte   $b4
-        .addr   EdgarCoinSprite1
-        .byte   $b4
-        .addr   EdgarCoinSprite1
-        .byte   $46
-        .addr   EdgarCoinSprite1
-        .byte   $04
-        .addr   EdgarCoinSprite2
-        .byte   $04
-        .addr   EdgarCoinSprite3
-        .byte   $04
-        .addr   EdgarCoinSprite4
-        .byte   $04
-        .addr   EdgarCoinSprite5
-        .byte   $04
-        .addr   EdgarCoinSprite6
-        .byte   $04
-        .addr   EdgarCoinSprite2
-        .byte   $04
-        .addr   EdgarCoinSprite3
-        .byte   $04
-        .addr   EdgarCoinSprite4
-        .byte   $04
-        .addr   EdgarCoinSprite5
-        .byte   $04
-        .addr   EdgarCoinSprite1
-        .byte   $04
-        .addr   EdgarCoinSprite2
-        .byte   $04
-        .addr   EdgarCoinSprite3
-        .byte   $04
-        .addr   EdgarCoinSprite4
-        .byte   $04
-        .addr   EdgarCoinSprite5
-        .byte   $04
-        .addr   EdgarCoinSprite6
-        .byte   $04
-        .addr   EdgarCoinSprite2
-        .byte   $04
-        .addr   EdgarCoinSprite3
-        .byte   $04
-        .addr   EdgarCoinSprite4
-        .byte   $04
-        .addr   EdgarCoinSprite5
-        .byte   $04
-        .addr   EdgarCoinSprite6
-        .byte   $fe
+        edgar_coin_spin_anim
+        edgar_coin_spin_anim
+        edgar_coin_spin_anim
+        edgar_coin_spin_anim
+        edgar_coin_spin_anim
+; stop on the edgar side of the coin
+        anim_frame EdgarCoinSprite0, 180
+        anim_frame EdgarCoinSprite0, 180
+        anim_frame EdgarCoinSprite0, 70
+        edgar_coin_spin_anim
+        edgar_coin_spin_anim
+; stop on the sabin side of the coin
+        anim_frame_stop EdgarCoinSprite5
+
+EdgarCoinSprite0:
+        .incbin "assets/gfx/ending/sprite/edgar_coin_0.obj"
 
 EdgarCoinSprite1:
-@ed71:  .byte   9
-        .byte   $01,$00,$0c,$38
-        .byte   $09,$00,$0d,$38
-        .byte   $11,$00,$0e,$38
-        .byte   $01,$08,$0f,$38
-        .byte   $09,$08,$10,$38
-        .byte   $11,$08,$11,$38
-        .byte   $01,$10,$12,$38
-        .byte   $09,$10,$13,$38
-        .byte   $11,$10,$14,$38
+        .incbin "assets/gfx/ending/sprite/edgar_coin_1.obj"
 
 EdgarCoinSprite2:
-@ed96:  .byte   9
-        .byte   $00,$00,$15,$38
-        .byte   $08,$00,$16,$38
-        .byte   $10,$00,$17,$38
-        .byte   $00,$08,$18,$38
-        .byte   $08,$08,$19,$38
-        .byte   $10,$08,$1a,$38
-        .byte   $00,$10,$1b,$38
-        .byte   $08,$10,$1c,$38
-        .byte   $10,$10,$1d,$38
+        .incbin "assets/gfx/ending/sprite/edgar_coin_2.obj"
 
 EdgarCoinSprite3:
-@edbb:  .byte   9
-        .byte   $02,$00,$1e,$38
-        .byte   $0a,$00,$1f,$38
-        .byte   $12,$00,$20,$38
-        .byte   $02,$08,$21,$38
-        .byte   $0a,$08,$22,$38
-        .byte   $12,$08,$23,$38
-        .byte   $01,$10,$24,$38
-        .byte   $09,$10,$25,$38
-        .byte   $11,$10,$26,$38
+        .incbin "assets/gfx/ending/sprite/edgar_coin_3.obj"
 
 EdgarCoinSprite4:
-@ede0:  .byte   9
-        .byte   $05,$00,$27,$38
-        .byte   $0d,$00,$28,$38
-        .byte   $15,$00,$29,$38
-        .byte   $05,$08,$2a,$38
-        .byte   $0d,$08,$2b,$38
-        .byte   $15,$08,$2c,$38
-        .byte   $01,$10,$2d,$38
-        .byte   $09,$10,$2e,$38
-        .byte   $11,$10,$2f,$38
+        .incbin "assets/gfx/ending/sprite/edgar_coin_4.obj"
 
 EdgarCoinSprite5:
-@ee05:  .byte   7
-        .byte   $05,$00,$30,$38
-        .byte   $0d,$00,$31,$38
-        .byte   $05,$08,$32,$38
-        .byte   $0d,$08,$33,$38
-        .byte   $01,$10,$34,$38
-        .byte   $09,$10,$35,$38
-        .byte   $11,$10,$36,$38
-
-EdgarCoinSprite6:
-@ee22:  .byte   9
-        .byte   $01,$00,$37,$38
-        .byte   $09,$00,$38,$38
-        .byte   $11,$00,$39,$38
-        .byte   $01,$08,$3a,$38
-        .byte   $09,$08,$3b,$38
-        .byte   $11,$08,$3c,$38
-        .byte   $01,$10,$3d,$38
-        .byte   $09,$10,$3e,$38
-        .byte   $11,$10,$3f,$38
+        .incbin "assets/gfx/ending/sprite/edgar_coin_5.obj"
 
 ; ------------------------------------------------------------------------------

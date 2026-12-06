@@ -148,7 +148,7 @@ TitleLoop:
 @50c5:  ldy     #15
         sty     $15
         lda     #0
-        ldy     #near _7e55a0
+        ldy     #near ScreenFadeOutTask
         jsr     CreateTask
 @50d2:  ldy     $15
         beq     @50de
@@ -191,7 +191,7 @@ SplashLoop:
 @5109:  ldy     #15
         sty     $15
         lda     #0
-        ldy     #near _7e55a0
+        ldy     #near ScreenFadeOutTask
         jsr     CreateTask
 @5116:  ldy     $15
         beq     @5122
@@ -215,8 +215,7 @@ SplashStateTbl:
 
 ; splash screen color palettes
 SplashPal:
-@5135:  .word   $0000,$1063,$77bd,$0000,$7fff,$7fff,$7fff,$7fff
-        .word   $7fff,$7fff,$7fff,$7fff,$7fff,$7fff,$7fff,$7fff
+        .incbin "assets/gfx/title/splash.pal"
 
 ; ------------------------------------------------------------------------------
 
@@ -234,16 +233,16 @@ SplashState_00:
         ldy     #near BlackPal
         jsr     LoadPal
         ldx     #$3120
-        ldy     #near _7e7b43
-        lda     #$01
+        ldy     #near TitleSpritePal
+        lda     #1
         jsr     CreateFadePalTask
         ldx     #$3000
         ldy     #near WhitePal
-        lda     #$01
+        lda     #1
         jsr     CreateFadePalTask
         ldx     #$3020
         ldy     #near SplashPal
-        lda     #$01
+        lda     #1
         jsr     CreateFadePalTask
         ldy     #$0100
         sty     $25
@@ -274,20 +273,20 @@ SplashState_01:
 TitleState_00:
 .if !LANG_EN
         ldx     #$3100
-        ldy     #$73D1
+        ldy     #near WhitePal
         jsr     LoadPal
 .endif
 @51ae:  ldx     #$3120
-        ldy     #near _7e7b63
+        ldy     #near TitleDarkPal
         jsr     LoadPal
         ldx     #$3140
-        ldy     #near _7e7b43
+        ldy     #near TitleSpritePal
         jsr     LoadPal
         ldx     #$3000
         ldy     #near BlackPal
         jsr     LoadPal
         ldx     #$3020
-        ldy     #near _7e7bc3
+        ldy     #near TitlePalBG3
         jsr     LoadPal
         ldx     #$30c0
         ldy     #near BlackPal
@@ -305,24 +304,24 @@ TitleState_00:
         ldy     #near BlackPal
         jsr     LoadPal
         ldx     #$30c0
-        ldy     #near _7e7c03
-        lda     #$04
+        ldy     #near TitleLowerCloudsPal
+        lda     #4
         jsr     CreateFadePalTask
         ldx     #$3040
-        ldy     #near _7e7c23
-        lda     #$04
+        ldy     #near TitleMainCloudsPal
+        lda     #4
         jsr     CreateFadePalTask
         ldx     #$3060
-        ldy     #near _7e7c23
-        lda     #$04
+        ldy     #near TitleMainCloudsPal
+        lda     #4
         jsr     CreateFadePalTask
         ldx     #$30e0
-        ldy     #near TownPal1
-        lda     #$04
+        ldy     #near TitleTownPal1
+        lda     #4
         jsr     CreateFadePalTask
         ldx     #$30a0
-        ldy     #near _7e7be3
-        lda     #$04
+        ldy     #near TitleUpperCloudsPal
+        lda     #4
         jsr     CreateFadePalTask
         lda     #1
         ldy     #near _7e5539
@@ -333,21 +332,21 @@ TitleState_00:
         lda     #$0f
         sta     $32
         lda     #1
-        ldy     #near _7e55c8
+        ldy     #near TitleLightningTask
         jsr     CreateTask
         longa
         lda     #$3040
         sta     $3701,x
         shorta
         lda     #1
-        ldy     #near _7e55c8
+        ldy     #near TitleLightningTask
         jsr     CreateTask
         longa
         lda     #$3060
         sta     $3701,x
         shorta
         lda     #1
-        ldy     #near _7e55c8
+        ldy     #near TitleLightningTask
         jsr     CreateTask
         longa
         lda     #$30c0
@@ -357,7 +356,7 @@ TitleState_00:
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ title state 1: scroll down ]
 
 TitleState_01:
 @5280:  ldy     $15
@@ -373,12 +372,12 @@ TitleState_01:
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ title state 2:  ]
 
 TitleState_02:
 @5297:  ldy     $15
         bne     @52a5
-        jsr     _7e7897
+        jsr     InitTitleHDMA
 .if !LANG_EN
         lda     #0
         ldy     #near _7e5323
@@ -406,12 +405,12 @@ TitleState_03:
         ldy     #near _7e54af
         jsr     CreateTask
         ldx     #$3000
-        ldy     #near FlamesPal
-        lda     #$02
+        ldy     #near TitleFlamesPal
+        lda     #2
         jsr     CreateFadePalTask
         ldx     #$3020
         ldy     #near _7e7ba3
-        lda     #$01
+        lda     #1
         jsr     CreateFadePalTask
         ldy     #330
         sty     $15
@@ -441,8 +440,8 @@ TitleState_04:
         lda     #$1f
         sta     $3401,x
         ldx     #$3100
-        ldy     #near _7e7ae5
-        lda     #$08
+        ldy     #near TitleRedArmorPal
+        lda     #8
         jsr     CreateFadePalTask
 .endif
 @52eb:  rts
@@ -473,8 +472,8 @@ TitleState_05:
         sta     $3401,x
 .endif
         ldx     #$3120
-        ldy     #near _7e7b43
-        lda     #$04
+        ldy     #near TitleSpritePal
+        lda     #4
         jsr     CreateFadePalTask
 @5305:  rts
 
@@ -522,20 +521,20 @@ TitleState_06:
         ldy     #256
         sty     $15
         ldx     #$3100
-        ldy     #near _7e7b63
-        lda     #$02
+        ldy     #near TitleDarkPal
+        lda     #2
         jsr     CreateFadePalTask
         ldx     #$3120
-        ldy     #near _7e7b63
-        lda     #$04
+        ldy     #near TitleDarkPal
+        lda     #4
         jsr     CreateFadePalTask
         ldx     #$3000
-        ldy     #near _7e7b63
-        lda     #$08
+        ldy     #near TitleDarkPal
+        lda     #8
         jsr     CreateFadePalTask
         ldx     #$3020
-        ldy     #near _7e7b63
-        lda     #$08
+        ldy     #near TitleDarkPal
+        lda     #8
         jsr     CreateFadePalTask
 @5376:  rts
 
@@ -590,7 +589,7 @@ TitleState_09:
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ wait ]
 
 TitleState_0a:
 @53b5:  ldy     $15
@@ -615,10 +614,12 @@ TitleState_0b:
 
 _7e5323:
 @5323:  tax
-        jmp     ($5327,x)
+        jmp     (near _7e5327,x)
 
-@5327:  .addr   $532b,$535d
+_7e5327:
+@5327:  .addr   _7e532b,_7e535d
 
+_7e532b:
 @532b:  ldx     $1d
         inc     $3a00,x
         longa
@@ -640,6 +641,7 @@ _7e5323:
         ldy     #$4780
         sty     $12
 
+_7e535d:
 @535d:  ldx     $1d
         longa
         lda     $3900,x
@@ -945,7 +947,7 @@ _7e5541:
 
 _7e5559:
 @5559:  lda     $18
-        and     #$03
+        and     #%11
         bne     @5595
         longa
         lda     $27
@@ -953,11 +955,11 @@ _7e5559:
         beq     @5597
         cmp     #$0100
         bcs     @5591
-        and     #$0007
+        and     #%111
         bne     @5591
-        lda     $27
+        lda     $27                     ; scroll bg1
         sec
-        sbc     #$0008
+        sbc     #8
         and     #$fff8
         asl3
         clc
@@ -981,21 +983,27 @@ _7e5559:
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ screen fade in task ]
 
-_7e55a0:
+ScreenFadeOutTask:
 @55a0:  tax
-        jmp     (near _7e55a4,x)
+        jmp     (near ScreenFadeOutTaskTbl,x)
 
-_7e55a4:
-@55a4:  .addr   _7e55a8
-        .addr   _7e55b2
+.enum SCREEN_FADE_OUT_TASK
+        INIT
+        SUSTAIN
+
+        COUNT
+.endenum
+
+ScreenFadeOutTaskTbl:
+        ptr_tbl SCREEN_FADE_OUT_TASK
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ init screen fade out task ]
 
-_7e55a8:
+        array_label SCREEN_FADE_OUT_TASK, SCREEN_FADE_OUT_TASK::INIT
 @55a8:  ldx     $1d
         inc     $3a00,x
         lda     #$0f
@@ -1006,7 +1014,7 @@ _7e55a8:
 
 ; [  ]
 
-_7e55b2:
+        array_label SCREEN_FADE_OUT_TASK, SCREEN_FADE_OUT_TASK::SUSTAIN
 @55b2:  ldy     $15
         beq     @55c2
         ldx     $1d
@@ -1022,30 +1030,40 @@ _7e55b2:
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ title lightning task ]
 
-_7e55c8:
+; this does the cloud palette changes and the lightning sprite animation
+
+TitleLightningTask:
 @55c8:  tax
-        jmp     (near _7e55cc,x)
+        jmp     (near TitleLightningTaskTbl,x)
 
-_7e55cc:
-@55cc:  .addr   _7e55d2
-        .addr   _7e55eb
-        .addr   _7e5620
+.enum TITLE_LIGHTNING_TASK
+        INIT
+        SUSTAIN
+        RESET
+
+        COUNT
+.endenum
+
+TitleLightningTaskTbl:
+        ptr_tbl TITLE_LIGHTNING_TASK
 
 ; ------------------------------------------------------------------------------
 
 ; [  ]
 
-_7e55d2:
+        array_label TITLE_LIGHTNING_TASK, TITLE_LIGHTNING_TASK::INIT
 @55d2:  ldx     $1d
         inc     $3a00,x
-        lda     #$80
+        lda     #$80                    ; 128 frames before lightning starts
         sta     $3600,x
+; fallthrough
 
-_7e55dc:
+; start clouds palette animation
+_55dc:
 @55dc:  longa
-        lda     #near _7e563e
+        lda     #near TitleLightningPalAnim
         sta     $3500,x
         shorta
         jsr     InitAnimTask
@@ -1056,7 +1074,7 @@ _7e55dc:
 
 ; [  ]
 
-_7e55eb:
+        array_label TITLE_LIGHTNING_TASK, TITLE_LIGHTNING_TASK::SUSTAIN
 @55eb:  ldx     $1d
         lda     $3600,x
         beq     @5609
@@ -1066,8 +1084,10 @@ _7e55eb:
         dec     $3600,x
         sec
         rts
+
+; start lightning sprite animation
 @55fd:  lda     #2
-        ldy     #near _7e56f9
+        ldy     #near TitleLightningAnimTask
         jsr     CreateTask
         inc     $36
         bra     @55f6
@@ -1079,27 +1099,27 @@ _7e55eb:
         lda     $3701,x
         tax
         shorta
-        jsr     _7e7575
+        jsr     UpdatePalAnimTask
         sec
         rts
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ reset lightning task ]
 
-_7e5620:
-@5620:  jsr     Rand
+        array_label TITLE_LIGHTNING_TASK, TITLE_LIGHTNING_TASK::RESET
+@5620:  jsr     TitleRand
         ldx     $1d
-        sta     $3600,x
+        sta     $3600,x                 ; random delay
         lda     #$01
         sta     $3a00,x
-        jmp     _7e55dc
+        jmp     _55dc
 
 ; ------------------------------------------------------------------------------
 
 ; [ generate random number ]
 
-Rand:
+TitleRand:
 @5630:  clr_a
         inc     $34
         lda     $18
@@ -1111,83 +1131,77 @@ Rand:
 
 ; ------------------------------------------------------------------------------
 
-_7e563e:
-@563e:  .addr   _7e7c23
-        .byte   $01
-        .addr   _7e5659
-        .byte   $02
-        .addr   _7e56d9
-        .byte   $01
-        .addr   _7e5659
-        .byte   $02
-        .addr   _7e56d9
-        .byte   $01
-        .addr   _7e5679
-        .byte   $02
-        .addr   _7e5699
-        .byte   $03
-        .addr   _7e56b9
-        .byte   $04
-        .addr   _7e56d9
-        .byte   $fe
+TitleLightningPalAnim:
+@563e:  anim_frame TitleMainCloudsPal, 1
+        anim_frame TitleAnimCloudsPal0, 2
+        anim_frame TitleAnimCloudsPal4, 1
+        anim_frame TitleAnimCloudsPal0, 2
+        anim_frame TitleAnimCloudsPal4, 1
+        anim_frame TitleAnimCloudsPal1, 2
+        anim_frame TitleAnimCloudsPal2, 3
+        anim_frame TitleAnimCloudsPal3, 4
+        anim_frame_stop TitleAnimCloudsPal4
 
 ; ------------------------------------------------------------------------------
 
-_7e5659:
-@5659:  .word   $1063,$66de,$565b,$45b4,$352e,$3108,$2ce8,$28c7
-        .word   $24a6,$1ca5,$1884,$1464,$1063,$21bb,$1136,$737f
+; clouds palettes for lightning animation (brightest to darkest)
+TitleAnimCloudsPal0:
+        .incbin "assets/gfx/title/clouds_0.pal"
 
-_7e5679:
-@5679:  .word   $0000,$5239,$45d7,$3951,$2cec,$2ce7,$28c7,$24a6
-@5689:  .word   $2085,$1884,$1484,$1464,$1063,$21bb,$1136,$5a7b
+TitleAnimCloudsPal1:
+        .incbin "assets/gfx/title/clouds_1.pal"
 
-_7e5699:
-@5699:  .word   $0000,$3d94,$3553,$2cee,$24aa,$24a5,$2085,$1c64
-@56a9:  .word   $1464,$1063,$1063,$1063,$1063,$21bb,$1136,$45d6
+TitleAnimCloudsPal2:
+        .incbin "assets/gfx/title/clouds_2.pal"
 
-_7e56b9:
-@56b9:  .word   $0000,$20aa,$20a7,$1c85,$1843,$1063,$1063,$1063
-@56c9:  .word   $1063,$1063,$1063,$1063,$1063,$21bb,$1136,$24cc
+TitleAnimCloudsPal3:
+        .incbin "assets/gfx/title/clouds_3.pal"
 
-_7e56d9:
-@56d9:  .word   $0000,$1063,$1063,$1063,$1063,$1063,$1063,$1063
-@56e9:  .word   $1063,$1063,$1063,$1063,$1063,$21bb,$1136,$1063
+TitleAnimCloudsPal4:
+        .incbin "assets/gfx/title/clouds_4.pal"
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ title screen lightning animation task ]
 
-_7e56f9:
+TitleLightningAnimTask:
 @56f9:  tax
-        jmp     (near _7e56fd,x)
+        jmp     (near TitleLightningAnimTaskTbl,x)
 
-_7e56fd:
-@56fd:  .addr   _7e5701,_7e5736
+.enum TITLE_LIGHTNING_ANIM_TASK
+        INIT
+        SUSTAIN
+
+        COUNT
+.endenum
+
+TitleLightningAnimTaskTbl:
+        ptr_tbl TITLE_LIGHTNING_ANIM_TASK
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ init lightning animation task ]
 
-_7e5701:
+        array_label TITLE_LIGHTNING_ANIM_TASK, TITLE_LIGHTNING_ANIM_TASK::INIT
 @5701:  ldx     $1d
         inc     $3a00,x
-        jsr     Rand
-        and     #$03
+        jsr     TitleRand
+        and     #%11
         beq     _5744
         asl
         tax
         longa
-        lda     _7e5746,x
+        lda     TitleLightningAnimTbl,x
         ldx     $1d
         sta     $3500,x
         shorta
         shorta
         phx
-        jsr     Rand
+        jsr     TitleRand               ; random coordinates
         plx
         sta     $3301,x
         phx
-        jsr     Rand
+        jsr     TitleRand
         plx
         and     #$7f
         adc     #$10
@@ -1198,9 +1212,9 @@ _7e5701:
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ sustain lightning animation task ]
 
-_7e5736:
+        array_label TITLE_LIGHTNING_ANIM_TASK, TITLE_LIGHTNING_ANIM_TASK::SUSTAIN
 @5736:  ldx     $1d
         lda     $3b01,x
         cmp     #$fe
@@ -1213,99 +1227,69 @@ _5744:  clc
 
 ; ------------------------------------------------------------------------------
 
-_7e5746:
+; lightning animation data
+
+TitleLightningAnimTbl:
 @5746:  .addr   0
-        .addr   _7e574e
-        .addr   _7e5766
-        .addr   _7e574e
+        .addr   TitleLightningAnim
+        .addr   TitleLightningAnimFlip
+        .addr   TitleLightningAnim
 
-_7e574e:
-@574e:  .addr   _7e577f
-        .byte   $01
-        .addr   _7e577e
-        .byte   $01
-        .addr   _7e5784
-        .byte   $01
-        .addr   _7e577e
-        .byte   $01
-        .addr   _7e5791
-        .byte   $01
-        .addr   _7e577e
-        .byte   $01
-        .addr   _7e579e
-        .byte   $01
-        .addr   _7e577e
-        .byte   $fe
+TitleLightningAnim:
+@574e:  anim_frame TitleLightningSprite0, 1
+        anim_frame TitleBlankSprite, 1
+        anim_frame TitleLightningSprite1, 1
+        anim_frame TitleBlankSprite, 1
+        anim_frame TitleLightningSprite2, 1
+        anim_frame TitleBlankSprite, 1
+        anim_frame TitleLightningSprite3, 1
+        anim_frame_stop TitleBlankSprite
 
-_7e5766:
-@5766:  .addr   _7e57ab
-        .byte   $01
-        .addr   _7e577e
-        .byte   $01
-        .addr   _7e57b0
-        .byte   $01
-        .addr   _7e577e
-        .byte   $01
-        .addr   _7e57bd
-        .byte   $01
-        .addr   _7e577e
-        .byte   $01
-        .addr   _7e57ca
-        .byte   $01
-        .addr   _7e577e
-        .byte   $fe
+; same as previous but flipped horizontally
+TitleLightningAnimFlip:
+@5766:  anim_frame TitleLightningSprite4, 1
+        anim_frame TitleBlankSprite, 1
+        anim_frame TitleLightningSprite5, 1
+        anim_frame TitleBlankSprite, 1
+        anim_frame TitleLightningSprite6, 1
+        anim_frame TitleBlankSprite, 1
+        anim_frame TitleLightningSprite7, 1
+        anim_frame_stop TitleBlankSprite
 
 ; ------------------------------------------------------------------------------
 
-_7e577e:
+; lightning sprite maps
+
+TitleBlankSprite:
 @577e:  .byte   0
 
-_7e577f:
-@577f:  .byte   1
-        .byte   $08,$00,$4c,$35
+TitleLightningSprite0:
+        .incbin "assets/gfx/title/lightning_0.obj"
 
-_7e5784:
-@5784:  .byte   3
-        .byte   $00,$00,$4e,$35
-        .byte   $10,$00,$60,$35
-        .byte   $08,$10,$62,$35
+TitleLightningSprite1:
+        .incbin "assets/gfx/title/lightning_1.obj"
 
-_7e5791:
-@5791:  .byte   3
-        .byte   $08,$00,$64,$35
-        .byte   $08,$10,$66,$35
-        .byte   $08,$20,$68,$35
+TitleLightningSprite2:
+        .incbin "assets/gfx/title/lightning_2.obj"
 
-_7e579e:
-@579e:  .byte   3
-        .byte   $08,$00,$6a,$35
-        .byte   $08,$10,$6c,$35
-        .byte   $08,$20,$6e,$35
+TitleLightningSprite3:
+        .incbin "assets/gfx/title/lightning_3.obj"
 
-_7e57ab:
-@57ab:  .byte   1
-        .byte   $08,$00,$4c,$75
+TitleLightningSprite4:
+        .incbin "assets/gfx/title/lightning_4.obj"
 
-_7e57b0:
-@57b0:  .byte   3
-        .byte   $10,$00,$4e,$75
-        .byte   $08,$00,$60,$75
-        .byte   $08,$10,$62,$75
+TitleLightningSprite5:
+        .incbin "assets/gfx/title/lightning_5.obj"
 
-_7e57bd:
-@57bd:  .byte   3
-        .byte   $08,$00,$64,$75
-        .byte   $08,$10,$66,$75
-        .byte   $08,$20,$68,$75
+TitleLightningSprite6:
+        .incbin "assets/gfx/title/lightning_6.obj"
 
-_7e57ca:
-@57ca:  .byte   3
-        .byte   $08,$00,$6a,$75
-        .byte   $08,$10,$6c,$75
-        .byte   $08,$20,$6e,$75
+TitleLightningSprite7:
+        .incbin "assets/gfx/title/lightning_7.obj"
 
 ; ------------------------------------------------------------------------------
 
+; unused
 @57d7:  .byte   $40,$a8,$40,$70,$b0,$48,$68,$a8,$70,$68,$60,$a8,$80,$d0
         .byte   $88,$58,$90,$a8,$98,$88,$50,$58,$70,$60,$90,$60,$10,$78
 

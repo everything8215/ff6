@@ -1,0 +1,11 @@
+id = "preset.tilemap.attack-frame"
+name = "Attack animation frame"
+engine_id = "codec.tilemap.packed"
+
+[params]
+fields = "vhii iiii"
+bytes = 1
+endian = "little"
+cell_tiles = [2, 2]
+cell_row_stride = 16
+index_addressing = "ordinal"

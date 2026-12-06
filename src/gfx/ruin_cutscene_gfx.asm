@@ -1,13 +1,13 @@
 ; ------------------------------------------------------------------------------
 
-.export RuinCutsceneGfx
+.export RuinCutsceneGfxLZ
 
 ; ------------------------------------------------------------------------------
 
 .segment "ruin_cutscene_gfx"
 
 ; ec/e900
-RuinCutsceneGfx:
-        .incbin "assets/gfx/ruin_cutscene.4bpp.lz"
+RuinCutsceneGfxLZ:
+        ; .incbin "assets/gfx/ruin_cutscene.4bpp.lz"
 
 ; ------------------------------------------------------------------------------

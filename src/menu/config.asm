@@ -249,26 +249,19 @@ ConfigScrollArrowAnimTbl:
 
 ; page indicator animation data (pointing down)
 ConfigScrollArrowAnim_00:
-@39cb:  .addr   HiddenArrowSprite
-        .byte   $10
-        .addr   ConfigDownArrowSprite
-        .byte   $10
-        .addr   HiddenArrowSprite
-        .byte   $ff
+@39cb:  anim_frame BlankArrowSprite, 16
+        anim_frame ConfigDownArrowSprite, 16
+        anim_frame_loop BlankArrowSprite
 
 ; page indicator animation data (pointing up)
 ConfigScrollArrowAnim_01:
-@39d4:  .addr   HiddenArrowSprite
-        .byte   $10
-        .addr   UpArrowSprite
-        .byte   $10
-        .addr   HiddenArrowSprite
-        .byte   $ff
+@39d4:  anim_frame BlankArrowSprite, 16
+        anim_frame UpArrowSprite, 16
+        anim_frame_loop BlankArrowSprite
 
 ; page indicator sprite data (pointing down)
 ConfigDownArrowSprite:
-@39dd:  .byte   1
-        .byte   $80,$b0,$03,$3e
+        .incbin "assets/gfx/menu_sprite/config_down_arrow.obj"
 
 ; config window data
 ConfigMainWindow:                       window_pos BG2A, {1, 3}, {28, 22}

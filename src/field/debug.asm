@@ -80,7 +80,7 @@ Done:   rts
         sta     hDMA0::CTRL
         ldx     #$39c0                  ; destination = $39c0 (vram, bg3 dialog text graphics)
         stx     hVMADDL
-        ldx     #.loword(DebugFontGfx)
+        ldx     #near DebugFontGfx
         stx     hDMA0::ADDR
         lda     #^DebugFontGfx
         sta     hDMA0::ADDR_B

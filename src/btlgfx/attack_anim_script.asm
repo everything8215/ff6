@@ -5,7 +5,7 @@
 ; [ Animation Script $00E9: W Wind (bg1) ]
 
 ; d0/0000
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TORNADO_BG1
+        anim_script_label TORNADO_BG1
         anim_script BG1
         sfx
         fixed_draw_order
@@ -72,7 +72,7 @@
 ; [ Animation Script $01A2: Goner (bg1) ]
 
 ; d0/0083
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::GONER_BG1
+        anim_script_label GONER_BG1
         anim_script BG1
         set_blank_frame 31
         sfx CONFUSER, CENTER
@@ -216,7 +216,7 @@
 ; [ Animation Script $01A3: Goner (bg3) ]
 
 ; d0/0185
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::GONER_BG3
+        anim_script_label GONER_BG3
         anim_script BG3
         move_bg3_here
         loop 32
@@ -262,7 +262,7 @@
 ; [ Animation Script $0288: Monster Steal (bg1) ]
 
 ; d0/01ca
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MONSTER_STEAL_BG1
+        anim_script_label MONSTER_STEAL_BG1
         anim_script BG1
         move_to_attacker
         init_monster_jump_pos
@@ -279,7 +279,7 @@
 ; [ Animation Script $0287: BabaBreath (sprite) ]
 
 ; d0/01da
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BABABREATH_SPRITE
+        anim_script_label BABABREATH_SPRITE
         anim_script SPRITE
         loop 32
                 blank_frame
@@ -304,7 +304,7 @@
 ; [ Animation Script $0286: Animation $0194 (control ???) ]
 
 ; d0/01f6
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CONTROL_BG1
+        anim_script_label CONTROL_BG1
         anim_script BG1
         call _d07067
         attacker_frame JUMPING_FORWARD
@@ -330,7 +330,7 @@
 ; [ Animation Script $0285: Super Ball (extra) ]
 
 ; d0/021a
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SUPER_BALL_EXTRA
+        anim_script_label SUPER_BALL_EXTRA
         anim_script SPRITE
         call _d07019
         attacker_frame JUMPING_FORWARD
@@ -346,7 +346,7 @@
 ; [ Animation Script $0284: Misc. Monster Animation $0D: Final KEFKA Death (bg1) ]
 
 ; d0/022d
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::KEFKA_DEATH_BG1
+        anim_script_label KEFKA_DEATH_BG1
         anim_script BG1
         fixed_draw_order
         set_song_vol 224
@@ -385,25 +385,25 @@
 ; ------------------------------------------------------------------------------
 
         .if !LANG_EN
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_649
+        anim_script_label ATTACK_ANIM_SCRIPT_649
         .endif
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_650
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_651
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_652
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_653
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_654
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_655
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_656
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_657
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_658
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_659
+        anim_script_label ATTACK_ANIM_SCRIPT_650
+        anim_script_label ATTACK_ANIM_SCRIPT_651
+        anim_script_label ATTACK_ANIM_SCRIPT_652
+        anim_script_label ATTACK_ANIM_SCRIPT_653
+        anim_script_label ATTACK_ANIM_SCRIPT_654
+        anim_script_label ATTACK_ANIM_SCRIPT_655
+        anim_script_label ATTACK_ANIM_SCRIPT_656
+        anim_script_label ATTACK_ANIM_SCRIPT_657
+        anim_script_label ATTACK_ANIM_SCRIPT_658
+        anim_script_label ATTACK_ANIM_SCRIPT_659
 
 ; ------------------------------------------------------------------------------
 
 ; [ Animation Script $0283: Misc. Monster Animation $0C: Monsters Glow Short (bg1) ]
 
 ; d0/026d
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MONSTER_GLOW_SHORT_BG1
+        anim_script_label MONSTER_GLOW_SHORT_BG1
         anim_script BG1
         hide_bg1_thread
         move_bg1_here
@@ -436,7 +436,7 @@
 ; atma/ultima weapon glow with spinning gears
 
 ; d0/0292
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MONSTER_GLOW_LONG_BG1
+        anim_script_label MONSTER_GLOW_LONG_BG1
         anim_script BG1
         hide_bg1_thread
         move_bg1_here
@@ -504,7 +504,7 @@
 ; [ Animation Script $0281: Misc. Monster Animation $0A: Final KEFKA Disembodied Head (bg1) ]
 
 ; d0/02f7
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::KEFKA_HEAD_BG1
+        anim_script_label KEFKA_HEAD_BG1
         anim_script BG1
         move_bg1_here
         sprite_priority 2
@@ -534,7 +534,7 @@
 ; [ Animation Script $0280: Monster Entry $0F: Final KEFKA (sprite) ]
 
 ; d0/0321
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::KEFKA_ENTRY_SPRITE
+        anim_script_label KEFKA_ENTRY_SPRITE
         anim_script SPRITE
         match_target_dir
         fixed_draw_order
@@ -557,7 +557,7 @@
 ; [ Animation Script $027F: Flash (bg1) ]
 
 ; d0/0341
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FLASH_BG1
+        anim_script_label FLASH_BG1
         anim_script BG1, 2
         sfx
         frame 0
@@ -576,7 +576,7 @@
 ; happens before chadarnook exit
 
 ; d0/034d
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CHADARNOOK_ENTRY_SPRITE
+        anim_script_label CHADARNOOK_ENTRY_SPRITE
         anim_script SPRITE
         save_chadarnook_pos
         blank_frame
@@ -591,7 +591,7 @@
 ; happens after chadarnook entry
 
 ; d0/0356
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CHADARNOOK_EXIT_SPRITE
+        anim_script_label CHADARNOOK_EXIT_SPRITE
         anim_script BG1
         move_bg1_here
         fixed_draw_order
@@ -634,7 +634,7 @@
 ; [ Animation Script $027E: Unused (sprite) ]
 
 ; d0/03a1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_638
+        anim_script_label DUMMY_SPRITE
         anim_script SPRITE
         end_anim_script
 
@@ -643,7 +643,7 @@
 ; [ Animation Script $011F: Atom Edge, True Edge (bg1) ]
 
 ; d0/03a4
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ODIN_BG1
+        anim_script_label ODIN_BG1
         anim_script BG1
         fixed_draw_order
         hide_bg1_thread
@@ -740,7 +740,7 @@ _d003d0:
 ; [ Animation Script $027C: Misc. Monster Animation $08: Move Forward 64 (sprite) ]
 
 ; d0/0464
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MOVE_FORWARD_64_SPRITE
+        anim_script_label MOVE_FORWARD_64_SPRITE
         anim_script SPRITE
         move_target FORWARD, 64
         blank_frame
@@ -751,7 +751,7 @@ _d003d0:
 ; [ Animation Script $027D: Misc. Monster Animation $07: Move Back 64 (sprite) ]
 
 ; d0/046c
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MOVE_BACK_64_SPRITE
+        anim_script_label MOVE_BACK_64_SPRITE
         anim_script SPRITE
         move_target BACK, 64
         blank_frame
@@ -762,7 +762,7 @@ _d003d0:
 ; [ Animation Script $027B: Monster Exit $0C: Boss Death (bg1) ]
 
 ; d0/0474
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BOSS_DEATH_BG1
+        anim_script_label BOSS_DEATH_BG1
         anim_script BG1
 
 ; first flash
@@ -860,7 +860,7 @@ _d003d0:
 ; [ Animation Script $027A: Slash/Skull Hit (bg1) ]
 
 ; d0/051a
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SKULL_HIT_BG1
+        anim_script_label SKULL_HIT_BG1
         anim_script BG1
         sfx
         anim_loop 8
@@ -876,7 +876,7 @@ _d003d0:
 ; [ Animation Script $0277: Black Ball Hit (bg1) ]
 
 ; d0/0528
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BALL_HIT_BG1
+        anim_script_label BALL_HIT_BG1
         anim_script BG1, 1, BOTTOM
         loop 5
                 move UP, 32
@@ -901,7 +901,7 @@ _d003d0:
 ; [ Animation Script $0276: Drill Hit (bg1) ]
 
 ; d0/0547
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DRILL_HIT_BG1
+        anim_script_label DRILL_HIT_BG1
         anim_script BG1
         sfx
         move_to_attacker
@@ -917,7 +917,7 @@ _d003d0:
 ; [ Animation Script $0275: Net Hit (bg1) ]
 
 ; d0/0557
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::NET_HIT_BG1
+        anim_script_label NET_HIT_BG1
         anim_script BG1, 3
         sfx
         anim_loop 4
@@ -936,7 +936,7 @@ _d003d0:
 ; [ Animation Script $0274: Missiles Hit (bg1) ]
 
 ; d0/0567
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MISSILE_HIT_BG1
+        anim_script_label MISSILE_HIT_BG1
         anim_script BG1
         fixed_draw_order
         sfx
@@ -956,7 +956,7 @@ _d003d0:
 ; [ Animation Script $0273: Blooming Flowers Hit (bg1) ]
 
 ; d0/0582
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FLOWER_HIT_BG1
+        anim_script_label FLOWER_HIT_BG1
         anim_script BG1, 4
         fixed_draw_order
         sfx
@@ -978,7 +978,7 @@ _d003d0:
 ; [ Animation Script $0272: Wheel Hit (bg1) ]
 
 ; d0/059f
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::WHEEL_HIT_BG1
+        anim_script_label WHEEL_HIT_BG1
         anim_script BG1, 1, BOTTOM
         fixed_draw_order
         move BACK, 96
@@ -1042,7 +1042,7 @@ _d003d0:
 ; [ Animation Script $0271: Heart Hit (bg1) ]
 
 ; d0/0614
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::HEART_HIT_BG1
+        anim_script_label HEART_HIT_BG1
         anim_script BG1
         fixed_draw_order
         move_to_attacker
@@ -1070,7 +1070,7 @@ _d003d0:
 ; [ Animation Script $0270: Music Note Hit (bg1) ]
 
 ; d0/0635
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MUSIC_HIT_BG1
+        anim_script_label MUSIC_HIT_BG1
         anim_script BG1
         fixed_draw_order
         move_to_attacker
@@ -1090,7 +1090,7 @@ _d003d0:
 ; [ Animation Script $026F: Bubble Hit (bg1) ]
 
 ; d0/064e
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BUBBLE_HIT_BG1
+        anim_script_label BUBBLE_HIT_BG1
         anim_script BG1, 3
         sfx
         move UP_FORWARD, 8
@@ -1112,7 +1112,7 @@ _d003d0:
 ; [ Animation Script $026E: Bit Hit (bg1) ]
 
 ; d0/0668
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BIT_HIT_BG1
+        anim_script_label BIT_HIT_BG1
         anim_script BG1, 3
         sfx
         target_frame HIT
@@ -1128,7 +1128,7 @@ _d003d0:
 ; [ Animation Script $026D: Vertical Hit (bg1) ]
 
 ; d0/0679
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::VERTICAL_HIT_BG1
+        anim_script_label VERTICAL_HIT_BG1
         anim_script BG1, 3
         sfx
         target_frame HIT
@@ -1146,7 +1146,7 @@ _d003d0:
 ; [ Animation Script $026C: Star Hit (bg1) ]
 
 ; d0/068b
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::STAR_HIT_BG1
+        anim_script_label STAR_HIT_BG1
         anim_script BG1, 4
         sfx
         target_frame HIT
@@ -1162,7 +1162,7 @@ _d003d0:
 ; [ Animation Script $026B: Blue Slime Hit (bg1) ]
 
 ; d0/069a
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SLIME_HIT_BG1
+        anim_script_label SLIME_HIT_BG1
         anim_script BG1, 5, BOTTOM
         sfx
         move DOWN, 1
@@ -1197,7 +1197,7 @@ _d003d0:
 ; [ Animation Script $026A: Robot Hand Hit (bg1) ]
 
 ; d0/06c2
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ROBOT_HIT_BG1
+        anim_script_label ROBOT_HIT_BG1
         anim_script BG1
         sfx
         move_to_attacker
@@ -1225,7 +1225,7 @@ _d003d0:
 ; [ Animation Script $0269: Beam Hit (bg1) ]
 
 ; d0/06e8
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BEAM_HIT_BG1
+        anim_script_label BEAM_HIT_BG1
         anim_script BG1, 1, BOTTOM
         target_frame HIT
         move DOWN, 5
@@ -1253,7 +1253,7 @@ _d003d0:
 ; [ Animation Script $0268: Lightning Hit (bg1) ]
 
 ; d0/0710
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::LIGHTNING_HIT_BG1
+        anim_script_label LIGHTNING_HIT_BG1
         anim_script BG1, 3, BOTTOM
         sfx
         anim_loop 6
@@ -1267,8 +1267,8 @@ _d003d0:
 ; [ Animation Script $0266: Bone Hit (bg1) ]
 
 ; d0/071c
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BONE_HIT_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::WRENCH_HIT_BG1
+        anim_script_label BONE_HIT_BG1
+        anim_script_label WRENCH_HIT_BG1
         anim_script BG1
         sfx
         move_to_attacker
@@ -1303,7 +1303,7 @@ _d0072f:
 ; [ Animation Script $0265: Hammer Hit (bg1) ]
 
 ; d0/0741
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::HAMMER_HIT_BG1
+        anim_script_label HAMMER_HIT_BG1
         anim_script BG1, 5, TOP
         move UP, 12
         move BACK, 12
@@ -1322,7 +1322,7 @@ _d0072f:
 ; [ Animation Script $0264: Ink Hit (bg1) ]
 
 ; d0/0757
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::INK_HIT_BG1
+        anim_script_label INK_HIT_BG1
         anim_script BG1, 3
         rand_sprite_pal
         move BACK, 16
@@ -1339,7 +1339,7 @@ _d0072f:
 ; [ Animation Script $0263: Needles Hit (bg1) ]
 
 ; d0/076a
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::NEEDLE_HIT_BG1
+        anim_script_label NEEDLE_HIT_BG1
         anim_script BG1
         sfx
         move BACK, 96
@@ -1376,7 +1376,7 @@ _d0072f:
 ; [ Animation Script $00DB: Sketch (bg1) ]
 
 ; d0/07a7
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SKETCH_CMD_BG1
+        anim_script_label SKETCH_CMD_BG1
         anim_script BG1
         jump_hit :+
         jump _d007e2
@@ -1427,7 +1427,7 @@ _d007e2:
 ; [ Animation Script $0262: Sketch (bg3) ]
 
 ; d0/07fb
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SKETCH_CMD_BG3
+        anim_script_label SKETCH_CMD_BG3
         anim_script BG3, 1, BOTTOM
         jump_hit _d00801
         end_anim_script
@@ -1464,7 +1464,7 @@ _d00801:
 ; [ Animation Script $0261: Confuser (sprite) ]
 
 ; d0/0837
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CONFUSER_SPRITE
+        anim_script_label CONFUSER_SPRITE
         anim_script SPRITE, 3
         loop 8
                 blank_frame
@@ -1484,7 +1484,7 @@ _d00801:
 ; [ Animation Script $0260: Engulf (sprite) ]
 
 ; d0/084d
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ENGULF_SPRITE
+        anim_script_label ENGULF_SPRITE
         anim_script SPRITE
         swap_attacker_and_target
         move_to_attacker
@@ -1507,7 +1507,7 @@ _d00801:
 ; [ Animation Script $025E: Engulf (bg1) ]
 
 ; d0/0868
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ENGULF_BG1
+        anim_script_label ENGULF_BG1
         anim_script BG1
         move_to_attacker
         move FORWARD, 64
@@ -1521,7 +1521,7 @@ _d00801:
 ; [ Animation Script $025F: Engulf (bg3) ]
 
 ; d0/0874
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ENGULF_BG3
+        anim_script_label ENGULF_BG3
         anim_script BG3
         sfx
         move_to_attacker
@@ -1538,7 +1538,7 @@ _d00801:
 ; [ Animation Script $025C: Misc. Monster Animation $06: Characters Run Right to Left (bg1) ]
 
 ; d0/0887
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CHARS_RUN_LEFT_BG1
+        anim_script_label CHARS_RUN_LEFT_BG1
         anim_script BG1
         fixed_draw_order
         loop 56
@@ -1553,7 +1553,7 @@ _d00801:
 ; [ Animation Script $025D: Misc. Monster Animation $05: Characters Run Left to Right (bg1) ]
 
 ; d0/0894
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CHARS_RUN_RIGHT_BG1
+        anim_script_label CHARS_RUN_RIGHT_BG1
         anim_script BG1
         fixed_draw_order
         loop 56
@@ -1568,7 +1568,7 @@ _d00801:
 ; [ Animation Script $025B: Discard (sprite) ]
 
 ; d0/08a1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DISCARD_SPRITE
+        anim_script_label DISCARD_SPRITE
         anim_script SPRITE
         jump_hit :+
         end_anim_script
@@ -1581,7 +1581,7 @@ _d00801:
 ; [ Animation Script $00F1: Spin Edge (bg1) ]
 
 ; d0/08ab
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SPIN_EDGE_BG1
+        anim_script_label SPIN_EDGE_BG1
         anim_script BG1, 2
         move UP, 16
         anim_loop 5
@@ -1602,7 +1602,7 @@ _d00801:
 ; [ Animation Script $01DD: Spin Edge (sprite) ]
 
 ; d0/08c0
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SPIN_EDGE_SPRITE
+        anim_script_label SPIN_EDGE_SPRITE
         anim_script SPRITE, 1, BOTTOM
         save_attacker_char_pos
         sfx
@@ -1641,7 +1641,7 @@ _d00801:
 ; [ Animation Script $025A: UMARO's throw (sprite) ]
 
 ; d0/0906
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::UMARO_THROW_SPRITE
+        anim_script_label UMARO_THROW_SPRITE
         anim_script SPRITE
         save_attacker_char_pos
         sfx
@@ -1670,7 +1670,7 @@ _d00801:
 ; [ Animation Script $0227: UMARO's throw (bg1) ]
 
 ; d0/0936
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::UMARO_THROW_BG1
+        anim_script_label UMARO_THROW_BG1
         anim_script BG1
         save_attacker_char_pos
         sfx
@@ -1700,7 +1700,7 @@ _d00801:
 ; [ Animation Script $0258: Capture-to (sprite) ]
 
 ; d0/0964
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CAPTURE_TO_SPRITE
+        anim_script_label CAPTURE_TO_SPRITE
         anim_script SPRITE, 1, CHAR
         save_attacker_char_pos
         move_to_attacker
@@ -1717,7 +1717,7 @@ _d00801:
 ; [ Animation Script $0259: Capture-from (sprite) ]
 
 ; d0/0977
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CAPTURE_FROM_SPRITE
+        anim_script_label CAPTURE_FROM_SPRITE
         anim_script SPRITE, 1, CHAR
         vec_to_attacker_char_pos
         attacker_action NONE
@@ -1736,7 +1736,7 @@ _d00801:
 ; [ Animation Script $0226: UMARO's tackle (sprite) ]
 
 ; d0/0990
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::UMARO_TACKLE_SPRITE
+        anim_script_label UMARO_TACKLE_SPRITE
         anim_script SPRITE
         jump_step :+
         call _d07019                    ; step forward
@@ -1764,7 +1764,7 @@ _d00801:
 ; [ Animation Script $020E: Super Ball (sprite) ]
 
 ; d0/09ba
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SUPER_BALL_SPRITE
+        anim_script_label SUPER_BALL_SPRITE
         anim_script SPRITE
         fixed_draw_order
         loop 25
@@ -1790,7 +1790,7 @@ _d00801:
 ; [ Animation Script $0253: Misc. Monster Animation $04 (sprite) ]
 
 ; d0/09e0
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MOVE_FORWARD_8_SPRITE
+        anim_script_label MOVE_FORWARD_8_SPRITE
         anim_script SPRITE
         move_target FORWARD, 8
         blank_frame
@@ -1801,7 +1801,7 @@ _d00801:
 ; [ Animation Script $0254: Misc. Monster Animation $03 (sprite) ]
 
 ; d0/09e6
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MOVE_BACK_8_SPRITE
+        anim_script_label MOVE_BACK_8_SPRITE
         anim_script SPRITE
         move_target BACK, 8
         blank_frame
@@ -1812,7 +1812,7 @@ _d00801:
 ; [ Animation Script $0012: Dice, Fixed Dice (sprite) ]
 
 ; d0/09ec
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DICE_SPRITE
+        anim_script_label DICE_SPRITE
         anim_script SPRITE
         move_to_attacker
         calc_vec
@@ -2008,7 +2008,7 @@ _d00b31:
 ; [ Animation Script $024E: Misc. Monster Animation $02: Move Forward Slowly (sprite) ]
 
 ; d0/0b32
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MOVE_FORWARD_SLOW_SPRITE
+        anim_script_label MOVE_FORWARD_SLOW_SPRITE
         anim_script SPRITE
         loop 8
                 blank_frame 2
@@ -2029,7 +2029,7 @@ _d00b31:
 ; [ Animation Script $024F: Misc. Monster Animation $01: Move Back (sprite) ]
 
 ; d0/0b4c
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MOVE_BACK_SLOW_SPRITE
+        anim_script_label MOVE_BACK_SLOW_SPRITE
         anim_script SPRITE
         loop 8
                 blank_frame 2
@@ -2050,7 +2050,7 @@ _d00b31:
 ; [ Animation Script $024D: Misc. Monster Animation $00/$09: Flash Red (bg1) ]
 
 ; d0/0b66
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FLASH_RED_BG1
+        anim_script_label FLASH_RED_BG1
         anim_script BG1
         hide_bg1_thread
         move_bg1_here
@@ -2073,7 +2073,7 @@ _d00b31:
 ; [ Animation Script $024B: Monster Entry $0B: Horizontal Fade (bg3) ]
 
 ; d0/0b7f
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::HORZ_FADE_ENTRY_BG3
+        anim_script_label HORZ_FADE_ENTRY_BG3
         anim_script BG3, 1, BOTTOM
         match_target_dir
         sfx
@@ -2107,7 +2107,7 @@ _d00b31:
 ; [ Animation Script $024C: Monster Exit $0B: Horizontal Fade (bg3) ]
 
 ; d0/0bb5
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::HORZ_FADE_EXIT_BG3
+        anim_script_label HORZ_FADE_EXIT_BG3
         anim_script BG3, 1, BOTTOM
         sfx
         match_target_dir
@@ -2145,7 +2145,7 @@ _d00b31:
 ; [ Animation Script $0249: Monster Entry $0A: Materialize (bg3) ]
 
 ; d0/0bf0
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MATERIALIZE_ENTRY_BG3
+        anim_script_label MATERIALIZE_ENTRY_BG3
         anim_script BG3, 1, BOTTOM
         match_target_dir
         wait_scanline
@@ -2180,7 +2180,7 @@ _d00b31:
 ; [ Animation Script $024A: Monster Exit $0A: Materialize (bg3) ]
 
 ; d0/0c26
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MATERIALIZE_EXIT_BG3
+        anim_script_label MATERIALIZE_EXIT_BG3
         anim_script BG3, 1, BOTTOM
         sfx
         match_target_dir
@@ -2216,7 +2216,7 @@ _d00b31:
 ; [ Animation Script $0247: Monster Entry $09: Fade Bottom to Top (bg3) ]
 
 ; d0/0c5d
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FADE_UP_ENTRY_BG3
+        anim_script_label FADE_UP_ENTRY_BG3
         anim_script BG3, 1, BOTTOM
         sfx
         match_target_dir
@@ -2245,7 +2245,7 @@ _d00b31:
 ; [ Animation Script $0248: Monster Exit $09: Fade Bottom to Top (bg3) ]
 
 ; d0/0c8c
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FADE_UP_EXIT_BG3
+        anim_script_label FADE_UP_EXIT_BG3
         anim_script BG3, 1, BOTTOM
         sfx
         match_target_dir
@@ -2277,7 +2277,7 @@ _d00b31:
 ; [ Animation Script $0244: Monster Entry $08: Fade Top to Bottom (bg3) ]
 
 ; d0/0cbd
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FADE_DOWN_ENTRY_BG3
+        anim_script_label FADE_DOWN_ENTRY_BG3
         anim_script BG3, 1, BOTTOM
         sfx
         match_target_dir
@@ -2304,7 +2304,7 @@ _d00b31:
 ; [ Animation Script $0245: Monster Exit $08: Fade Top to Bottom (bg3) ]
 
 ; d0/0ce6
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FADE_DOWN_EXIT_BG3
+        anim_script_label FADE_DOWN_EXIT_BG3
         anim_script BG3, 1, TOP
         sfx
         match_target_dir
@@ -2336,7 +2336,7 @@ _d00b31:
 ; [ Animation Script $0243: step forward if needed (bg1) ]
 
 ; d0/0d17
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::STEP_FORWARD_BG1
+        anim_script_label STEP_FORWARD_BG1
         anim_script BG1
         jump_step :+
         call _d07067
@@ -2347,7 +2347,7 @@ _d00b31:
 ; [ Animation Script $0242: runic absorb (sprite) ]
 
 ; d0/0d1f
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::RUNIC_ABSORB_SPRITE
+        anim_script_label RUNIC_ABSORB_SPRITE
         anim_script SPRITE
         sfx
         move UP, 13
@@ -2365,7 +2365,7 @@ _d00b31:
 ; [ Animation Script $0246: Lifeshaver (bg1) ]
 
 ; d0/0d35
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::LIFESHAVER_BG1
+        anim_script_label LIFESHAVER_BG1
         anim_script BG1, 1, BOTTOM
         target_priority 2
         fixed_draw_order
@@ -2417,7 +2417,7 @@ _d00b31:
 ; [ Animation Script $023E: Monster Entry $06: Sand (sprite) ]
 
 ; d0/0d8e
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SAND_ENTRY_SPRITE
+        anim_script_label SAND_ENTRY_SPRITE
         anim_script SPRITE, 1, BOTTOM
         call _d05f25
         match_target_dir
@@ -2466,7 +2466,7 @@ _d00dc7:
 ; [ Animation Script $023F: Monster Exit $06: Sand (sprite) ]
 
 ; d0/0dc8
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SAND_EXIT_SPRITE
+        anim_script_label SAND_EXIT_SPRITE
         anim_script SPRITE, 1, BOTTOM
         match_target_dir
         call _d05f25
@@ -2496,7 +2496,7 @@ _d00dc7:
 ; [ Animation Script $023D: Seize (bg1) ]
 
 ; d0/0de9
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SEIZE_BG1
+        anim_script_label SEIZE_BG1
         anim_script BG1, 1, BOTTOM
         move_bg1_here
         hide_bg1_thread
@@ -2528,7 +2528,7 @@ _d00dc7:
 ; [ Animation Script $0214: Seize (sprite) ]
 
 ; d0/0e14
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SEIZE_SPRITE
+        anim_script_label SEIZE_SPRITE
         anim_script SPRITE
         loop 5
                 blank_frame
@@ -2544,7 +2544,7 @@ _d00dc7:
 ; [ Animation Script $023C: Monster Exit $05: Float (sprite) ]
 
 ; d0/0e21
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FLOAT_EXIT_SPRITE
+        anim_script_label FLOAT_EXIT_SPRITE
         anim_script SPRITE
         match_target_dir
         fixed_draw_order
@@ -2567,7 +2567,7 @@ _d00dc7:
 ; [ Animation Script $023B: Monster Entry $05: Float (sprite) ]
 
 ; d0/0e3d
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FLOAT_ENTRY_SPRITE
+        anim_script_label FLOAT_ENTRY_SPRITE
         anim_script SPRITE
         match_target_dir
         fixed_draw_order
@@ -2617,7 +2617,7 @@ _d00e56:
 ; [ Animation Script $023A: Event Animation $0E: Transform into Magicite (bg3) ]
 
 ; d0/0f17
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TRANSFORM_MAGICITE_BG3
+        anim_script_label TRANSFORM_MAGICITE_BG3
         anim_script BG3
         fixed_draw_order
         move_bg3_here
@@ -2658,7 +2658,7 @@ _d00e56:
 ; this is used when kefka turns an esper into magicite in thamasa
 
 ; d0/0f59
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TRANSFORM_MAGICITE_SPRITE
+        anim_script_label TRANSFORM_MAGICITE_SPRITE
         anim_script SPRITE
         fixed_draw_order
         move_to_attacker
@@ -2773,18 +2773,18 @@ _d00fed:
 ; [ Animation Script $0230: Event Animation $05: Bahamut (bg1) ]
 
 ; d0/0ffd
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::EVENT_BAHAMUT_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::EVENT_ZONESEEK_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::EVENT_FENRIR_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::EVENT_TERRATO_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::EVENT_SHIVA_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::EVENT_KIRIN_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::EVENT_BISMARK_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::EVENT_CARBUNKL_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::EVENT_PHANTOM_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::KEFKA_LEO_SMOKE_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::GESTAHL_LIGHTNING_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::GESTAHL_BLACK_MAGIC_BG1
+        anim_script_label EVENT_BAHAMUT_BG1
+        anim_script_label EVENT_ZONESEEK_BG1
+        anim_script_label EVENT_FENRIR_BG1
+        anim_script_label EVENT_TERRATO_BG1
+        anim_script_label EVENT_SHIVA_BG1
+        anim_script_label EVENT_KIRIN_BG1
+        anim_script_label EVENT_BISMARK_BG1
+        anim_script_label EVENT_CARBUNKL_BG1
+        anim_script_label EVENT_PHANTOM_BG1
+        anim_script_label KEFKA_LEO_SMOKE_BG1
+        anim_script_label GESTAHL_LIGHTNING_BG1
+        anim_script_label GESTAHL_BLACK_MAGIC_BG1
         anim_script BG1
         end_anim_script
 
@@ -2793,7 +2793,7 @@ _d00fed:
 ; [ Animation Script $022E: Monster Entry $04: Water (sprite) ]
 
 ; d0/1000
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::WATER_ENTRY_SPRITE
+        anim_script_label WATER_ENTRY_SPRITE
         anim_script SPRITE, 1, BOTTOM
         call _d05f25
         match_target_dir
@@ -2843,7 +2843,7 @@ _d0103e:
 ; [ Animation Script $022F: Monster Exit $04: Water (sprite) ]
 
 ; d0/103f
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::WATER_EXIT_SPRITE
+        anim_script_label WATER_EXIT_SPRITE
         anim_script SPRITE, 1, BOTTOM
         match_target_dir
         fixed_draw_order
@@ -2873,7 +2873,7 @@ _d0103e:
 ; [ Animation Script $022C: Monster Entry $03/$07: Sides (sprite) ]
 
 ; d0/1060
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SIDE_ENTRY_SPRITE
+        anim_script_label SIDE_ENTRY_SPRITE
         anim_script SPRITE
         match_target_dir
         fixed_draw_order
@@ -2892,7 +2892,7 @@ _d0103e:
 ; [ Animation Script $022D: Monster Exit $03/$07: Sides (sprite) ]
 
 ; d0/1074
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SIDE_EXIT_SPRITE
+        anim_script_label SIDE_EXIT_SPRITE
         anim_script SPRITE
         match_target_dir
         fixed_draw_order
@@ -2912,7 +2912,7 @@ _d0103e:
 ; [ Animation Script $022B: Monster Exit $02: Ceiling (sprite) ]
 
 ; d0/1088
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CEILING_EXIT_SPRITE
+        anim_script_label CEILING_EXIT_SPRITE
         anim_script SPRITE
         match_target_dir
         fixed_draw_order
@@ -2932,7 +2932,7 @@ _d0103e:
 ; [ Animation Script $022A: Monster Entry $02: Ceiling (sprite) ]
 
 ; d0/109c
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CEILING_ENTRY_SPRITE
+        anim_script_label CEILING_ENTRY_SPRITE
         anim_script SPRITE
         match_target_dir
         fixed_draw_order
@@ -2951,7 +2951,7 @@ _d0103e:
 ; [ Animation Script $0229: Monster Entry $01: Puff of Smoke (sprite) ]
 
 ; d0/10b0
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SMOKE_ENTRY_SPRITE
+        anim_script_label SMOKE_ENTRY_SPRITE
         anim_script SPRITE, 5, CENTER
         match_target_dir
         move UP_FORWARD, 16
@@ -2978,7 +2978,7 @@ _d0103e:
 ; [ Animation Script $0228: Heal Force (sprite) ]
 
 ; d0/10cd
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::HEAL_FORCE_SPRITE
+        anim_script_label HEAL_FORCE_SPRITE
         anim_script SPRITE
         fixed_draw_order
         loop 25
@@ -3006,7 +3006,7 @@ _d0103e:
 ; [ Animation Script $0225: Possess (bg1) ]
 
 ; d0/10e9
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::POSSESS_BG1
+        anim_script_label POSSESS_BG1
         anim_script BG1
         jump_hit _d010f2
         call _d07067
@@ -3082,7 +3082,7 @@ _d01164:
 ; [ Animation Script $0224: Cure 3 (sprite) ]
 
 ; d0/1165
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CURAGA_SPRITE
+        anim_script_label CURAGA_SPRITE
         anim_script SPRITE
         reset_ellipse
         move_polar 48, 0
@@ -3152,7 +3152,7 @@ _d011cb:
 ; [ Animation Script $01C2: Meteo (bg3) ]
 
 ; d0/11d8
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::METEO_BG3
+        anim_script_label METEO_BG3
         anim_script BG3
         hide_bg3_thread
         mod_pal BG2, ADD, RED, 0
@@ -3174,7 +3174,7 @@ _d011cb:
 ; [ Animation Script $01BB: Magnitude8 (sprite) ]
 
 ; d0/11ef
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MAGNITUDE8_SPRITE
+        anim_script_label MAGNITUDE8_SPRITE
         anim_script SPRITE
         loop 32
                 blank_frame
@@ -3192,7 +3192,7 @@ _d011cb:
 ; [ Animation Script $018E: Slow, Slow 2 (bg3) ]
 
 ; d0/11ff
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SLOW_BG3
+        anim_script_label SLOW_BG3
         anim_script BG3
         fixed_draw_order
         sfx
@@ -3241,7 +3241,7 @@ _d011cb:
 ; [ Animation Script $0181: WaveCannon (sprite) ]
 
 ; d0/124b
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::WAVECANNON_SPRITE
+        anim_script_label WAVECANNON_SPRITE
         anim_script SPRITE, 3
         sprite_priority 2
         loop 22
@@ -3259,7 +3259,7 @@ _d011cb:
 ; [ Animation Script $0133: WaveCannon (bg1) ]
 
 ; d0/125d
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::WAVECANNON_BG1
+        anim_script_label WAVECANNON_BG1
         anim_script BG1
         move_bg1_here
         fixed_draw_order
@@ -3303,7 +3303,7 @@ _d011cb:
 ; [ Animation Script $021A: Purifier (bg1) ]
 
 ; d0/12a4
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CRUSADER_BG1
+        anim_script_label CRUSADER_BG1
         anim_script BG1
         fixed_draw_order
         hide_bg1_thread
@@ -3359,7 +3359,7 @@ _d012d9:
 ; [ Animation Script $00AF: Purifier (bg3) ]
 
 ; d0/1323
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CRUSADER_BG3
+        anim_script_label CRUSADER_BG3
         anim_script BG3
         move_bg3_here
         jump_dir _d0132d, _d01338
@@ -3420,7 +3420,7 @@ _d01340:
 ; [ Animation Script $0219: Purifier (sprite) ]
 
 ; d0/138f
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CRUSADER_SPRITE
+        anim_script_label CRUSADER_SPRITE
         anim_script SPRITE
         move_xy {128, 72}
         loop 37
@@ -3505,7 +3505,7 @@ _d013f9:
 ; [ Animation Script $0166: Tek Laser (sprite) ]
 
 ; d0/141b
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TEK_LASER_SPRITE
+        anim_script_label TEK_LASER_SPRITE
         anim_script SPRITE, 4
         sfx L4_FLARE
         jump_thread _d01426, _d0142a, _d0142a
@@ -3521,7 +3521,7 @@ _d0142a:
 ; [ Animation Script $0165: Tek Laser (bg1) ]
 
 ; d0/142b
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TEK_LASER_BG1
+        anim_script_label TEK_LASER_BG1
         anim_script BG1, 3
         fixed_draw_order
         sfx
@@ -3547,7 +3547,7 @@ _d0142a:
 ; [ Animation Script $0175: ChokeSmoke (bg1) ]
 
 ; d0/144a
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CHOKESMOKE_BG1
+        anim_script_label CHOKESMOKE_BG1
         anim_script BG1, 3, BOTTOM
         move BACK, 16
         sfx
@@ -3580,7 +3580,7 @@ _d0142a:
 ; [ Animation Script $020C: HyperDrive (sprite) ]
 
 ; d0/1473
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::HYPERDRIVE_SPRITE
+        anim_script_label HYPERDRIVE_SPRITE
         anim_script SPRITE, 1, BOTTOM
         move_to_attacker
         calc_vec
@@ -3664,7 +3664,7 @@ _d014ba:
 ; [ Animation Script $00CB: GrandTrain (bg1) ]
 
 ; d0/14ed
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::GRANDTRAIN_BG1
+        anim_script_label GRANDTRAIN_BG1
         anim_script BG1, 1, SCREEN
         fixed_draw_order
         move_bg1_here
@@ -3682,7 +3682,7 @@ _d014ba:
 ; [ Animation Script $00D4: GrandTrain (bg3) ]
 
 ; d0/1504
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::GRANDTRAIN_BG3
+        anim_script_label GRANDTRAIN_BG3
         anim_script BG3, 1, SCREEN
         move_bg3_here
         sprite_priority 2
@@ -3716,7 +3716,7 @@ _d014ba:
 ; [ Animation Script $01E0: Wild Fang (sprite) ]
 
 ; d0/153c
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::WILD_FANG_SPRITE
+        anim_script_label WILD_FANG_SPRITE
         anim_script SPRITE, 1, BOTTOM
         loop 8
                 move BACK, 32
@@ -3756,7 +3756,7 @@ _d01555:
 ; [ Animation Script $01E4: Takedown (sprite) ]
 
 ; d0/157f
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TAKEDOWN_SPRITE
+        anim_script_label TAKEDOWN_SPRITE
         anim_script SPRITE, 1, BOTTOM
         loop 8
                 move BACK, 32
@@ -3771,7 +3771,7 @@ _d01555:
 ; [ Animation Script $01E5: Takedown (bg1) ]
 
 ; d0/158f
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TAKEDOWN_BG1
+        anim_script_label TAKEDOWN_BG1
         anim_script BG1, 5, CENTER
         sfx THROW
         anim_loop 4
@@ -3784,7 +3784,7 @@ _d01555:
 ; [ Animation Script $0189: L? Pearl (sprite) ]
 
 ; d0/1598
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::PEARL_LORE_SPRITE
+        anim_script_label PEARL_LORE_SPRITE
         anim_script SPRITE, 2, BOTTOM
         loop 5
                 move UP_BACK, 32
@@ -3813,7 +3813,7 @@ _d01555:
 ; [ Animation Script $018D: Aero (bg1) ]
 
 ; d0/15ba
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::AERO_BG1
+        anim_script_label AERO_BG1
         anim_script BG1
         fixed_draw_order
         move_bg1_here
@@ -3851,7 +3851,7 @@ _d01555:
 ; [ Animation Script $0191: Aero (bg3) ]
 
 ; d0/15f5
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::AERO_BG3
+        anim_script_label AERO_BG3
         anim_script BG3
         move_bg3_here
         frame 0
@@ -3868,8 +3868,8 @@ _d01555:
 ; [ Animation Script $0197: Cyclonic (sprite) ]
 
 ; d0/1606
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CYCLONIC_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::AERO_SPRITE
+        anim_script_label CYCLONIC_SPRITE
+        anim_script_label AERO_SPRITE
         anim_script SPRITE
         loop 16
                 blank_frame
@@ -3889,7 +3889,7 @@ _d01555:
 ; [ Animation Script $01B2: Big Guard (sprite) ]
 
 ; d0/161b
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BIG_GUARD_SPRITE
+        anim_script_label BIG_GUARD_SPRITE
         anim_script SPRITE
         jump_thread _d01626, _d01630, _d01641, _d01641
 _d01626:
@@ -3914,10 +3914,12 @@ _d01641:
 
 ; ------------------------------------------------------------------------------
 
-; [ Animation Script $0182:  ]
+; [ Animation Script $0182: (sprite) ]
+
+; almost identical to the big guard sprite script
 
 ; d0/1642
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_386
+        anim_script_label ATTACK_ANIM_SCRIPT_386
         anim_script SPRITE, 3
         loop 21
                 blank_frame
@@ -3932,7 +3934,7 @@ _d01641:
 ; [ Animation Script $0183: Train (bg1) ]
 
 ; d0/164d
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TRAIN_BG1
+        anim_script_label TRAIN_BG1
         anim_script BG1, 1, SCREEN
         move_bg1_here
         mod_pal BG1, SUB, WHITE, 31
@@ -3960,7 +3962,7 @@ _d01641:
 ; [ Animation Script $0184: Train (bg3) ]
 
 ; d0/1672
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TRAIN_BG3
+        anim_script_label TRAIN_BG3
         anim_script BG3, 1, SCREEN
         fixed_draw_order
         move_bg3_here
@@ -3992,7 +3994,7 @@ _d01641:
 ; [ Animation Script $018F: Aqua Rake (bg1) ]
 
 ; d0/16a5
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::AQUA_RAKE_BG1
+        anim_script_label AQUA_RAKE_BG1
         anim_script BG1, 5
         sprite_priority 2
         sfx
@@ -4009,7 +4011,7 @@ _d01641:
 ; [ Animation Script $0180: CleanSweep (bg1) ]
 
 ; d0/16b4
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CLEANSWEEP_BG1
+        anim_script_label CLEANSWEEP_BG1
         anim_script BG1
         sfx
         sprite_priority 3
@@ -4081,7 +4083,7 @@ _d01725:
 ; [ Animation Script $00F9: Wall (sprite) ]
 
 ; d0/1747
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::WALL_SPRITE
+        anim_script_label WALL_SPRITE
         anim_script SPRITE
         fixed_draw_order
         anim_priority 0
@@ -4107,7 +4109,7 @@ _d01725:
 ; [ Animation Script $00FA: Wall (bg1) ]
 
 ; d0/1761
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::WALL_BG1
+        anim_script_label WALL_BG1
         anim_script BG1, 1, SCREEN
         fixed_draw_order
         sprite_priority 2
@@ -4188,7 +4190,7 @@ _d01725:
 ; the full intensity for the gradient the entire time.
 
 ; d0/17d5
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BERSERK_SPRITE
+        anim_script_label BERSERK_SPRITE
         anim_script SPRITE, 4
         fixed_draw_order
         sfx TEK_LASER
@@ -4280,7 +4282,7 @@ BserkRainbow3:
 ; [ Animation Script $00C9: Bio (sprite) ]
 
 ; d0/182b
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BIO_SPRITE
+        anim_script_label BIO_SPRITE
         anim_script SPRITE
         sfx
         jump_thread _d01838, _d01844, _d01843, _d01843
@@ -4329,7 +4331,7 @@ _d01844:
 ; [ Animation Script $0223: Event Animation $04: Water Splash (sprite) ]
 
 ; d0/1878
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::WATER_SPLASH_SPRITE
+        anim_script_label WATER_SPLASH_SPRITE
         anim_script SPRITE
         move_xy {96, 96}
         move FORWARD, 8
@@ -4359,7 +4361,7 @@ _d0189e:
 ; [ Animation Script $0222: Event Animation $03: Water Splash (bg1) ]
 
 ; d0/189f
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::WATER_SPLASH_BG1
+        anim_script_label WATER_SPLASH_BG1
         anim_script BG1
         fixed_draw_order
         move_xy {96, 96}
@@ -4384,7 +4386,7 @@ _d0189e:
 ; [ Animation Script $00E4: Pearl (sprite) ]
 
 ; d0/18b9
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::HOLY_SPRITE
+        anim_script_label HOLY_SPRITE
         anim_script SPRITE
         fixed_draw_order
         loop 16
@@ -4431,7 +4433,7 @@ _d018e5:
 ; [ Animation Script $00E5: Pearl (bg1) ]
 
 ; d0/1908
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::HOLY_BG1
+        anim_script_label HOLY_BG1
         anim_script BG1, 3
         anim_loop 14
                 frame 0
@@ -4456,7 +4458,7 @@ _d018e5:
 ; [ Animation Script $00E6: Pearl (bg3) ]
 
 ; d0/1923
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::HOLY_BG3
+        anim_script_label HOLY_BG3
         anim_script BG3
         fixed_draw_order
         init_bg3_hscroll_holy
@@ -4504,7 +4506,7 @@ _d018e5:
 ; [ Animation Script $00E0: Ice 3 (sprite) ]
 
 ; d0/1966
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BLIZZAGA_SPRITE
+        anim_script_label BLIZZAGA_SPRITE
         anim_script SPRITE, 3
         fixed_draw_order
         sfx
@@ -4568,7 +4570,7 @@ _d018e5:
 ; [ Animation Script $00C4: Fire 3 (sprite) ]
 
 ; d0/19c3
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FIRAGA_SPRITE
+        anim_script_label FIRAGA_SPRITE
         anim_script SPRITE, 1, BOTTOM
         fixed_draw_order
         loop 5
@@ -4635,7 +4637,7 @@ _d019f0:
 ; [ Animation Script $00ED: Sleep (bg1) ]
 
 ; d0/1a21
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SLEEP_BG1
+        anim_script_label SLEEP_BG1
         anim_script BG1
         mod_pal BG2, SUB, WHITE, 0
         hide_bg1_thread
@@ -4657,7 +4659,7 @@ _d019f0:
 ; [ Animation Script $00A8: Sleep (sprite) ]
 
 ; d0/1a38
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SLEEP_SPRITE
+        anim_script_label SLEEP_SPRITE
         anim_script SPRITE
         fixed_draw_order
         move UP, 16
@@ -4688,7 +4690,7 @@ _d01a50:
 ; [ Animation Script $00D6: Slow 2 (bg1) ]
 
 ; d0/1a6a
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SLOW_2_BG1
+        anim_script_label SLOW_2_BG1
         anim_script BG1
         wait_scanline
         color_math {ADD, SUBSCREEN}, BG3, {BG2, SPRITE}
@@ -4699,7 +4701,7 @@ _d01a50:
 ; [ Animation Script $00D5: Safe (bg1) ]
 
 ; d0/1a73
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SAFE_BG1
+        anim_script_label SAFE_BG1
         anim_script BG1
         fixed_draw_order
         loop 32
@@ -4719,7 +4721,7 @@ _d01a50:
 ; [ Animation Script $00A9: Safe (sprite) ]
 
 ; d0/1a8a
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SAFE_SPRITE
+        anim_script_label SAFE_SPRITE
         anim_script SPRITE
         sfx
         loop 65
@@ -4736,7 +4738,7 @@ _d01a50:
 ; [ Animation Script $00D3: Demi, Quartr, Reflect??? (sprite) ]
 
 ; d0/1a99
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DEMI_SPRITE
+        anim_script_label DEMI_SPRITE
         anim_script SPRITE
         fixed_draw_order
         jump_hit :+
@@ -4792,7 +4794,7 @@ _d01adf:
 ; [ Animation Script $00A7: Step Mine (bg1) ]
 
 ; d0/1ae0
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::STEP_MINE_BG1
+        anim_script_label STEP_MINE_BG1
         anim_script BG1
         move_to_attacker
         bg_attacker_draw_order
@@ -4811,7 +4813,7 @@ _d01adf:
 ; [ Animation Script $0221: Storm (sprite) ]
 
 ; d0/1afc
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::STORM_SPRITE
+        anim_script_label STORM_SPRITE
         anim_script SPRITE
         target_priority 2
         blank_frame
@@ -4822,7 +4824,7 @@ _d01adf:
 ; [ Animation Script $021C: Storm (bg1) ]
 
 ; d0/1b02
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::STORM_BG1
+        anim_script_label STORM_BG1
         anim_script BG1
         fixed_draw_order
         move_bg1_here
@@ -4856,7 +4858,7 @@ _d01adf:
 ; [ Animation Script $0220: 7-Flush (bg1) ]
 
 ; d0/1b3d
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SEVEN_FLUSH_BG1
+        anim_script_label SEVEN_FLUSH_BG1
         anim_script BG1, 1, BOTTOM
         fixed_draw_order
         hide_bg1_thread
@@ -4903,7 +4905,7 @@ _d01adf:
 ; [ Animation Script $021F: 7-Flush (sprite) ]
 
 ; d0/1b70
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SEVEN_FLUSH_SPRITE
+        anim_script_label SEVEN_FLUSH_SPRITE
         anim_script SPRITE, 1, BOTTOM
         anim_priority 0
         sfx
@@ -4934,7 +4936,7 @@ _d01ba0:
 ; [ Animation Script $021D: H-Bomb (sprite) ]
 
 ; d0/1ba1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::H_BOMB_SPRITE
+        anim_script_label H_BOMB_SPRITE
         anim_script SPRITE, 3, CENTER
         loop 47
                 blank_frame
@@ -4959,7 +4961,7 @@ _d01ba0:
 ; [ Animation Script $021E: H-Bomb (bg1) ]
 
 ; d0/1bb9
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::H_BOMB_BG1
+        anim_script_label H_BOMB_BG1
         anim_script BG1, 1, SCREEN
         fixed_draw_order
         hide_bg1_thread
@@ -5007,7 +5009,7 @@ _d01ba0:
 ; [ Animation Script $021B: Chocobop (sprite) ]
 
 ; d0/1c1b
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CHOCOBOP_SPRITE
+        anim_script_label CHOCOBOP_SPRITE
         anim_script SPRITE, 1, BOTTOM
         fixed_draw_order
         sfx
@@ -5050,7 +5052,7 @@ _d01c31:
 ; [ Animation Script $0218: Revenger (sprite) ]
 
 ; d0/1c5c
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::REVENGER_SPRITE
+        anim_script_label REVENGER_SPRITE
         anim_script SPRITE
         fixed_draw_order
         sfx
@@ -5091,7 +5093,7 @@ _d01c31:
 ; [ Animation Script $0217: Magnitude8 (bg1) ]
 
 ; d0/1c91
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MAGNITUDE8_BG1
+        anim_script_label MAGNITUDE8_BG1
         anim_script BG1
         set_blank_frame 9               ; uses frame 9 for some reason
         hide_bg1_thread
@@ -5123,7 +5125,7 @@ _d01c31:
 ; [ Animation Script $0213: Soul Out (sprite) ]
 
 ; d0/1cbe
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SOUL_OUT_SPRITE
+        anim_script_label SOUL_OUT_SPRITE
         anim_script SPRITE
         fixed_draw_order
         move_to_attacker
@@ -5175,7 +5177,7 @@ _d01d09:
 ; [ Animation Script $0216: Soul Out (bg1) ]
 
 ; d0/1d11
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SOUL_OUT_BG1
+        anim_script_label SOUL_OUT_BG1
         anim_script BG1
         wait_scanline
         color_math {ADD, SUBSCREEN}, BG1, {BG2, SPRITE}
@@ -5237,7 +5239,7 @@ _d01d6b:
 ; [ Animation Script $0211: Shock Wave (sprite) ]
 
 ; d0/1d6c
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SHOCK_WAVE_SPRITE
+        anim_script_label SHOCK_WAVE_SPRITE
         anim_script SPRITE, 2, BOTTOM
         anim_priority 0
         move_to_attacker
@@ -5317,7 +5319,7 @@ _d01ddf:
 ; [ Animation Script $020F: Phantasm (sprite) ]
 
 ; d0/1de9
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::PHANTASM_SPRITE
+        anim_script_label PHANTASM_SPRITE
         anim_script SPRITE, 1, BOTTOM
         loop 82
                 blank_frame
@@ -5333,7 +5335,7 @@ _d01ddf:
 ; [ Animation Script $0210: Phantasm (bg3) ]
 
 ; d0/1df7
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::PHANTASM_BG3
+        anim_script_label PHANTASM_BG3
         anim_script BG3
         fixed_draw_order
         move_bg3_here
@@ -5385,7 +5387,7 @@ _d01ddf:
 ; [ Animation Script $0215: Zinger (bg1) ]
 
 ; d0/1e40
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ZINGER_BG1
+        anim_script_label ZINGER_BG1
         anim_script BG1, 1, SCREEN
         fixed_draw_order
         move_bg1_here
@@ -5422,7 +5424,7 @@ _d01ddf:
 ; [ Animation Script $020B: Cold Dust (bg1) ]
 
 ; d0/1e77
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::COLD_DUST_BG1
+        anim_script_label COLD_DUST_BG1
         anim_script BG1, 4, BOTTOM
         wait_scanline
         color_math {ADD, SUBSCREEN}, BG1, {BG2, SPRITE}
@@ -5437,7 +5439,7 @@ _d01ddf:
 ; [ Animation Script $020A: Cold Dust (sprite) ]
 
 ; d0/1e87
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::COLD_DUST_SPRITE
+        anim_script_label COLD_DUST_SPRITE
         anim_script SPRITE
         jump_thread _d01e96, _d01eb2, _d01eb2, _d01eb2, _d01eb2, _d01eb2
 _d01e96:
@@ -5486,7 +5488,7 @@ _d01eb2:
 ; [ Animation Script $0209: Sneeze (sprite) ]
 
 ; d0/1ed4
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SNEEZE_SPRITE
+        anim_script_label SNEEZE_SPRITE
         anim_script SPRITE
         move_to_attacker
         sfx
@@ -5511,7 +5513,7 @@ _d01eb2:
 ; [ Animation Script $0208: N. Cross (bg3) ]
 
 ; d0/1ef5
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::N_CROSS_BG3
+        anim_script_label N_CROSS_BG3
         anim_script BG3
         hide_bg3_thread
         mod_pal BG2, ADD, BLUE, 0
@@ -5533,7 +5535,7 @@ _d01eb2:
 ; [ Animation Script $0204: Echo Screen, Monster Exit $01: Puff of Smoke (sprite) ]
 
 ; d0/1f0c
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ECHO_SCREEN_SPRITE
+        anim_script_label ECHO_SCREEN_SPRITE
         anim_script SPRITE, 5, CENTER
         match_target_dir
         move UP_FORWARD, 16
@@ -5559,7 +5561,7 @@ _d01eb2:
 ; [ Animation Script $0205: Smoke Bomb (sprite) ]
 
 ; d0/1f26
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SMOKE_BOMB_SPRITE
+        anim_script_label SMOKE_BOMB_SPRITE
         anim_script SPRITE, 5, CENTER
         match_target_dir
         move UP_FORWARD, 16
@@ -5592,7 +5594,7 @@ _d01eb2:
 ; [ Animation Script $0201: Green Cherry (sprite) ]
 
 ; d0/1f4b
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::GREEN_CHERRY_SPRITE
+        anim_script_label GREEN_CHERRY_SPRITE
         anim_script SPRITE, 4, BOTTOM
         anim_priority 0
         sfx
@@ -5606,7 +5608,7 @@ _d01eb2:
 ; [ Animation Script $0202: Remedy item (sprite) ]
 
 ; d0/1f56
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::REMEDY_ITEM_SPRITE
+        anim_script_label REMEDY_ITEM_SPRITE
         anim_script SPRITE, 1, BOTTOM
         anim_priority 0
         move FORWARD, 16
@@ -5653,7 +5655,7 @@ _d01f78:
 ; [ Animation Script $0200: Antidote, Soft (sprite) ]
 
 ; d0/1fa9
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ANTIDOTE_SPRITE
+        anim_script_label ANTIDOTE_SPRITE
         anim_script SPRITE, 5, CENTER
         anim_priority 0
         match_target_dir
@@ -5675,7 +5677,7 @@ _d01f78:
 ; [ Animation Script $0203: Revivify, Eyedrop (sprite) ]
 
 ; d0/1fbf
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::EYEDROP_SPRITE
+        anim_script_label EYEDROP_SPRITE
         anim_script SPRITE, 1, BOTTOM
         jump_thread _d01fce, _d02009, _d0203a, _d02083, _d020cc, _d02115
 
@@ -5876,7 +5878,7 @@ _d02115:
 ; [ Animation Script $01FF: Fenix Down (sprite) ]
 
 ; d0/215e
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FENIX_DOWN_SPRITE
+        anim_script_label FENIX_DOWN_SPRITE
         anim_script SPRITE, 5, CENTER
         move FORWARD, 16
         jump_thread _d02184, _d02199, _d02199, _d02199, _d02199, _d0216f
@@ -5944,7 +5946,7 @@ _d021ac:
 ; [ Animation Script $0206: Megalixir (sprite) ]
 
 ; d0/21cb
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MEGALIXIR_SPRITE
+        anim_script_label MEGALIXIR_SPRITE
         anim_script SPRITE
         anim_priority 0
         reset_ellipse
@@ -5966,7 +5968,7 @@ _d021da:
 ; [ Animation Script $01FE: Elixir (sprite) ]
 
 ; d0/21ee
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ELIXIR_SPRITE
+        anim_script_label ELIXIR_SPRITE
         anim_script SPRITE
         anim_priority 0
         reset_ellipse
@@ -5992,7 +5994,7 @@ _d02214:
 ; [ Animation Script $0207: X-Potion, X-Ether, Revivify, Eyedrop (bg3) ]
 
 ; d0/2215
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::X_POTION_BG3
+        anim_script_label X_POTION_BG3
         anim_script BG3
         hide_bg3_thread
         fixed_draw_order
@@ -6031,7 +6033,7 @@ _d02214:
 ; [ Animation Script $01FD: X-Potion (sprite) ]
 
 ; d0/2251
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::X_POTION_SPRITE
+        anim_script_label X_POTION_SPRITE
         anim_script SPRITE, 5, CENTER
         jump_thread _d0225c, _d0225c, _d0225c, _d02273
 _d0225c:
@@ -6059,7 +6061,7 @@ _d02273:
 ; [ Animation Script $01FC: Potion, Ether (sprite) ]
 
 ; d0/2274
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::POTION_SPRITE
+        anim_script_label POTION_SPRITE
         anim_script SPRITE, 5, CENTER
         anim_priority 0
         match_target_dir
@@ -6087,7 +6089,7 @@ _d02297:
 ; [ Animation Script $01FB: Tonic, Tincture (sprite) ]
 
 ; d0/2298
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TONIC_SPRITE
+        anim_script_label TONIC_SPRITE
         anim_script SPRITE, 5, CENTER
         anim_priority 0
         match_target_dir
@@ -6110,7 +6112,7 @@ _d02297:
 ; [ Animation Script $01FA: Inviz Edge (bg1) ]
 
 ; d0/22af
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::INVIZ_EDGE_BG1
+        anim_script_label INVIZ_EDGE_BG1
         anim_script BG1
         jump_step :+
         call _d07067
@@ -6121,7 +6123,7 @@ _d02297:
 ; [ Animation Script $01F8: Shadow Edge (sprite) ]
 
 ; d0/22b9
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SHADOW_EDGE_SPRITE
+        anim_script_label SHADOW_EDGE_SPRITE
         anim_script SPRITE
         use_8x8_bg1_tiles
         reset_ellipse
@@ -6190,7 +6192,7 @@ _d0231f:
 ; [ Animation Script $01F9: Bolt Edge (bg3) ]
 
 ; d0/232b
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BOLT_EDGE_BG3
+        anim_script_label BOLT_EDGE_BG3
         anim_script BG3
         jump_step :+
         loop 8
@@ -6210,7 +6212,7 @@ _d0231f:
 ; [ Animation Script $01F7: Bolt Edge (bg1) ]
 
 ; d0/2340
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BOLT_EDGE_BG1
+        anim_script_label BOLT_EDGE_BG1
         anim_script BG1
         jump_step :+
         call _d07067
@@ -6226,7 +6228,7 @@ _d0231f:
 ; [ Animation Script $01F5: Water Edge (sprite) ]
 
 ; d0/2352
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::WATER_EDGE_SPRITE
+        anim_script_label WATER_EDGE_SPRITE
         anim_script SPRITE
         jump_step :+
         loop 8
@@ -6257,7 +6259,7 @@ _d0231f:
 ; [ Animation Script $01F6: water edge (bg1) ]
 
 ; d0/237b
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::WATER_EDGE_BG1
+        anim_script_label WATER_EDGE_BG1
         anim_script BG1, 1, SCREEN
         fixed_draw_order
         jump_step :+
@@ -6284,7 +6286,7 @@ _d0231f:
 .if LANG_EN
 
 ; d0/2399
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::WATER_EDGE_ALT_BG1
+        anim_script_label WATER_EDGE_ALT_BG1
         anim_script BG1, 1, SCREEN
         fixed_draw_order
         jump_step :+
@@ -6311,7 +6313,7 @@ _d0231f:
 ; [ Animation Script $01F4: Fire Skean (bg1) ]
 
 ; d0/23bc
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FIRE_SKEAN_BG1
+        anim_script_label FIRE_SKEAN_BG1
         anim_script BG1
         fixed_draw_order
         jump_step :+
@@ -6339,7 +6341,7 @@ _d0231f:
 ; [ Animation Script $01DB: TigerBreak (sprite) ]
 
 ; d0/23e0
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TIGERBREAK_SPRITE
+        anim_script_label TIGERBREAK_SPRITE
         anim_script SPRITE
         fixed_draw_order
         move_to_attacker
@@ -6360,7 +6362,7 @@ _d0231f:
 ; [ Animation Script $01CC: TigerBreak (bg1) ]
 
 ; d0/23fd
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TIGERBREAK_BG1
+        anim_script_label TIGERBREAK_BG1
         anim_script BG1
         move_to_attacker
         calc_vec
@@ -6389,7 +6391,7 @@ _d0231f:
 ; [ Animation Script $01E7: Evil Toot (sprite) ]
 
 ; d0/2421
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::EVIL_TOOT_SPRITE
+        anim_script_label EVIL_TOOT_SPRITE
         anim_script SPRITE
         fixed_draw_order
         anim_priority 0
@@ -6436,7 +6438,7 @@ _d02467:
 ; [ Animation Script $01F3: Fader (bg1) ]
 
 ; d0/2478
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::PHANTOM_BG1
+        anim_script_label PHANTOM_BG1
         anim_script BG1
         sprite_priority 2
         fixed_draw_order
@@ -6482,7 +6484,7 @@ _d02499:
 ; [ Animation Script $01F0: Tri-Dazer (bg1) ]
 
 ; d0/24c7
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TRITOCH_BG1
+        anim_script_label TRITOCH_BG1
         anim_script BG1
         move_bg1_here
         sprite_priority 2
@@ -6510,7 +6512,7 @@ _d02499:
 ; [ Animation Script $01F1: Tri-Dazer (bg3) ]
 
 ; d0/24e8
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TRITOCH_BG3
+        anim_script_label TRITOCH_BG3
         anim_script BG3
         move_bg3_here
         loop 80
@@ -6527,7 +6529,7 @@ _d02499:
 ; [ Animation Script $01F2: Tri-Dazer (sprite) ]
 
 _d024f7:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TRITOCH_SPRITE
+        anim_script_label TRITOCH_SPRITE
         anim_script SPRITE
         fixed_draw_order
         call _d054b8
@@ -6553,7 +6555,7 @@ _d02515:
 ; [ Animation Script $01EF: True Edge (bg3) ]
 
 _d02522:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::RAIDEN_BG3
+        anim_script_label RAIDEN_BG3
         anim_script BG3
         move_bg3_here
         loop 32
@@ -6571,7 +6573,7 @@ _d02522:
 ; [ Animation Script $01EC: Metamorph (sprite) ]
 
 _d02533:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::RAGNAROK_SPRITE
+        anim_script_label RAGNAROK_SPRITE
         anim_script SPRITE
         jump_battle_type _d0253d, _d02544, _d0254b
 _d0253d:
@@ -6600,7 +6602,7 @@ _d0254f:
 ; [ Animation Script $01ED: Metamorph (bg3) ]
 
 ; d0/255f
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::RAGNAROK_BG3
+        anim_script_label RAGNAROK_BG3
         anim_script BG3
         jump_battle_type _d02569, _d02570, _d02577
 _d02569:
@@ -6629,7 +6631,7 @@ _d0257b:
 ; [ Animation Script $01EE: Metamorph (bg1) ]
 
 ; d0/258a
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::RAGNAROK_BG1
+        anim_script_label RAGNAROK_BG1
         anim_script BG1
         fixed_draw_order
         call _d05516
@@ -6663,7 +6665,7 @@ _d0257b:
 ; [ Animation Script $01EA: Earth Wall (sprite) ]
 
 ; d0/25b7
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::GOLEM_SPRITE
+        anim_script_label GOLEM_SPRITE
         anim_script SPRITE, 4, CENTER
         loop 9
                 blank_frame
@@ -6696,7 +6698,7 @@ _d025de:
 ; [ Animation Script $01EB: Earth Wall (bg1) ]
 
 ; d0/25ec
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::GOLEM_BG1
+        anim_script_label GOLEM_BG1
         anim_script BG1
         fixed_draw_order
         call _d05516
@@ -6729,7 +6731,7 @@ _d0260f:
 ; [ Animation Script $01E8: Cat Rain (sprite) ]
 
 ; d0/2623
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::STRAY_SPRITE
+        anim_script_label STRAY_SPRITE
         anim_script SPRITE
         anim_priority 0
         loop 72
@@ -6742,7 +6744,7 @@ _d0260f:
 ; [ Animation Script $01E9: Cat Rain (bg1) ]
 
 ; d0/262e
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::STRAY_BG1
+        anim_script_label STRAY_BG1
         anim_script BG1
         fixed_draw_order
         wait_scanline
@@ -6795,7 +6797,7 @@ _d0260f:
 ; [ Animation Script $01E6: Charm (sprite) ]
 
 ; d0/2692
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CHARM_SPRITE
+        anim_script_label CHARM_SPRITE
         anim_script SPRITE
         fixed_draw_order
         move_to_attacker
@@ -6894,7 +6896,7 @@ _d026be:
 ; [ Animation Script $01E2: Shrapnel (sprite) ]
 
 ; d0/272f
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SHRAPNEL_SPRITE
+        anim_script_label SHRAPNEL_SPRITE
         anim_script SPRITE
         reset_ellipse
         sfx
@@ -6924,7 +6926,7 @@ _d026be:
 ; [ Animation Script $01DF: Mirager (bg1) ]
 
 ; d0/275c
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MIRAGER_BG1
+        anim_script_label MIRAGER_BG1
         anim_script BG1, 1, SCREEN
         move_bg1_here
         hide_bg1_thread
@@ -6941,7 +6943,7 @@ _d026be:
 ; [ Animation Script $01DE: Mirager (sprite) ]
 
 ; d0/276c
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MIRAGER_SPRITE
+        anim_script_label MIRAGER_SPRITE
         anim_script SPRITE, 1, FRONT_NEAR
         save_attacker_char_pos
         enable_echo_sprites 1
@@ -6983,7 +6985,7 @@ _d026be:
 ; [ Animation Script $01DC: SabreSoul (bg1) ]
 
 ; d0/27b0
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SABRESOUL_BG1
+        anim_script_label SABRESOUL_BG1
         anim_script BG1, 1, FRONT_NEAR
         move_bg1_here
         hide_bg1_thread
@@ -7032,7 +7034,7 @@ _d026be:
 ; [ Animation Script $01DA: Star Prism (bg1) ]
 
 ; d0/2803
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::STAR_PRISM_BG1
+        anim_script_label STAR_PRISM_BG1
         anim_script BG1, 1, SCREEN
         move_bg1_here
         hide_bg1_thread
@@ -7084,7 +7086,7 @@ _d026be:
 ; [ Animation Script $01CB: Star Prism (sprite) ]
 
 ; d0/2855
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::STAR_PRISM_SPRITE
+        anim_script_label STAR_PRISM_SPRITE
         anim_script SPRITE, 1, BOTTOM
         anim_priority 2
         reset_ellipse
@@ -7143,7 +7145,7 @@ _d028bc:
 ; [ Animation Script $01CD: Back Blade (bg3) ]
 
 _d028bd:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BACK_BLADE_BG3
+        anim_script_label BACK_BLADE_BG3
         anim_script BG3, 1, BOTTOM
         sfx STEAL
         move_to_attacker
@@ -7180,8 +7182,10 @@ _d028bd:
 
 ; [ Animation Script $01C8: (sprite) ]
 
+; maybe this was the original moogle rush ???
+
 _d028f9:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_456
+        anim_script_label ATTACK_ANIM_SCRIPT_456
         anim_script SPRITE, 1, FRONT_NEAR
         sfx STEAL
         move_to_attacker
@@ -7211,7 +7215,7 @@ _d028f9:
 ; [ Animation Script $01C7: X-Meteo (bg1) ]
 
 _d0292d:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::X_METEO_BG1
+        anim_script_label X_METEO_BG1
         anim_script SPRITE
         call _d07067
         loop 8
@@ -7242,7 +7246,7 @@ _d0292d:
 ; [ Animation Script $01CA: RoyalShock (bg1) ]
 
 _d02956:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ROYALSHOCK_BG1
+        anim_script_label ROYALSHOCK_BG1
         anim_script BG1, 1, BOTTOM
         call _d07067
         sfx
@@ -7271,7 +7275,7 @@ _d02956:
 ; [ Animation Script $01C9: Riot Blade (sprite) ]
 
 _d0297e:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::RIOT_BLADE_SPRITE
+        anim_script_label RIOT_BLADE_SPRITE
         anim_script SPRITE
         fixed_draw_order
         anim_priority 0
@@ -7306,7 +7310,7 @@ _d0297e:
 ; [ Animation Script $0062: (sprite) ]
 
 _d029b4:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_98
+        anim_script_label ATTACK_ANIM_SCRIPT_98
         anim_script SPRITE
         loop 7
                 blank_frame
@@ -7319,7 +7323,7 @@ _d029b4:
 ; [ Animation Script $01C6: ShadowFang (bg1) ]
 
 _d029bd:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SHADOWFANG_BG1
+        anim_script_label SHADOWFANG_BG1
         anim_script BG1, 1, BOTTOM
         save_attacker_dir
         sfx STEAL
@@ -7377,7 +7381,7 @@ _d029bd:
 ; [ Animation Script $01C5: Meteo (sprite) ]
 
 _d02a1a:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::METEO_SPRITE
+        anim_script_label METEO_SPRITE
         anim_script BG1, 1, BOTTOM
         fixed_draw_order
         move UP_FORWARD, 16
@@ -7421,7 +7425,7 @@ _d02a43:
 ; [ Animation Script $01C4: Tentacle (sprite) ]
 
 _d02a5e:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TENTACLE_SPRITE
+        anim_script_label TENTACLE_SPRITE
         anim_script SPRITE, 1, BOTTOM
         move BACK, 32
         target_frame HIT, HIT_FLIP
@@ -7448,7 +7452,7 @@ _d02a5e:
 ; [ Animation Script $01C3: Love Token (sprite) ]
 
 _d02a80:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::LOVE_TOKEN_SPRITE
+        anim_script_label LOVE_TOKEN_SPRITE
         anim_script SPRITE, 4, CENTER
         fixed_draw_order
         sfx
@@ -7461,10 +7465,10 @@ _d02a80:
 
 ; ------------------------------------------------------------------------------
 
-; [ Animation Script $01C1:  ]
+; [ Animation Script $01C1: unused plasma-like animation (bg1) ]
 
 _d02a90:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_449
+        anim_script_label ATTACK_ANIM_SCRIPT_449
         anim_script BG1, 1, BOTTOM
         move DOWN, 16
         fixed_draw_order
@@ -7472,12 +7476,10 @@ _d02a90:
         sfx
         loop 32
                 mod_pal BG1, SUB, WHITE, -1
+                .repeat 3
                 cycle_pal BG1_ANIM, 1, {1, 7}
                 frame 0
-                cycle_pal BG1_ANIM, 1, {1, 7}
-                frame 0
-                cycle_pal BG1_ANIM, 1, {1, 7}
-                frame 0
+                .endrep
                 hide_bg1_thread
                 end_loop
         mod_pal BG2, ADD, WHITE, 31
@@ -7488,12 +7490,10 @@ _d02a90:
                 end_loop
         loop 32
                 mod_pal BG1, SUB, WHITE, +1
+                .repeat 3
                 cycle_pal BG1_ANIM, 1, {1, 7}
                 frame 0
-                cycle_pal BG1_ANIM, 1, {1, 7}
-                frame 0
-                cycle_pal BG1_ANIM, 1, {1, 7}
-                frame 0
+                .endrep
                 end_loop
         end_anim_script
 
@@ -7502,7 +7502,7 @@ _d02a90:
 ; [ Animation Script $01C0: Heart Burn (sprite) ]
 
 _d02aca:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::HEART_BURN_SPRITE
+        anim_script_label HEART_BURN_SPRITE
         anim_script SPRITE, 5, BOTTOM
         sfx
         move DOWN, 1
@@ -7536,7 +7536,7 @@ _d02aca:
 ; [ Animation Script $01BE: Mute (sprite) ]
 
 _d02aef:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MUTE_SPRITE
+        anim_script_label MUTE_SPRITE
         anim_script SPRITE
         fixed_draw_order
         anim_priority 0
@@ -7598,7 +7598,7 @@ _d02b49:
 ; [ Animation Script $01BC: Event Animation $01: Vargas' Blizzard Fist (bg1) ]
 
 _d02b4e:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BLIZZARD_FIST_BG1
+        anim_script_label BLIZZARD_FIST_BG1
         anim_script BG1
         sprite_priority 2
         fixed_draw_order
@@ -7629,7 +7629,7 @@ _d02b4e:
 ; [ Animation Script $01BD: Event Animation $01: Vargas' Blizzard Fist (bg3) ]
 
 _d02b7a:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BLIZZARD_FIST_BG3
+        anim_script_label BLIZZARD_FIST_BG3
         anim_script BG3
         move_bg3_here
         wait_scanline
@@ -7662,7 +7662,7 @@ _d02b7a:
 ; [ Animation Script $01B9: 50 Gs (sprite) ]
 
 _d02baa:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FIFTY_GS_SPRITE
+        anim_script_label FIFTY_GS_SPRITE
         anim_script SPRITE
         loop 33
                 blank_frame
@@ -7678,7 +7678,7 @@ _d02baa:
 ; [ Animation Script $01BA: 50 Gs (bg1) ]
 
 _d02bb8:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FIFTY_GS_BG1
+        anim_script_label FIFTY_GS_BG1
         anim_script BG1
         move_bg1_here
         sfx
@@ -7708,7 +7708,7 @@ _d02bb8:
 ; [ Animation Script $01B8: Absolute 0 (bg1) ]
 
 _d02bea:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ABSOLUTE0_BG1
+        anim_script_label ABSOLUTE0_BG1
         anim_script BG1, 1, SCREEN
         sfx
         fixed_draw_order
@@ -7741,7 +7741,7 @@ _d02bea:
 ; [ Animation Script $01B6: Overcast (sprite) ]
 
 _d02c15:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::OVERCAST_SPRITE
+        anim_script_label OVERCAST_SPRITE
         anim_script SPRITE
         loop 65
                 blank_frame
@@ -7766,7 +7766,7 @@ _d02c15:
 ; [ Animation Script $01B7: Overcast (bg1) ]
 
 _d02c2c:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::OVERCAST_BG1
+        anim_script_label OVERCAST_BG1
         anim_script BG1, 1, SCREEN
         fixed_draw_order
         hide_bg1_thread
@@ -7848,7 +7848,7 @@ _d02ca0:
 ; [ Animation Script $01B4: Disaster (sprite) ]
 
 _d02cb4:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DISASTER_SPRITE
+        anim_script_label DISASTER_SPRITE
         anim_script SPRITE
         move_to_attacker
         loop 65
@@ -7875,7 +7875,7 @@ _d02cb4:
 ; [ Animation Script $01B5: Disaster (bg1) ]
 
 _d02cd6:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DISASTER_BG1
+        anim_script_label DISASTER_BG1
         anim_script BG1, 1, SCREEN
         fixed_draw_order
         sfx
@@ -7926,7 +7926,7 @@ _d02cd6:
 ; [ Animation Script $01B1: Force Field (bg3) ]
 
 _d02d24:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FORCEFIELD_BG3
+        anim_script_label FORCEFIELD_BG3
         anim_script BG3
         fixed_draw_order
         move_bg3_here
@@ -7968,7 +7968,7 @@ _d02d24:
 ; [ Animation Script $01AE: Event Animation $00: Terra/Tritoch Lightning (sprite) ]
 
 _d02d6c:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TERRA_TRITOCH_SPRITE
+        anim_script_label TERRA_TRITOCH_SPRITE
         anim_script SPRITE
         move_to_attacker
         anim_priority 3
@@ -7996,7 +7996,7 @@ _d02d6c:
 ; [ Animation Script $01CE: Event Animation $02: Terra/Tritoch Lightning w/o Explosions (bg1) ]
 
 _d02d8b:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TERRA_TRITOCH_ALT_BG1
+        anim_script_label TERRA_TRITOCH_ALT_BG1
         anim_script BG1
         fixed_draw_order
         move_bg1_here
@@ -8040,7 +8040,7 @@ _d02d8b:
 ; [ Animation Script $01AF: Event Animation $00: Terra/Tritoch Lightning (bg1) ]
 
 _d02dd2:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TERRA_TRITOCH_BG1
+        anim_script_label TERRA_TRITOCH_BG1
         anim_script BG1
         fixed_draw_order
         move_bg1_here
@@ -8101,7 +8101,7 @@ _d02dd2:
 ; [ Animation Script $01B0: Event Animation $00/$02: Terra/Tritoch Lightning (bg3) ]
 
 _d02e44:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TERRA_TRITOCH_BG3
+        anim_script_label TERRA_TRITOCH_BG3
         anim_script BG3
         move_bg3_here
         loop 129
@@ -8121,7 +8121,7 @@ _d02e44:
 ; [ Animation Script $01AC: S. Cross (sprite) ]
 
 _d02e61:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::S_CROSS_SPRITE
+        anim_script_label S_CROSS_SPRITE
         anim_script SPRITE, 1, SCREEN
         move_xy {128, 72}
         call _d02e71
@@ -8186,7 +8186,7 @@ _d02e9f:
 ; [ Animation Script $01AD: S. Cross (bg1) ]
 
 _d02ec6:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::S_CROSS_BG1
+        anim_script_label S_CROSS_BG1
         anim_script BG1, 1, SCREEN
         fixed_draw_order
         hide_bg1_thread
@@ -8296,7 +8296,7 @@ _d02f75:
 ; [ Animation Script $01AB: Mind Blast (bg3) ]
 
 _d02fe9:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MIND_BLAST_BG3
+        anim_script_label MIND_BLAST_BG3
         anim_script BG3, 4, SCREEN
         hide_bg3_thread
         mod_pal BG2, ADD, WHITE, 0
@@ -8341,7 +8341,7 @@ _d02fe9:
 ; [ Animation Script $01AA: Mind Blast (bg1) ]
 
 _d03024:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MIND_BLAST_BG1
+        anim_script_label MIND_BLAST_BG1
         anim_script BG1, 1, SCREEN
         move_bg1_here
         fixed_draw_order
@@ -8419,7 +8419,7 @@ _d030ae:
 ; [ Animation Script $01A9: Step Forward to Attack (sprite) ]
 
 _d030ba:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::STEP_FORWARD_MAGITEK_SPRITE
+        anim_script_label STEP_FORWARD_MAGITEK_SPRITE
         anim_script SPRITE
         jump_step :+
         call _d07019
@@ -8430,7 +8430,7 @@ _d030ba:
 ; [ Animation Script $01A8: (bg3) ]
 
 _d030c2:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_424
+        anim_script_label ATTACK_ANIM_SCRIPT_424
         anim_script BG3
         hide_bg3_thread
         loop 16
@@ -8448,7 +8448,7 @@ _d030c2:
 ; [ Animation Script $01A4: Flare Star (sprite) ]
 
 _d030d3:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FLARE_STAR_SPRITE
+        anim_script_label FLARE_STAR_SPRITE
         anim_script SPRITE
         loop 97
                 blank_frame
@@ -8464,7 +8464,7 @@ _d030d3:
 ; [ Animation Script $01A5: Flare Star (bg1) ]
 
 _d030e0:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FLARE_STAR_BG1
+        anim_script_label FLARE_STAR_BG1
         anim_script BG1
         sprite_priority 2
         fixed_draw_order
@@ -8521,7 +8521,7 @@ _d030e0:
 ; [ Animation Script $01A6: Flare Star (bg3) ]
 
 _d0313c:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FLARE_STAR_BG3
+        anim_script_label FLARE_STAR_BG3
         anim_script BG3
         move_bg3_here
         wait_scanline
@@ -8571,7 +8571,7 @@ _d0313c:
 ; [ Animation Script $019F: Quasar (sprite) ]
 
 _d0319a:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::QUASAR_SPRITE
+        anim_script_label QUASAR_SPRITE
         anim_script SPRITE
         move_xy {128, 76}
         loop 113
@@ -8588,7 +8588,7 @@ _d0319a:
 ; [ Animation Script $01A0: Quasar (bg1) ]
 
 _d031ab:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::QUASAR_BG1
+        anim_script_label QUASAR_BG1
         anim_script BG1
         fixed_draw_order
         move_bg1_here
@@ -8639,7 +8639,7 @@ _d031ab:
 ; [ Animation Script $01A1: Quasar (bg3) ]
 
 _d03203:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::QUASAR_BG3
+        anim_script_label QUASAR_BG3
         anim_script BG3
         move_bg3_here
         wait_scanline
@@ -8660,7 +8660,7 @@ _d03203:
 ; [ Animation Script $019D: Net (sprite) ]
 
 _d0321c:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::NET_SPRITE
+        anim_script_label NET_SPRITE
         anim_script SPRITE, 3, CENTER
         sfx
         move UP_FORWARD, 16
@@ -8681,7 +8681,7 @@ _d0321c:
 ; [ Animation Script $019E: Pearl Wind (bg1) ]
 
 _d03231:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::WHITE_WIND_BG1
+        anim_script_label WHITE_WIND_BG1
         anim_script BG1
         sprite_priority 2
         fixed_draw_order
@@ -8722,7 +8722,7 @@ _d03231:
 ; [ Animation Script $019C: Pep Up (bg1) ]
 
 _d0326e:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::PEP_UP_BG1
+        anim_script_label PEP_UP_BG1
         anim_script BG1
         sfx
         call _d060ea
@@ -8733,7 +8733,7 @@ _d0326e:
 ; [ Animation Script $019B: R.Polarity (sprite) ]
 
 _d03276:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::R_POLARITY_SPRITE
+        anim_script_label R_POLARITY_SPRITE
         anim_script SPRITE
         loop 32
                 blank_frame
@@ -8750,7 +8750,7 @@ _d03276:
 ; [ Animation Script $019A: R.Polarity (bg1) ]
 
 _d03285:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::R_POLARITY_BG1
+        anim_script_label R_POLARITY_BG1
         anim_script BG1
         fixed_draw_order
         sfx
@@ -8774,7 +8774,7 @@ _d03285:
 ; [ Animation Script $0199: Dischord (sprite) ]
 
 _d032a4:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DISCHORD_SPRITE
+        anim_script_label DISCHORD_SPRITE
         anim_script SPRITE
         fixed_draw_order
         init_scroll_wave BG1, 1, 1, VERT
@@ -8825,7 +8825,7 @@ _d03300:
 ; [ Animation Script $0198: Cyclonic (bg1) ]
 
 _d0330a:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CYCLONIC_BG1
+        anim_script_label CYCLONIC_BG1
         anim_script BG1
         fixed_draw_order
         sprite_priority 2
@@ -8855,7 +8855,7 @@ _d0330a:
 ; [ Animation Script $0196: Entwine (sprite) ]
 
 _d03333:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ENTWINE_SPRITE
+        anim_script_label ENTWINE_SPRITE
         anim_script SPRITE, 2, CENTER
         fixed_draw_order
         sfx
@@ -8874,7 +8874,7 @@ _d03333:
 ; [ Animation Script $0194: Stone (sprite) ]
 
 _d03349:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::STONE_SPRITE
+        anim_script_label STONE_SPRITE
         anim_script SPRITE
         fixed_draw_order
         sfx
@@ -8907,7 +8907,7 @@ _d03349:
 ; [ Animation Script $0192: Rippler (sprite) ]
 
 _d0337e:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::RIPPLER_SPRITE
+        anim_script_label RIPPLER_SPRITE
         anim_script SPRITE, 1, BOTTOM
         loop 80
                 blank_frame
@@ -8955,7 +8955,7 @@ _d033ce:
 ; [ Animation Script $0193: Rippler (bg1) ]
 
 _d033cf:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::RIPPLER_BG1
+        anim_script_label RIPPLER_BG1
         anim_script BG1
         fixed_draw_order
         move_bg1_here
@@ -9014,7 +9014,7 @@ _d033cf:
 ; [ Animation Script $018C: TekMissile, Launcher, Missile (sprite) ]
 
 _d03436:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TEKMISSILE_SPRITE
+        anim_script_label TEKMISSILE_SPRITE
         anim_script SPRITE
         fixed_draw_order
         move UP, 16
@@ -9047,7 +9047,7 @@ _d03436:
 ; [ Animation Script $018B: Step Mine (sprite) ]
 
 _d03464:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::STEP_MINE_SPRITE
+        anim_script_label STEP_MINE_SPRITE
         anim_script SPRITE
         fixed_draw_order
         jump_thread _d03475, _d03480, _d0348b, _d03496, _d0349f, _d034aa
@@ -9180,7 +9180,7 @@ _d0352d:
 ; [ Animation Script $0188: Blow Fish (sprite) ]
 
 _d0352e:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BLOW_FISH_SPRITE
+        anim_script_label BLOW_FISH_SPRITE
         anim_script SPRITE
         fixed_draw_order
         move BACK, 32
@@ -9232,7 +9232,7 @@ _d03564:
 ; [ Animation Script $0190: L.4 Flare (extra) ]
 
 _d03581:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::L4_FLARE_EXTRA
+        anim_script_label L4_FLARE_EXTRA
         anim_script SPRITE
         fixed_draw_order
         mod_pal BG2, SUB, CYAN, 0
@@ -9260,7 +9260,7 @@ _d03581:
 ; [ Animation Script $0186: L.4 Flare (sprite) ]
 
 _d035a6:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::L4_FLARE_SPRITE
+        anim_script_label L4_FLARE_SPRITE
         anim_script SPRITE, 3, CENTER
         fixed_draw_order
         loop 11
@@ -9300,7 +9300,7 @@ _d035c4:
 ; [ Animation Script $0185: L.5 Doom (sprite) ]
 
 _d035da:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::L5_DOOM_SPRITE
+        anim_script_label L5_DOOM_SPRITE
         anim_script SPRITE, 9, CENTER
         fixed_draw_order
         sfx
@@ -9332,7 +9332,7 @@ _d035e6:
 ; [ Animation Script $017E: Condemned (bg1) ]
 
 _d035fb:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CONDEMNED_BG1
+        anim_script_label CONDEMNED_BG1
         anim_script BG1
         fixed_draw_order
         wait_scanline
@@ -9361,7 +9361,7 @@ _d035fb:
 ; [ Animation Script $017F: Condemned (bg3) ]
 
 _d03623:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CONDEMNED_BG3
+        anim_script_label CONDEMNED_BG3
         anim_script BG3
         frame 0
         hide_bg3_thread
@@ -9375,7 +9375,7 @@ _d03623:
 ; [ Animation Script $017D: Blaster (sprite) ]
 
 _d0362d:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BLASTER_SPRITE
+        anim_script_label BLASTER_SPRITE
         anim_script SPRITE
         fixed_draw_order
         move_to_attacker
@@ -9418,7 +9418,7 @@ _d0365f:
 ; [ Animation Script $017A: Delta Hit (sprite) ]
 
 _d03668:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DELTA_HIT_SPRITE
+        anim_script_label DELTA_HIT_SPRITE
         anim_script SPRITE
         move_xy {80, 96}
         init_polar
@@ -9463,7 +9463,7 @@ _d03688:
 ; [ Animation Script $017B: Delta Hit (bg1) ]
 
 _d036ad:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DELTA_HIT_BG1
+        anim_script_label DELTA_HIT_BG1
         anim_script BG1
         sprite_priority 2
         fixed_draw_order
@@ -9502,7 +9502,7 @@ _d036ad:
 ; [ Animation Script $0179: Slimer (bg1) ]
 
 _d036f0:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SLIMER_BG1
+        anim_script_label SLIMER_BG1
         anim_script BG1
         fixed_draw_order
         init_circle {0, 0}, 16, {255, 255}, 32, 0
@@ -9536,7 +9536,7 @@ _d036f0:
 ; [ Animation Script $017C: Run (sprite) ]
 
 _d03724:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::RUN_AWAY_SPRITE
+        anim_script_label RUN_AWAY_SPRITE
         anim_script SPRITE
         sfx
         jump_magitek _d0372d, _d03742
@@ -9568,7 +9568,7 @@ _d03742:
 ; [ Animation Script $0178: Megazerk (bg1) ]
 
 _d0374f:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MEGAZERK_BG1
+        anim_script_label MEGAZERK_BG1
         anim_script BG1
         hide_bg1_thread
         fixed_draw_order
@@ -9636,7 +9636,7 @@ _d0374f:
 ; [ Animation Script $0177: Lullaby (sprite) ]
 
 _d037c5:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::LULLABY_SPRITE
+        anim_script_label LULLABY_SPRITE
         anim_script SPRITE, 2, CENTER
         loop 2
                 move_target BACK, 2
@@ -9679,7 +9679,7 @@ _d037c5:
 ; [ Animation Script $0176: Schiller (sprite) ]
 
 _d03803:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SCHILLER_SPRITE
+        anim_script_label SCHILLER_SPRITE
         anim_script SPRITE
         fixed_draw_order
         sfx
@@ -9701,7 +9701,7 @@ _d03819:
 ; [ Animation Script $0174: Virite (sprite) ]
 
 _d03822:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::VIRITE_SPRITE
+        anim_script_label VIRITE_SPRITE
         anim_script SPRITE, 3, CENTER
         rand_sprite_pal
         move UP, 16
@@ -9718,7 +9718,7 @@ _d03822:
 ; [ Animation Script $0173: Clear (bg3) ]
 
 _d03834:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CLEAR_BG3
+        anim_script_label CLEAR_BG3
         anim_script BG3, 1, SCREEN
         fixed_draw_order
         move_bg3_here
@@ -9774,7 +9774,7 @@ _d03834:
 ; [ Animation Script $0171: Imp Song (sprite) ]
 
 _d03891:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::IMP_SONG_SPRITE
+        anim_script_label IMP_SONG_SPRITE
         anim_script SPRITE, 4, BOTTOM
         anim_priority 3
         loop 8
@@ -9792,7 +9792,7 @@ _d03891:
 ; [ Animation Script $0172: Imp Song, Lullaby (bg1) ]
 
 _d038a3:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::IMP_SONG_BG1
+        anim_script_label IMP_SONG_BG1
         anim_script BG1, 1, SCREEN
         fixed_draw_order
         sprite_priority 2
@@ -9838,7 +9838,7 @@ _d038a3:
 ; [ Animation Script $0170: Dread (sprite) ]
 
 _d038f0:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DREAD_SPRITE
+        anim_script_label DREAD_SPRITE
         anim_script SPRITE, 5, CENTER
         fixed_draw_order
         move UP_FORWARD, 16
@@ -9903,7 +9903,7 @@ _d03950:
 ; [ Animation Script $016F: Escape (sprite) ]
 
 _d03951:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ESCAPE_SPRITE
+        anim_script_label ESCAPE_SPRITE
         anim_script SPRITE
         fixed_draw_order
         sfx
@@ -9923,7 +9923,7 @@ _d03951:
 ; [ Animation Script $016E: WallChange (sprite) ]
 
 _d0396b:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::WALLCHANGE_SPRITE
+        anim_script_label WALLCHANGE_SPRITE
         anim_script SPRITE
         fixed_draw_order
         sfx
@@ -9987,7 +9987,7 @@ _d0396b:
 ; [ Animation Script $016C: Acid Rain, Flash Rain (bg1) ]
 
 _d039db:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FLASH_RAIN_BG1
+        anim_script_label FLASH_RAIN_BG1
         anim_script BG3, 1, SCREEN
         fixed_draw_order
         sprite_priority 2
@@ -10020,7 +10020,7 @@ _d039db:
 ; [ Animation Script $016D: Flash Rain (bg3) ]
 
 _d03a9b:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FLASH_RAIN_BG3
+        anim_script_label FLASH_RAIN_BG3
         anim_script BG3, 4, CENTER
         move_bg3_here
         loop 9
@@ -10036,7 +10036,7 @@ _d03a9b:
 ; [ Animation Script $016A: Blizzard (sprite) ]
 
 _d03a17:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SNOWSTORM_SPRITE
+        anim_script_label SNOWSTORM_SPRITE
         anim_script SPRITE, 2, CENTER
         sfx SLEEP
         anim_loop 7
@@ -10055,7 +10055,7 @@ _d03a17:
 ; [ Animation Script $016B: Blizzard (bg1) ]
 
 _d03a2a:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SNOWSTORM_BG1
+        anim_script_label SNOWSTORM_BG1
         anim_script BG1, 1, SCREEN
         fixed_draw_order
         sprite_priority 2
@@ -10085,7 +10085,7 @@ _d03a2a:
 ; [ Animation Script $0167: Diffuser (sprite) ]
 
 _d03a53:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DIFFUSER_SPRITE
+        anim_script_label DIFFUSER_SPRITE
         anim_script SPRITE, 4, SCREEN
         fixed_draw_order
         jump_battle_type _d03a5f, _d03a66, _d03a6a
@@ -10117,7 +10117,7 @@ _d03a6a:
 ; [ Animation Script $0168: Diffuser (bg1) ]
 
 _d03a79:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DIFFUSER_BG1
+        anim_script_label DIFFUSER_BG1
         anim_script BG1, 1, SCREEN
         move_bg1_here
         sfx
@@ -10161,7 +10161,7 @@ _d03a92:
 ; [ Animation Script $0169: diffuser (bg3) ]
 
 _d03ab9:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DIFFUSER_BG3
+        anim_script_label DIFFUSER_BG3
         anim_script BG3, 1, SCREEN
         move_bg3_here
         jump_battle_type _d03ac5, _d03acc, _d03ad0
@@ -10217,7 +10217,7 @@ _d03ae8:
 ; [ Animation Script $0163: Atomic Ray (sprite) ]
 
 _d03b0a:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATOMIC_RAY_SPRITE
+        anim_script_label ATOMIC_RAY_SPRITE
         anim_script SPRITE, 2, BOTTOM
         anim_priority 0
         fixed_draw_order
@@ -10266,7 +10266,7 @@ _d03b53:
 ; [ Animation Script $0162: Fire Ball (sprite) ]
 
 _d03b5b:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FIRE_BALL_SPRITE
+        anim_script_label FIRE_BALL_SPRITE
         anim_script SPRITE, 1, BOTTOM
         fixed_draw_order
         move UP_FORWARD, 16
@@ -10318,7 +10318,7 @@ _d03b86:
 ; [ Animation Script $0160: Exploder (sprite) ]
 
 _d03bac:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::EXPLODER_SPRITE
+        anim_script_label EXPLODER_SPRITE
         anim_script SPRITE, 3, CENTER
         sfx
         move UP_FORWARD, 32
@@ -10340,7 +10340,7 @@ _d03bac:
 ; [ Animation Script $0161: Exploder (bg1) ]
 
 _d03bc1:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::EXPLODER_BG1
+        anim_script_label EXPLODER_BG1
         anim_script BG1
         mod_pal BG2, SUB, CYAN, 0
         sfx
@@ -10368,7 +10368,7 @@ _d03bc1:
 ; [ Animation Script $015E: X-fer (sprite) ]
 
 _d03be2:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::XFER_SPRITE
+        anim_script_label XFER_SPRITE
         anim_script SPRITE
         loop 49
                 blank_frame
@@ -10421,7 +10421,7 @@ _d03c27:
 ; [ Animation Script $015F: X-fer (bg3) ]
 
 _d03c36:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::XFER_BG3
+        anim_script_label XFER_BG3
         anim_script BG3, 1, BOTTOM
         sfx
         fixed_draw_order
@@ -10468,7 +10468,7 @@ _d03c36:
 ; [ Animation Script $015C: Confuser (bg3) ]
 
 _d03c89:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CONFUSER_BG3
+        anim_script_label CONFUSER_BG3
         anim_script BG3
         fixed_draw_order
         init_circle {0, 0}, 0, {255, 255}, 127, 0
@@ -10503,7 +10503,7 @@ _d03c89:
 ; [ Animation Script $015D: Confuser, Revenger, Shadow Edge (bg1) ]
 
 _d03cc1:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CONFUSER_BG1
+        anim_script_label CONFUSER_BG1
         anim_script BG1
         move_bg1_here
         sfx
@@ -10558,7 +10558,7 @@ _d03d2a:
 ; [ Animation Script $015B: Grav Bomb (bg1) ]
 
 ; d0/3d31
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::GRAV_BOMB_BG1
+        anim_script_label GRAV_BOMB_BG1
         anim_script BG1, 6, BOTTOM
         fixed_draw_order
         move DOWN, 8
@@ -10598,7 +10598,7 @@ _d03d2a:
 ; [ Animation Script $015A: Grav Bomb (sprite) ]
 
 ; d0/3d59
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::GRAV_BOMB_SPRITE
+        anim_script_label GRAV_BOMB_SPRITE
         anim_script SPRITE
         sfx GRAVITY_BOMB
         anim_priority 2
@@ -10652,7 +10652,7 @@ _d03d7e:
 ; [ Animation Script $0159:  ]
 
 ; d0/3da5
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_345
+        anim_script_label ATTACK_ANIM_SCRIPT_345
         anim_script SPRITE, 3
         anim_priority 2
         loop 8
@@ -10668,7 +10668,7 @@ _d03d7e:
 ; [ Animation Script $0158: Bio Blast (bg1) ]
 
 ; d0/3db2
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BIO_BLAST_BG1
+        anim_script_label BIO_BLAST_BG1
         anim_script BG1
         move_bg1_here
         sfx
@@ -10709,7 +10709,7 @@ _d03d7e:
 ; [ Animation Script $0154: Bolt Beam (bg1) ]
 
 ; d0/3dff
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BOLT_BEAM_BG1
+        anim_script_label BOLT_BEAM_BG1
         anim_script BG1, 1, FRONT_FAR
         move_to_attacker
         magitek_action 1
@@ -10753,7 +10753,7 @@ _d03d7e:
 ; [ Animation Script $0155: Bolt Beam (bg3) ]
 
 ; d0/3e46
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BOLT_BEAM_BG3
+        anim_script_label BOLT_BEAM_BG3
         anim_script BG3
         move_to_prev_thread
         loop 42
@@ -10767,8 +10767,8 @@ _d03d7e:
 ; [ Animation Script $014D: Fire Beam, Ice Beam (sprite) ]
 
 ; d0/3e51
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FIRE_BEAM_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BOLT_BEAM_SPRITE
+        anim_script_label FIRE_BEAM_SPRITE
+        anim_script_label BOLT_BEAM_SPRITE
         anim_script SPRITE
         jump_thread _d03e5a, _d03e61, _d03e66
 
@@ -10796,7 +10796,7 @@ _d03e68:
 ; [ Animation Script $014C: Fire Beam, Ice Beam (bg3) ]
 
 ; d0/3e6f
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FIRE_BEAM_BG3
+        anim_script_label FIRE_BEAM_BG3
         anim_script BG3
         wait_scanline
         color_math {ADD, SUBSCREEN}, BG3, {SPRITE, BG2}
@@ -10812,7 +10812,7 @@ _d03e68:
 ; [ Animation Script $0157: Ice Beam (bg1) ]
 
 ; d0/3e80
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ICE_BEAM_BG1
+        anim_script_label ICE_BEAM_BG1
         anim_script BG1, 1, FRONT_FAR
         wait_scanline
         color_math {ADD, SUBSCREEN}, {BG1, BG3}, {SPRITE, BG2}
@@ -10823,7 +10823,7 @@ _d03e68:
 ; [ Animation Script $014B: Fire Beam (bg1) ]
 
 ; d0/3e8b
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FIRE_BEAM_BG1
+        anim_script_label FIRE_BEAM_BG1
         anim_script BG1, 1, FRONT_FAR
 _d03e8d:
         move_to_attacker
@@ -10866,7 +10866,7 @@ _d03e8d:
 ; [ Animation Script $0152: Snare (bg1) ]
 
 ; d0/3edc
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SNARE_BG1
+        anim_script_label SNARE_BG1
         anim_script BG1, 1, BOTTOM
         target_priority 2
         fixed_draw_order
@@ -10920,7 +10920,7 @@ _d03f1b:
 ; [ Animation Script $0153: Cure 2, Dried Meat, Pearl Wind, Health (sprite) ]
 
 ; d0/3f35
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CURA_SPRITE
+        anim_script_label CURA_SPRITE
         anim_script SPRITE
         fixed_draw_order
 
@@ -10960,7 +10960,7 @@ _d03f5e:
 ; [ Animation Script $0150: Kitty (sprite) ]
 
 ; d0/3f5f
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::KITTY_SPRITE
+        anim_script_label KITTY_SPRITE
         anim_script SPRITE, 4
         anim_priority 0
         loop 7
@@ -10978,7 +10978,7 @@ _d03f5e:
 ; [ Animation Script $0151: Kitty (bg1) ]
 
 ; d0/3f70
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::KITTY_BG1
+        anim_script_label KITTY_BG1
         anim_script BG1, 2
         fixed_draw_order
         anim_priority 2
@@ -11000,7 +11000,7 @@ _d03f5e:
 ; [ Animation Script $014E: Wild Bear (sprite) ]
 
 ; d0/3f85
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::WILD_BEAR_SPRITE
+        anim_script_label WILD_BEAR_SPRITE
         anim_script SPRITE, 4
         fixed_draw_order
         anim_priority 2
@@ -11021,7 +11021,7 @@ _d03f5e:
 ; [ Animation Script $014F: Wild Bear (bg1) ]
 
 ; d0/3f9a
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::WILD_BEAR_BG1
+        anim_script_label WILD_BEAR_BG1
         anim_script BG1
         move_bg1_here
         jump_dir _d03fe0, _d03fa4
@@ -11093,7 +11093,7 @@ _d03fe0:
 ; [ Animation Script $014A: Lagomorph (bg1) ]
 
 _d0401c:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::LAGOMORPH_BG1
+        anim_script_label LAGOMORPH_BG1
         anim_script BG1, 7, CENTER
         fixed_draw_order
         move_to_attacker
@@ -11113,7 +11113,7 @@ _d0401c:
 ; [ Animation Script $0148: Ice Rabbit (bg1) ]
 
 _d04031:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ICE_RABBIT_BG1
+        anim_script_label ICE_RABBIT_BG1
         anim_script BG1, 3, CENTER
         fixed_draw_order
         sfx
@@ -11135,7 +11135,7 @@ _d04031:
 ; [ Animation Script $0149: Ice Rabbit (sprite) ]
 
 _d0404c:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ICE_RABBIT_SPRITE
+        anim_script_label ICE_RABBIT_SPRITE
         anim_script SPRITE, 3, CENTER
         jump_thread _d04057, _d04060, _d04067, _d0406e
 
@@ -11170,7 +11170,7 @@ _d04072:
 ; [ Animation Script $0146: Pois. Frog (bg1) ]
 
 _d04077:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::POIS_FROG_BG1
+        anim_script_label POIS_FROG_BG1
         anim_script BG1, 4, BOTTOM
         fixed_draw_order
         wait_scanline
@@ -11189,7 +11189,7 @@ _d04077:
 ; [ Animation Script $0147: Pois. Frog (sprite) ]
 
 _d04090:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::POIS_FROG_SPRITE
+        anim_script_label POIS_FROG_SPRITE
         anim_script SPRITE, 4, BOTTOM
         anim_priority 0
         anim_loop 27
@@ -11202,7 +11202,7 @@ _d04090:
 ; [ Animation Script $0144: Tapir (bg1) ]
 
 _d04099:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TAPIR_BG1
+        anim_script_label TAPIR_BG1
         anim_script BG1, 1, BOTTOM
         move_to_attacker
         fixed_draw_order
@@ -11248,7 +11248,7 @@ _d040d9:
 
 
 _d040e0:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TAPIR_SPRITE
+        anim_script_label TAPIR_SPRITE
         anim_script SPRITE, 1, BOTTOM
         loop 96
                 blank_frame
@@ -11290,7 +11290,7 @@ _d0410f:
 ; [ Animation Script $0141: Whump (sprite) ]
 
 _d04110:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::WHUMP_SPRITE
+        anim_script_label WHUMP_SPRITE
         anim_script SPRITE, 1, BOTTOM
         move UP, 16
         move FORWARD, 16
@@ -11302,7 +11302,7 @@ _d04110:
 ; [ Animation Script $013F: Wombat (sprite) ]
 
 _d0411c:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::WOMBAT_SPRITE
+        anim_script_label WOMBAT_SPRITE
         anim_script SPRITE, 1, BOTTOM
 
 _d0411e:
@@ -11368,8 +11368,8 @@ _d0411e:
 ; [ Animation Script $0140: Wombat (bg1) ]
 
 _d0418b:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::WOMBAT_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::WHUMP_BG1
+        anim_script_label WOMBAT_BG1
+        anim_script_label WHUMP_BG1
         anim_script BG1, 1, BOTTOM
         loop 65
                 blank_frame
@@ -11386,7 +11386,7 @@ _d0418b:
 ; [ Animation Script $013D: Cokatrice (sprite) ]
 
 _d04198:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::COKATRICE_SPRITE
+        anim_script_label COKATRICE_SPRITE
         anim_script SPRITE
         fixed_draw_order
         loop 5
@@ -11408,7 +11408,7 @@ _d04198:
 ; [ Animation Script $013E: Cokatrice (bg1) ]
 
 _d041b0:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::COKATRICE_BG1
+        anim_script_label COKATRICE_BG1
         anim_script BG1
         loop 40
                 blank_frame
@@ -11426,7 +11426,7 @@ _d041b0:
 ; [ Animation Script $013C: Surge, Slide (sprite) ]
 
 _d041bf:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SURGE_SPRITE
+        anim_script_label SURGE_SPRITE
         anim_script SPRITE
         loop 8
                 blank_frame
@@ -11448,7 +11448,7 @@ _d041bf:
 ; [ Animation Script $013A: Surge, Slide (bg1) ]
 
 _d041d5:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SURGE_BG1
+        anim_script_label SURGE_BG1
         anim_script BG1
         fixed_draw_order
         sprite_priority 3
@@ -11477,7 +11477,7 @@ _d041d5:
 ; [ Animation Script $013B: Surge, Slide (bg3) ]
 
 _d04200:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SURGE_BG3
+        anim_script_label SURGE_BG3
         anim_script BG3
         move_bg3_here
         init_scroll_wave BG3, 8, 1, HORZ
@@ -11505,7 +11505,7 @@ _d04200:
 ; [ Animation Script $0139: Snowball (sprite) ]
 
 _d04225:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SNOWBALL_SPRITE
+        anim_script_label SNOWBALL_SPRITE
         anim_script SPRITE, 1, BOTTOM
         fixed_draw_order
         move UP_FORWARD, 16
@@ -11549,7 +11549,7 @@ _d04244:
 ; [ Animation Script $0138: Cave In, Lode Stone (sprite) ]
 
 _d04264:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CAVE_IN_SPRITE
+        anim_script_label CAVE_IN_SPRITE
         anim_script SPRITE, 1, BOTTOM
         fixed_draw_order
         anim_priority 2
@@ -11808,7 +11808,7 @@ _d043a0:
 ; [ Animation Script $0137: Plasma (sprite) ]
 
 _d04419:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::PLASMA_SPRITE
+        anim_script_label PLASMA_SPRITE
         anim_script SPRITE, 1, BOTTOM
         fixed_draw_order
         reset_ellipse
@@ -11879,7 +11879,7 @@ _d0447c:
 ; [ Animation Script $0135: El Nino (sprite) ]
 
 _d0448b:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::EL_NINO_SPRITE
+        anim_script_label EL_NINO_SPRITE
         anim_script SPRITE, 3, CENTER
         anim_priority 2
         fixed_draw_order
@@ -11893,7 +11893,7 @@ _d0448b:
 ; [ Animation Script $0136: El Nino (bg1) ]
 
 _d0449e:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::EL_NINO_BG1
+        anim_script_label EL_NINO_BG1
         anim_script BG1
         move_bg1_here
         sprite_priority 2
@@ -11972,7 +11972,7 @@ _d04527:
 ; [ Animation Script $0134: Sonic Boom, Shimsham (sprite) ]
 
 _d04528:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SONIC_BOOM_SPRITE
+        anim_script_label SONIC_BOOM_SPRITE
         anim_script SPRITE
         move_to_attacker
         calc_vec
@@ -12015,7 +12015,7 @@ _d0455b:
 ; [ Animation Script $0132: Land Slide (sprite) ]
 
 _d04563:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::LAND_SLIDE_SPRITE
+        anim_script_label LAND_SLIDE_SPRITE
         anim_script SPRITE, 1, BOTTOM
         hide_bg1_thread
         anim_priority 2
@@ -12271,7 +12271,7 @@ _d046b7:
 ; [ Animation Script $0131: Specter (sprite) ]
 
 _d046f4:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SPECTER_SPRITE
+        anim_script_label SPECTER_SPRITE
         anim_script SPRITE, 3, CENTER
         jump _d04763
 
@@ -12280,7 +12280,7 @@ _d046f4:
 ; [ Animation Script $0130: Specter (bg1) ]
 
 _d046f9:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SPECTER_BG1
+        anim_script_label SPECTER_BG1
         anim_script BG1, 3, CENTER
         reset_ellipse
         move_ellipse +32, +96
@@ -12311,7 +12311,7 @@ _d046f9:
 ; [ Animation Script $012E: Wind Slash, Gale Cut (sprite) ]
 
 _d04725:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::WIND_SLASH_SPRITE
+        anim_script_label WIND_SLASH_SPRITE
         anim_script SPRITE, 4, CENTER
         loop 8
                 blank_frame
@@ -12326,7 +12326,7 @@ _d04725:
 ; [ Animation Script $012F: Wind Slash, Gale Cut (bg1) ]
 
 _d04730:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::WIND_SLASH_BG1
+        anim_script_label WIND_SLASH_BG1
         anim_script BG1
         fixed_draw_order
         move_bg1_here
@@ -12358,7 +12358,7 @@ _d04730:
 ; [ Animation Script $012C: Elf Fire, Fire Wall (sprite) ]
 
 _d0475f:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ELF_FIRE_SPRITE
+        anim_script_label ELF_FIRE_SPRITE
         anim_script SPRITE, 3, CENTER
         anim_priority 0
 
@@ -12466,7 +12466,7 @@ _d04808:
 ; [ Animation Script $012B: Antlion (bg1) ]
 
 _d04817:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ANTLION_BG1
+        anim_script_label ANTLION_BG1
         anim_script BG1, 1, BOTTOM
         target_priority 2
         fixed_draw_order
@@ -12512,7 +12512,7 @@ _d0483d:
 ; [ Animation Script $012A: Sand Storm, BabaBreath (bg1) ]
 
 _d04859:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SAND_STORM_BG1
+        anim_script_label SAND_STORM_BG1
         anim_script BG1
         fixed_draw_order
         move_bg1_here
@@ -12542,7 +12542,7 @@ _d04859:
 ; [ Animation Script $0128: Harvester (sprite) ]
 
 _d04882:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::HARVESTER_SPRITE
+        anim_script_label HARVESTER_SPRITE
         anim_script SPRITE, 4, CENTER
         loop 8
                 blank_frame
@@ -12563,7 +12563,7 @@ _d04882:
 ; [ Animation Script $012D: Harvester, Scar Beam (bg3) ]
 
 _d04897:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::HARVESTER_BG3
+        anim_script_label HARVESTER_BG3
         anim_script BG3
         move_bg3_here
         mod_pal BG3, SUB, WHITE, 31
@@ -12595,7 +12595,7 @@ _d04897:
 ; [ Animation Script $0129: Harvester, Scar Beam (bg1) ]
 
 _d048c1:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::HARVESTER_BG1
+        anim_script_label HARVESTER_BG1
         anim_script BG1
         fixed_draw_order
         move_bg1_here
@@ -12630,7 +12630,7 @@ _d048c1:
 ; [ Animation Script $0126: Rage (bg1) ]
 
 _d048f3:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::RAGE_BG1
+        anim_script_label RAGE_BG1
         anim_script BG1
 
 _d048f5:
@@ -12673,7 +12673,7 @@ _d048f5:
 ; [ Animation Script $0127: Rage, Inviz Edge (bg3) ]
 
 _d04935:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::RAGE_BG3
+        anim_script_label RAGE_BG3
         anim_script BG3
         move_bg3_here
         loop 8
@@ -12691,7 +12691,7 @@ _d04935:
 ; [ Animation Script $0125: Sun Bath (extra) ]
 
 _d04948:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SUN_BATH_EXTRA
+        anim_script_label SUN_BATH_EXTRA
         anim_script SPRITE
         sfx
         mod_pal BG2, ADD, YELLOW, 0
@@ -12713,7 +12713,7 @@ _d04948:
 ; [ Animation Script $0124: Sun Bath (sprite) ]
 
 _d0495f:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SUN_BATH_SPRITE
+        anim_script_label SUN_BATH_SPRITE
         anim_script SPRITE, 3, CENTER
         fixed_draw_order
         jump_thread _d0496c, _d04973, _d0497a, _d04981
@@ -12751,7 +12751,7 @@ _d04985:
 ; [ Animation Script $0123:  ]
 
 _d0498e:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_291
+        anim_script_label ATTACK_ANIM_SCRIPT_291
         anim_script SPRITE
         end_anim_script
 
@@ -12760,7 +12760,7 @@ _d0498e:
 ; [ Animation Script $0122: Moon Song (sprite) ]
 
 _d04991:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FENRIR_SPRITE
+        anim_script_label FENRIR_SPRITE
         anim_script SPRITE
         jump_battle_type _d0499b, _d049a2, _d049a9
 
@@ -12811,7 +12811,7 @@ _d049ad:
 ; [ Animation Script $0121: Moon Song (bg1) ]
 
 _d049de:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FENRIR_BG1
+        anim_script_label FENRIR_BG1
         anim_script BG1
         fixed_draw_order
         call _d05516
@@ -12870,7 +12870,7 @@ _d04a01:
 ; [ Animation Script $0120: Atom Edge, True Edge (sprite) ]
 
 _d04a3a:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ODIN_SPRITE
+        anim_script_label ODIN_SPRITE
         anim_script SPRITE
         loop 48
                 blank_frame
@@ -12896,7 +12896,7 @@ _d04a51:
 ; [ Animation Script $011D: Sonic Dive (sprite) ]
 
 _d04a59:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::PALIDOR_SPRITE
+        anim_script_label PALIDOR_SPRITE
         anim_script SPRITE
         save_attacker_char_pos
         reset_char_vec_offset
@@ -12941,7 +12941,7 @@ _d04a83:
 ; [ Animation Script $011E: Sonic Dive (bg1) ]
 
 _d04a99:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::PALIDOR_BG1
+        anim_script_label PALIDOR_BG1
         anim_script BG1
         move_xy {128, 92}
         sfx
@@ -12966,7 +12966,7 @@ _d04a99:
 ; [ Animation Script $011A: Chaos Wing (bg1) ]
 
 _d04ab8:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MADUIN_BG1
+        anim_script_label MADUIN_BG1
         anim_script BG1
         fixed_draw_order
         sprite_priority 2
@@ -13015,7 +13015,7 @@ _d04ab8:
 ; [ Animation Script $011B: Chaos Wing (bg3) ]
 
 _d04b0b:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MADUIN_BG3
+        anim_script_label MADUIN_BG3
         anim_script BG3
         move_bg3_here
         loop 48
@@ -13068,7 +13068,7 @@ _d04b0b:
 ; [ Animation Script $011C: Chaos Wing (sprite) ]
 
 _d04b68:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MADUIN_SPRITE
+        anim_script_label MADUIN_SPRITE
         anim_script SPRITE
         move_xy {136, 84}
         loop 48
@@ -13086,7 +13086,7 @@ _d04b68:
 ; [ Animation Script $0117: Sun Flare (sprite) ]
 
 _d04b7d:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BAHAMUT_SPRITE
+        anim_script_label BAHAMUT_SPRITE
         anim_script SPRITE, 2, CENTER
         anim_priority 3
         loop 47
@@ -13125,7 +13125,7 @@ _d04b96:
 ; [ Animation Script $0118: Sun Flare (bg3) ]
 
 _d04baf:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BAHAMUT_BG3
+        anim_script_label BAHAMUT_BG3
         anim_script BG3
         move_bg3_here
         bg_screen_pos BG3, TOP_RIGHT
@@ -13207,7 +13207,7 @@ _d04c01:
 ; [ Animation Script $0119: Sun Flare (bg1) ]
 
 _d04c3f:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BAHAMUT_BG1
+        anim_script_label BAHAMUT_BG1
         anim_script BG1
         set_blank_frame 31
         fixed_draw_order
@@ -13256,7 +13256,7 @@ _d04c59:
 ; [ Animation Script $0115: Group Hug (bg1) ]
 
 _d04c86:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::STARLET_BG1
+        anim_script_label STARLET_BG1
         anim_script BG1
         move_bg1_here
         mod_pal BG1, SUB, WHITE, 31
@@ -13284,7 +13284,7 @@ _d04c86:
 ; [ Animation Script $0116: Group Hug (sprite) ]
 
 _d04cab:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::STARLET_SPRITE
+        anim_script_label STARLET_SPRITE
         anim_script SPRITE
         fixed_draw_order
         move_xy {128, 96}
@@ -13321,7 +13321,7 @@ _d04ccb:
 ; [ Animation Script $0112: Reviver (sprite) ]
 
 _d04cd4:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SRAPHIM_SPRITE
+        anim_script_label SRAPHIM_SPRITE
         anim_script SPRITE
         loop 193
                 blank_frame
@@ -13333,7 +13333,7 @@ _d04cd4:
 ; [ Animation Script $0113: Reviver (bg3) ]
 
 _d04cdd:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SRAPHIM_BG3
+        anim_script_label SRAPHIM_BG3
         anim_script BG3
         move_bg3_here
         mod_pal BG3, SUB, WHITE, 31
@@ -13358,7 +13358,7 @@ _d04cdd:
 ; [ Animation Script $0114: Reviver (bg1) ]
 
 _d04cfa:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SRAPHIM_BG1
+        anim_script_label SRAPHIM_BG1
         anim_script BG1
         fixed_draw_order
         move_xy {128, 96}
@@ -13380,7 +13380,7 @@ _d04cfa:
 ; [ Animation Script $010F: Rebirth (bg3) ]
 
 _d04d14:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::PHOENIX_BG3
+        anim_script_label PHOENIX_BG3
         anim_script BG3
         jump_battle_type _d04d1e, _d04d25, _d04d2c
 
@@ -13407,7 +13407,7 @@ _d04d30:
 ; [ Animation Script $0110: Rebirth (bg1) ]
 
 _d04d39:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::PHOENIX_BG1
+        anim_script_label PHOENIX_BG1
         anim_script BG1
         move_bg1_here
         sfx
@@ -13442,7 +13442,7 @@ _d04d39:
 ; [ Animation Script $0111: Rebirth (sprite) ]
 
 _d04d6c:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::PHOENIX_SPRITE
+        anim_script_label PHOENIX_SPRITE
         anim_script SPRITE
         fixed_draw_order
         move_xy {128, 96}
@@ -13484,7 +13484,7 @@ _d04d92:
 ; [ Animation Script $010C: Heal Horn (bg1) ]
 
 _d04da9:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::UNICORN_BG1
+        anim_script_label UNICORN_BG1
         anim_script BG1
         move_xy {128, 76}
         mod_pal BG2, SUB, YELLOW, 0
@@ -13517,7 +13517,7 @@ _d04da9:
 ; [ Animation Script $010D: Heal Horn (bg3) ]
 
 _d04de5:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::UNICORN_BG3
+        anim_script_label UNICORN_BG3
         anim_script BG3, 4, CENTER
         move_xy {128, 76}
         anim_loop 9
@@ -13536,7 +13536,7 @@ _d04de5:
 ; [ Animation Script $010E: Heal Horn (sprite) ]
 
 _d04df8:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::UNICORN_SPRITE
+        anim_script_label UNICORN_SPRITE
         anim_script SPRITE, 1, SCREEN
         fixed_draw_order
         move_xy {128, 96}
@@ -13559,7 +13559,7 @@ _d04df8:
 ; [ Animation Script $010A: Life Guard (bg1) ]
 
 _d04e15:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::KIRIN_BG1
+        anim_script_label KIRIN_BG1
         anim_script BG1, 1, SCREEN
         move_bg1_here
         sfx DEFAULT, CENTER
@@ -13614,7 +13614,7 @@ _d04e15:
 ; [ Animation Script $010B: Life Guard (sprite) ]
 
 _d04e76:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::KIRIN_SPRITE
+        anim_script_label KIRIN_SPRITE
         anim_script SPRITE, 1, SCREEN
         fixed_draw_order
         move_xy {128, 96}
@@ -13635,7 +13635,7 @@ _d04e76:
 ; [ Animation Script $0108: Ruby Power (bg1) ]
 
 _d04e90:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CARBUNKL_BG1
+        anim_script_label CARBUNKL_BG1
         anim_script BG1, 3, CENTER
         loop 25
                 blank_frame
@@ -13673,7 +13673,7 @@ _d04eb0:
 ; [ Animation Script $0109: Ruby Power (sprite) ]
 
 _d04ec0:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CARBUNKL_SPRITE
+        anim_script_label CARBUNKL_SPRITE
         anim_script SPRITE, 1, SCREEN
         fixed_draw_order
         sprite_priority 2
@@ -13729,7 +13729,7 @@ _d04ee4:
 ; [ Animation Script $0104: Justice (sprite) ]
 
 _d04f1b:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ALEXANDR_SPRITE
+        anim_script_label ALEXANDR_SPRITE
         anim_script SPRITE, 1, SCREEN
         loop 207
                 blank_frame
@@ -13747,7 +13747,7 @@ _d04f1b:
 ; [ Animation Script $0105: Justice (bg3) ]
 
 _d04f2b:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ALEXANDR_BG3
+        anim_script_label ALEXANDR_BG3
         anim_script BG3, 4, SCREEN
         move_bg3_here
         move DOWN, 64
@@ -13802,7 +13802,7 @@ _d04f2b:
 ; [ Animation Script $0106: Justice (bg1) ]
 
 _d04f8c:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ALEXANDR_BG1
+        anim_script_label ALEXANDR_BG1
         anim_script BG1, 1, SCREEN
         fixed_draw_order
         move_bg1_here
@@ -13837,7 +13837,7 @@ _d04f8c:
 ; [ Animation Script $0107: Justice (extra) ]
 
 _d04fc0:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ALEXANDR_EXTRA
+        anim_script_label ALEXANDR_EXTRA
         anim_script SPRITE, 1, SCREEN
         mod_pal BG1, ADD, WHITE, 31
         mod_pal SPRITE, ADD, WHITE, 31
@@ -13930,7 +13930,7 @@ _d05001:
 ; [ Animation Script $0102: Hope Song (bg3) ]
 
 _d05045:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SIREN_BG3
+        anim_script_label SIREN_BG3
         anim_script BG3, 1, SCREEN
         move_bg3_here
         mod_pal BG3, SUB, WHITE, 31
@@ -14039,7 +14039,7 @@ _d0511a:
 ; [ Animation Script $0101: Hope Song (sprite) ]
 
 _d05122:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SIREN_SPRITE
+        anim_script_label SIREN_SPRITE
         anim_script SPRITE
         loop 33
                 blank_frame
@@ -14095,7 +14095,7 @@ _d0516c:
 ; [ Animation Script $0103: Hope Song (bg1) ]
 
 _d05176:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SIREN_BG1
+        anim_script_label SIREN_BG1
         anim_script BG1
         fixed_draw_order
         sprite_priority 2
@@ -14131,7 +14131,7 @@ _d0519b:
 ; [ Animation Script $00FE: Gem Dust (bg1) ]
 
 _d051ab:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SHIVA_BG1
+        anim_script_label SHIVA_BG1
         anim_script BG1
         hide_bg1_thread
         loop 16
@@ -14164,7 +14164,7 @@ _d051c6:
 ; [ Animation Script $00FF: Gem Dust (bg3) ]
 
 _d051d9:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SHIVA_BG3
+        anim_script_label SHIVA_BG3
         anim_script BG3
         move_bg3_here
         bg_screen_pos BG3, TOP_RIGHT
@@ -14207,7 +14207,7 @@ _d051d9:
 ; [ Animation Script $0100: Gem Dust (sprite) ]
 
 _d05219:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SHIVA_SPRITE
+        anim_script_label SHIVA_SPRITE
         anim_script SPRITE, 1, SCREEN
         fixed_draw_order
         sfx
@@ -14249,7 +14249,7 @@ _d05236:
 ; [ Animation Script $00FB: Bolt Fist (bg3) ]
 
 _d05254:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::RAMUH_BG3
+        anim_script_label RAMUH_BG3
         anim_script BG3, 1, SCREEN
         move_bg3_here
         hide_bg3_thread
@@ -14276,7 +14276,7 @@ _d05254:
 ; [ Animation Script $00FC: Bolt Fist (bg1) ]
 
 _d0526f:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::RAMUH_BG1
+        anim_script_label RAMUH_BG1
         anim_script BG1
         hide_bg1_thread
         loop 49
@@ -14326,7 +14326,7 @@ _d05291:
 ; [ Animation Script $00FD: Bolt Fist (sprite) ]
 
 _d052bb:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::RAMUH_SPRITE
+        anim_script_label RAMUH_SPRITE
         anim_script SPRITE, 1, SCREEN
         fixed_draw_order
         sprite_priority 2
@@ -14377,7 +14377,7 @@ _d052ea:
 ; [ Animation Script $00F6: Sea Song (bg1) ]
 
 _d0530a:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BISMARK_BG1
+        anim_script_label BISMARK_BG1
         anim_script BG1, 1, SCREEN
         fixed_draw_order
         move_bg1_here
@@ -14439,7 +14439,7 @@ _d0535d:
 ; [ Animation Script $00F7: Sea Song (extra) ]
 
 _d05377:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BISMARK_EXTRA
+        anim_script_label BISMARK_EXTRA
         anim_script SPRITE, 1, SCREEN
         move_xy {128, 80}
         loop 8
@@ -14457,7 +14457,7 @@ _d05377:
 ; [ Animation Script $00F8: Sea Song (sprite) ]
 
 _d0538c:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BISMARK_SPRITE
+        anim_script_label BISMARK_SPRITE
         anim_script SPRITE, 1, SCREEN
         end_anim_script
 
@@ -14466,7 +14466,7 @@ _d0538c:
 ; [ Animation Script $00F3: Earth Aura (bg1) ]
 
 _d0538f:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TERRATO_BG1
+        anim_script_label TERRATO_BG1
         anim_script BG1, 1, SCREEN
         fixed_draw_order
         move_bg1_here
@@ -14502,7 +14502,7 @@ _d0538f:
 ; [ Animation Script $00F4: Earth Aura (bg3) ]
 
 _d053cb:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TERRATO_BG3
+        anim_script_label TERRATO_BG3
         anim_script BG3, 1, SCREEN
         loop 35
                 blank_frame
@@ -14550,7 +14550,7 @@ _d053cb:
 ; [ Animation Script $00F5: Earth Aura (sprite) ]
 
 _d0541a:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TERRATO_SPRITE
+        anim_script_label TERRATO_SPRITE
         anim_script SPRITE
         move_xy {128, 112}
         call _d054b8
@@ -14584,7 +14584,7 @@ _d0541a:
 ; [ Animation Script $0252: Demon Eye (sprite) ]
 
 _d0544c:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SHOAT_SPRITE
+        anim_script_label SHOAT_SPRITE
         anim_script SPRITE
         call _d054b8
         sfx
@@ -14625,7 +14625,7 @@ _d05471:
 ; [ Animation Script $0251: Demon Eye (bg1) ]
 
 _d05489:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SHOAT_BG1
+        anim_script_label SHOAT_BG1
         anim_script BG1
         fixed_draw_order
         sprite_priority 2
@@ -14777,7 +14777,7 @@ _d05549:
 ; [ Animation Script $00EE: Inferno (sprite) ]
 
 _d0557c:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::IFRIT_SPRITE
+        anim_script_label IFRIT_SPRITE
         anim_script SPRITE, 1, SCREEN
         fixed_draw_order
         sprite_priority 2
@@ -14832,7 +14832,7 @@ _d0557c:
 ; [ Animation Script $00EF: Inferno (bg1) ]
 
 _d055e0:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::IFRIT_BG1
+        anim_script_label IFRIT_BG1
         anim_script BG1, 1, SCREEN
         move_bg1_here
         call _d05516
@@ -14921,7 +14921,7 @@ _d05677:
 ; [ Animation Script $00F0: Inferno (bg3) ]
 
 _d0567e:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::IFRIT_BG3
+        anim_script_label IFRIT_BG3
         anim_script BG3, 1, SCREEN
         move_bg3_here
         loop 77
@@ -14939,7 +14939,7 @@ _d0567e:
 ; [ Animation Script $00EC: Cure (sprite) ]
 
 _d05691:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CURE_SPRITE
+        anim_script_label CURE_SPRITE
         anim_script SPRITE, 3, CENTER
         fixed_draw_order
         sfx
@@ -14980,7 +14980,7 @@ _d056a7:
 ; [ Animation Script $00E7: Ultima (bg1) ]
 
 _d056b2:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ULTIMA_BG1
+        anim_script_label ULTIMA_BG1
         anim_script BG1
         sfx DEFAULT, CENTER
         move_bg1_here
@@ -15021,7 +15021,7 @@ _d056b2:
 ; [ Animation Script $00E8: Ultima (bg3) ]
 
 _d056fa:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ULTIMA_BG3
+        anim_script_label ULTIMA_BG3
         anim_script BG3
         move_bg3_here
         loop 25
@@ -15049,7 +15049,7 @@ _d056fa:
 ; [ Animation Script $00D7: Flare (sprite) ]
 
 _d0571a:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FLARE_SPRITE
+        anim_script_label FLARE_SPRITE
         anim_script SPRITE
         fixed_draw_order
         jump_thread _d057ab, _d0572f, _d0576e, _d0572f, _d0576e, _d0576d, _d0576d, _d0576d
@@ -15237,7 +15237,7 @@ _d05842:
 ; [ Animation Script $00EA: Bolt 3, Giga Volt (sprite) ]
 
 _d0586f:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::THUNDAGA_SPRITE
+        anim_script_label THUNDAGA_SPRITE
         anim_script SPRITE, 2, BOTTOM
         fixed_draw_order
         jump_thread _d0588c, _d0587a, _d05882
@@ -15300,7 +15300,7 @@ _d0588c:
 ; [ Animation Script $00E3: Break (bg1) ]
 
 _d058c4:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BREAK_BG1
+        anim_script_label BREAK_BG1
         anim_script SPRITE
         fixed_draw_order
         sfx
@@ -15330,7 +15330,7 @@ _d058c4:
 ; [ Animation Script $00E2: Break (sprite) ]
 
 _d058f4:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BREAK_SPRITE
+        anim_script_label BREAK_SPRITE
         anim_script SPRITE
         reset_ellipse
         jump_thread _d05926, _d0592d, _d05934, _d0593b, _d05942, _d05949, _d05950, _d05957
@@ -15397,7 +15397,7 @@ _d05957:
 ; [ Animation Script $00DE: Ice 2, N. Cross (sprite) ]
 
 _d0595e:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BLIZZARA_SPRITE
+        anim_script_label BLIZZARA_SPRITE
         anim_script SPRITE
         fixed_draw_order
         sfx
@@ -15441,7 +15441,7 @@ _d0595e:
 ; [ Animation Script $00DC: Ice (sprite) ]
 
 _d059ac:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BLIZZARD_SPRITE
+        anim_script_label BLIZZARD_SPRITE
         anim_script SPRITE, 1, BOTTOM
         fixed_draw_order
         sfx
@@ -15472,25 +15472,25 @@ _d059ac:
 ; [ Animation Script $0099: bg1 graphics only (no bg1 script) ]
 
 _d059d5:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FLARE_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FIRA_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FIRAGA_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::THUNDARA_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BIO_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BLIZZARD_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BLIZZARA_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BLIZZAGA_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::THUNDAGA_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MONSTER_FIGHT_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATOMIC_RAY_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::L4_FLARE_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::PEARL_LORE_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::STONE_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BIG_GUARD_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MUTE_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SHRAPNEL_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::HYPERDRIVE_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SHOCK_WAVE_BG1
+        anim_script_label FLARE_BG1
+        anim_script_label FIRA_BG1
+        anim_script_label FIRAGA_BG1
+        anim_script_label THUNDARA_BG1
+        anim_script_label BIO_BG1
+        anim_script_label BLIZZARD_BG1
+        anim_script_label BLIZZARA_BG1
+        anim_script_label BLIZZAGA_BG1
+        anim_script_label THUNDAGA_BG1
+        anim_script_label MONSTER_FIGHT_BG1
+        anim_script_label ATOMIC_RAY_BG1
+        anim_script_label L4_FLARE_BG1
+        anim_script_label PEARL_LORE_BG1
+        anim_script_label STONE_BG1
+        anim_script_label BIG_GUARD_BG1
+        anim_script_label MUTE_BG1
+        anim_script_label SHRAPNEL_BG1
+        anim_script_label HYPERDRIVE_BG1
+        anim_script_label SHOCK_WAVE_BG1
         anim_script BG1, 1, BOTTOM
         end_anim_script
 
@@ -15499,7 +15499,7 @@ _d059d5:
 ; [ Animation Script $00DA: Merton (sprite) ]
 
 _d059d8:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MELTDOWN_SPRITE
+        anim_script_label MELTDOWN_SPRITE
         anim_script SPRITE
         loop 65
                 move_target FORWARD, 2
@@ -15514,7 +15514,7 @@ _d059d8:
 ; [ Animation Script $00D9: Merton (bg3) ]
 
 _d059e4:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MELTDOWN_BG3
+        anim_script_label MELTDOWN_BG3
         anim_script BG3, 1, SCREEN
         sfx DEFAULT, CENTER
         fixed_draw_order
@@ -15564,7 +15564,7 @@ _d059e4:
 ; [ Animation Script $00D8: X-Zone (sprite) ]
 
 _d05a31:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DEZONE_SPRITE
+        anim_script_label DEZONE_SPRITE
         anim_script SPRITE, 1, SCREEN
         jump_hit :+
         end_anim_script
@@ -15584,7 +15584,7 @@ _d05a31:
 ; [ Animation Script $00D2: X-Zone (bg3) ]
 
 _d05a44:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DEZONE_BG3
+        anim_script_label DEZONE_BG3
         anim_script BG3, 1, SCREEN
         fixed_draw_order
         sfx DEFAULT, CENTER
@@ -15621,7 +15621,7 @@ _d05a44:
 ; [ Animation Script $00D1: Quake (bg1) ]
 
 _d05a84:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::QUAKE_BG1
+        anim_script_label QUAKE_BG1
         anim_script BG1, 1, SCREEN
         sfx DEFAULT, CENTER
         fixed_draw_order
@@ -15670,7 +15670,7 @@ _d05a84:
 ; [ Animation Script $00CF: Meteor (bg1) ]
 
 _d05ae1:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::METEOR_BG1
+        anim_script_label METEOR_BG1
         anim_script BG1, 1, SCREEN
         fixed_draw_order
         sfx DEFAULT, CENTER
@@ -15709,7 +15709,7 @@ _d05ae1:
 ; [ Animation Script $00D0: Meteor (bg3) ]
 
 _d05b24:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::METEOR_BG3
+        anim_script_label METEOR_BG3
         anim_script BG3, 1, SCREEN
         sprite_priority 3
         move_bg3_here
@@ -15728,7 +15728,7 @@ _d05b24:
 ; [ Animation Script $00CE: Meteor (sprite) ]
 
 _d05b3c:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::METEOR_SPRITE
+        anim_script_label METEOR_SPRITE
         anim_script SPRITE, 1, SCREEN
         loop 17
                 blank_frame
@@ -15846,7 +15846,7 @@ _d05bc3:
 ; [ Animation Script $00CC: Poison (sprite) ]
 
 _d05c0b:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::POISON_SPRITE
+        anim_script_label POISON_SPRITE
         anim_script SPRITE, 3, BOTTOM
         sfx
         anim_loop 27
@@ -15859,7 +15859,7 @@ _d05c0b:
 ; [ Animation Script $00CD: Doom, Roulette (sprite) ]
 
 _d05c14:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DOOM_SPRITE
+        anim_script_label DOOM_SPRITE
         anim_script SPRITE, 1, TOP
         jump_hit :+
         end_anim_script
@@ -15899,7 +15899,7 @@ _d05c36:
 ; [ Animation Script $003C: Doom, Roulette (bg1) ]
 
 _d05c47:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DOOM_BG1
+        anim_script_label DOOM_BG1
         anim_script BG1
         jump_hit :+
         end_anim_script
@@ -15989,7 +15989,7 @@ _d05cbb:
 ; [ Animation Script $00C6: Bolt (sprite) ]
 
 _d05cd5:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::THUNDER_SPRITE
+        anim_script_label THUNDER_SPRITE
         anim_script SPRITE, 3, BOTTOM
         fixed_draw_order
         anim_priority 0
@@ -16026,7 +16026,7 @@ _d05cd5:
 ; [ Animation Script $00C7: Bolt 2, Mega Volt (sprite) ]
 
 _d05d02:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::THUNDARA_SPRITE
+        anim_script_label THUNDARA_SPRITE
         anim_script SPRITE, 1, BOTTOM
         fixed_draw_order
         sfx
@@ -16064,7 +16064,7 @@ _d05d02:
 ; [ Animation Script $00C2: Fire 2 (sprite) ]
 
 _d05d2e:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FIRA_SPRITE
+        anim_script_label FIRA_SPRITE
         anim_script SPRITE, 4, BOTTOM
         fixed_draw_order
         sfx
@@ -16092,7 +16092,7 @@ _d05d2e:
 ; [ Animation Script $00C1: Fire, Blaze (sprite) ]
 
 _d05d4d:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FIRE_SPRITE
+        anim_script_label FIRE_SPRITE
         anim_script SPRITE, 5, BOTTOM
         anim_priority 0
         jump_thread _d05d58, _d05d5e, _d05d65
@@ -16121,7 +16121,7 @@ _d05d65:
 ; [ Animation Script $00BE: Dispel (sprite) ]
 
 _d05d6c:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DISPEL_SPRITE
+        anim_script_label DISPEL_SPRITE
         anim_script SPRITE
         call _d05f25
         reset_ellipse
@@ -16173,7 +16173,7 @@ _d05da3:
 ; [ Animation Script $00BF: Dispel (bg1) ]
 
 _d05dc0:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DISPEL_BG1
+        anim_script_label DISPEL_BG1
         anim_script BG1
         mod_pal BG2, ADD, WHITE, 31
         loop 6
@@ -16208,7 +16208,7 @@ _d05dc0:
 ; [ Animation Script $00BC: Warp, Warp Stone (bg1) ]
 
 _d05df2:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::WARP_BG1
+        anim_script_label WARP_BG1
         anim_script BG1, 5, CENTER
         jump_hit :+
         end_anim_script
@@ -16254,7 +16254,7 @@ _d05df2:
 ; [ Animation Script $00B9: Vanish (bg1) ]
 
 _d05e2e:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::VANISH_BG1
+        anim_script_label VANISH_BG1
         anim_script BG1, 4, CENTER
         sfx
         anim_loop 8
@@ -16276,7 +16276,7 @@ _d05e2e:
 ; [ Animation Script $00BD: Quick (sprite) ]
 
 _d05e49:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::QUICK_SPRITE
+        anim_script_label QUICK_SPRITE
         anim_script SPRITE, 5, CENTER
         fixed_draw_order
         sfx
@@ -16302,7 +16302,7 @@ end_anim_script
 ; [ Animation Script $00B8: TekBarrier (bg3) ]
 
 _d05e60:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TEKBARRIER_BG3
+        anim_script_label TEKBARRIER_BG3
         anim_script BG3
         frame 0
         hide_bg3_thread
@@ -16316,7 +16316,7 @@ _d05e60:
 ; [ Animation Script $00B6: TekBarrier (sprite) ]
 
 _d05e6a:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TEKBARRIER_SPRITE
+        anim_script_label TEKBARRIER_SPRITE
         anim_script SPRITE, 4, CENTER
         move UP_FORWARD, 16
         move_rand {31, 31}
@@ -16338,7 +16338,7 @@ _d05e6a:
 ; [ Animation Script $00B7: TekBarrier (bg1) ]
 
 _d05e7d:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TEKBARRIER_BG1
+        anim_script_label TEKBARRIER_BG1
         anim_script BG1
         sfx
         fixed_draw_order
@@ -16366,7 +16366,7 @@ _d05e7d:
 ; [ Animation Script $00B4: Rflect (sprite) ]
 
 _d05ea8:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::REFLECT_SPRITE
+        anim_script_label REFLECT_SPRITE
         anim_script SPRITE, 3, CENTER
         loop 3
                 sfx
@@ -16382,7 +16382,7 @@ _d05ea8:
 ; [ Animation Script $00B5: Shell (bg1) ]
 
 _d05eb4:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SHELL_BG1
+        anim_script_label SHELL_BG1
         anim_script BG1
         sfx
         fixed_draw_order
@@ -16405,7 +16405,7 @@ _d05eb4:
 ; [ Animation Script $00B2: Imp (sprite) ]
 
 _d05ed0:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::IMP_SPRITE
+        anim_script_label IMP_SPRITE
         anim_script SPRITE, 3, CENTER
         anim_priority 0
         move UP_FORWARD, 17
@@ -16425,7 +16425,7 @@ _d05ed0:
 ; [ Animation Script $00B3: Imp (bg1) ]
 
 _d05ee4:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::IMP_BG1
+        anim_script_label IMP_BG1
         anim_script BG1
         fixed_draw_order
         init_circle {0, 0}, 0, {255, 255}, 48, 0
@@ -16460,7 +16460,7 @@ _d05ee4:
 ; [ Animation Script $00B1: Float (sprite) ]
 
 _d05f1a:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FLOAT_SPRITE
+        anim_script_label FLOAT_SPRITE
         anim_script SPRITE, 5, CENTER
         fixed_draw_order
         sfx
@@ -16484,7 +16484,7 @@ _d05f38:
 ; [ Animation Script $00AE: Stop (sprite) ]
 
 _d05f39:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::STOP_SPRITE
+        anim_script_label STOP_SPRITE
         anim_script SPRITE, 4, CENTER
         sfx
         anim_loop 17
@@ -16501,7 +16501,7 @@ _d05f39:
 ; [ Animation Script $00AC: Haste, Haste2 (sprite) ]
 
 _d05f47:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::HASTE_SPRITE
+        anim_script_label HASTE_SPRITE
         anim_script SPRITE, 3, CENTER
         sfx
         frame 0
@@ -16545,8 +16545,8 @@ _d05f47:
 ; also used by poisona
 
 _d05f6c:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::HASTE_BG3
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::REGEN_BG3
+        anim_script_label HASTE_BG3
+        anim_script_label REGEN_BG3
         anim_script BG3
         fixed_draw_order
         sfx
@@ -16584,7 +16584,7 @@ _d05f6c:
 ; [ Animation Script $003B: Character Graphics (bg1) ]
 
 _d05fa2:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CHAR_GFX_BG1
+        anim_script_label CHAR_GFX_BG1
         anim_script BG1
         bg_target_draw_order
         target_priority 2
@@ -16681,7 +16681,7 @@ _d0600c:
 ; [ Animation Script $00AB: Muddle, L.3 Muddle (bg1) ]
 
 _d0601b:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CONFUSE_BG1
+        anim_script_label CONFUSE_BG1
         anim_script BG1
         sprite_priority 2
         fixed_draw_order
@@ -16709,7 +16709,7 @@ _d0601b:
 ; [ Animation Script $00AA: Muddle, L.3 Muddle, Confusion (sprite) ]
 
 _d06049:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CONFUSE_SPRITE
+        anim_script_label CONFUSE_SPRITE
         anim_script SPRITE, 2, TOP
         anim_priority 2
         jump_thread _d06056, _d0606a, _d0607c, _d0608e
@@ -16834,7 +16834,7 @@ _d060f3:
 ; [ Animation Script $00A5: Rasp (bg3) ]
 
 _d0610a:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::RASP_BG3
+        anim_script_label RASP_BG3
         anim_script BG3, 2, CENTER
         set_blank_frame 15
         sfx
@@ -16861,7 +16861,7 @@ _d0610a:
 ; [ Animation Script $00A6: Rasp (sprite) ]
 
 _d0612f:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::RASP_SPRITE
+        anim_script_label RASP_SPRITE
         anim_script SPRITE
         .repeat 5
         call _d06174
@@ -16928,7 +16928,7 @@ _d06174:
 ; [ Animation Script $00A4: Slow, Slow 2 (sprite) ]
 
 _d0619d:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SLOW_SPRITE
+        anim_script_label SLOW_SPRITE
         anim_script SPRITE
         match_target_dir
         fixed_draw_order
@@ -16998,7 +16998,7 @@ _d061cf:
 ; [ Animation Script $00A2: Scan, Targetting (sprite) ]
 
 _d0620c:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SCAN_SPRITE
+        anim_script_label SCAN_SPRITE
         anim_script SPRITE
         loop 33
                 blank_frame
@@ -17023,7 +17023,7 @@ _d0620c:
 ; [ Animation Script $00A3: Scan, Targetting (bg1) ]
 
 _d06224:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SCAN_BG1
+        anim_script_label SCAN_BG1
         anim_script BG1
         sfx
         fixed_draw_order
@@ -17055,7 +17055,7 @@ _d06224:
 ; [ Animation Script $00BA: Drain, Osmose, Raid (sprite) ]
 
 _d06258:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DRAIN_SPRITE
+        anim_script_label DRAIN_SPRITE
         anim_script SPRITE
         jump_thread _d06267, _d06273, _d0627d, _d06287, _d06291, _d0629a
 
@@ -17165,7 +17165,7 @@ _d062db:
 ; [ Animation Script $00BB: Drain, Osmose, Raid (bg1) ]
 
 _d062f8:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DRAIN_BG1
+        anim_script_label DRAIN_BG1
         anim_script BG1
         sfx SFX_34
         move_to_attacker
@@ -17198,7 +17198,7 @@ _d062f8:
 ; [ Animation Script $00A0:  ]
 
 _d0632d:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_160
+        anim_script_label ATTACK_ANIM_SCRIPT_160
         anim_script SPRITE
         jump_thread _d0633c, _d06356, _d06356, _d06356, _d06356, _d06356
 
@@ -17244,7 +17244,7 @@ _d06356:
 ; [ Animation Script $00A1:  ]
 
 _d06372:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_161
+        anim_script_label ATTACK_ANIM_SCRIPT_161
         anim_script BG1
         sfx SFX_34
         init_circle {0, 0}, 0, {255, 255}, 32, 0
@@ -17275,7 +17275,7 @@ _d06372:
 ; [ Animation Script $009B: Life 3 (sprite/bg1) ]
 
 _d063a4:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::RERAISE_SPRITE
+        anim_script_label RERAISE_SPRITE
         anim_script SPRITE
         jump_thread _d063ab, _d06400
 
@@ -17380,7 +17380,7 @@ _d06451:
 ; [ Animation Script $009A: Life, Fallen One (sprite) ]
 
 _d06482:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::RAISE_SPRITE
+        anim_script_label RAISE_SPRITE
         anim_script SPRITE
         match_target_dir
         jump_thread _d06492, _d064c3, _d064c3, _d064c3, _d064c3, _d064c3
@@ -17427,7 +17427,7 @@ _d064c3:
 ; [ Animation Script $0071: Life 2 (sprite) ]
 
 _d064cf:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ARISE_SPRITE
+        anim_script_label ARISE_SPRITE
         anim_script SPRITE
         match_target_dir
         jump_thread _d064df, _d06524, _d06548, _d06548, _d06524, _d06548
@@ -17531,7 +17531,7 @@ _d06548:
 ; [ Animation Script $009D: Remedy (sprite) ]
 
 _d06566:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::REMEDY_SPRITE
+        anim_script_label REMEDY_SPRITE
         anim_script SPRITE, 1, BOTTOM
         sfx
         loop 32
@@ -17547,7 +17547,7 @@ _d06566:
 ; [ Animation Script $009E: Remedy (bg1) ]
 
 _d06576:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::REMEDY_BG1
+        anim_script_label REMEDY_BG1
         anim_script BG1, 1, BOTTOM
         fixed_draw_order
         frame 0
@@ -17590,8 +17590,8 @@ _d06576:
 ; [ Animation Script $009C: Antdot (sprite) ]
 
 _d065c0:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::POISONA_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::REGEN_SPRITE
+        anim_script_label POISONA_SPRITE
+        anim_script_label REGEN_SPRITE
         anim_script SPRITE, 6, CENTER
         match_target_dir
         move UP_FORWARD, 16
@@ -17613,7 +17613,7 @@ _d065c0:
 ; [ Animation Script $0039: GP Rain (sprite) ]
 
 _d065d4:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::GIL_TOSS_SPRITE
+        anim_script_label GIL_TOSS_SPRITE
         anim_script SPRITE
         move_to_attacker
         jump_step :+
@@ -17641,7 +17641,7 @@ _d065d4:
 ; [ Animation Script $003A: GP Rain (extra) ]
 
 _d065f6:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::GIL_TOSS_EXTRA
+        anim_script_label GIL_TOSS_EXTRA
         anim_script SPRITE
         jump_step :+
         call _d07019
@@ -17659,11 +17659,11 @@ _d065f6:
 ; [ Animation Script $008F: Throw Sword (sprite) ]
 
 _d0660d:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::THROW_SWORD_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::THROW_KATANA_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::THROW_ROD_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::THROW_SPEAR_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::THROW_FULL_MOON_SPRITE
+        anim_script_label THROW_SWORD_SPRITE
+        anim_script_label THROW_KATANA_SPRITE
+        anim_script_label THROW_ROD_SPRITE
+        anim_script_label THROW_SPEAR_SPRITE
+        anim_script_label THROW_FULL_MOON_SPRITE
         anim_script SPRITE
         move_to_attacker
         jump_step :+
@@ -17691,7 +17691,7 @@ _d0660d:
 ; [ Animation Script $0279: Throw Boomerang (sprite) ]
 
 _d06635:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::THROW_BOOMERANG_SPRITE
+        anim_script_label THROW_BOOMERANG_SPRITE
         anim_script SPRITE
         move_to_attacker
         jump_step :+
@@ -17721,9 +17721,9 @@ _d06635:
 ; [ Animation Script $0064: Throw Hawk Eye/Sniper (sprite) ]
 
 _d06664:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::THROW_HAWK_EYE_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::THROW_THICK_KNIFE_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::THROW_THIN_KNIFE_SPRITE
+        anim_script_label THROW_HAWK_EYE_SPRITE
+        anim_script_label THROW_THICK_KNIFE_SPRITE
+        anim_script_label THROW_THIN_KNIFE_SPRITE
         anim_script SPRITE
         move_to_attacker
         jump_step :+
@@ -17753,11 +17753,11 @@ _d06664:
 ; [ Animation Script $003F: Jump w/ Hawk Eye/Sniper (sprite) ]
 
 _d06693:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::JUMP_HAWK_EYE_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::JUMP_SWORD_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::JUMP_KATANA_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::JUMP_ROD_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::JUMP_SPEAR_SPRITE
+        anim_script_label JUMP_HAWK_EYE_SPRITE
+        anim_script_label JUMP_SWORD_SPRITE
+        anim_script_label JUMP_KATANA_SPRITE
+        anim_script_label JUMP_ROD_SPRITE
+        anim_script_label JUMP_SPEAR_SPRITE
         anim_script SPRITE, 1, BOTTOM
         move_to_attacker
         call _d06725
@@ -17777,8 +17777,8 @@ _d06693:
 ; [ Animation Script $0087: Jump w/ Thick Knife (sprite) ]
 
 _d066b2:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::JUMP_THICK_KNIFE_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::JUMP_THIN_KNIFE_SPRITE
+        anim_script_label JUMP_THICK_KNIFE_SPRITE
+        anim_script_label JUMP_THIN_KNIFE_SPRITE
         anim_script SPRITE, 1, BOTTOM
         move_to_attacker
         call _d06725
@@ -17901,7 +17901,7 @@ _d06753:
 ; [ Animation Script $0082: Jump Unarmed (sprite) ]
 
 _d0676e:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::JUMP_UNARMED_SPRITE
+        anim_script_label JUMP_UNARMED_SPRITE
         anim_script SPRITE, 1, BOTTOM
         call _d06725
         sfx
@@ -17926,7 +17926,7 @@ _d0676e:
 ; [ Animation Script $0085: Character Jump Miss (sprite) ]
 
 _d06791:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::JUMP_CHAR_MISS_SPRITE
+        anim_script_label JUMP_CHAR_MISS_SPRITE
         anim_script SPRITE, 1, BOTTOM
         hide_attacker_char
         jump_step :+
@@ -17958,7 +17958,7 @@ _d06791:
 ; [ Animation Script $01E1: Jump (sprite) ]
 
 _d067c7:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::JUMP_CMD_SPRITE
+        anim_script_label JUMP_CMD_SPRITE
         anim_script SPRITE
         enable_echo_sprites 1
         fixed_draw_order
@@ -17994,7 +17994,7 @@ _d067c7:
 ; [ Animation Script $0086: Monster Jump and miss (bg1) ]
 
 _d067fd:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::JUMP_MONSTER_MISS_SPRITE
+        anim_script_label JUMP_MONSTER_MISS_SPRITE
         anim_script BG1, 1, BOTTOM
         fixed_draw_order
         loop 20
@@ -18014,7 +18014,7 @@ _d067fd:
 ; [ Animation Script $0083: Monster jump (up) ]
 
 _d06813:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::JUMP_MONSTER_UP_BG1
+        anim_script_label JUMP_MONSTER_UP_BG1
         anim_script BG1, 1, BOTTOM
         fixed_draw_order
         sfx
@@ -18036,7 +18036,7 @@ _d06813:
 ; [ Animation Script $0084: Monster Jump (down) ]
 
 _d0682d:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::JUMP_MONSTER_DOWN_BG1
+        anim_script_label JUMP_MONSTER_DOWN_BG1
         anim_script BG1, 1, BOTTOM
         hide_attacker_monster
         init_monster_jump_pos
@@ -18062,7 +18062,7 @@ _d0682d:
 ; [ Animation Script $0080: Shock (sprite) ]
 
 _d06856:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SHOCK_CMD_SPRITE
+        anim_script_label SHOCK_CMD_SPRITE
         anim_script SPRITE
         fixed_draw_order
         anim_draw_order RIGHT_HAND
@@ -18119,7 +18119,7 @@ _d06856:
 ; [ Animation Script $0081: Shock (bg1) ]
 
 _d068ba:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SHOCK_CMD_BG1
+        anim_script_label SHOCK_CMD_BG1
         anim_script BG1
         sprite_priority 2
         mod_pal BG2, ADD, WHITE, 31
@@ -18148,7 +18148,7 @@ _d068ba:
 ; [ Animation Script $0250: Dance Trip Up (sprite) ]
 
 _d068e3:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DANCE_FAIL_SPRITE
+        anim_script_label DANCE_FAIL_SPRITE
         anim_script SPRITE
         jump_step :+
         call _d07019
@@ -18176,7 +18176,7 @@ _d068e3:
 ; [ Animation Script $007F: Dance (sprite) ]
 
 _d0690e:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DANCE_CMD_SPRITE
+        anim_script_label DANCE_CMD_SPRITE
         anim_script SPRITE
         jump_step :+
         call _d07019
@@ -18232,7 +18232,7 @@ _d06931:
 ; [ Animation Script $007E: Runic (sprite) ]
 
 _d06964:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::RUNIC_CMD_SPRITE
+        anim_script_label RUNIC_CMD_SPRITE
         anim_script SPRITE
         move_to_attacker
         jump_step :+
@@ -18254,7 +18254,7 @@ _d06964:
 ; [ Animation Script $007D: Blitz (bg1) ]
 
 _d0697e:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BLITZ_CMD_SPRITE
+        anim_script_label BLITZ_CMD_SPRITE
         anim_script BG1
         move_to_attacker
         jump_step :+
@@ -18284,7 +18284,7 @@ _d0697e:
 ; [ Animation Script $007C: SwdTech (bg1) ]
 
 _d069a4:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BUSHIDO_CMD_BG1
+        anim_script_label BUSHIDO_CMD_BG1
         anim_script BG1
         fixed_draw_order
         jump_step :+
@@ -18316,7 +18316,7 @@ _d069a4:
 ; [ Animation Script $007A: Revert (sprite) ]
 
 _d069da:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::REVERT_CMD_SPRITE
+        anim_script_label REVERT_CMD_SPRITE
         anim_script SPRITE
         call _d07019
         fixed_draw_order
@@ -18332,7 +18332,7 @@ _d069da:
 ; [ Animation Script $007B: Steal (sprite) ]
 
 _d069f3:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::STEAL_CMD_SPRITE
+        anim_script_label STEAL_CMD_SPRITE
         anim_script SPRITE, 1, BOTTOM
         sfx
         move_to_attacker
@@ -18356,7 +18356,7 @@ _d069f3:
 ; [ Animation Script $0143: Leap (sprite) ]
 
 _d06a14:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::LEAP_CMD_SPRITE
+        anim_script_label LEAP_CMD_SPRITE
         anim_script SPRITE, 1, BOTTOM
         call _d07019
         jump_hit :+
@@ -18375,7 +18375,7 @@ _d06a14:
 ; [ Animation Script $0079: Morph (bg1) ]
 
 _d06a2b:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MORPH_CMD_BG1
+        anim_script_label MORPH_CMD_BG1
         anim_script BG1
         fixed_draw_order
         call _d07067
@@ -18409,7 +18409,7 @@ _d06a2b:
 ; [ Animation Script $0078: Rage/Lore (bg1) ]
 
 _d06a64:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::LORE_CMD_BG1
+        anim_script_label LORE_CMD_BG1
         anim_script BG1
         jump_step :+
         call _d07067
@@ -18459,7 +18459,7 @@ _d06a64:
 ; [ Animation Script $0077: Esper Magic (bg1) ]
 
 _d06ac3:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SUMMON_CMD_BG1
+        anim_script_label SUMMON_CMD_BG1
         anim_script BG1
         mod_pal SPRITE, SUB, WHITE, 31
         jump_step :+
@@ -18485,7 +18485,7 @@ _d06ac3:
 ; [ Animation Script $0076: Esper Magic (sprite) ]
 
 _d06ae6:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SUMMON_CMD_SPRITE
+        anim_script_label SUMMON_CMD_SPRITE
         anim_script SPRITE
         fixed_draw_order
         anim_priority 0
@@ -18506,7 +18506,7 @@ _d06ae6:
 ; [ Animation Script $0075: White/Effect Magic (sprite) ]
 
 _d06afc:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::WHITE_MAGIC_CMD_SPRITE
+        anim_script_label WHITE_MAGIC_CMD_SPRITE
         anim_script SPRITE
         move_to_attacker
         jump_step :+
@@ -18525,8 +18525,8 @@ _d06afc:
 ; [ Animation Script $0073: Black Magic (bg1) ]
 
 _d06b0e:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BLACK_MAGIC_CMD_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::WHITE_MAGIC_CMD_BG1
+        anim_script_label BLACK_MAGIC_CMD_BG1
+        anim_script_label WHITE_MAGIC_CMD_BG1
         anim_script BG1
         fixed_draw_order
         jump_step :+
@@ -18559,7 +18559,7 @@ _d06b0e:
 ; [ Animation Script $0041: Monster Attack (sprite) ]
 
 _d06b40:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MONSTER_ATTACK_SPRITE
+        anim_script_label MONSTER_ATTACK_SPRITE
         anim_script SPRITE
         jump_step :+
         call _d07019
@@ -18571,7 +18571,7 @@ _d06b40:
 ; [ Animation Script $0072: Sketch (sprite) ]
 
 _d06b4b:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SKETCH_CMD_SPRITE
+        anim_script_label SKETCH_CMD_SPRITE
         anim_script SPRITE
         move_to_attacker
         move_if_flipped FORWARD, 2
@@ -18612,12 +18612,12 @@ _d06b4b:
 ; [ Animation Script $0070: Spiraler (bg1) ]
 
 _d06b80:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SPIRALER_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_147
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_148
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_149
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_150
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_151
+        anim_script_label SPIRALER_BG1
+        anim_script_label ATTACK_ANIM_SCRIPT_147
+        anim_script_label ATTACK_ANIM_SCRIPT_148
+        anim_script_label ATTACK_ANIM_SCRIPT_149
+        anim_script_label ATTACK_ANIM_SCRIPT_150
+        anim_script_label ATTACK_ANIM_SCRIPT_151
         anim_script BG1
         fixed_draw_order
         sfx
@@ -18686,7 +18686,7 @@ _d06b80:
 ; [ Animation Script $006F: Bum Rush (sprite) ]
 
 _d06bfb:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BUM_RUSH_SPRITE
+        anim_script_label BUM_RUSH_SPRITE
         anim_script SPRITE, 1, BOTTOM
         move_to_attacker
         calc_vec_char
@@ -18776,7 +18776,7 @@ _d06c76:
 ; [ Animation Script $006E: Mantra (bg1) ]
 
 _d06ca5:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MANTRA_BG1
+        anim_script_label MANTRA_BG1
         anim_script BG1
         fixed_draw_order
         move_bg1_here
@@ -18815,7 +18815,7 @@ _d06ca5:
 ; [ Animation Script $006C: Air Blade Hit (sprite) ]
 
 _d06ced:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::AIR_BLADE_SPRITE
+        anim_script_label AIR_BLADE_SPRITE
         anim_script SPRITE
         fixed_draw_order
         move_to_attacker
@@ -18879,7 +18879,7 @@ _d06ced:
 ; [ Animation Script $006D: Air Blade (bg1) ]
 
 _d06d51:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::AIR_BLADE_BG1
+        anim_script_label AIR_BLADE_BG1
         anim_script BG1, 1, SCREEN
         move_bg1_here
         sprite_priority 2
@@ -18909,7 +18909,7 @@ _d06d51:
 ; [ Animation Script $006B: Fire Dance (bg1) ]
 
 _d06d7b:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FIRE_DANCE_BG1
+        anim_script_label FIRE_DANCE_BG1
         anim_script BG1
         set_blank_frame 31
         fixed_draw_order
@@ -18959,7 +18959,7 @@ _d06dbd:
 ; [ Animation Script $006A: Fire Dance (sprite) ]
 
 _d06dc7:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FIRE_DANCE_SPRITE
+        anim_script_label FIRE_DANCE_SPRITE
         anim_script SPRITE
         loop 33
                 blank_frame
@@ -18988,7 +18988,7 @@ _d06ddb:
 ; [ Animation Script $0069: Suplex (sprite) ]
 
 _d06de3:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SUPLEX_SPRITE
+        anim_script_label SUPLEX_SPRITE
         anim_script SPRITE, 1, BOTTOM
         move_to_attacker
         calc_vec
@@ -19049,7 +19049,7 @@ _d06e0c:
 ; [ Animation Script $0066: AuraBolt (bg1) ]
 
 _d06e48:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::AURABOLT_BG1
+        anim_script_label AURABOLT_BG1
         anim_script BG1
         wait_scanline
         color_math {ADD, SUBSCREEN}, BG1, {BG2, SPRITE}
@@ -19085,7 +19085,7 @@ _d06e48:
 ; [ Animation Script $0067: AuraBolt (bg3) ]
 
 _d06e87:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::AURABOLT_BG3
+        anim_script_label AURABOLT_BG3
         anim_script BG3, 1, FRONT_NEAR
         move_bg3_here
         mod_pal BG3, SUB, WHITE, 31
@@ -19117,7 +19117,7 @@ _d06e87:
 ; [ Animation Script $0068: AuraBolt (sprite) ]
 
 _d06ebc:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::AURABOLT_SPRITE
+        anim_script_label AURABOLT_SPRITE
         anim_script SPRITE, 1, FRONT_FAR
         move_to_attacker
         calc_vec_char
@@ -19142,7 +19142,7 @@ _d06ebc:
 ; [ Animation Script $0065: Pummel, MoogleRush (sprite) ]
 
 _d06ee0:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::PUMMEL_SPRITE
+        anim_script_label PUMMEL_SPRITE
         anim_script SPRITE, 1, FRONT_NEAR
         move_to_attacker
         calc_vec_char
@@ -19169,7 +19169,7 @@ _d06ee0:
 ; [ Animation Script $01D9: Cleave (sprite) ]
 
 _d06f0c:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CLEAVE_SPRITE
+        anim_script_label CLEAVE_SPRITE
         anim_script SPRITE
         save_attacker_dir
         enable_echo_sprites 1
@@ -19245,7 +19245,7 @@ _d06f0c:
 ; [ Animation Script $01D7: Empowerer (bg1) ]
 
 _d06f95:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::EMPOWERER_BG1
+        anim_script_label EMPOWERER_BG1
         anim_script BG1
         fixed_draw_order
         set_scroll_hdma BG1, 6
@@ -19288,7 +19288,7 @@ _d06f95:
 ; [ Animation Script $01D8: Empowerer (sprite) ]
 
 _d06fd3:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::EMPOWERER_SPRITE
+        anim_script_label EMPOWERER_SPRITE
         anim_script SPRITE
         move_to_attacker
         anim_draw_order RIGHT_HAND
@@ -19321,7 +19321,7 @@ _d06fd3:
 ; [ Animation Script $0059: Stunner Hit (bg1) ]
 
 _d07001:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::STUNNER_BG1
+        anim_script_label STUNNER_BG1
         anim_script SPRITE, 1, SCREEN
         move_bg1_here
         sprite_priority 2
@@ -19641,7 +19641,7 @@ _d07187:
 ; [ Animation Script $01D6: Stunner (sprite) ]
 
 ; d0/71ac
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::STUNNER_SPRITE
+        anim_script_label STUNNER_SPRITE
         anim_script SPRITE
         fixed_draw_order
         sfx
@@ -19766,7 +19766,7 @@ _d07187:
 ; [ Animation Script $01D4: unused bushido (sprite) ]
 
 ; d0/7288
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::UNUSED_BUSHIDO_SPRITE
+        anim_script_label UNUSED_BUSHIDO_SPRITE
         anim_script SPRITE, 1, FRONT_NEAR
         fixed_draw_order
         unpause_layer BG1
@@ -19898,7 +19898,7 @@ _d07187:
 ; [ Animation Script $01D5: unused bushido (bg1) ]
 
 ; d0/7376
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::UNUSED_BUSHIDO_BG1
+        anim_script_label UNUSED_BUSHIDO_BG1
         anim_script BG1, 1, SCREEN
         move_bg1_here
         sprite_priority 2
@@ -19929,7 +19929,7 @@ _d07187:
 ; [ Animation Script $01D3: Quadra Slam, Quadra Slice (sprite) ]
 
 ; d0/73a2
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::QUADRA_SLAM_SPRITE
+        anim_script_label QUADRA_SLAM_SPRITE
         anim_script SPRITE, 1, FRONT_NEAR
         jump_quad _d073ad, _d073fb, _d07431, _d0747a
 
@@ -20102,7 +20102,7 @@ _d0747a:
 ; [ Animation Script $01D1: Slash (sprite) ]
 
 _d074d5:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SLASH_SPRITE
+        anim_script_label SLASH_SPRITE
         anim_script SPRITE, 1, FRONT_NEAR
         move_to_attacker
         calc_vec_char
@@ -20158,7 +20158,7 @@ _d074d5:
 ; [ Animation Script $01D2: slash (bg3) ]
 
 _d07538:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SLASH_BG3
+        anim_script_label SLASH_BG3
         anim_script BG3
         fixed_draw_order
         mod_pal BG3, ADD, WHITE, 31
@@ -20179,7 +20179,7 @@ _d07538:
 ; [ Animation Script $01D0: Retort (sprite) ]
 
 _d07557:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::RETORT_SPRITE
+        anim_script_label RETORT_SPRITE
         anim_script SPRITE, 1, FRONT_NEAR
         move_to_attacker
         calc_vec_char
@@ -20213,7 +20213,7 @@ _d07557:
 ; [ Animation Script $01CF: Dispatch (sprite) ]
 
 _d0758e:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DISPATCH_SPRITE
+        anim_script_label DISPATCH_SPRITE
         anim_script SPRITE, 1, FRONT_NEAR
         move_to_attacker
         calc_vec_char
@@ -20261,7 +20261,7 @@ _d0758e:
 ; [ Animation Script $0057: Air Anchor (sprite) ]
 
 _d075e2:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::AIR_ANCHOR_SPRITE
+        anim_script_label AIR_ANCHOR_SPRITE
         anim_script SPRITE
         loop 17
                 blank_frame
@@ -20297,7 +20297,7 @@ _d075e2:
 ; [ Animation Script $0058: Air Anchor (extra) ]
 
 _d07612:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::AIR_ANCHOR_EXTRA
+        anim_script_label AIR_ANCHOR_EXTRA
         anim_script SPRITE
         jump_step :+
         call _d07019
@@ -20316,7 +20316,7 @@ _d07612:
 ; [ Animation Script $0053: Debilitator (sprite) ]
 
 _d07629:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DEBILITATOR_SPRITE
+        anim_script_label DEBILITATOR_SPRITE
         anim_script SPRITE, 5, CENTER
         frame 1
         frame 2
@@ -20330,7 +20330,7 @@ _d07629:
 ; [ Animation Script $0054: Debilitator (bg1) ]
 
 _d07631:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DEBILITATOR_BG1
+        anim_script_label DEBILITATOR_BG1
         anim_script BG1
         hide_bg1_thread
         loop 41
@@ -20368,7 +20368,7 @@ _d07631:
 ; [ Animation Script $0055: Debilitator (bg3) ]
 
 _d0766f:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DEBILITATOR_BG3
+        anim_script_label DEBILITATOR_BG3
         anim_script BG3, 1, SCREEN
         move_to_attacker
         jump_step :+
@@ -20414,7 +20414,7 @@ _d076b6:
 ; [ Animation Script $0056: Debilitator (extra) ]
 
 _d076bc:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DEBILITATOR_EXTRA
+        anim_script_label DEBILITATOR_EXTRA
         anim_script SPRITE
         fixed_draw_order
         jump_step :+
@@ -20432,7 +20432,7 @@ _d076bc:
 ; [ Animation Script $0050: Chain Saw 1 (sprite) ]
 
 _d076cf:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CHAIN_SAW_SPRITE
+        anim_script_label CHAIN_SAW_SPRITE
         anim_script SPRITE, 1, FRONT_NEAR
         jump_step :+
         call _d07019
@@ -20584,7 +20584,7 @@ _d077e7:
 ; [ Animation Script $004B: AutoCrossbow (bg1) ]
 
 _d077ed:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::AUTOCROSSBOW_BG1
+        anim_script_label AUTOCROSSBOW_BG1
         anim_script BG1
         fixed_draw_order
         wait_scanline
@@ -20613,7 +20613,7 @@ _d077ed:
 ; [ Animation Script $004C: AutoCrossbow (sprite) ]
 
 _d07819:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::AUTOCROSSBOW_SPRITE
+        anim_script_label AUTOCROSSBOW_SPRITE
         anim_script SPRITE
         move_to_attacker
         jump_step :+
@@ -20641,7 +20641,7 @@ _d07819:
 ; [ Animation Script $0052: Flash (sprite) ]
 
 _d0783b:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FLASH_TOOL_SPRITE
+        anim_script_label FLASH_TOOL_SPRITE
         anim_script SPRITE
         fixed_draw_order
         jump_step :+
@@ -20673,7 +20673,7 @@ _d0783b:
 ; [ Animation Script $004D: NoiseBlaster (sprite) ]
 
 _d07868:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::NOISEBLASTER_SPRITE
+        anim_script_label NOISEBLASTER_SPRITE
         anim_script SPRITE
         loop 33
                 move_target FORWARD, 1
@@ -20688,7 +20688,7 @@ _d07868:
 ; [ Animation Script $004E: NoiseBlaster (extra) ]
 
 _d07874:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::NOISEBLASTER_EXTRA
+        anim_script_label NOISEBLASTER_EXTRA
         anim_script SPRITE
         fixed_draw_order
         jump_step :+
@@ -20733,7 +20733,7 @@ _d07874:
 ; [ Animation Script $004A: Bio Blaster (bg3) ]
 
 _d078c8:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BIO_BLASTER_BG3
+        anim_script_label BIO_BLASTER_BG3
         anim_script BG3, 1, SCREEN
         fixed_draw_order
         init_circle {128, 75}, 4, {222, 255}, 127, 32
@@ -20773,7 +20773,7 @@ _d078c8:
 ; [ Animation Script $0049: Bio Blaster (sprite) ]
 
 _d0790f:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BIO_BLASTER_SPRITE
+        anim_script_label BIO_BLASTER_SPRITE
         anim_script SPRITE
         jump_step :+
         call _d07019
@@ -20792,7 +20792,7 @@ _d0790f:
 ; [ Animation Script $0051: Chain Saw 2 (sprite) ]
 
 _d07926:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CHAIN_SAW_ALT_SPRITE
+        anim_script_label CHAIN_SAW_ALT_SPRITE
         anim_script SPRITE, 1, FRONT_NEAR
         jump_step :+
         call _d07019
@@ -20808,7 +20808,7 @@ _d07926:
 ; [ Animation Script $004F: Drill (sprite) ]
 
 _d07939:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DRILL_SPRITE
+        anim_script_label DRILL_SPRITE
         anim_script SPRITE, 1, FRONT_NEAR
         jump_step :+
         call _d07019
@@ -20864,7 +20864,7 @@ _d07945:
 ; [ Animation Script $0043: dog block ]
 
 _d0799a:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DOG_BLOCK_SPRITE
+        anim_script_label DOG_BLOCK_SPRITE
         anim_script SPRITE
         match_target_dir
         loop 15
@@ -20888,7 +20888,7 @@ _d0799a:
 ; [ Animation Script $0044: golem block ]
 
 _d079b5:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::GOLEM_BLOCK_SPRITE
+        anim_script_label GOLEM_BLOCK_SPRITE
         anim_script SPRITE
         match_target_dir
         loop 15
@@ -20911,7 +20911,7 @@ _d079b5:
 
 ; [ Animation Script $0045: knife block ]
 
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::KNIFE_BLOCK_SPRITE
+        anim_script_label KNIFE_BLOCK_SPRITE
         anim_script SPRITE
         loop 15
                 blank_frame
@@ -20935,7 +20935,7 @@ _d079b5:
 ; [ Animation Script $0046: sword block ]
 
 _d079ee:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SWORD_BLOCK_SPRITE
+        anim_script_label SWORD_BLOCK_SPRITE
         anim_script SPRITE
         loop 15
                 blank_frame
@@ -20959,7 +20959,7 @@ _d079ee:
 ; [ Animation Script $0040: hands up block ]
 
 _d07a0c:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::UNARMED_BLOCK_SPRITE
+        anim_script_label UNARMED_BLOCK_SPRITE
         anim_script SPRITE
         loop 7
                 blank_frame
@@ -20978,7 +20978,7 @@ _d07a0c:
 ; [ Animation Script $0047: cape block ]
 
 _d07a21:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CAPE_BLOCK_SPRITE
+        anim_script_label CAPE_BLOCK_SPRITE
         anim_script SPRITE
         loop 15
                 blank_frame
@@ -21011,7 +21011,7 @@ _d07a21:
 ; [ Animation Script $0063:  ]
 
 _d07a51:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::JUMP_UNUSED_SPRITE
+        anim_script_label JUMP_UNUSED_SPRITE
         anim_script SPRITE
         match_target_dir
         loop 8
@@ -21034,7 +21034,7 @@ _d07a51:
 ; [ Animation Script $0048: shield block ]
 
 _d07a6d:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SHIELD_BLOCK_SPRITE
+        anim_script_label SHIELD_BLOCK_SPRITE
         anim_script SPRITE
         match_target_dir
         loop 8
@@ -21057,7 +21057,7 @@ _d07a6d:
 ; [ Animation Script $0042:  ]
 
 _d07a89:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_66
+        anim_script_label ATTACK_ANIM_SCRIPT_66
         anim_script SPRITE, 16, CENTER
         unknown_sfx
         match_target_dir
@@ -21073,7 +21073,7 @@ _d07a89:
 ; [ Animation Script $0098: (sprite) ]
 
 _d07a97:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_152
+        anim_script_label ATTACK_ANIM_SCRIPT_152
         anim_script SPRITE, 3, BOTTOM
         move BACK, 9
         anim_priority 0
@@ -21101,7 +21101,7 @@ _d07a97:
 ; [ Animation Script $0002: Whiplash Hit (bg1) ]
 
 _d07ab1:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::STAB_HIT_1_BG1
+        anim_script_label STAB_HIT_1_BG1
         anim_script BG1
         jump_magitek _d07ab8, _d07abc
 
@@ -21133,9 +21133,9 @@ _d07abc:
 ; [ Animation Script $0003: Whiplash Hit (bg1) ]
 
 _d07ad7:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::STAB_HIT_2_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TRIPLE_HORZ_HIT_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::THIN_HORZ_HIT_BG1
+        anim_script_label STAB_HIT_2_BG1
+        anim_script_label TRIPLE_HORZ_HIT_BG1
+        anim_script_label THIN_HORZ_HIT_BG1
         anim_script BG1
         jump_magitek _d07ade, _d07ae2
 
@@ -21167,7 +21167,7 @@ _d07ae2:
 ; [ Animation Script $0004: Whiplash Hit (bg1) ]
 
 _d07afd:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::STAB_HIT_3_BG1
+        anim_script_label STAB_HIT_3_BG1
         anim_script BG1
         jump_magitek _d07b04, _d07b08
 
@@ -21199,7 +21199,7 @@ _d07b08:
 ; [ Animation Script $0005: Horizontal Weapon Hit (bg1) ]
 
 _d07b26:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::HORZ_HIT_BG1
+        anim_script_label HORZ_HIT_BG1
         anim_script BG1
         jump_magitek _d07b2d, _d07b31
 
@@ -21231,7 +21231,7 @@ _d07b31:
 ; [ Animation Script $0006: Katana Hit (bg1) ]
 
 _d07b4c:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::KATANA_HIT_BG1
+        anim_script_label KATANA_HIT_BG1
         anim_script BG1
         jump_magitek _d07b53, _d07b57
 
@@ -21263,7 +21263,7 @@ _d07b57:
 ; [ Animation Script $0008: Unarmed Hit, Pummel, Revenge, MoogleRush (bg1) ]
 
 _d07b72:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::UNARMED_HIT_BG1
+        anim_script_label UNARMED_HIT_BG1
         anim_script BG1
         jump_magitek _d07b79, _d07b7d
 
@@ -21295,7 +21295,7 @@ _d07b7d:
 ; [ Animation Script $0009: Rod Hit (bg1) ]
 
 _d07b98:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ROD_HIT_BG1
+        anim_script_label ROD_HIT_BG1
         anim_script BG1
         jump_magitek _d07b9f, _d07ba3
 
@@ -21327,7 +21327,7 @@ _d07ba3:
 ; [ Animation Script $0001: Sword Hit (bg1) ]
 
 _d07bbf:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::THIN_DIAG_HIT_BG1
+        anim_script_label THIN_DIAG_HIT_BG1
         anim_script BG1
         jump_magitek _d07bc6, _d07bca
 
@@ -21359,8 +21359,8 @@ _d07bca:
 ; [ Animation Script $0000: Sword Hit (bg1) ]
 
 _d07be5:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::THICK_DIAG_HIT_BG1
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CLAW_HIT_BG1
+        anim_script_label THICK_DIAG_HIT_BG1
+        anim_script_label CLAW_HIT_BG1
         anim_script BG1
         jump_magitek _d07bec, _d07bf0
 
@@ -21392,7 +21392,7 @@ _d07bf0:
 ; [ Animation Script $000A: Cards Hit (sprite) ]
 
 _d07c0b:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CARDS_HIT_SPRITE
+        anim_script_label CARDS_HIT_SPRITE
         anim_script SPRITE
         jump_magitek _d07c12, _d07c16
 
@@ -21423,8 +21423,8 @@ _d07c16:
 ; [ Animation Script $000B: Darts Hit (sprite) ]
 
 _d07c2d:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DARTS_HIT_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_14
+        anim_script_label DARTS_HIT_SPRITE
+        anim_script_label ATTACK_ANIM_SCRIPT_14
         anim_script SPRITE
         jump_magitek _d07c34, _d07c38
 
@@ -21455,8 +21455,8 @@ _d07c38:
 ; [ Animation Script $000C: Shuriken, Tack Star Hit (sprite) ]
 
 _d07c4f:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SHURIKEN_HIT_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::NINJA_STAR_HIT_SPRITE
+        anim_script_label SHURIKEN_HIT_SPRITE
+        anim_script_label NINJA_STAR_HIT_SPRITE
         anim_script SPRITE
         jump_magitek _d07c56, _d07c5a
 
@@ -21486,7 +21486,7 @@ _d07c5a:
 ; [ Animation Script $0035: Boomerang, Wing Edge Hit (sprite) ]
 
 _d07c6f:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BOOMERANG_HIT_SPRITE
+        anim_script_label BOOMERANG_HIT_SPRITE
         anim_script SPRITE
         jump_magitek _d07c76, _d07c7a
 
@@ -21514,7 +21514,7 @@ _d07c7a:
 ; [ Animation Script $0034: Full Moon, Rising Sun Hit (sprite) ]
 
 _d07c8f:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FULL_MOON_HIT_SPRITE
+        anim_script_label FULL_MOON_HIT_SPRITE
         anim_script SPRITE
         jump_magitek _d07c96, _d07c9a
 
@@ -21540,7 +21540,7 @@ _d07c9a:
 ; [ Animation Script $000F: Boomerang, Wing Edge (sprite) ]
 
 _d07caa:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BOOMERANG_SPRITE
+        anim_script_label BOOMERANG_SPRITE
         anim_script SPRITE
         anim_draw_order RIGHT_HAND
         attacker_frame FIGHTING_2, FIGHTING_3
@@ -21556,8 +21556,8 @@ _d07caa:
 ; [ Animation Script $0010: Cards (sprite) ]
 
 _d07cbd:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CARDS_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DOOM_DARTS_SPRITE
+        anim_script_label CARDS_SPRITE
+        anim_script_label DOOM_DARTS_SPRITE
         anim_script SPRITE
         anim_draw_order RIGHT_HAND
         attacker_frame FIGHTING_2, FIGHTING_3
@@ -21589,8 +21589,8 @@ _d07cbd:
 ; [ Animation Script $002F: Shuriken, Tack Star (sprite) ]
 
 _d07cfa:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SHURIKEN_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::NINJA_STAR_SPRITE
+        anim_script_label SHURIKEN_SPRITE
+        anim_script_label NINJA_STAR_SPRITE
         anim_script SPRITE
         anim_draw_order RIGHT_HAND
         attacker_frame FIGHTING_2, FIGHTING_3
@@ -21612,10 +21612,10 @@ _d07cfa:
 ; [ Animation Script $0013: Darts (sprite) ]
 
 _d07d20:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DARTS_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TRUMP_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FULL_MOON_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CLAW_ALT_SPRITE
+        anim_script_label DARTS_SPRITE
+        anim_script_label TRUMP_SPRITE
+        anim_script_label FULL_MOON_SPRITE
+        anim_script_label CLAW_ALT_SPRITE
         anim_script SPRITE
         anim_draw_order RIGHT_HAND
         attacker_frame FIGHTING_2, FIGHTING_3
@@ -21637,7 +21637,7 @@ _d07d20:
 ; [ Animation Script $0022: Imperial, Kodachi, Blossom - Right Hand (sprite) ]
 
 _d07d46:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::NINJA_SWORD_SPRITE
+        anim_script_label NINJA_SWORD_SPRITE
         anim_script SPRITE
         anim_draw_order RIGHT_HAND
         attacker_frame FIGHTING_2, FIGHTING_3
@@ -21659,7 +21659,7 @@ _d07d46:
 ; [ Animation Script $0021: Imperial, Kodachi, Blossom - Left Hand (sprite) ]
 
 _d07d6c:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::NINJA_SWORD_ALT_SPRITE
+        anim_script_label NINJA_SWORD_ALT_SPRITE
         anim_script SPRITE
         anim_draw_order RIGHT_HAND
         attacker_frame FIGHTING_2, FIGHTING_3
@@ -21680,21 +21680,21 @@ _d07d6c:
 ; [ Animation Script XX: most weapons ]
 
 _d07d90:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CHOCO_BRUSH_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SHORT_BRUSH_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::HAWK_EYE_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_27
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SHORT_KATANA_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::BONE_CLUB_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MAIN_GAUCHE_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::AIR_LANCET_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::KNIFE_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SHORT_SWORD_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::THUNDERBLADE_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::RUNE_BLADE_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FLAME_SABRE_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::VALIANTKNIFE_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FALCHION_SPRITE
+        anim_script_label CHOCO_BRUSH_SPRITE
+        anim_script_label SHORT_BRUSH_SPRITE
+        anim_script_label HAWK_EYE_SPRITE
+        anim_script_label UNUSED_KATANA_SPRITE
+        anim_script_label SHORT_KATANA_SPRITE
+        anim_script_label BONE_CLUB_SPRITE
+        anim_script_label MAIN_GAUCHE_SPRITE
+        anim_script_label AIR_LANCET_SPRITE
+        anim_script_label KNIFE_SPRITE
+        anim_script_label SHORT_SWORD_SPRITE
+        anim_script_label THUNDERBLADE_SPRITE
+        anim_script_label RUNE_BLADE_SPRITE
+        anim_script_label FLAME_SABRE_SPRITE
+        anim_script_label VALIANTKNIFE_SPRITE
+        anim_script_label FALCHION_SPRITE
         anim_script SPRITE
         anim_draw_order RIGHT_HAND
         attacker_frame FIGHTING_2, FIGHTING_3
@@ -21717,7 +21717,7 @@ _d07d90:
 ; [ Animation Script $0018: DaVinci Brsh (sprite) ]
 
 _d07db8:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::DAVINCI_BRUSH_SPRITE
+        anim_script_label DAVINCI_BRUSH_SPRITE
         anim_script SPRITE
         anim_draw_order RIGHT_HAND
         attacker_frame FIGHTING_2, FIGHTING_3
@@ -21743,7 +21743,7 @@ _d07db8:
 ; [ Animation Script $0019: Flail, Morning Star (sprite) ]
 
 _d07dde:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::FLAIL_SPRITE
+        anim_script_label FLAIL_SPRITE
         anim_script SPRITE
         anim_draw_order RIGHT_HAND
         attacker_frame FIGHTING_2, FIGHTING_3
@@ -21769,7 +21769,7 @@ _d07dde:
 ; [ Animation Script $0038: Atma Weapon 3 (sprite) ]
 
 _d07e04:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATMA_WEAPON_3_SPRITE
+        anim_script_label ATMA_WEAPON_3_SPRITE
         anim_script SPRITE
         anim_draw_order RIGHT_HAND
         attacker_frame FIGHTING_2, FIGHTING_3
@@ -21806,7 +21806,7 @@ _d07e04:
 ; [ Animation Script $0037: Atma Weapon 2 (sprite) ]
 
 _d07e3b:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATMA_WEAPON_2_SPRITE
+        anim_script_label ATMA_WEAPON_2_SPRITE
         anim_script SPRITE
         anim_draw_order RIGHT_HAND
         attacker_frame FIGHTING_2, FIGHTING_3
@@ -21833,7 +21833,7 @@ _d07e3b:
 ; [ Animation Script $0036: Atma Weapon 1 (sprite) ]
 
 _d07e63:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATMA_WEAPON_1_SPRITE
+        anim_script_label ATMA_WEAPON_1_SPRITE
         anim_script SPRITE
         anim_draw_order RIGHT_HAND
         attacker_frame FIGHTING_2, FIGHTING_3
@@ -21857,7 +21857,7 @@ _d07e63:
 ; [ Animation Script $005C: Illumina (sprite) ]
 
 _d07e8d:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ILLUMINA_SPRITE
+        anim_script_label ILLUMINA_SPRITE
         anim_script SPRITE
         anim_draw_order RIGHT_HAND
         attacker_frame FIGHTING_2, FIGHTING_3
@@ -21883,8 +21883,8 @@ _d07e8d:
 ; [ Animation Script $001D: Murasame, Aura, Strato, Sky Render (sprite) ]
 
 _d07eb3:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::LONG_KATANA_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SCIMITAR_SPRITE
+        anim_script_label LONG_KATANA_SPRITE
+        anim_script_label SCIMITAR_SPRITE
         anim_script SPRITE
         anim_draw_order RIGHT_HAND
         attacker_frame FIGHTING_2, FIGHTING_3
@@ -21908,8 +21908,8 @@ _d07eb3:
 ; [ Animation Script $001E: Drainer, Excalibur, Ragnarok (sprite) ]
 
 _d07ed5:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::MYSTIC_SWORD_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SOUL_SABRE_SPRITE
+        anim_script_label MYSTIC_SWORD_SPRITE
+        anim_script_label SOUL_SABRE_SPRITE
         anim_script SPRITE
         anim_draw_order RIGHT_HAND
         attacker_frame FIGHTING_2, FIGHTING_3
@@ -21934,8 +21934,8 @@ _d07ed5:
 ; [ Animation Script $0024: Unarmed Attack (sprite) ]
 
 _d07ef9:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::UNARMED_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CLAW_PUNCH_SPRITE
+        anim_script_label UNARMED_SPRITE
+        anim_script_label CLAW_PUNCH_SPRITE
         anim_script SPRITE
         anim_draw_order RIGHT_HAND
         attacker_frame FIGHTING_2, WALKING_FORWARD_3
@@ -21955,10 +21955,12 @@ _d07ef9:
 
 ; ------------------------------------------------------------------------------
 
-; [ Animation Script $0025:  ]
+; [ Animation Script $0025: Unarmed pummel (sprite) ]
+
+; unused unarmed attack
 
 _d07f18:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ATTACK_ANIM_SCRIPT_37
+        anim_script_label ATTACK_ANIM_SCRIPT_37
         anim_script SPRITE
         anim_draw_order RIGHT_HAND
         attacker_frame FIGHTING_2, WALKING_FORWARD_3
@@ -22005,10 +22007,10 @@ _d07f31:
 ; [ Animation Script $002D: Mithril Pike, Stout Spear, Gold Lance (sprite) ]
 
 _d07f57:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::SPEAR_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::TRIDENT_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::AURA_LANCE_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::IMP_HALBERD_SPRITE
+        anim_script_label SPEAR_SPRITE
+        anim_script_label TRIDENT_SPRITE
+        anim_script_label AURA_LANCE_SPRITE
+        anim_script_label IMP_HALBERD_SPRITE
         anim_script SPRITE
         anim_draw_order BACK
         attacker_frame WALKING_FORWARD_1, WALKING_FORWARD_3
@@ -22027,8 +22029,8 @@ _d07f57:
 ; [ Animation Script $0032: Mithril Claw, Fire Knuckle, Dragon Claw (sprite) ]
 
 _d07f6e:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CLAW_LEFT_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::CLAW_RIGHT_SPRITE
+        anim_script_label CLAW_LEFT_SPRITE
+        anim_script_label CLAW_RIGHT_SPRITE
         anim_script SPRITE
         anim_draw_order RIGHT_HAND
         attacker_frame FIGHTING_2, FIGHTING_3
@@ -22054,8 +22056,8 @@ _d07f6e:
 ; [ Animation Script $0028: Heal Rod, Mithril Rod, Fire Rod, Ice Rod, Thunder Rod, Poison Rod, Pearl Rod, Gravity Rod, Magus Rod (sprite) ]
 
 _d07f98:
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::ROD_SPRITE
-        array_label ATTACK_ANIM_SCRIPT, ATTACK_ANIM_SCRIPT::PUNISHER_SPRITE
+        anim_script_label ROD_SPRITE
+        anim_script_label PUNISHER_SPRITE
         anim_script SPRITE
         anim_draw_order RIGHT_HAND
         attacker_frame WALKING_FORWARD_1, WALKING_FORWARD_3

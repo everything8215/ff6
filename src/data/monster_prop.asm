@@ -1,4 +1,5 @@
-.export MonsterProp, MonsterSpecialAnim
+.export MonsterProp, MonsterSpecialAnim, MonsterItems, MonsterOverlap
+.export MonsterRage, MonsterSketch, MonsterControl, MonsterAlign
 
 ; ------------------------------------------------------------------------------
 
@@ -13,10 +14,52 @@ MonsterProp:
 
 ; ------------------------------------------------------------------------------
 
+.segment "monster_items"
+
+; cf/3000
+MonsterItems:
+
+; ------------------------------------------------------------------------------
+
+; cf/3600
+.segment "monster_overlap"
+
+MonsterOverlap:
+
+; ------------------------------------------------------------------------------
+
 ; cf/37c0
 .segment "monster_special_anim"
 
 MonsterSpecialAnim:
+
+; ------------------------------------------------------------------------------
+
+; cf/3d00
+.segment "monster_control"
+
+MonsterControl:
+
+; ------------------------------------------------------------------------------
+
+; cf/4300
+.segment "monster_sketch"
+
+MonsterSketch:
+
+; ------------------------------------------------------------------------------
+
+; cf/4600
+.segment "monster_rage"
+
+MonsterRage:
+
+; ------------------------------------------------------------------------------
+
+.segment "monster_align"
+
+; ec/e800
+MonsterAlign:
 
 ; ------------------------------------------------------------------------------
 
@@ -37,6 +80,11 @@ MonsterSpecialAnim:
         metamorph 0, 0
         monster_flags HUMAN
         elem_weak POISON
+        steal POTION, TONIC
+        drop TONIC, EMPTY
+        rage SPECIAL
+        sketch BATTLE, BATTLE
+        control NONE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -60,6 +108,11 @@ MonsterSpecialAnim:
         elem_weak POISON
         immune_status1 BLIND
         immune_status2 SLEEP
+        steal TONIC, POTION
+        drop TONIC, EMPTY
+        rage FIRE
+        sketch SCAN, BATTLE
+        control SCAN
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -82,6 +135,9 @@ MonsterSpecialAnim:
         monster_status CANT_ESCAPE
         elem_weak POISON
         apply_status3 SAFE
+        steal TONIC
+        drop POTION, EMPTY
+        rage FIRA
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -110,6 +166,11 @@ MonsterSpecialAnim:
         immune_status2 {NEAR_FATAL, CONFUSE, SAP, SLEEP}
         immune_status3 {SLOW, STOP}
         apply_status3 FLYING
+        steal CHERUB_DOWN, EMPTY
+        drop NINJA_STAR, EMPTY
+        rage WATER_EDGE
+        sketch FIRE_SKEAN, WATER_EDGE
+        control FIRE_SKEAN, WATER_EDGE, BOLT_EDGE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -133,6 +194,9 @@ MonsterSpecialAnim:
         elem_weak POISON
         immune_status1 {ZOMBIE, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, IMAGE, SILENCE, BERSERK, CONFUSE}
+        rage LULLABY
+        sketch FLARE, DOOM
+        control FLARE, DOOM, HASTE2
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -157,6 +221,11 @@ MonsterSpecialAnim:
         elem_weak {FIRE, HOLY}
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY}
         immune_status2 {SILENCE, BERSERK, SLEEP}
+        steal AMULET, EMPTY
+        drop AMULET, REVIVIFY
+        rage HOLY
+        sketch BIO, HOLY
+        control BIO, HOLY
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -182,6 +251,9 @@ MonsterSpecialAnim:
         immune_status1 {IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, CONFUSE, SLEEP}
         apply_status3 SAFE
+        steal SHURIKEN, BOLT_EDGE
+        drop WATER_EDGE, EMPTY
+        rage BIO
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -207,6 +279,10 @@ MonsterSpecialAnim:
         elem_weak POISON
         immune_status1 {BLIND, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, CONFUSE, SLEEP}
+        steal AURA, EMPTY
+        rage SHOCK
+        sketch SPECIAL, WIND_SLASH
+        control SPECIAL, WIND_SLASH, CONDEMNED
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -230,6 +306,11 @@ MonsterSpecialAnim:
         elem_weak HOLY
         immune_status1 {ZOMBIE, IMP, DEAD}
         immune_status2 CONDEMNED
+        steal POTION, EMPTY
+        drop TONIC, EMPTY
+        rage THUNDARA
+        sketch DRAIN, BATTLE
+        control DRAIN, FIRE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -255,6 +336,10 @@ MonsterSpecialAnim:
         elem_weak POISON
         immune_status1 {BLIND, ZOMBIE, MAGITEK, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, BERSERK, CONFUSE, SLEEP}
+        steal MOOGLE_SUIT, EMPTY
+        rage CURA
+        sketch MUTE, CURA
+        control MUTE, CURA
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -281,6 +366,10 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, MAGITEK, VANISH, IMP, PETRIFY}
         immune_status2 {NEAR_FATAL, SILENCE, BERSERK, SLEEP}
         apply_status3 FLYING
+        rage THUNDAGA
+        sketch SPECIAL, THUNDAGA
+        control SPECIAL, THUNDAGA, FLASH_RAIN
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -305,6 +394,9 @@ MonsterSpecialAnim:
         elem_weak ICE
         immune_status1 POISON
         apply_status2 BERSERK
+        steal BANDANA, EMPTY
+        drop TONIC, EMPTY
+        rage STONE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -329,6 +421,10 @@ MonsterSpecialAnim:
         elem_weak {LIGHTNING, HOLY, WATER}
         immune_status1 {ZOMBIE, POISON, IMP}
         immune_status2 {CONDEMNED, NEAR_FATAL, BERSERK, CONFUSE}
+        steal CURE_RING, EMPTY
+        rage L3_CONFUSE
+        sketch SPECIAL, L3_CONFUSE
+        control SPECIAL, L3_CONFUSE, L4_FLARE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -354,6 +450,11 @@ MonsterSpecialAnim:
         immune_status1 IMP
         immune_status2 {NEAR_FATAL, SILENCE, BERSERK, CONFUSE, SLEEP}
         immune_status3 STOP
+        steal CRYSTAL, EMPTY
+        rage CLEANSWEEP
+        sketch L5_DOOM, CLEANSWEEP
+        control L5_DOOM, CLEANSWEEP, WHITE_WIND
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -381,6 +482,12 @@ MonsterSpecialAnim:
         immune_status2 {SILENCE, BERSERK, SLEEP}
         apply_status2 SAP
         apply_status3 FLYING
+        steal POTION, EMPTY
+        drop SOFT, EMPTY
+        rage DEMI
+        sketch QUARTR, DEMI
+        control FIRE, DEMI
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -405,6 +512,11 @@ MonsterSpecialAnim:
         elem_weak {FIRE, HOLY}
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY}
         immune_status2 {SILENCE, BERSERK, SLEEP}
+        steal POTION, EMPTY
+        drop REVIVIFY, GREEN_CHERRY
+        rage ELF_FIRE
+        sketch DREAD, BATTLE
+        control DREAD
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -429,6 +541,9 @@ MonsterSpecialAnim:
         elem_weak {FIRE, HOLY}
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY}
         immune_status2 {SILENCE, BERSERK, SLEEP}
+        steal REMEDY, EMPTY
+        drop EMPTY, REVIVIFY
+        rage DEZONE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -450,6 +565,10 @@ MonsterSpecialAnim:
         metamorph 0, 0
         monster_flags HUMAN
         elem_weak POISON
+        steal TONIC
+        rage BREAK
+        sketch FIRE, BATTLE
+        control FIRE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -472,6 +591,10 @@ MonsterSpecialAnim:
         monster_status CANT_SUPLEX
         immune_status1 BLIND
         immune_status2 {SILENCE, BERSERK}
+        steal TONIC, ANTIDOTE
+        rage SNARE
+        sketch SPECIAL, SNARE
+        control NONE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -496,6 +619,9 @@ MonsterSpecialAnim:
         elem_weak FIRE
         immune_status1 BLIND
         immune_status2 SLEEP
+        steal TONIC
+        drop TONIC, EMPTY
+        rage POISON
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -520,6 +646,9 @@ MonsterSpecialAnim:
         elem_weak FIRE
         immune_status1 {ZOMBIE, POISON, MAGITEK, VANISH}
         immune_status2 {SILENCE, CONFUSE}
+        steal SNEAK_RING, EMPTY
+        rage NET
+        sketch SPECIAL, FIRA
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -543,6 +672,11 @@ MonsterSpecialAnim:
         elem_absorb LIGHTNING
         immune_status1 PETRIFY
         immune_status3 {SLOW, STOP}
+        steal MITHRIL_CLAW, TONIC
+        drop POTION, EMPTY
+        rage MEGA_VOLT
+        sketch MEGA_VOLT, GIGA_VOLT
+        control MEGA_VOLT
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -567,6 +701,10 @@ MonsterSpecialAnim:
         elem_weak HOLY
         immune_status1 {BLIND, POISON, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, SLEEP}
+        steal THUNDER_SHLD, EMPTY
+        rage SNOWSTORM
+        sketch SPECIAL, SLIDE
+        control SPECIAL, SNOWSTORM, BLASTER
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -588,6 +726,9 @@ MonsterSpecialAnim:
         metamorph 2, 0
         elem_absorb ICE
         elem_weak {FIRE, WATER}
+        steal TONIC
+        drop TONIC, EMPTY
+        rage SPECIAL
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -607,6 +748,10 @@ MonsterSpecialAnim:
         attack_anim UNARMED
         special_attack SMALL_PIERCE, DMG_400_PCT
         metamorph 10, 4
+        steal POTION, EMPTY
+        drop TONIC, EMPTY
+        rage SPECIAL
+        sketch SPECIAL, BLASTER
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -628,6 +773,9 @@ MonsterSpecialAnim:
         metamorph 2, 0
         monster_status CANT_ESCAPE
         elem_weak FIRE
+        steal TONIC
+        drop TONIC, EMPTY
+        rage SPECIAL
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -647,6 +795,9 @@ MonsterSpecialAnim:
         special_attack SMALL_PIERCE, DMG_150_PCT
         metamorph 2, 0
         elem_weak FIRE
+        steal POTION, TONIC
+        drop POTION, EMPTY
+        rage SPECIAL
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -668,6 +819,11 @@ MonsterSpecialAnim:
         monster_status CANT_ESCAPE
         elem_weak FIRE
         immune_status2 SLEEP
+        steal POTION, TONIC
+        drop POTION, EMPTY
+        rage SNOWSTORM
+        sketch SPECIAL, SNOWSTORM
+        control SPECIAL, SNOWSTORM
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -692,6 +848,8 @@ MonsterSpecialAnim:
         elem_weak FIRE
         immune_status1 PETRIFY
         immune_status2 SLEEP
+        steal POTION, FENIX_DOWN
+        rage SPECIAL
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -714,6 +872,11 @@ MonsterSpecialAnim:
         monster_flags IMP_DMG_BONUS
         immune_status1 {POISON, DEAD}
         immune_status2 CONDEMNED
+        steal GAIA_GEAR, EMPTY
+        drop POTION, EMPTY
+        rage CYCLONIC
+        sketch SPECIAL, ABSOLUTE0
+        control SPECIAL, SNOWSTORM
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -737,6 +900,9 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, MAGITEK, VANISH, IMP, DEAD}
         immune_status2 {CONDEMNED, BERSERK, CONFUSE}
         immune_status3 {SLOW, STOP}
+        rage AQUA_RAKE
+        sketch SPECIAL, AQUA_RAKE
+        control SPECIAL, AQUA_RAKE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -759,6 +925,11 @@ MonsterSpecialAnim:
         immune_status1 ALL
         immune_status2 {CONDEMNED, NEAR_FATAL, IMAGE, SILENCE, CONFUSE, SAP, SLEEP}
         immune_status3 {SLOW, STOP}
+        steal HYPER_WRIST, EMPTY
+        drop GOLD_ARMOR, EMPTY
+        rage AQUA_RAKE
+        sketch SPECIAL, AQUA_RAKE
+        control SPECIAL, AQUA_RAKE, SNOWSTORM
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -781,6 +952,11 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, POISON, IMP}
         immune_status2 {CONDEMNED, SILENCE, CONFUSE, SLEEP}
         immune_status3 {SLOW, STOP}
+        steal RUNNINGSHOES, EMPTY
+        drop X_POTION, EMPTY
+        rage METEOR
+        sketch SPECIAL, METEOR
+        control SPECIAL, METEOR, FIRAGA
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -801,6 +977,10 @@ MonsterSpecialAnim:
         special_attack SMALL_PIERCE, SAP, NO_DMG
         metamorph 0, 0
         elem_weak ICE
+        steal EMPTY, ANTIDOTE
+        rage STEP_MINE
+        sketch SPECIAL, STEP_MINE
+        control SPECIAL, STEP_MINE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -824,6 +1004,12 @@ MonsterSpecialAnim:
         elem_weak FIRE
         immune_status1 IMP
         apply_status3 FLYING
+        steal MAIN_GAUCHE, MITHRILKNIFE
+        drop POTION, EMPTY
+        rage FIRE_BALL
+        sketch SPECIAL, FIRE_BALL
+        control SPECIAL, FIRE_BALL
+        align FLYING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -849,6 +1035,11 @@ MonsterSpecialAnim:
         elem_weak {FIRE, ICE, HOLY, WATER}
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY}
         immune_status2 {SILENCE, BERSERK, SLEEP}
+        steal REMEDY, REVIVIFY
+        rage SAND_STORM
+        sketch SPECIAL, SAND_STORM
+        control SPECIAL, SAND_STORM, DEZONE
+        align BURIED
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -870,6 +1061,11 @@ MonsterSpecialAnim:
         elem_absorb HOLY
         immune_status1 {POISON, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, IMAGE, BERSERK, CONFUSE, SAP, SLEEP}
+        steal HOLY_LANCE, X_POTION
+        rage HOLY
+        sketch FLARE, HOLY
+        control HOLY, HOLY, HOLY
+        align BURIED
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -895,6 +1091,11 @@ MonsterSpecialAnim:
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, BERSERK, CONFUSE, SLEEP}
         immune_status3 {SLOW, STOP}
         apply_status3 FLYING
+        steal POD_BRACELET, EMPTY
+        rage N_CROSS
+        sketch FALLEN_ONE, N_CROSS
+        control FALLEN_ONE, N_CROSS, S_CROSS
+        align BURIED
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -919,6 +1120,10 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, ZOMBIE, MAGITEK, IMP, PETRIFY, DEAD}
         immune_status2 ALL
         immune_status3 STOP
+        steal RIBBON, EMPTY
+        drop ECONOMIZER, EMPTY
+        rage DISASTER
+        sketch SPECIAL, STEP_MINE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -943,6 +1148,11 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, ZOMBIE, POISON, MAGITEK, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, IMAGE, SILENCE, BERSERK, CONFUSE, SAP}
         immune_status3 STOP
+        steal IMPS_ARMOR, EMPTY
+        drop IMP_HALBERD, EMPTY
+        rage METEO
+        sketch SPECIAL, AERO
+        control SPECIAL, SLOW, HASTE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -966,6 +1176,9 @@ MonsterSpecialAnim:
         elem_weak FIRE
         immune_status1 IMP
         apply_status3 FLYING
+        steal TONIC
+        rage BREAK
+        align FLYING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -988,6 +1201,9 @@ MonsterSpecialAnim:
         monster_flags IMP_DMG_BONUS
         elem_weak FIRE
         immune_status1 IMP
+        steal POTION, EYEDROP
+        drop POTION, EMPTY
+        rage SPECIAL
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1011,6 +1227,12 @@ MonsterSpecialAnim:
         elem_weak WIND
         immune_status1 IMP
         apply_status3 FLYING
+        steal FENIX_DOWN, POTION
+        drop FENIX_DOWN, EMPTY
+        rage SHIMSHAM
+        sketch SPECIAL, SHIMSHAM
+        control SPECIAL, SHIMSHAM
+        align FLYING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1034,6 +1256,11 @@ MonsterSpecialAnim:
         immune_status1 {IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, SLEEP}
         apply_status3 FLYING
+        steal FENIX_DOWN, EMPTY
+        rage CYCLONIC
+        sketch SPECIAL, CYCLONIC
+        control SPECIAL, CYCLONIC, AERO
+        align FLYING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1057,6 +1284,11 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, IMP, PETRIFY}
         immune_status2 {NEAR_FATAL, SILENCE, SLEEP}
         apply_status3 SAFE
+        steal EMPTY, POTION
+        drop WARP_STONE, EMPTY
+        rage NET
+        sketch SPECIAL, NET
+        control SPECIAL, NET
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1081,6 +1313,11 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, POISON, MAGITEK, IMP, PETRIFY}
         immune_status2 SAP
         apply_status3 FLYING
+        steal AUTOCROSSBOW, EMPTY
+        rage L3_CONFUSE
+        sketch L5_DOOM, L3_CONFUSE
+        control L5_DOOM, L3_CONFUSE, L4_FLARE
+        align CEILING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1104,6 +1341,9 @@ MonsterSpecialAnim:
         elem_weak FIRE
         immune_status1 IMP
         apply_status3 FLYING
+        steal TONIC
+        rage SPECIAL
+        align FLYING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1128,6 +1368,10 @@ MonsterSpecialAnim:
         immune_status1 IMP
         immune_status2 SLEEP
         apply_status3 FLYING
+        steal ANTIDOTE
+        drop POTION, EMPTY
+        rage BERSERK
+        align FLYING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1150,6 +1394,11 @@ MonsterSpecialAnim:
         elem_weak FIRE
         immune_status1 {BLIND, POISON, IMP}
         immune_status2 {BERSERK, CONFUSE}
+        steal EMPTY, TONIC
+        drop SLEEPING_BAG, EMPTY
+        rage MEGA_VOLT
+        sketch SPECIAL, MEGA_VOLT
+        control SPECIAL, MEGA_VOLT
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1172,6 +1421,10 @@ MonsterSpecialAnim:
         elem_weak FIRE
         immune_status1 {IMP, DEAD}
         immune_status2 {CONDEMNED, CONFUSE, SLEEP}
+        steal POISON_CLAW, EMPTY
+        rage SHRAPNEL
+        sketch SPECIAL, LODE_STONE
+        control SPECIAL, SHRAPNEL
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1195,6 +1448,8 @@ MonsterSpecialAnim:
         elem_absorb WATER
         elem_weak FIRE
         immune_status1 IMP
+        steal REMEDY, TONIC
+        rage BIO
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1219,6 +1474,10 @@ MonsterSpecialAnim:
         immune_status1 ALL
         immune_status2 ALL
         immune_status3 {SLOW, STOP}
+        steal NUTKIN_SUIT, EMPTY
+        rage CHARM
+        sketch SPECIAL, CHARM
+        control SPECIAL, CHARM
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1242,6 +1501,10 @@ MonsterSpecialAnim:
         elem_weak FIRE
         immune_status1 {BLIND, POISON, IMP}
         immune_status2 {SILENCE, BERSERK, CONFUSE, SLEEP}
+        steal TITANIUM, EMPTY
+        rage LIFESHAVER
+        sketch SPECIAL, LIFESHAVER
+        control SPECIAL, LIFESHAVER
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1267,6 +1530,11 @@ MonsterSpecialAnim:
         elem_weak FIRE
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY}
         immune_status2 {NEAR_FATAL, SILENCE, BERSERK, SLEEP}
+        steal ECHO_SCREEN, EMPTY
+        drop SMOKE_BOMB, EMPTY
+        rage BIO
+        sketch SPECIAL, BIO
+        control SPECIAL, BIO, DOOM
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1288,6 +1556,9 @@ MonsterSpecialAnim:
         metamorph 0, 0
         immune_status1 IMP
         apply_status3 SAFE
+        steal TONIC, ANTIDOTE
+        rage SPECIAL
+        control SPECIAL, POISON
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1312,6 +1583,10 @@ MonsterSpecialAnim:
         immune_status1 {PETRIFY, DEAD}
         immune_status2 CONDEMNED
         apply_status3 SAFE
+        rage FLARE
+        sketch BATTLE, BATTLE
+        control HYPERDRIVE, SHRAPNEL, BATTLE
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1335,6 +1610,9 @@ MonsterSpecialAnim:
         elem_weak {FIRE, LIGHTNING}
         immune_status1 IMP
         apply_status3 SAFE
+        steal POTION, TONIC
+        drop EYEDROP, EMPTY
+        rage SPECIAL
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1357,6 +1635,9 @@ MonsterSpecialAnim:
         elem_absorb WATER
         elem_weak {FIRE, LIGHTNING}
         immune_status1 {BLIND, IMP}
+        steal MITHRIL_CLAW, TONIC
+        drop TONIC, EMPTY
+        rage SPECIAL
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1381,6 +1662,12 @@ MonsterSpecialAnim:
         elem_weak LIGHTNING
         immune_status1 IMP
         apply_status1 BLIND
+        steal POTION, EMPTY
+        drop FENIX_DOWN, EMPTY
+        rage AQUA_RAKE
+        sketch SPECIAL, AQUA_RAKE
+        control SPECIAL, AQUA_RAKE
+        align BURIED
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1403,6 +1690,11 @@ MonsterSpecialAnim:
         elem_weak ICE
         immune_status1 POISON
         immune_status2 {BERSERK, CONFUSE, SLEEP}
+        steal TACK_STAR, POTION
+        rage SLIMER
+        sketch SPECIAL, SLIMER
+        control SPECIAL, SLIMER
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1426,6 +1718,11 @@ MonsterSpecialAnim:
         elem_weak ICE
         immune_status1 PETRIFY
         immune_status2 {NEAR_FATAL, SILENCE}
+        steal DRAINER, EMPTY
+        drop SOFT, EMPTY
+        rage BREAK
+        sketch IMP, REMEDY
+        control BREAK, DISCHORD
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1448,6 +1745,10 @@ MonsterSpecialAnim:
         elem_weak ICE
         immune_status1 {POISON, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, SILENCE, SLEEP}
+        steal SLEEPING_BAG, TONIC
+        rage QUAKE
+        sketch SPECIAL, QUAKE
+        control SPECIAL, QUAKE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1473,6 +1774,10 @@ MonsterSpecialAnim:
         elem_weak {ICE, WATER}
         immune_status1 {IMP, PETRIFY}
         immune_status2 SLEEP
+        steal REMEDY, EMPTY
+        rage SAND_STORM
+        sketch SPECIAL, SAND_STORM
+        control SPECIAL, SAND_STORM, QUAKE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1497,6 +1802,11 @@ MonsterSpecialAnim:
         elem_weak {FIRE, POISON}
         immune_status1 {ZOMBIE, IMP}
         immune_status2 CONFUSE
+        steal ELIXIR, MITHRIL_VEST
+        drop REMEDY
+        rage VIRITE
+        sketch SPECIAL, VIRITE
+        control SPECIAL, VIRITE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1519,6 +1829,9 @@ MonsterSpecialAnim:
         elem_weak {ICE, WATER}
         immune_status1 {ZOMBIE, POISON, MAGITEK, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, CONFUSE, SAP}
+        rage TORNADO
+        sketch BATTLE, BATTLE
+        control SNEEZE, SNEEZE, SNEEZE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1542,6 +1855,10 @@ MonsterSpecialAnim:
         elem_weak {LIGHTNING, WATER}
         immune_status1 {ZOMBIE, POISON, MAGITEK, IMP, PETRIFY}
         immune_status2 SAP
+        steal EMPTY, TONIC
+        rage IMP
+        sketch IMP, ROULETTE
+        control DEMI, QUARTR
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1564,6 +1881,11 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, POISON, MAGITEK, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, SAP}
         apply_status3 SAFE
+        steal POTION, TONIC
+        drop EMPTY, POTION
+        rage TEK_LASER
+        sketch TEK_LASER, BATTLE
+        control TEK_LASER
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1588,6 +1910,11 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, POISON, MAGITEK, IMP, PETRIFY}
         immune_status2 SAP
         apply_status3 FLYING
+        steal EMPTY, TINCTURE
+        rage TEK_LASER
+        sketch SPECIAL, TEK_LASER
+        control SPECIAL, TEK_LASER
+        align FLYING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1610,6 +1937,12 @@ MonsterSpecialAnim:
         immune_status1 ALL
         immune_status2 ALL
         apply_status3 FLYING
+        steal X_POTION, EMPTY
+        drop GREEN_BERET
+        rage SONIC_BOOM
+        sketch LAUNCHER, TEK_LASER
+        control TEK_LASER, FIRE_BALL
+        align FLYING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1635,6 +1968,10 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, ZOMBIE, POISON, MAGITEK, VANISH, IMP, PETRIFY}
         immune_status2 {NEAR_FATAL, IMAGE, SILENCE, BERSERK, CONFUSE, SAP, SLEEP}
         apply_status3 REFLECT
+        steal DEBILITATOR, EMPTY
+        rage GRAV_BOMB
+        sketch SPECIAL, MEGAZERK
+        control SPECIAL, TEK_LASER, ABSOLUTE0
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1661,6 +1998,12 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY}
         immune_status2 {SILENCE, BERSERK, SLEEP}
         apply_status3 FLYING
+        steal TONIC
+        drop TONIC, EMPTY
+        rage BLAZE
+        sketch SLOW, BATTLE
+        control SLOW
+        align FLYING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1683,6 +2026,10 @@ MonsterSpecialAnim:
         elem_null {POISON, WIND, HOLY, EARTH, WATER}
         elem_weak FIRE
         immune_status1 {BLIND, POISON, IMP, PETRIFY}
+        steal MAGICITE, TONIC
+        rage SLIMER
+        sketch SPECIAL, SLIMER
+        control SPECIAL, SLIMER
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1709,6 +2056,12 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY}
         immune_status2 {SILENCE, BERSERK, SLEEP}
         apply_status3 FLYING
+        steal AMULET, EMPTY
+        drop REVIVIFY, EMPTY
+        rage LIFESHAVER
+        sketch SPECIAL, LIFESHAVER
+        control SPECIAL, LIFESHAVER
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1733,6 +2086,10 @@ MonsterSpecialAnim:
         elem_weak {FIRE, HOLY}
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY}
         immune_status2 {SILENCE, BERSERK, SLEEP}
+        steal EMPTY, GREEN_CHERRY
+        rage POISON
+        sketch SPECIAL, POISON
+        control SPECIAL, POISON
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1759,6 +2116,11 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, ZOMBIE, POISON, IMP}
         immune_status2 {SILENCE, BERSERK, SLEEP}
         apply_status3 FLYING
+        steal EARRINGS, EMPTY
+        rage BLOW_FISH
+        sketch SPECIAL, BLOW_FISH
+        control SPECIAL, BLOW_FISH
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1786,6 +2148,10 @@ MonsterSpecialAnim:
         immune_status2 {SILENCE, BERSERK, SLEEP}
         immune_status3 {SLOW, STOP}
         apply_status1 {BLIND, POISON}
+        steal EMPTY, TONIC
+        rage SLIMER
+        sketch SPECIAL, SLIMER
+        control SPECIAL, SLIMER
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1809,6 +2175,11 @@ MonsterSpecialAnim:
         elem_weak {ICE, WATER}
         immune_status1 {BLIND, ZOMBIE, POISON, MAGITEK, VANISH, IMP, PETRIFY}
         immune_status2 ALL
+        steal SOFT, EMPTY
+        drop SOFT, EMPTY
+        rage BLOW_FISH
+        sketch SPECIAL, BLOW_FISH
+        control SPECIAL, BLOW_FISH
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1830,6 +2201,11 @@ MonsterSpecialAnim:
         metamorph 0, 0
         monster_flags HUMAN
         elem_weak POISON
+        steal TONIC
+        drop TONIC, EMPTY
+        rage EXPLODER
+        sketch SPECIAL, FLARE
+        control SPECIAL, SPECIAL, SPECIAL
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1854,6 +2230,11 @@ MonsterSpecialAnim:
         immune_status1 IMP
         immune_status3 {SLOW, STOP}
         apply_status3 {FLYING, HASTE}
+        steal DRAGOONBOOTS, GOGGLES
+        drop BARRIER_RING, EMPTY
+        rage HASTE
+        sketch SPECIAL, FIRE_WALL
+        control SPECIAL, DRAIN
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1878,6 +2259,12 @@ MonsterSpecialAnim:
         elem_weak {ICE, WATER}
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY}
         apply_status3 FLYING
+        steal POTION, TONIC
+        drop POTION, EMPTY
+        rage BLAZE
+        sketch EXPLODER, BLAZE
+        control EXPLODER, BLAZE
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1903,6 +2290,11 @@ MonsterSpecialAnim:
         immune_status1 ALL
         immune_status2 ALL
         immune_status3 {SLOW, STOP}
+        steal FAKEMUSTACHE, EMPTY
+        rage LULLABY
+        sketch SPECIAL, LULLABY
+        control SPECIAL, LULLABY, CONDEMNED
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1928,6 +2320,11 @@ MonsterSpecialAnim:
         immune_status1 {POISON, IMP}
         immune_status2 NEAR_FATAL
         apply_status3 {FLYING, REFLECT}
+        steal ANTIDOTE, EMPTY
+        rage METEOR
+        sketch SPECIAL, METEOR
+        control SPECIAL, METEOR, LODE_STONE
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1951,6 +2348,10 @@ MonsterSpecialAnim:
         elem_weak POISON
         immune_status1 {POISON, IMP}
         immune_status2 {BERSERK, CONFUSE}
+        steal THIEFKNIFE, POTION
+        rage BLIZZARA
+        sketch FIRA, BLIZZARA
+        control FIRA, BLIZZARA, THUNDARA
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -1973,6 +2374,10 @@ MonsterSpecialAnim:
         monster_flags {HUMAN, IMP_DMG_BONUS}
         elem_absorb EARTH
         elem_weak POISON
+        steal ATLAS_ARMLET, EMPTY
+        rage MAGNITUDE8
+        sketch SPECIAL, MAGNITUDE8
+        control SPECIAL, MAGNITUDE8
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2000,6 +2405,10 @@ MonsterSpecialAnim:
         immune_status1 DEAD
         immune_status2 {CONDEMNED, SILENCE, BERSERK, CONFUSE, SAP, SLEEP}
         immune_status3 {SLOW, STOP}
+        drop TINTINABAR, EMPTY
+        rage BREAK
+        sketch SPECIAL, BREAK
+        control SPECIAL, BREAK
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2023,6 +2432,10 @@ MonsterSpecialAnim:
         immune_status1 ALL
         immune_status2 ALL
         immune_status3 {SLOW, STOP}
+        steal ELIXIR, TONIC
+        rage CURAGA
+        sketch REMEDY, CURAGA
+        control REMEDY, CURAGA, TORNADO
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2048,6 +2461,11 @@ MonsterSpecialAnim:
         immune_status1 {IMP, PETRIFY}
         immune_status2 ALL
         apply_status3 FLYING
+        steal EMPTY, SUPER_BALL
+        drop MAGICITE, EMPTY
+        rage MELTDOWN
+        sketch BATTLE, DISASTER
+        control BIG_GUARD
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2072,6 +2490,11 @@ MonsterSpecialAnim:
         immune_status1 POISON
         immune_status2 SLEEP
         apply_status3 REFLECT
+        steal POTION, EMPTY
+        rage DISCHORD
+        sketch SPECIAL, DISCHORD
+        control SPECIAL, DISCHORD, RAID
+        align BURIED
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2096,6 +2519,9 @@ MonsterSpecialAnim:
         immune_status1 PETRIFY
         immune_status2 {NEAR_FATAL, SLEEP}
         apply_status1 POISON
+        steal DIAMOND_VEST, TINCTURE
+        rage SLOW_2
+        control SPECIAL, SURGE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2122,6 +2548,12 @@ MonsterSpecialAnim:
         immune_status2 {SILENCE, CONFUSE, SLEEP}
         apply_status1 BLIND
         apply_status3 FLYING
+        steal TONIC, EMPTY
+        drop X_POTION, EMPTY
+        rage GIGA_VOLT
+        sketch SPECIAL, GIGA_VOLT
+        control SPECIAL, GIGA_VOLT
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2148,6 +2580,11 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY}
         immune_status2 {SILENCE, BERSERK, SLEEP}
         apply_status3 FLYING
+        steal TONIC
+        drop TONIC, EMPTY
+        rage THUNDARA
+        sketch FIRE, DEZONE
+        control FIRE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2170,6 +2607,10 @@ MonsterSpecialAnim:
         monster_status HARDER_TO_RUN
         elem_weak ICE
         immune_status1 POISON
+        steal REMEDY, EMPTY
+        rage STEP_MINE
+        sketch SPECIAL, STEP_MINE
+        control SPECIAL, STEP_MINE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2190,6 +2631,9 @@ MonsterSpecialAnim:
         special_attack ARC_SLASH, DMG_150_PCT
         metamorph 0, 0
         elem_weak {ICE, WATER}
+        steal ANTIDOTE
+        drop ANTIDOTE, EMPTY
+        rage SPECIAL
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2210,6 +2654,9 @@ MonsterSpecialAnim:
         special_attack STING, STOP, NO_DMG
         metamorph 0, 0
         elem_weak {ICE, WATER}
+        steal EMPTY, TONIC
+        drop TONIC, EMPTY
+        rage SPECIAL
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2234,6 +2681,9 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, IMP}
         immune_status2 {SILENCE, BERSERK, CONFUSE, SLEEP}
         apply_status1 BLIND
+        steal EMPTY, POTION
+        rage SPECIAL
+        sketch SPECIAL, AQUA_RAKE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2257,6 +2707,11 @@ MonsterSpecialAnim:
         elem_weak {ICE, WATER}
         immune_status1 {BLIND, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, SILENCE, BERSERK, CONFUSE, SLEEP}
+        steal EMPTY, POTION
+        rage SAND_STORM
+        sketch SPECIAL, SAND_STORM
+        control SPECIAL, SAND_STORM
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2284,6 +2739,12 @@ MonsterSpecialAnim:
         immune_status2 {SILENCE, BERSERK, SLEEP}
         apply_status2 SAP
         apply_status3 FLYING
+        steal TONIC
+        drop POTION, EMPTY
+        rage BLIZZARA
+        sketch SPECIAL, FIRAGA
+        control SPECIAL, FIRE
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2308,6 +2769,11 @@ MonsterSpecialAnim:
         elem_weak FIRE
         immune_status1 IMP
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, SLEEP}
+        steal X_POTION, EMPTY
+        drop REMEDY, REVIVIFY
+        rage SOUR_MOUTH
+        sketch SPECIAL, SOUR_MOUTH
+        control SPECIAL, SOUR_MOUTH
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2329,6 +2795,9 @@ MonsterSpecialAnim:
         metamorph 0, 2
         monster_status CANT_SUPLEX
         elem_weak FIRE
+        steal REMEDY, TONIC
+        rage SPECIAL
+        control SPECIAL, MAGNITUDE8
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2349,6 +2818,10 @@ MonsterSpecialAnim:
         special_attack MUSIC_NOTE, SLEEP, NO_DMG
         metamorph 0, 2
         elem_weak FIRE
+        steal TONIC
+        drop TONIC, EMPTY
+        rage DOOM
+        control SPECIAL, DREAD
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2371,6 +2844,10 @@ MonsterSpecialAnim:
         monster_status {FIRST_STRIKE, CANT_ESCAPE}
         elem_weak POISON
         immune_status1 POISON
+        steal EMPTY, MITHRILKNIFE
+        drop POTION
+        rage WIND_SLASH
+        control SPECIAL, THUNDARA
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2393,6 +2870,8 @@ MonsterSpecialAnim:
         monster_flags HUMAN
         monster_status CANT_ESCAPE
         elem_weak POISON
+        steal MITHRILBLADE, TONIC
+        rage SPECIAL
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2415,6 +2894,11 @@ MonsterSpecialAnim:
         monster_flags {HUMAN, IMP_DMG_BONUS}
         elem_weak POISON
         apply_status3 SAFE
+        steal MITHRIL_SHLD, TONIC
+        drop GREEN_CHERRY, EMPTY
+        rage CURA
+        sketch SPECIAL, CURA
+        control SPECIAL, CURA
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2441,6 +2925,10 @@ MonsterSpecialAnim:
         elem_weak HOLY
         immune_status1 {PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, CONFUSE}
+        steal TACK_STAR, SHURIKEN
+        rage WIND_SLASH
+        sketch SPECIAL, WIND_SLASH
+        control SPECIAL, WIND_SLASH, RAGE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2466,6 +2954,11 @@ MonsterSpecialAnim:
         elem_weak {LIGHTNING, POISON}
         immune_status1 {PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, SLEEP}
+        steal MURASAME, ASHURA
+        drop EMPTY, REVIVIFY
+        rage STORM
+        sketch BATTLE, METEOR
+        control COLD_DUST, WHITE_WIND
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2489,6 +2982,11 @@ MonsterSpecialAnim:
         elem_weak {LIGHTNING, POISON}
         immune_status1 {IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, SILENCE, BERSERK, CONFUSE}
+        steal WARP_STONE, EMPTY
+        drop WARP_STONE, EMPTY
+        rage HOLY
+        sketch SPECIAL, HOLY
+        control SPECIAL, HOLY
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2513,6 +3011,10 @@ MonsterSpecialAnim:
         elem_weak POISON
         immune_status1 {BLIND, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE}
+        steal GOGGLES, EMPTY
+        rage HOLY
+        sketch FLARE, HOLY
+        control FLARE, HOLY, BLIZZAGA
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2537,6 +3039,12 @@ MonsterSpecialAnim:
         elem_weak {LIGHTNING, POISON}
         immune_status1 IMP
         apply_status3 FLYING
+        steal GREEN_BERET, TONIC
+        drop MITHRIL_ROD, EMPTY
+        rage THUNDARA
+        sketch SPECIAL, THUNDARA
+        control SPECIAL, THUNDARA, ACID_RAIN
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2558,6 +3066,11 @@ MonsterSpecialAnim:
         metamorph 0, 0
         monster_flags {HUMAN, IMP_DMG_BONUS}
         elem_absorb POISON
+        steal HEAD_BAND, TONIC
+        drop MITHRILKNIFE, EMPTY
+        rage STONE
+        sketch SPECIAL, STONE
+        control SPECIAL, STONE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2583,6 +3096,10 @@ MonsterSpecialAnim:
         immune_status1 IMP
         immune_status2 {CONDEMNED, SILENCE, BERSERK, SLEEP}
         apply_status3 REFLECT
+        steal MITHRILGLOVE, EMPTY
+        rage THUNDAGA
+        sketch FIRAGA, THUNDAGA
+        control FIRAGA, THUNDAGA, BLIZZAGA
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2611,6 +3128,12 @@ MonsterSpecialAnim:
         immune_status3 {SLOW, STOP}
         apply_status2 SAP
         apply_status3 FLYING
+        steal POTION, REVIVIFY
+        drop REVIVIFY, EMPTY
+        rage IMP
+        sketch SPECIAL, SPECIAL
+        control SPECIAL, IMP
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2637,6 +3160,11 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY}
         immune_status2 {SILENCE, BERSERK, SLEEP}
         immune_status3 {SLOW, STOP}
+        steal DIAMOND_VEST, POTION
+        drop AMULET, REVIVIFY
+        rage FLARE
+        sketch SPECIAL, FLARE
+        control SPECIAL, FLARE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2662,6 +3190,11 @@ MonsterSpecialAnim:
         elem_weak {FIRE, HOLY}
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY}
         immune_status2 {SILENCE, BERSERK, SLEEP}
+        steal WARP_STONE, EMPTY
+        drop WARP_STONE, EMPTY
+        rage DOOM
+        sketch SPECIAL, DOOM
+        control SPECIAL, DOOM, DEZONE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2683,6 +3216,8 @@ MonsterSpecialAnim:
         metamorph 2, 0
         elem_weak FIRE
         apply_status3 HASTE
+        steal TONIC
+        rage SPECIAL
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2705,6 +3240,10 @@ MonsterSpecialAnim:
         elem_weak {ICE, WATER}
         immune_status1 POISON
         apply_status2 SAP
+        steal ELIXIR, EMPTY
+        rage WHITE_WIND
+        sketch SPECIAL, WHITE_WIND
+        control SPECIAL, WHITE_WIND
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2727,6 +3266,8 @@ MonsterSpecialAnim:
         monster_status CANT_ESCAPE
         elem_absorb POISON
         elem_weak FIRE
+        steal EMPTY, POTION
+        rage SPECIAL
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2752,6 +3293,10 @@ MonsterSpecialAnim:
         elem_weak HOLY
         immune_status1 {PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE}
+        steal WARP_STONE, EMPTY
+        drop WARP_STONE, EMPTY
+        rage CAVE_IN
+        sketch SPECIAL, SHIMSHAM
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2776,6 +3321,10 @@ MonsterSpecialAnim:
         immune_status1 {PETRIFY, DEAD}
         immune_status2 CONDEMNED
         apply_status3 SAFE
+        steal FLASH, EMPTY
+        rage RERAISE
+        sketch SPECIAL, RERAISE
+        control SPECIAL, RERAISE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2796,6 +3345,9 @@ MonsterSpecialAnim:
         special_attack SMALL_PIERCE, DMG_150_PCT
         metamorph 2, 0
         elem_weak WATER
+        steal POTION
+        drop TONIC, EMPTY
+        rage RAISE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2818,6 +3370,10 @@ MonsterSpecialAnim:
         metamorph 10, 4
         elem_weak {FIRE, WATER}
         immune_status2 SILENCE
+        steal TABBY_SUIT, EMPTY
+        rage BLASTER
+        sketch SPECIAL, BLASTER
+        control SPECIAL, BLASTER
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2837,6 +3393,9 @@ MonsterSpecialAnim:
         attack_anim DRAGON_CLAW
         special_attack BUBBLE, POISON, NO_DMG
         metamorph 2, 0
+        steal TONIC
+        drop DRIED_MEAT, EMPTY
+        rage DRAIN
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2858,6 +3417,8 @@ MonsterSpecialAnim:
         metamorph 2, 0
         monster_status CANT_ESCAPE
         elem_weak FIRE
+        steal POTION
+        rage SPECIAL
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2879,6 +3440,10 @@ MonsterSpecialAnim:
         metamorph 2, 2
         monster_flags IMP_DMG_BONUS
         elem_weak FIRE
+        steal POTION, TONIC
+        drop SOFT, EMPTY
+        rage SNOWSTORM
+        sketch SPECIAL, SNOWSTORM
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2900,6 +3465,9 @@ MonsterSpecialAnim:
         metamorph 2, 2
         monster_flags IMP_DMG_BONUS
         immune_status1 PETRIFY
+        steal TIGER_MASK, TONIC
+        drop POTION, EMPTY
+        rage SPECIAL
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2924,6 +3492,9 @@ MonsterSpecialAnim:
         immune_status1 {PETRIFY, DEAD}
         immune_status2 SILENCE
         apply_status3 SAFE
+        steal EMPTY, POTION
+        drop REMEDY, EMPTY
+        rage STOP
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2947,6 +3518,9 @@ MonsterSpecialAnim:
         immune_status1 {POISON, IMP, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, BERSERK, CONFUSE}
         immune_status3 {SLOW, STOP}
+        steal DRIED_MEAT, FLAIL
+        rage RASP
+        control SPECIAL, EXPLODER
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2969,6 +3543,10 @@ MonsterSpecialAnim:
         monster_status CANT_ESCAPE
         immune_status1 {BLIND, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, BERSERK, CONFUSE}
+        steal GOLD_LANCE, EMPTY
+        rage SURGE
+        sketch EL_NINO, SURGE
+        control FLARE_STAR, SURGE, AERO
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -2993,6 +3571,10 @@ MonsterSpecialAnim:
         immune_status1 {POISON, IMP, PETRIFY}
         immune_status2 {IMAGE, SILENCE, BERSERK, CONFUSE, SAP, SLEEP}
         immune_status3 {SLOW, STOP}
+        drop BEHEMOTHSUIT
+        rage FIRAGA
+        sketch SPECIAL, FIRAGA
+        control BATTLE, BATTLE, BATTLE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3017,6 +3599,10 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, POISON, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, BERSERK, CONFUSE, SLEEP}
         immune_status3 {SLOW, STOP}
+        steal NINJA_STAR, EMPTY
+        rage WHITE_WIND
+        sketch SPECIAL, WHITE_WIND
+        control SPECIAL, WHITE_WIND
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3039,6 +3625,11 @@ MonsterSpecialAnim:
         monster_status CANT_SUPLEX
         elem_weak ICE
         immune_status1 IMP
+        steal DRAGOONBOOTS, TONIC
+        rage CYCLONIC
+        sketch SPECIAL, CYCLONIC
+        control SPECIAL, CYCLONIC
+        align FLYING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3064,6 +3655,12 @@ MonsterSpecialAnim:
         elem_weak {FIRE, HOLY}
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY}
         immune_status2 {SILENCE, BERSERK, SLEEP}
+        steal POTION, FENIX_DOWN
+        drop FENIX_DOWN, EMPTY
+        rage CONDEMNED
+        sketch SPECIAL, THUNDAGA
+        control SPECIAL, POISON, BIO
+        align BURIED
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3087,6 +3684,11 @@ MonsterSpecialAnim:
         elem_weak LIGHTNING
         immune_status1 {IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, BERSERK, CONFUSE, SAP}
+        steal GENJI_GLOVE, POTION
+        rage REVENGE
+        sketch SPECIAL, REVENGE
+        control SPECIAL, REVENGE, SNOWSTORM
+        align BURIED
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3110,6 +3712,10 @@ MonsterSpecialAnim:
         elem_weak ICE
         immune_status1 DEAD
         immune_status2 {CONDEMNED, BERSERK, CONFUSE}
+        steal DRIED_MEAT, EMPTY
+        rage FIRAGA
+        sketch SPECIAL, FIRAGA
+        control SPECIAL, FIRAGA, METEOR
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3134,6 +3740,9 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY}
         immune_status2 {SILENCE, BERSERK, SLEEP}
         apply_status1 POISON
+        rage DOOM
+        sketch SPECIAL, DOOM
+        control SPECIAL, DOOM
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3156,6 +3765,10 @@ MonsterSpecialAnim:
         monster_status CANT_SUPLEX
         immune_status1 IMP
         apply_status3 FLYING
+        steal TONIC, ANTIDOTE
+        rage HASTE2
+        control SPECIAL, BREAK
+        align FLYING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3179,6 +3792,10 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, POISON, IMP, PETRIFY}
         immune_status2 NEAR_FATAL
         immune_status3 {SLOW, STOP}
+        drop IMPS_ARMOR, EMPTY
+        rage AERO
+        sketch SPECIAL, AERO
+        control SPECIAL, CYCLONIC
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3201,6 +3818,11 @@ MonsterSpecialAnim:
         monster_status CANT_SUPLEX
         immune_status1 IMP
         apply_status3 FLYING
+        steal POTION, GREEN_CHERRY
+        rage SHIMSHAM
+        sketch SPECIAL, SHIMSHAM
+        control SPECIAL, SHIMSHAM
+        align FLYING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3226,6 +3848,11 @@ MonsterSpecialAnim:
         immune_status2 {CONDEMNED, NEAR_FATAL, CONFUSE, SLEEP}
         immune_status3 {SLOW, STOP}
         apply_status3 FLYING
+        steal FENIX_DOWN, EMPTY
+        rage AERO
+        sketch SPECIAL, AERO
+        control SPECIAL, AERO
+        align FLYING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3248,6 +3875,10 @@ MonsterSpecialAnim:
         elem_weak ICE
         immune_status1 {BLIND, POISON, IMP, PETRIFY}
         immune_status2 {BERSERK, CONFUSE, SLEEP}
+        steal POTION, EMPTY
+        rage NET
+        sketch SPECIAL, NET
+        control SPECIAL, NET
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3273,6 +3904,12 @@ MonsterSpecialAnim:
         immune_status1 ALL
         immune_status2 ALL
         apply_status2 SAP
+        steal EMPTY, TINCTURE
+        drop TINCTURE, EMPTY
+        rage CONFUSE
+        sketch SPECIAL, CONFUSE
+        control SPECIAL, CONFUSE
+        align CEILING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3297,6 +3934,11 @@ MonsterSpecialAnim:
         immune_status1 IMP
         immune_status2 SLEEP
         apply_status3 FLYING
+        steal TONIC, SOFT
+        drop SOFT, EMPTY
+        rage SPECIAL
+        control SPECIAL, SLEEP
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3321,6 +3963,12 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, IMP}
         immune_status2 {SILENCE, SLEEP}
         apply_status3 FLYING
+        steal ANTIDOTE
+        drop ECHO_SCREEN, EMPTY
+        rage BERSERK
+        sketch SPECIAL, LIFESHAVER
+        control SPECIAL, BERSERK
+        align FLYING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3345,6 +3993,10 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, IMP}
         immune_status2 {BERSERK, CONFUSE, SLEEP}
         apply_status3 FLYING
+        steal EMPTY, POTION
+        rage LAND_SLIDE
+        sketch SPECIAL, LAND_SLIDE
+        control SPECIAL, LAND_SLIDE, CAVE_IN
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3369,6 +4021,11 @@ MonsterSpecialAnim:
         elem_weak {FIRE, WIND}
         immune_status1 {BLIND, POISON, IMP, PETRIFY, DEAD}
         immune_status2 {SILENCE, BERSERK, CONFUSE, SLEEP}
+        steal EMPTY, POISON_ROD
+        drop POISON_ROD, EMPTY
+        rage SHRAPNEL
+        sketch SPECIAL, SHRAPNEL
+        control SPECIAL, SHRAPNEL
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3392,6 +4049,10 @@ MonsterSpecialAnim:
         elem_weak FIRE
         immune_status1 {BLIND, ZOMBIE, IMP}
         immune_status2 {BERSERK, CONFUSE, SLEEP}
+        steal REMEDY, POTION
+        rage SPECIAL
+        sketch SPECIAL, POISON
+        control SPECIAL, CONFUSE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3417,6 +4078,10 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, IMP, PETRIFY}
         immune_status2 {SILENCE, BERSERK, CONFUSE, SLEEP}
         apply_status3 SHELL
+        drop EMPTY, REVIVIFY
+        rage VIRITE
+        sketch SPECIAL, VIRITE
+        control SPECIAL, VIRITE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3439,6 +4104,11 @@ MonsterSpecialAnim:
         elem_weak FIRE
         immune_status1 {BLIND, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, BERSERK, CONFUSE, SLEEP}
+        steal EMPTY, SUPER_BALL
+        drop SUPER_BALL, EMPTY
+        rage LIFESHAVER
+        sketch SPECIAL, LIFESHAVER
+        control SPECIAL, LIFESHAVER
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3462,6 +4132,11 @@ MonsterSpecialAnim:
         elem_weak ICE
         immune_status1 {BLIND, IMP, PETRIFY}
         immune_status2 {NEAR_FATAL, SILENCE, SLEEP}
+        steal FENIX_DOWN, EMPTY
+        drop FENIX_DOWN, EMPTY
+        rage QUAKE
+        sketch BIO, QUAKE
+        control BIO, QUAKE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3483,6 +4158,8 @@ MonsterSpecialAnim:
         metamorph 0, 2
         elem_weak LIGHTNING
         immune_status1 IMP
+        steal TONIC, EYEDROP
+        rage SPECIAL
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3507,6 +4184,10 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, POISON, MAGITEK, IMP, PETRIFY}
         immune_status2 SAP
         apply_status3 FLYING
+        rage MEGAZERK
+        sketch SPECIAL, ATOMIC_RAY
+        control SPECIAL, TEK_LASER
+        align FLYING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3530,6 +4211,9 @@ MonsterSpecialAnim:
         immune_status1 {IMP, DEAD}
         immune_status2 {CONDEMNED, CONFUSE}
         apply_status3 SAFE
+        steal REMEDY, POTION
+        rage SPECIAL
+        control SPECIAL, STOP
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3552,6 +4236,9 @@ MonsterSpecialAnim:
         elem_weak {ICE, LIGHTNING, WATER}
         immune_status1 {BLIND, IMP, PETRIFY}
         immune_status2 ALL
+        steal EMPTY, TONIC
+        rage REMEDY
+        control SPECIAL, REMEDY
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3574,6 +4261,11 @@ MonsterSpecialAnim:
         elem_weak ICE
         immune_status1 {POISON, DEAD}
         immune_status2 CONDEMNED
+        drop SLEEPING_BAG, EMPTY
+        rage SLIMER
+        sketch SPECIAL, SLIMER
+        control SPECIAL, SLIMER
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3597,6 +4289,11 @@ MonsterSpecialAnim:
         metamorph 0, 3
         elem_weak ICE
         immune_status1 PETRIFY
+        steal TORTOISESHLD, EMPTY
+        drop TORTOISESHLD, EMPTY
+        rage BREAK
+        sketch SPECIAL, BREAK
+        control SPECIAL, BREAK, DREAD
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3620,6 +4317,11 @@ MonsterSpecialAnim:
         elem_weak ICE
         immune_status1 {BLIND, POISON, IMP, PETRIFY}
         immune_status2 {NEAR_FATAL, SILENCE, BERSERK, CONFUSE, SLEEP}
+        steal WARP_STONE, EMPTY
+        drop WARP_STONE, EMPTY
+        rage QUAKE
+        sketch SPECIAL, QUAKE
+        control SPECIAL, QUAKE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3642,6 +4344,10 @@ MonsterSpecialAnim:
         elem_absorb EARTH
         elem_weak ICE
         immune_status1 IMP
+        steal X_POTION, EMPTY
+        rage MAGNITUDE8
+        sketch SPECIAL, MAGNITUDE8
+        control SPECIAL, MAGNITUDE8, LODE_STONE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3666,6 +4372,11 @@ MonsterSpecialAnim:
         elem_weak POISON
         immune_status1 {IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, CONFUSE}
+        steal PARTISAN, EMPTY
+        drop STOUT_SPEAR, EMPTY
+        rage FLASH_RAIN
+        sketch SPECIAL, FLASH_RAIN
+        control SPECIAL, FLASH_RAIN
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3688,6 +4399,9 @@ MonsterSpecialAnim:
         elem_weak {LIGHTNING, WATER}
         immune_status1 {ZOMBIE, POISON, MAGITEK, IMP, PETRIFY}
         immune_status2 SAP
+        rage TEK_LASER
+        sketch SPECIAL, TEK_LASER
+        control SPECIAL, TEK_LASER, SHRAPNEL
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3711,6 +4425,10 @@ MonsterSpecialAnim:
         elem_weak {LIGHTNING, WATER}
         immune_status1 {ZOMBIE, POISON, MAGITEK, IMP, PETRIFY}
         immune_status2 SAP
+        drop GREEN_CHERRY, EMPTY
+        rage STEP_MINE
+        sketch SPECIAL, STEP_MINE
+        control SPECIAL, STEP_MINE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3734,6 +4452,10 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, POISON, MAGITEK, IMP, PETRIFY}
         immune_status2 SAP
         apply_status3 SAFE
+        steal IRON_HELMET, TONIC
+        rage TEK_LASER
+        sketch SPECIAL, TEK_LASER
+        control SPECIAL, TEK_LASER
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3758,6 +4480,11 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, POISON, MAGITEK, IMP, PETRIFY}
         immune_status2 SAP
         apply_status3 FLYING
+        steal BIO_BLASTER, EMPTY
+        rage PLASMA
+        sketch SPECIAL, PLASMA
+        control SPECIAL, PLASMA, DISCHORD
+        align FLYING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3780,6 +4507,10 @@ MonsterSpecialAnim:
         elem_weak {LIGHTNING, WATER}
         immune_status1 ALL
         immune_status2 ALL
+        steal AIR_ANCHOR, EMPTY
+        rage DISCHORD
+        sketch SPECIAL, EXPLODER
+        control SPECIAL, SPECIAL, SPECIAL
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3806,6 +4537,12 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY}
         immune_status2 {SILENCE, BERSERK, SLEEP}
         apply_status3 FLYING
+        steal POTION, EMPTY
+        drop TONIC, EMPTY
+        rage SPECIAL
+        sketch SLOW, BATTLE
+        control SLOW
+        align FLYING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3830,6 +4567,11 @@ MonsterSpecialAnim:
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, BERSERK, CONFUSE, SAP, SLEEP}
         apply_status1 VANISH
         apply_status3 {FLYING, HASTE, SHELL, SAFE}
+        steal MAGICITE, EMPTY
+        drop ANTIDOTE, EMPTY
+        rage PEP_UP
+        sketch SPECIAL, STEP_MINE
+        control SPECIAL, PEP_UP
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3856,6 +4598,11 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, ZOMBIE, POISON, IMP}
         immune_status2 {SILENCE, BERSERK, SLEEP}
         apply_status3 FLYING
+        steal BACK_GUARD, EMPTY
+        rage LIFESHAVER
+        sketch SPECIAL, LIFESHAVER
+        control SPECIAL, LIFESHAVER
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3879,6 +4626,11 @@ MonsterSpecialAnim:
         elem_weak LIGHTNING
         immune_status1 IMP
         immune_status2 SLEEP
+        steal WARP_STONE, EMPTY
+        drop WARP_STONE, EMPTY
+        rage BIO
+        sketch SPECIAL, BIO
+        control SPECIAL, BIO, POISON
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3904,6 +4656,10 @@ MonsterSpecialAnim:
         immune_status3 {SLOW, STOP}
         apply_status2 SAP
         apply_status3 REFLECT
+        steal X_POTION, EMPTY
+        rage CLEANSWEEP
+        sketch SPECIAL, CLEANSWEEP
+        control SPECIAL, CLEANSWEEP, AQUA_RAKE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3926,6 +4682,10 @@ MonsterSpecialAnim:
         elem_weak FIRE
         immune_status1 IMP
         immune_status2 SLEEP
+        steal EMPTY, EYEDROP
+        rage DREAD
+        sketch SPECIAL, DREAD
+        control SPECIAL, DREAD
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3948,6 +4708,10 @@ MonsterSpecialAnim:
         monster_flags HUMAN
         elem_weak POISON
         apply_status3 HASTE
+        steal BUCKLER, TONIC
+        rage SHELL
+        sketch SPECIAL, SPECIAL
+        control SPECIAL, STEP_MINE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3971,6 +4735,11 @@ MonsterSpecialAnim:
         elem_weak POISON
         immune_status1 IMP
         apply_status3 HASTE
+        steal DARK_HOOD, EMPTY
+        drop PEACE_RING, EMPTY
+        rage IMP
+        sketch SPECIAL, IMP
+        control SPECIAL, IMP
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -3994,6 +4763,11 @@ MonsterSpecialAnim:
         elem_weak {ICE, WATER}
         immune_status1 {IMP, PETRIFY}
         apply_status3 FLYING
+        steal FIRE_SKEAN, EMPTY
+        rage BLAZE
+        sketch SPECIAL, BLAZE
+        control SPECIAL, BLAZE, FIRE_BALL
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4017,6 +4791,10 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY}
         immune_status2 {SILENCE, BERSERK, SLEEP}
         immune_status3 {SLOW, STOP}
+        rage CONDEMNED
+        sketch SPECIAL, CONDEMNED
+        control SPECIAL, CONDEMNED
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4043,6 +4821,10 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY}
         immune_status2 {SILENCE, BERSERK, SLEEP}
         apply_status3 FLYING
+        rage REVENGE
+        sketch SPECIAL, REVENGE
+        control SPECIAL, REVENGE
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4067,6 +4849,10 @@ MonsterSpecialAnim:
         elem_weak POISON
         immune_status1 {IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL}
+        steal MOOGLE_SUIT, EMPTY
+        rage OSMOSE
+        sketch DRAIN, OSMOSE
+        control DRAIN, OSMOSE, FIRA
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4090,6 +4876,10 @@ MonsterSpecialAnim:
         elem_weak POISON
         immune_status2 {CONFUSE, SLEEP}
         apply_status3 SAFE
+        steal ELIXIR, X_POTION
+        drop HARDENED
+        rage MAGNITUDE8
+        control SPECIAL, REVENGE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4114,6 +4904,9 @@ MonsterSpecialAnim:
         immune_status1 {IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, BERSERK, SLEEP}
         apply_status3 HASTE
+        steal SHURIKEN, BOLT_EDGE
+        drop FIRE_SKEAN, EMPTY
+        rage MUTE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4138,6 +4931,10 @@ MonsterSpecialAnim:
         elem_weak WATER
         immune_status1 DEAD
         immune_status2 {CONDEMNED, SILENCE}
+        steal X_POTION, EMPTY
+        rage BLASTER
+        sketch SPECIAL, BLASTER
+        control SPECIAL, ACID_RAIN
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4163,6 +4960,10 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY}
         immune_status2 {SILENCE, BERSERK, SLEEP}
         apply_status3 FLYING
+        rage GIGA_VOLT
+        sketch SPECIAL, GIGA_VOLT
+        control SPECIAL, GIGA_VOLT
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4186,6 +4987,10 @@ MonsterSpecialAnim:
         immune_status2 {CONDEMNED, SLEEP}
         apply_status2 SAP
         apply_status3 SAFE
+        steal MEGALIXIR, EMPTY
+        rage BIG_GUARD
+        sketch SPECIAL, BIG_GUARD
+        control SPECIAL, BIG_GUARD
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4209,6 +5014,11 @@ MonsterSpecialAnim:
         elem_weak ICE
         immune_status1 {BLIND, IMP}
         immune_status2 {SILENCE, BERSERK, CONFUSE, SLEEP}
+        steal POTION, ANTIDOTE
+        drop ANTIDOTE, EMPTY
+        rage MAGNITUDE8
+        sketch SPECIAL, MAGNITUDE8
+        control SPECIAL, MAGNITUDE8
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4232,6 +5042,10 @@ MonsterSpecialAnim:
         elem_weak {FIRE, LIGHTNING}
         immune_status1 {BLIND, IMP}
         immune_status2 {BERSERK, CONFUSE, SLEEP}
+        drop EMPTY, GREEN_CHERRY
+        rage GIGA_VOLT
+        sketch IMP, GIGA_VOLT
+        control THUNDAGA, GIGA_VOLT
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4259,6 +5073,12 @@ MonsterSpecialAnim:
         immune_status2 {SILENCE, BERSERK, SLEEP}
         immune_status3 {SLOW, STOP}
         apply_status3 FLYING
+        steal WARP_STONE, EMPTY
+        drop WARP_STONE, EMPTY
+        rage FLASH_RAIN
+        sketch ACID_RAIN, FLASH_RAIN
+        control ACID_RAIN, FLASH_RAIN
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4283,6 +5103,11 @@ MonsterSpecialAnim:
         elem_weak {FIRE, HOLY}
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY}
         immune_status2 {SILENCE, BERSERK, SLEEP}
+        steal ICE_ROD, TONIC
+        drop TONIC, EMPTY
+        rage FIRE
+        sketch THUNDER, FIRE
+        control THUNDER, FIRE, BLIZZARD
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4307,6 +5132,10 @@ MonsterSpecialAnim:
         elem_weak FIRE
         immune_status1 BLIND
         immune_status2 SILENCE
+        steal EMPTY, WARP_STONE
+        rage BIO
+        sketch POISON, SOUR_MOUTH
+        control POISON, SNEEZE, SOUR_MOUTH
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4331,6 +5160,9 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, VANISH, IMP}
         immune_status2 {IMAGE, SILENCE, BERSERK, CONFUSE, SAP, SLEEP}
         immune_status3 {SLOW, STOP}
+        steal EMPTY, POTION
+        rage SLIMER
+        control SPECIAL, MAGNITUDE8, QUAKE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4353,6 +5185,12 @@ MonsterSpecialAnim:
         elem_weak LIGHTNING
         immune_status1 {BLIND, POISON, IMP, DEAD}
         immune_status2 {BERSERK, SLEEP}
+        steal EMPTY, GAIA_GEAR
+        drop ANTIDOTE, EMPTY
+        rage MAGNITUDE8
+        sketch SPECIAL, MAGNITUDE8
+        control SPECIAL, MAGNITUDE8
+        align BURIED
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4377,6 +5215,8 @@ MonsterSpecialAnim:
         elem_weak {FIRE, HOLY}
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY}
         immune_status2 {SILENCE, BERSERK, SLEEP}
+        drop POTION, EMPTY
+        rage OSMOSE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4401,6 +5241,11 @@ MonsterSpecialAnim:
         immune_status1 {POISON, IMP}
         immune_status2 {SILENCE, BERSERK, SLEEP}
         immune_status3 STOP
+        steal POTION, TONIC
+        drop TIGER_FANGS
+        rage QUAKE
+        sketch SPECIAL, SPECIAL
+        control SPECIAL, SPECIAL, SPECIAL
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4427,6 +5272,12 @@ MonsterSpecialAnim:
         immune_status1 {IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, SILENCE, SLEEP}
         apply_status3 FLYING
+        steal FENIX_DOWN, EMPTY
+        drop FENIX_DOWN, EMPTY
+        rage BLOW_FISH
+        sketch SPECIAL, BLOW_FISH
+        control SPECIAL, BLOW_FISH
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4453,6 +5304,9 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, POISON, IMP}
         immune_status2 {BERSERK, CONFUSE, SLEEP}
         apply_status3 HASTE
+        steal BREAK_BLADE, EMPTY
+        rage HOLY
+        control SPECIAL, DEZONE, FLARE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4476,6 +5330,9 @@ MonsterSpecialAnim:
         elem_weak POISON
         immune_status1 ALL
         immune_status2 ALL
+        rage LOVE_TOKEN
+        sketch SPECIAL, LOVE_TOKEN
+        control SPECIAL, CONFUSE, DISPEL
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4503,6 +5360,12 @@ MonsterSpecialAnim:
         immune_status2 SILENCE
         immune_status3 {SLOW, STOP}
         apply_status3 FLYING
+        steal FENIX_DOWN, EMPTY
+        drop FENIX_DOWN, EMPTY
+        rage FLASH_RAIN
+        sketch SPECIAL, FLASH_RAIN
+        control SPECIAL, FLASH_RAIN, EL_NINO
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4530,6 +5393,11 @@ MonsterSpecialAnim:
         immune_status2 {SILENCE, BERSERK, SLEEP}
         apply_status2 SAP
         apply_status3 FLYING
+        steal X_POTION, EMPTY
+        rage DRAIN
+        sketch POISON, DRAIN
+        control POISON, DRAIN, BIO
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4553,6 +5421,10 @@ MonsterSpecialAnim:
         monster_status HARDER_TO_RUN
         immune_status1 {IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL}
+        steal TACK_STAR, EMPTY
+        rage SHOCK_WAVE
+        sketch SPECIAL, SHOCK_WAVE
+        control SPECIAL, SHOCK_WAVE, HOLY
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4578,6 +5450,10 @@ MonsterSpecialAnim:
         immune_status2 ALL
         immune_status3 {SLOW, STOP}
         apply_status3 SAFE
+        steal EMPTY, TONIC
+        drop MAGICITE, EMPTY
+        rage SAFE
+        control SPECIAL, SAFE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4598,6 +5474,11 @@ MonsterSpecialAnim:
         elem_weak WATER
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, BERSERK}
         apply_status3 HASTE
+        steal EMPTY, REMEDY
+        drop POTION, EMPTY
+        rage CURA
+        sketch CURE, CURA
+        control CURE, CURA, REMEDY
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4621,6 +5502,11 @@ MonsterSpecialAnim:
         elem_weak {LIGHTNING, POISON}
         immune_status1 {BLIND, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, BERSERK, CONFUSE}
+        steal ICE_ROD, THUNDER_ROD
+        drop FIRE_ROD, EMPTY
+        rage DEMI
+        sketch RASP, DEMI
+        control RASP, DEMI, STOP
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4647,6 +5533,11 @@ MonsterSpecialAnim:
         immune_status1 {PETRIFY, DEAD}
         immune_status2 {CONDEMNED, BERSERK, CONFUSE}
         apply_status3 HASTE
+        steal THIEF_GLOVE, EMPTY
+        drop AIR_LANCET, EMPTY
+        rage ELF_FIRE
+        sketch SPECIAL, ELF_FIRE
+        control SPECIAL, ELF_FIRE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4672,6 +5563,10 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, POISON, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, CONFUSE}
         apply_status3 SAFE
+        drop WHITE_CAPE, GREEN_CHERRY
+        rage GIGA_VOLT
+        sketch IMP, GIGA_VOLT
+        control THUNDAGA, GIGA_VOLT
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4695,6 +5590,10 @@ MonsterSpecialAnim:
         elem_weak {LIGHTNING, WATER}
         immune_status1 {ZOMBIE, POISON, MAGITEK, IMP, PETRIFY}
         immune_status2 SAP
+        steal MITHRIL_VEST, TENT
+        drop TENT, EMPTY
+        rage REFLECT
+        control SPECIAL, SHELL
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4722,6 +5621,11 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY}
         immune_status2 {SILENCE, BERSERK, SLEEP}
         apply_status2 SAP
+        steal WARP_STONE, EMPTY
+        drop WARP_STONE, EMPTY
+        rage SLIDE
+        sketch SPECIAL, SLIDE
+        control SPECIAL, SLIDE, SURGE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4745,6 +5649,10 @@ MonsterSpecialAnim:
         elem_weak FIRE
         immune_status1 IMP
         apply_status3 SAFE
+        drop GREEN_CHERRY, EMPTY
+        rage STONE
+        sketch IMP, STONE
+        control BREAK, STONE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4766,6 +5674,8 @@ MonsterSpecialAnim:
         metamorph 2, 0
         immune_status1 DEAD
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, SLEEP}
+        steal POTION
+        rage SPECIAL
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4788,6 +5698,10 @@ MonsterSpecialAnim:
         elem_weak {LIGHTNING, WATER}
         immune_status1 {ZOMBIE, POISON, MAGITEK, IMP, PETRIFY}
         immune_status2 SAP
+        steal FENIX_DOWN, TONIC
+        rage DEMI
+        sketch SPECIAL, BLIZZAGA
+        control SPECIAL, FIRA
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4813,6 +5727,11 @@ MonsterSpecialAnim:
         immune_status1 IMP
         immune_status2 SLEEP
         apply_status3 FLYING
+        steal CHOCOBO_SUIT, EMPTY
+        rage ACID_RAIN
+        sketch SPECIAL, ACID_RAIN
+        control SPECIAL, ACID_RAIN
+        align FLYING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4837,6 +5756,10 @@ MonsterSpecialAnim:
         elem_weak ICE
         immune_status1 {IMP, PETRIFY}
         immune_status2 {NEAR_FATAL, SILENCE}
+        drop WHITE_CAPE, GREEN_CHERRY
+        rage IMP
+        sketch IMP, CYCLONIC
+        control REMEDY
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4860,6 +5783,9 @@ MonsterSpecialAnim:
         immune_status1 DEAD
         immune_status2 CONDEMNED
         apply_status3 SAFE
+        steal POTION, TONIC
+        drop POTION, EMPTY
+        rage SNOWSTORM
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4886,6 +5812,11 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY}
         immune_status2 {SILENCE, BERSERK, SLEEP}
         apply_status3 FLYING
+        steal TONIC
+        rage FIRE
+        sketch SLOW, BATTLE
+        control SLOW
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4910,6 +5841,10 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, IMP}
         immune_status2 {SILENCE, CONFUSE, SLEEP}
         apply_status3 FLYING
+        steal EMPTY, ECHO_SCREEN
+        drop SMOKE_BOMB, EMPTY
+        rage SPECIAL
+        align FLYING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4933,6 +5868,11 @@ MonsterSpecialAnim:
         monster_status CANT_ESCAPE
         elem_absorb POISON
         elem_weak ICE
+        steal ANTIDOTE, POTION
+        drop POTION, EMPTY
+        rage SCAN
+        sketch SPECIAL, BIO
+        control SPECIAL, BIO
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4956,6 +5896,10 @@ MonsterSpecialAnim:
         elem_weak FIRE
         immune_status1 {BLIND, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, SAP, SLEEP}
+        steal IMP_HALBERD, EMPTY
+        rage WIND_SLASH
+        sketch SPECIAL, WIND_SLASH
+        control SPECIAL, WIND_SLASH
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4978,6 +5922,8 @@ MonsterSpecialAnim:
         monster_flags IMP_DMG_BONUS
         immune_status1 PETRIFY
         apply_status3 SAFE
+        steal EMPTY, POTION
+        rage SPECIAL
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -4999,6 +5945,9 @@ MonsterSpecialAnim:
         metamorph 2, 2
         immune_status1 PETRIFY
         immune_status2 {NEAR_FATAL, CONFUSE}
+        steal FULL_MOON, EMPTY
+        rage LAND_SLIDE
+        control SPECIAL, STONE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5025,6 +5974,12 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY}
         immune_status2 {SILENCE, BERSERK, SLEEP}
         apply_status2 SAP
+        steal EMPTY, REVIVIFY
+        drop TENT, EMPTY
+        rage STORM
+        sketch SAND_STORM, FALLEN_ONE
+        control SAND_STORM, DOOM, THUNDARA
+        align BURIED
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5048,6 +6003,10 @@ MonsterSpecialAnim:
         immune_status1 {PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, CONFUSE}
         apply_status3 SAFE
+        steal GOLD_SHLD, EMPTY
+        rage ACID_RAIN
+        sketch SPECIAL, BLASTER
+        control SPECIAL, ACID_RAIN
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5071,6 +6030,11 @@ MonsterSpecialAnim:
         elem_weak POISON
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY}
         immune_status2 {SILENCE, BERSERK, SLEEP}
+        steal DIAMOND_HELM, EMPTY
+        drop GOLD_SHLD, EMPTY
+        rage L3_CONFUSE
+        sketch SPECIAL, L3_CONFUSE
+        control SPECIAL, L3_CONFUSE, BLIZZARA
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5093,6 +6057,11 @@ MonsterSpecialAnim:
         monster_status CANT_SUPLEX
         immune_status1 IMP
         apply_status3 {FLYING, SAFE}
+        steal DRAGOONBOOTS, EMPTY
+        rage CYCLONIC
+        sketch SPECIAL, CYCLONIC
+        control SPECIAL, CYCLONIC
+        align FLYING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5116,6 +6085,10 @@ MonsterSpecialAnim:
         elem_weak {LIGHTNING, WATER}
         immune_status1 {ZOMBIE, POISON, MAGITEK, IMP, PETRIFY}
         immune_status2 SAP
+        steal CHAIN_SAW, EMPTY
+        rage MEGA_VOLT
+        sketch SPECIAL, GIGA_VOLT
+        control SPECIAL, MEGA_VOLT, GIGA_VOLT
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5141,6 +6114,12 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, POISON, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, SLEEP}
         apply_status3 FLYING
+        steal TONIC
+        drop TONIC, EMPTY
+        rage LIFESHAVER
+        sketch SPECIAL, LIFESHAVER
+        control SPECIAL, LIFESHAVER
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5166,6 +6145,10 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, BERSERK, CONFUSE, SLEEP}
         apply_status3 SHELL
+        steal MAGICITE, EMPTY
+        rage PEP_UP
+        sketch SPECIAL, PEP_UP
+        control SPECIAL, PEP_UP
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5192,6 +6175,11 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, IMP, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, BERSERK, CONFUSE, SLEEP}
         apply_status3 FLYING
+        steal SOUL_SABRE, MITHRILBLADE
+        rage THUNDAGA
+        sketch BREAK, THUNDAGA
+        control BREAK, THUNDAGA, FLARE
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5219,6 +6207,10 @@ MonsterSpecialAnim:
         immune_status2 SLEEP
         immune_status3 {SLOW, STOP}
         apply_status3 HASTE
+        steal BONE_CLUB, RISING_SUN
+        rage THUNDAGA
+        sketch BATTLE, BATTLE
+        control NONE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5244,6 +6236,11 @@ MonsterSpecialAnim:
         immune_status1 IMP
         immune_status2 SLEEP
         apply_status3 FLYING
+        steal FENIX_DOWN, EMPTY
+        rage EXPLODER
+        sketch SPECIAL, EXPLODER
+        control SPECIAL, EXPLODER
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5265,6 +6262,10 @@ MonsterSpecialAnim:
         metamorph 0, 0
         monster_flags HUMAN
         elem_weak POISON
+        steal FENIX_DOWN, EYEDROP
+        rage VANISH
+        sketch SPECIAL, VANISH
+        control SPECIAL, VANISH
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5287,6 +6288,10 @@ MonsterSpecialAnim:
         monster_status {HARDER_TO_RUN, CANT_ESCAPE}
         immune_status1 {BLIND, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, SILENCE, CONFUSE}
+        steal TIGER_FANGS, EMPTY
+        rage METEOR
+        sketch SPECIAL, METEOR
+        control SPECIAL, METEOR, FIRAGA
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5308,6 +6313,9 @@ MonsterSpecialAnim:
         metamorph 0, 0
         immune_status1 {BLIND, IMP, PETRIFY}
         immune_status2 {NEAR_FATAL, SILENCE, BERSERK, CONFUSE, SLEEP}
+        steal TONIC
+        drop TONIC, EMPTY
+        rage POISON
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5332,6 +6340,11 @@ MonsterSpecialAnim:
         elem_weak ICE
         immune_status1 {PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, CONFUSE, SLEEP}
+        steal FENIX_DOWN, EMPTY
+        drop FENIX_DOWN, EMPTY
+        rage DISASTER
+        sketch SPECIAL, DISASTER
+        control SPECIAL, DISASTER, METEOR
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5356,6 +6369,12 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, POISON, MAGITEK, IMP, PETRIFY}
         immune_status2 SAP
         immune_status3 {SLOW, STOP}
+        steal ELIXIR, TINCTURE
+        drop TINCTURE, EMPTY
+        rage TEK_LASER
+        sketch SPECIAL, TEK_LASER
+        control SPECIAL, TEK_LASER, SCHILLER
+        align FLYING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5381,6 +6400,10 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, BERSERK, CONFUSE, SAP, SLEEP}
         immune_status3 {SLOW, STOP}
+        steal SWORDBREAKER, EMPTY
+        rage AQUA_RAKE
+        sketch GIGA_VOLT, AQUA_RAKE
+        control GIGA_VOLT, AQUA_RAKE, BLAZE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5408,6 +6431,11 @@ MonsterSpecialAnim:
         immune_status2 {SILENCE, BERSERK, SLEEP}
         immune_status3 {SLOW, STOP}
         apply_status3 FLYING
+        steal POISON_ROD, GREEN_CHERRY
+        drop GREEN_CHERRY, EMPTY
+        rage FIRA
+        sketch FIRE, FIRA
+        control FIRE, FIRA, FIRAGA
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5432,6 +6460,11 @@ MonsterSpecialAnim:
         immune_status1 {IMP, PETRIFY}
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, SLEEP}
         apply_status3 FLYING
+        drop ECHO_SCREEN, EMPTY
+        rage SHIMSHAM
+        sketch SPECIAL, SHIMSHAM
+        control SPECIAL, SHIMSHAM
+        align FLYING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5455,6 +6488,9 @@ MonsterSpecialAnim:
         monster_status HARDER_TO_RUN
         immune_status1 {POISON, IMP, PETRIFY}
         immune_status2 SILENCE
+        steal SHURIKEN, BOLT_EDGE
+        drop WATER_EDGE, EMPTY
+        rage HASTE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5479,6 +6515,9 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, IMP}
         immune_status2 {SILENCE, SLEEP}
         apply_status3 FLYING
+        steal POTION, SOFT
+        rage STOP
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5502,6 +6541,9 @@ MonsterSpecialAnim:
         elem_weak {ICE, LIGHTNING}
         immune_status1 {BLIND, POISON, IMP}
         immune_status2 {SILENCE, BERSERK, CONFUSE, SLEEP}
+        steal FENIX_DOWN, EMPTY
+        drop FENIX_DOWN, EMPTY
+        rage SLEEP
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5525,6 +6567,10 @@ MonsterSpecialAnim:
         elem_weak {LIGHTNING, WATER}
         immune_status1 {ZOMBIE, POISON, MAGITEK, IMP, PETRIFY}
         immune_status2 SAP
+        steal DRILL, EMPTY
+        rage FIRE_BALL
+        sketch SPECIAL, SHRAPNEL
+        control SPECIAL, FIRE_BALL, SNOWBALL
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5546,6 +6592,11 @@ MonsterSpecialAnim:
         metamorph 0, 2
         immune_status1 {IMP, PETRIFY}
         immune_status2 {SILENCE, SLEEP}
+        steal EMPTY, ANTIDOTE
+        drop FENIX_DOWN, EMPTY
+        rage POISON
+        sketch SPECIAL, POISON
+        control SPECIAL, POISON
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5572,6 +6623,12 @@ MonsterSpecialAnim:
         immune_status1 {IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, SLEEP}
         apply_status3 FLYING
+        steal ECONOMIZER, FENIX_DOWN
+        drop FENIX_DOWN, EMPTY
+        rage CYCLONIC
+        sketch SPECIAL, CYCLONIC
+        control SPECIAL, CYCLONIC, SHIMSHAM
+        align FLYING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5596,6 +6653,11 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, POISON, MAGITEK, IMP, PETRIFY}
         immune_status2 SAP
         apply_status3 FLYING
+        steal NOISEBLASTER, EMPTY
+        rage PEP_UP
+        sketch SPECIAL, THUNDAGA
+        control SPECIAL, PEP_UP, EXPLODER
+        align CEILING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5621,6 +6683,11 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, POISON, VANISH, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, IMAGE, SILENCE, BERSERK, CONFUSE, SLEEP}
         apply_status2 CONFUSE
+        steal POTION
+        drop REMEDY, EMPTY
+        rage RAID
+        sketch SPECIAL, RAID
+        control SPECIAL, RAID
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5642,6 +6709,8 @@ MonsterSpecialAnim:
         metamorph 0, 2
         monster_flags HUMAN
         elem_weak POISON
+        steal TONIC
+        rage STONE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5665,6 +6734,10 @@ MonsterSpecialAnim:
         elem_weak POISON
         immune_status1 {BLIND, POISON, IMP, PETRIFY}
         immune_status2 {NEAR_FATAL, BERSERK, CONFUSE, SLEEP}
+        steal SWORDBREAKER, DIRK
+        rage SLOW_2
+        sketch SPECIAL, SLOW_2
+        control SPECIAL, SLOW_2, HASTE2
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5691,6 +6764,11 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY}
         immune_status2 {SILENCE, BERSERK, SLEEP}
         apply_status3 FLYING
+        steal FENIX_DOWN, EMPTY
+        drop EMPTY, REVIVIFY
+        rage DOOM
+        sketch DEZONE, DOOM
+        control DEZONE, DOOM, FLARE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5717,6 +6795,10 @@ MonsterSpecialAnim:
         elem_weak POISON
         immune_status1 DEAD
         immune_status2 {CONDEMNED, SILENCE}
+        steal MUSCLE_BELT, POTION
+        rage REVENGE
+        sketch SPECIAL, SPECIAL
+        control SPECIAL, SPECIAL, SPECIAL
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5741,6 +6823,9 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, POISON, IMP}
         immune_status2 SILENCE
         apply_status3 HASTE
+        steal SHURIKEN, BOLT_EDGE
+        drop FIRE_SKEAN, EMPTY
+        rage L4_FLARE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5762,6 +6847,8 @@ MonsterSpecialAnim:
         metamorph 2, 0
         elem_absorb POISON
         elem_weak FIRE
+        steal TONIC
+        rage SPECIAL
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5782,6 +6869,10 @@ MonsterSpecialAnim:
         special_attack SINGLE_PUNCH, DMG_250_PCT
         metamorph 2, 2
         monster_flags IMP_DMG_BONUS
+        steal POTION, TONIC
+        drop POTION, EMPTY
+        rage SPECIAL
+        overlap 72
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5807,6 +6898,11 @@ MonsterSpecialAnim:
         immune_status2 SAP
         immune_status3 STOP
         apply_status3 FLYING
+        steal BIO_BLASTER, EMPTY
+        rage VIRITE
+        sketch PEARL_LORE, BATTLE
+        control PEARL_LORE
+        align FLYING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5833,6 +6929,12 @@ MonsterSpecialAnim:
         immune_status2 {CONDEMNED, SILENCE, CONFUSE, SLEEP}
         immune_status3 STOP
         apply_status3 FLYING
+        steal FENIX_DOWN, EMPTY
+        drop FENIX_DOWN, EMPTY
+        rage FIRA
+        sketch FIRE, FIRA
+        control FIRE, FIRA, FIRAGA
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5856,6 +6958,10 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, POISON, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, BERSERK, CONFUSE, SLEEP}
         immune_status3 {SLOW, STOP}
+        steal TONIC
+        drop TONIC, EMPTY
+        rage SPECIAL
+        sketch SPECIAL, REVENGE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5881,6 +6987,9 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY}
         immune_status2 {SILENCE, BERSERK, SLEEP}
         immune_status3 STOP
+        rage MELTDOWN
+        sketch SPECIAL, QUAKE
+        control FLARE, FLARE_STAR, BLASTER
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5909,6 +7018,10 @@ MonsterSpecialAnim:
         immune_status2 {NEAR_FATAL, BERSERK, CONFUSE}
         immune_status3 {SLOW, STOP}
         apply_status3 FLYING
+        steal HARDENED, IMPERIAL
+        rage BLIZZAGA
+        sketch SPECIAL, TORNADO
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5931,6 +7044,11 @@ MonsterSpecialAnim:
         monster_status {HARDER_TO_RUN, CANT_SUPLEX}
         immune_status1 {IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL}
+        steal EARRINGS, EMPTY
+        rage ROULETTE
+        sketch ROULETTE, CONDEMNED
+        control DOOM, DEZONE, ROULETTE
+        align FLOATING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5954,6 +7072,11 @@ MonsterSpecialAnim:
         elem_weak {LIGHTNING, WATER}
         immune_status1 {ZOMBIE, POISON, MAGITEK, IMP, PETRIFY}
         immune_status2 SAP
+        steal FLASH, EMPTY
+        rage DOOM
+        sketch DOOM, GIGA_VOLT
+        control DOOM, DOOM, DOOM
+        align FLYING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -5977,6 +7100,10 @@ MonsterSpecialAnim:
         elem_weak {LIGHTNING, WATER}
         immune_status1 {ZOMBIE, POISON, MAGITEK, IMP, PETRIFY}
         immune_status2 SAP
+        steal AUTOCROSSBOW, EMPTY
+        rage DISCHORD
+        sketch SPECIAL, DISCHORD
+        control SPECIAL, DISCHORD, TEK_LASER
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -6001,6 +7128,10 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, ZOMBIE, POISON, MAGITEK, VANISH, IMP}
         immune_status2 {NEAR_FATAL, IMAGE, SILENCE, BERSERK, CONFUSE, SAP, SLEEP}
         immune_status3 STOP
+        rage FLARE_STAR
+        sketch SPECIAL, PLASMA
+        control SPECIAL, PLASMA, BLASTER
+        overlap 72
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -6026,6 +7157,11 @@ MonsterSpecialAnim:
         immune_status1 {PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, BERSERK, CONFUSE, SLEEP}
         immune_status3 STOP
+        steal MINERVA, EMPTY
+        drop MINERVA, EMPTY
+        rage SPECIAL
+        sketch BATTLE, BATTLE
+        control NONE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -6048,6 +7184,7 @@ MonsterSpecialAnim:
         immune_status1 ALL
         immune_status2 ALL
         immune_status3 {SLOW, STOP}
+        drop TINCTURE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -6074,6 +7211,7 @@ MonsterSpecialAnim:
         immune_status2 {NEAR_FATAL, IMAGE, SILENCE, BERSERK, CONFUSE, SAP, SLEEP}
         immune_status3 {SLOW, STOP}
         apply_status3 FLYING
+        drop DRAGON_CLAW
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -6097,6 +7235,9 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, POISON, MAGITEK, IMP, PETRIFY}
         immune_status2 SAP
         apply_status3 SAFE
+        steal EMPTY, POTION
+        sketch SPECIAL, TEK_LASER
+        control SPECIAL, TEK_LASER
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -6119,6 +7260,7 @@ MonsterSpecialAnim:
         elem_weak POISON
         immune_status1 {ZOMBIE, POISON, MAGITEK, VANISH, IMP, PETRIFY, DEAD}
         immune_status2 ALL
+        steal MITHRIL_CLAW, TONIC
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -6142,6 +7284,8 @@ MonsterSpecialAnim:
         immune_status1 ALL
         immune_status2 ALL
         immune_status3 {SLOW, STOP}
+        steal BIO_BLASTER, AIR_LANCET
+        drop ELIXIR
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -6166,6 +7310,9 @@ MonsterSpecialAnim:
         immune_status1 ALL
         immune_status2 ALL
         immune_status3 STOP
+        steal DEBILITATOR, EMPTY
+        sketch SPECIAL, S_CROSS
+        control SPECIAL, S_CROSS, N_CROSS
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -6190,6 +7337,7 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY}
         immune_status2 {SILENCE, BERSERK, CONFUSE, SAP, SLEEP}
         immune_status3 {SLOW, STOP}
+        drop TENT
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -6214,6 +7362,8 @@ MonsterSpecialAnim:
         elem_weak POISON
         immune_status1 {ZOMBIE, POISON, DEAD}
         immune_status2 {NEAR_FATAL, BERSERK, CONFUSE, SAP}
+        steal SNEAK_RING, JEWEL_RING
+        drop THIEFKNIFE, HEAD_BAND
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -6288,6 +7438,8 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, ZOMBIE, POISON, MAGITEK, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, BERSERK, CONFUSE, SAP}
         immune_status3 {SLOW, STOP}
+        steal DRAINER, RUNE_EDGE
+        drop FLAME_SABRE, BLIZZARD
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -6310,6 +7462,8 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, POISON, MAGITEK, VANISH, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, IMAGE, SILENCE, CONFUSE, SAP, SLEEP}
         immune_status3 STOP
+        steal TEMPEST, EMPTY
+        drop TENT
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -6333,6 +7487,7 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, POISON, MAGITEK, VANISH, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, SILENCE, BERSERK, CONFUSE, SAP, SLEEP}
         immune_status3 STOP
+        steal ICE_SHLD, EMPTY
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -6356,6 +7511,7 @@ MonsterSpecialAnim:
         immune_status1 ALL
         immune_status2 ALL
         immune_status3 STOP
+        steal NOISEBLASTER, EMPTY
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -6379,6 +7535,7 @@ MonsterSpecialAnim:
         immune_status1 ALL
         immune_status2 ALL
         immune_status3 STOP
+        steal DEBILITATOR, POTION
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -6473,6 +7630,9 @@ MonsterSpecialAnim:
         immune_status1 ALL
         immune_status2 ALL
         immune_status3 STOP
+        steal RIBBON, FORCE_ARMOR
+        sketch SPECIAL, BIG_GUARD
+        control SPECIAL, PLASMA
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -6495,6 +7655,8 @@ MonsterSpecialAnim:
         immune_status1 ALL
         immune_status2 ALL
         immune_status3 {SLOW, STOP}
+        steal EMPTY, ELIXIR
+        drop CZARINA_RING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -6564,6 +7726,7 @@ MonsterSpecialAnim:
         immune_status1 ALL
         immune_status2 ALL
         immune_status3 STOP
+        steal EMPTY, FLAME_SABRE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -6589,6 +7752,8 @@ MonsterSpecialAnim:
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, BERSERK, CONFUSE, SLEEP}
         immune_status3 STOP
         apply_status3 FLYING
+        steal RIBBON, ELIXIR
+        drop ELIXIR
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -6638,6 +7803,8 @@ MonsterSpecialAnim:
         elem_weak {FIRE, POISON}
         immune_status1 {ZOMBIE, POISON, MAGITEK, PETRIFY, DEAD}
         immune_status2 {NEAR_FATAL, SILENCE, BERSERK, CONFUSE, SAP, SLEEP}
+        steal MURASAME, EMPTY
+        drop BEHEMOTHSUIT
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -6681,6 +7848,7 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, MAGITEK, VANISH, IMP, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, BERSERK, CONFUSE, SAP}
         immune_status3 STOP
+        overlap 72
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -6708,6 +7876,7 @@ MonsterSpecialAnim:
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, BERSERK, CONFUSE, SLEEP}
         immune_status3 STOP
         apply_status3 {FLYING, HASTE}
+        steal GENJI_GLOVE, X_POTION
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -6856,6 +8025,8 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, POISON, MAGITEK, VANISH, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, BERSERK, CONFUSE, SAP, SLEEP}
         immune_status3 {SLOW, STOP}
+        steal MEMENTO_RING, EMPTY
+        drop POD_BRACELET
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -6880,6 +8051,8 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, SILENCE, BERSERK, CONFUSE, SAP, SLEEP}
         immune_status3 STOP
+        steal THORNLET, WARP_STONE
+        drop WARP_STONE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -6906,6 +8079,8 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, MAGITEK, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, BERSERK, SLEEP}
         immune_status3 {SLOW, STOP}
+        steal STRATO, MURASAME
+        drop OFFERING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -6931,6 +8106,10 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, IMP}
         immune_status2 {SILENCE, CONFUSE}
         immune_status3 STOP
+        steal TINCTURE, EMPTY
+        drop TINCTURE, EMPTY
+        sketch THUNDARA, OSMOSE
+        control THUNDARA, OSMOSE, REFLECT
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -6976,6 +8155,8 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, POISON, MAGITEK, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, BERSERK, CONFUSE, SAP, SLEEP}
         immune_status3 STOP
+        steal SAFETY_BIT, EMPTY
+        drop SKY_RENDER
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -6999,6 +8180,8 @@ MonsterSpecialAnim:
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, BERSERK, CONFUSE, SAP, SLEEP}
         immune_status3 {SLOW, STOP}
         apply_status3 {HASTE, SHELL}
+        steal MINERVA, EMPTY
+        drop EXCALIBUR
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7023,6 +8206,8 @@ MonsterSpecialAnim:
         immune_status2 ALL
         apply_status2 IMAGE
         apply_status3 {FLYING, HASTE, SAFE}
+        steal RED_JACKET, EMPTY
+        drop AURA_LANCE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7049,6 +8234,8 @@ MonsterSpecialAnim:
         immune_status2 ALL
         immune_status3 {SLOW, HASTE, STOP, SHELL, SAFE, REFLECT}
         apply_status3 FLYING
+        steal EMPTY, MEGALIXIR
+        sketch SPECIAL, ULTIMA
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7075,6 +8262,10 @@ MonsterSpecialAnim:
         immune_status2 {CONDEMNED, BERSERK, CONFUSE, SLEEP}
         immune_status3 {SLOW, STOP}
         apply_status3 FLYING
+        steal TINCTURE, EMPTY
+        drop TINCTURE, EMPTY
+        sketch DRAIN, MUTE
+        control DRAIN, MUTE, VANISH
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7144,6 +8335,8 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, POISON, MAGITEK, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, BERSERK, CONFUSE, SAP, SLEEP}
         apply_status3 FLYING
+        steal EMPTY, WHITE_CAPE
+        sketch TENTACLE, TENTACLE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7166,6 +8359,7 @@ MonsterSpecialAnim:
         elem_weak {ICE, WATER}
         immune_status1 {ZOMBIE, POISON, MAGITEK, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, CONFUSE, SAP}
+        steal EMPTY, DIRK
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7191,6 +8385,10 @@ MonsterSpecialAnim:
         immune_status2 {SILENCE, BERSERK, SLEEP}
         immune_status3 STOP
         apply_status3 REFLECT
+        steal TINCTURE, EMPTY
+        drop TINCTURE, EMPTY
+        sketch QUARTR, RASP
+        control QUARTR, RASP, SAFE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7212,6 +8410,7 @@ MonsterSpecialAnim:
         monster_status {HARDER_TO_RUN, FIRST_STRIKE, CANT_SUPLEX, CANT_ESCAPE, CANT_SCAN, SPECIAL_EVENT, CANT_CONTROL}
         immune_status1 ALL
         immune_status2 ALL
+        drop GREEN_CHERRY
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7238,6 +8437,10 @@ MonsterSpecialAnim:
         immune_status2 {CONDEMNED, NEAR_FATAL, SLEEP}
         immune_status3 {SLOW, STOP}
         apply_status3 FLYING
+        steal TINCTURE, EMPTY
+        drop TINCTURE, EMPTY
+        sketch THUNDER, SLOW
+        control THUNDER, SLOW, HASTE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7262,6 +8465,10 @@ MonsterSpecialAnim:
         elem_weak {FIRE, HOLY}
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY}
         immune_status2 {BERSERK, SLEEP}
+        steal ETHER, EMPTY
+        drop TINCTURE, EMPTY
+        sketch BIO, BERSERK
+        control BIO, BERSERK, HASTE2
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7283,6 +8490,8 @@ MonsterSpecialAnim:
         monster_status {HARDER_TO_RUN, CANT_SUPLEX, CANT_ESCAPE, CANT_SCAN, SPECIAL_EVENT, CANT_CONTROL}
         immune_status1 ALL
         immune_status2 ALL
+        drop POTION
+        overlap 8
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7308,6 +8517,8 @@ MonsterSpecialAnim:
         elem_weak FIRE
         immune_status1 {ZOMBIE, POISON, MAGITEK, VANISH, IMP}
         immune_status2 {NEAR_FATAL, IMAGE, BERSERK, CONFUSE, SAP}
+        drop DRAGON_CLAW
+        overlap 8
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7329,6 +8540,7 @@ MonsterSpecialAnim:
         elem_weak WIND
         immune_status1 ALL
         immune_status2 ALL
+        drop BANDANA
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7371,6 +8583,8 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, MAGITEK, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, BERSERK, CONFUSE, SAP}
         immune_status3 STOP
+        steal MEGALIXIR, ELIXIR
+        drop GRAEDUS
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7397,6 +8611,10 @@ MonsterSpecialAnim:
         immune_status2 {CONDEMNED, BERSERK, CONFUSE}
         immune_status3 STOP
         apply_status3 FLYING
+        steal ETHER, EMPTY
+        drop TINCTURE, EMPTY
+        sketch QUAKE, SLOW_2
+        control QUAKE, SLOW_2, REGEN
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7420,6 +8638,7 @@ MonsterSpecialAnim:
         monster_status {HARDER_TO_RUN, FIRST_STRIKE, CANT_ESCAPE, CANT_SCAN, SPECIAL_EVENT, CANT_CONTROL}
         immune_status1 ALL
         immune_status2 ALL
+        steal MAIN_GAUCHE, PLUMED_HAT
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7466,6 +8685,7 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, MAGITEK, VANISH, IMP, PETRIFY}
         immune_status2 {NEAR_FATAL, SILENCE, BERSERK, CONFUSE, SLEEP}
         immune_status3 STOP
+        overlap 72
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7488,6 +8708,7 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, MAGITEK, VANISH, IMP, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, BERSERK, CONFUSE, SAP}
         immune_status3 STOP
+        overlap 32
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7509,6 +8730,7 @@ MonsterSpecialAnim:
         elem_absorb {EARTH, WATER}
         immune_status1 {BLIND, ZOMBIE, POISON, MAGITEK, VANISH, IMP, DEAD}
         immune_status2 {CONDEMNED, SILENCE, BERSERK, CONFUSE, SLEEP}
+        overlap 32
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7530,6 +8752,9 @@ MonsterSpecialAnim:
         elem_absorb ICE
         immune_status1 {BLIND, ZOMBIE, POISON, MAGITEK, VANISH, IMP}
         immune_status2 {IMAGE, SILENCE, BERSERK, CONFUSE, SAP, SLEEP}
+        steal TINCTURE, EMPTY
+        drop EMPTY, FENIX_DOWN
+        overlap 48
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7551,6 +8776,9 @@ MonsterSpecialAnim:
         elem_absorb ICE
         immune_status1 {BLIND, ZOMBIE, POISON, MAGITEK, VANISH, IMP}
         immune_status2 {IMAGE, SILENCE, BERSERK, CONFUSE, SAP, SLEEP}
+        steal TINCTURE, EMPTY
+        drop EMPTY, FENIX_DOWN
+        overlap 64
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7573,6 +8801,8 @@ MonsterSpecialAnim:
         elem_weak ICE
         immune_status1 {BLIND, ZOMBIE, POISON, MAGITEK, VANISH, IMP}
         immune_status2 {IMAGE, SILENCE, BERSERK, CONFUSE, SAP, SLEEP}
+        steal FLAME_SHLD, EMPTY
+        overlap 48
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7595,6 +8825,8 @@ MonsterSpecialAnim:
         elem_weak FIRE
         immune_status1 {BLIND, ZOMBIE, POISON, MAGITEK, VANISH, IMP}
         immune_status2 {IMAGE, SILENCE, BERSERK, CONFUSE, SAP, SLEEP}
+        steal FLAME_SHLD, EMPTY
+        overlap 16
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7620,6 +8852,10 @@ MonsterSpecialAnim:
         immune_status1 {POISON, IMP}
         immune_status2 {NEAR_FATAL, BERSERK, CONFUSE, SLEEP}
         apply_status3 REFLECT
+        steal ETHER, EMPTY
+        drop TINCTURE, EMPTY
+        sketch FIRAGA, BLIZZAGA
+        control FIRAGA, BLIZZAGA, THUNDAGA
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7666,6 +8902,7 @@ MonsterSpecialAnim:
         elem_weak {LIGHTNING, WATER}
         immune_status1 ALL
         immune_status2 ALL
+        steal EMPTY, X_ETHER
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7688,6 +8925,7 @@ MonsterSpecialAnim:
         elem_weak {LIGHTNING, WATER}
         immune_status1 ALL
         immune_status2 ALL
+        steal AMULET, EMPTY
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7709,6 +8947,8 @@ MonsterSpecialAnim:
         elem_weak {LIGHTNING, WATER}
         immune_status1 ALL
         immune_status2 ALL
+        steal DEBILITATOR, EMPTY
+        overlap 24
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7757,6 +8997,8 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, MAGITEK, IMP, PETRIFY, DEAD}
         immune_status2 {NEAR_FATAL, SLEEP}
         immune_status3 STOP
+        drop FORCE_SHLD
+        sketch FIRAGA, BLIZZAGA
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7780,6 +9022,8 @@ MonsterSpecialAnim:
         monster_status {HARDER_TO_RUN, FIRST_STRIKE, CANT_SUPLEX, CANT_ESCAPE, CANT_SCAN, SPECIAL_EVENT, CANT_CONTROL}
         immune_status1 ALL
         immune_status2 ALL
+        steal ELIXIR, ETHER
+        drop PEACE_RING
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7804,6 +9048,8 @@ MonsterSpecialAnim:
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, BERSERK, CONFUSE, SLEEP}
         immune_status3 {SLOW, STOP}
         apply_status3 FLYING
+        drop FORCE_ARMOR
+        sketch WHITE_WIND, AERO
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7827,6 +9073,9 @@ MonsterSpecialAnim:
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, BERSERK, CONFUSE, SAP}
         immune_status3 STOP
         apply_status3 FLYING
+        steal X_POTION, EMPTY
+        drop MAGUS_ROD
+        sketch MAGNITUDE8, THUNDAGA
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7848,6 +9097,7 @@ MonsterSpecialAnim:
         elem_weak FIRE
         immune_status1 {ZOMBIE, POISON, MAGITEK, VANISH, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, BERSERK, CONFUSE, SAP, SLEEP}
+        steal POTION
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7869,6 +9119,7 @@ MonsterSpecialAnim:
         monster_flags {HUMAN, IMP_DMG_BONUS}
         monster_status {HARDER_TO_RUN, CANT_ESCAPE, SPECIAL_EVENT, CANT_CONTROL}
         apply_status3 SAFE
+        drop FENIX_DOWN, BLACK_BELT
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7889,6 +9140,8 @@ MonsterSpecialAnim:
         metamorph 0, 7
         monster_flags HUMAN
         monster_status CANT_ESCAPE
+        steal EMPTY, TONIC
+        drop TONIC, EMPTY
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7913,6 +9166,8 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, MAGITEK, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, CONFUSE, SAP, SLEEP}
         immune_status3 {SLOW, STOP}
+        drop CRYSTAL_ORB
+        sketch BLIZZAGA, THUNDAGA
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7940,6 +9195,8 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, ZOMBIE, POISON, IMP, PETRIFY, DEAD}
         immune_status2 {NEAR_FATAL, SILENCE, BERSERK, CONFUSE, SAP, SLEEP}
         immune_status3 {SLOW, STOP}
+        drop MUSCLE_BELT
+        sketch RASP, BATTLE
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7963,6 +9220,8 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, MAGITEK, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, BERSERK, CONFUSE, SAP, SLEEP}
         immune_status3 STOP
+        drop SCIMITAR
+        sketch BLASTER, BLIZZAGA
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -7986,6 +9245,8 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, MAGITEK, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, BERSERK, SLEEP}
         immune_status3 STOP
+        drop STRATO
+        sketch PEARL_LORE, FIRAGA
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -8008,6 +9269,7 @@ MonsterSpecialAnim:
         elem_weak LIGHTNING
         immune_status1 {ZOMBIE, POISON, IMP, PETRIFY, DEAD}
         apply_status3 FLYING
+        drop TONIC, EMPTY
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -8031,6 +9293,7 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, POISON, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, SILENCE}
         apply_status3 FLYING
+        drop REMEDY
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -8055,6 +9318,7 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, IMP}
         immune_status2 {BERSERK, CONFUSE, SLEEP}
         immune_status3 {SLOW, STOP}
+        drop HYPER_WRIST
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -8079,6 +9343,7 @@ MonsterSpecialAnim:
         immune_status1 ALL
         immune_status2 {CONDEMNED, NEAR_FATAL, IMAGE, CONFUSE, SLEEP}
         immune_status3 STOP
+        steal EMPTY, ELIXIR
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -8103,6 +9368,7 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, ZOMBIE, POISON, MAGITEK, VANISH, IMP}
         immune_status2 {CONDEMNED, NEAR_FATAL, IMAGE, SILENCE, CONFUSE, SAP, SLEEP}
         immune_status3 {SLOW, STOP}
+        steal EMPTY, ELIXIR
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -8128,6 +9394,7 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, POISON, MAGITEK, VANISH, IMP, PETRIFY, DEAD}
         immune_status2 {NEAR_FATAL, IMAGE, SILENCE, BERSERK, CONFUSE, SAP, SLEEP}
         immune_status3 {SLOW, STOP}
+        steal EMPTY, ELIXIR
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -8152,6 +9419,7 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, ZOMBIE, MAGITEK, VANISH, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, BERSERK, CONFUSE, SLEEP}
         immune_status3 {SLOW, STOP}
+        steal EMPTY, ELIXIR
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -8176,6 +9444,7 @@ MonsterSpecialAnim:
         immune_status2 {NEAR_FATAL, IMAGE, SILENCE, BERSERK, CONFUSE, SAP, SLEEP}
         immune_status3 {FLYING, REGEN, HASTE, SHELL, SAFE, REFLECT}
         apply_status3 FLYING
+        steal EMPTY, ELIXIR
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -8200,6 +9469,7 @@ MonsterSpecialAnim:
         immune_status2 {CONDEMNED, NEAR_FATAL, IMAGE, BERSERK, CONFUSE, SAP, SLEEP}
         immune_status3 {FLYING, REGEN, SLOW, HASTE, STOP, SHELL, SAFE, REFLECT}
         apply_status3 FLYING
+        steal EMPTY, ELIXIR
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -8224,6 +9494,7 @@ MonsterSpecialAnim:
         immune_status2 {CONDEMNED, NEAR_FATAL, IMAGE, SILENCE, CONFUSE, SAP, SLEEP}
         immune_status3 {FLYING, REGEN, HASTE, SHELL, SAFE, REFLECT}
         apply_status3 FLYING
+        steal EMPTY, ELIXIR
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -8249,6 +9520,7 @@ MonsterSpecialAnim:
         immune_status2 ALL
         immune_status3 {FLYING, REGEN, SLOW, HASTE, STOP, SHELL, SAFE, REFLECT}
         apply_status3 {FLYING, REGEN}
+        steal EMPTY, RAGNAROK
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -8272,6 +9544,7 @@ MonsterSpecialAnim:
         immune_status2 ALL
         immune_status3 {SLOW, HASTE, STOP, SHELL, SAFE}
         apply_status3 FLYING
+        steal EMPTY, ATMA_WEAPON
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -8295,6 +9568,7 @@ MonsterSpecialAnim:
         immune_status2 {CONDEMNED, SILENCE, CONFUSE, SLEEP}
         immune_status3 {SLOW, STOP}
         apply_status3 REFLECT
+        overlap 1
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -8365,6 +9639,10 @@ MonsterSpecialAnim:
         immune_status1 IMP
         immune_status2 {SILENCE, BERSERK, CONFUSE}
         immune_status3 {SLOW, STOP}
+        steal ETHER, EMPTY
+        drop TINCTURE, EMPTY
+        sketch REFLECT, CURAGA
+        control REFLECT, CURAGA, REMEDY
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -8390,6 +9668,10 @@ MonsterSpecialAnim:
         immune_status1 {IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, SLEEP}
         apply_status3 REFLECT
+        steal ETHER, EMPTY
+        drop TINCTURE, EMPTY
+        sketch METEOR, MELTDOWN
+        control METEOR, MELTDOWN, TORNADO
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -8412,6 +9694,10 @@ MonsterSpecialAnim:
         elem_weak LIGHTNING
         immune_status1 {ZOMBIE, POISON, MAGITEK, IMP, PETRIFY}
         immune_status2 SAP
+        steal MITHRIL_MAIL, POTION
+        drop BIO_BLASTER, EMPTY
+        sketch SPECIAL, TEK_LASER
+        control SPECIAL, TEK_LASER, SCHILLER
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -8435,6 +9721,10 @@ MonsterSpecialAnim:
         immune_status1 ALL
         immune_status2 {CONDEMNED, NEAR_FATAL, IMAGE, SILENCE, CONFUSE, SAP, SLEEP}
         immune_status3 {SLOW, STOP}
+        steal CRYSTAL_ORB, ELIXIR
+        drop MEGALIXIR
+        sketch BATTLE, BATTLE
+        control ULTIMA
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -8482,6 +9772,7 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, POISON, MAGITEK, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, BERSERK, CONFUSE, SAP, SLEEP}
         immune_status3 STOP
+        steal EMPTY, DRIED_MEAT
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -8625,6 +9916,8 @@ MonsterSpecialAnim:
         monster_status {HARDER_TO_RUN, FIRST_STRIKE, CANT_SUPLEX, CANT_ESCAPE, CANT_SCAN, SPECIAL_EVENT, CANT_CONTROL}
         immune_status1 ALL
         immune_status2 ALL
+        steal STAR_PENDANT, FENIX_DOWN
+        drop REMEDY, EMPTY
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -8693,6 +9986,7 @@ MonsterSpecialAnim:
         immune_status1 {BLIND, ZOMBIE, POISON, MAGITEK, IMP, PETRIFY, DEAD}
         immune_status2 ALL
         immune_status3 {SLOW, STOP}
+        steal WARP_STONE, EMPTY
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -8778,6 +10072,7 @@ MonsterSpecialAnim:
         immune_status1 {POISON, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, BERSERK, CONFUSE, SAP, SLEEP}
         immune_status3 {SLOW, STOP}
+        steal POTION, TONIC
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -8800,6 +10095,8 @@ MonsterSpecialAnim:
         monster_status CANT_ESCAPE
         elem_weak POISON
         apply_status3 SAFE
+        steal EMPTY, TONIC
+        drop TONIC, EMPTY
         end_monster_prop
 
 ; ------------------------------------------------------------------------------
@@ -8948,6 +10245,7 @@ MonsterSpecialAnim:
         immune_status1 {ZOMBIE, POISON, IMP, PETRIFY, DEAD}
         immune_status2 {CONDEMNED, NEAR_FATAL, SILENCE, BERSERK, CONFUSE, SLEEP}
         immune_status3 STOP
+        steal CRYSTAL_ORB, DRAINER
         end_monster_prop
 
 ; ------------------------------------------------------------------------------

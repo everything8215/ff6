@@ -11,6 +11,8 @@
 ; | created: 8/2/2022                                                          |
 ; +----------------------------------------------------------------------------+
 
+.import RuinCutsceneGfxLZ
+
 ; ------------------------------------------------------------------------------
 
 ; [ world of ruin ]
@@ -85,14 +87,14 @@ WorldOfRuinLoop:
         bmi     @6d59
         asl
         tax
-        jsr     (near WorldOfRuinStateTbl,x)
+        jsr     (near RuinCutsceneStateTbl,x)
         jsr     ExecTasks
         jsr     WaitVBlank
         bra     @6d47
 @6d59:  ldy     #15
         sty     $15
         lda     #0
-        ldy     #near _7e55a0
+        ldy     #near ScreenFadeOutTask
         jsr     CreateTask
 @6d66:  ldy     $15
         beq     @6d72
@@ -101,18 +103,24 @@ WorldOfRuinLoop:
         bra     @6d66
 @6d72:  rts
 
-WorldOfRuinStateTbl:
-@6d73:  .addr   WorldOfRuinState_00
-        .addr   WorldOfRuinState_01
-        .addr   WorldOfRuinState_02
-        .addr   WorldOfRuinState_03
-        .addr   WorldOfRuinState_04
+.enum RUIN_CUTSCENE_STATE
+        INIT
+        EXPLOSIONS
+        FADE_OUT
+        SUSTAIN
+        TERMINATE
+
+        COUNT
+.endenum
+
+RuinCutsceneStateTbl:
+        ptr_tbl RUIN_CUTSCENE_STATE
 
 ; ------------------------------------------------------------------------------
 
 ; [ world of ruin state 0: init ]
 
-WorldOfRuinState_00:
+        array_label RUIN_CUTSCENE_STATE, RUIN_CUTSCENE_STATE::INIT
 @6d7d:  stz     $34
         lda     #$80
         sta     $35
@@ -126,45 +134,57 @@ WorldOfRuinState_00:
         ldy     #near BlackPal
         jsr     LoadPal
         ldx     #$3000
-        ldy     #near _7e717d
+        ldy     #near RuinPlanetPalette
         lda     #$04
         jsr     CreateFadePalTask
         ldx     #$3180
-        ldy     #near _7e71bd
+        ldy     #near RuinLandPal
         lda     #$04
         jsr     CreateFadePalTask
         ldx     #$31a0
-        ldy     #near _7e71dd
+        ldy     #near RuinExpPal
         lda     #$04
         jsr     CreateFadePalTask
+
+; create upper land thread
         lda     #2
-        ldy     #near _7e6efd
+        ldy     #near RuinLandThread
         jsr     CreateTask
         longa
-        lda     #near WorldOfRuinLandAnim1
+        lda     #near RuinLandUpperAnim
         sta     $3500,x
-        lda     #$fffc
+
+; set movement rate
+        lda     #near -4
         sta     $3800,x
-        lda     #$0004
+        lda     #4
         sta     $3700,x
-        lda     #$0168
+
+; 6 second delay before moving
+        lda     #6 * 60
         sta     $3600,x
         shorta
         lda     #$72
         sta     $3301,x
         lda     #$80
         sta     $3401,x
+
+; create lower land thread
         lda     #2
-        ldy     #near _7e6efd
+        ldy     #near RuinLandThread
         jsr     CreateTask
         longa
-        lda     #near WorldOfRuinLandAnim2
+        lda     #near RuinLandLowerAnim
         sta     $3500,x
-        lda     #$0004
+
+; set movement rate
+        lda     #4
         sta     $3800,x
-        lda     #$fffe
+        lda     #near -2
         sta     $3700,x
-        lda     #$0168
+
+; 6 second delay before moving
+        lda     #6 * 60
         sta     $3600,x
         shorta
         lda     #$50
@@ -172,38 +192,38 @@ WorldOfRuinState_00:
         lda     #$a0
         sta     $3401,x
         inc     $19
-        lda     #$0f
+        lda     #$0f                    ; screen brightness
         sta     $32
-        ldy     #180
+        ldy     #3 * 60
         sty     $15
         rts
 
 ; ------------------------------------------------------------------------------
 
-; [ world of ruin state 1:  ]
+; [ world of ruin state 1: start fire and explosion threads ]
 
-WorldOfRuinState_01:
+        array_label RUIN_CUTSCENE_STATE, RUIN_CUTSCENE_STATE::EXPLOSIONS
 @6e27:  ldy     $15
         bne     @6e3a
         inc     $19
-        ldy     #1080
+        ldy     #18 * 60
         sty     $15
         lda     #0
-        ldy     #near _7e6e8a
+        ldy     #near RuinFireThread
         jsr     CreateTask
-@6e3a:  jsr     _7e6f97
-        jsr     _7e6f4c
+@6e3a:  jsr     UpdateRuinRoundExp
+        jsr     UpdateRuinArcExp
         rts
 
 ; ------------------------------------------------------------------------------
 
-; [ world of ruin state 2:  ]
+; [ world of ruin state 2: start fading out ]
 
-WorldOfRuinState_02:
+        array_label RUIN_CUTSCENE_STATE, RUIN_CUTSCENE_STATE::FADE_OUT
 @6e41:  ldy     $15
         bne     @6e6d
         inc     $19
-        ldy     #180
+        ldy     #3 * 60
         sty     $15
         ldx     #$3000
         ldy     #near BlackPal
@@ -217,27 +237,27 @@ WorldOfRuinState_02:
         ldy     #near BlackPal
         lda     #$08
         jsr     CreateFadePalTask
-@6e6d:  jsr     _7e6f97
-        jsr     _7e6f4c
+@6e6d:  jsr     UpdateRuinRoundExp
+        jsr     UpdateRuinArcExp
         rts
 
 ; ------------------------------------------------------------------------------
 
-; [ world of ruin state 3:  ]
+; [ world of ruin state 3: continue fade out ]
 
-WorldOfRuinState_03:
+        array_label RUIN_CUTSCENE_STATE, RUIN_CUTSCENE_STATE::SUSTAIN
 @6e74:  ldy     $15
         bne     @6e7a
         inc     $19
-@6e7a:  jsr     _7e6f97
-        jsr     _7e6f4c
+@6e7a:  jsr     UpdateRuinRoundExp
+        jsr     UpdateRuinArcExp
         rts
 
 ; ------------------------------------------------------------------------------
 
 ; [ world of ruin state 4: terminate ]
 
-WorldOfRuinState_04:
+        array_label RUIN_CUTSCENE_STATE, RUIN_CUTSCENE_STATE::TERMINATE
 @6e81:  lda     #$ff
         sta     $19
         clr_a
@@ -246,25 +266,29 @@ WorldOfRuinState_04:
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ world of ruin cutscene fire sprite thread ]
 
-_7e6e8a:
+RuinFireThread:
 @6e8a:  tax
-        jmp     (near _7e6e8e,x)
+        jmp     (near RuinFireThreadTbl,x)
 
-_7e6e8e:
-@6e8e:  .addr   _7e6e92
-        .addr   _7e6e97
+.enum RUIN_FIRE_THREAD
+        INIT
+        SUSTAIN
+
+        COUNT
+.endenum
+
+RuinFireThreadTbl:
+        ptr_tbl RUIN_FIRE_THREAD
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
-
-_7e6e92:
+        array_label RUIN_FIRE_THREAD, RUIN_FIRE_THREAD::INIT
 @6e92:  ldx     $1d
         inc     $3a00,x
 
-_7e6e97:
+        array_label RUIN_FIRE_THREAD, RUIN_FIRE_THREAD::SUSTAIN
 @6e97:  ldx     $1d
         lda     $3600,x
         bne     @6ed7
@@ -275,13 +299,13 @@ _7e6e97:
         jsr     CreateTask
         ply
         longa
-        lda     #near _7e7119
+        lda     #near RuinFireAnim
         sta     $3500,x
         shorta
-        lda     _7e6ee9,y
+        lda     RuinFirePosTbl,y
         sta     $3301,x
         iny
-        lda     _7e6ee9,y
+        lda     RuinFirePosTbl,y
         sta     $3401,x
         iny
         cpy     #$0014
@@ -298,45 +322,45 @@ _7e6e97:
         sec
         rts
 @6ede:  ldx     #$3180
-        ldy     #near _7e719d
+        ldy     #near RuinLandFirePal
         jsr     LoadPal
         clc
         rts
 
-_7e6ee9:
+; (x,y) positions for fire sprites
+RuinFirePosTbl:
 @6ee9:  .byte   $70,$9d,$74,$a0,$78,$9e,$7c,$9d,$80,$9c
         .byte   $84,$9f,$88,$a0,$8c,$9f,$90,$a4,$94,$a5
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ world of ruin land sprite thread ]
 
-_7e6efd:
+RuinLandThread:
 @6efd:  tax
-        jmp     (near _7e6f01,x)
+        jmp     (near RuinLandThreadTbl,x)
 
-_7e6f01:
-@6f01:  .addr   _7e6f05
-        .addr   _7e6f15
+.enum RUIN_LAND_THREAD
+        INIT
+        SUSTAIN
+
+        COUNT
+.endenum
+
+RuinLandThreadTbl:
+        ptr_tbl RUIN_LAND_THREAD
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
-
-_7e6f05:
+        array_label RUIN_LAND_THREAD, RUIN_LAND_THREAD::INIT
 @6f05:  ldx     $1d
         inc     $3a00,x
         jsr     InitAnimTask
         longa
         lda     #$0294
         sta     $3900,x
-; fallthrough
 
-; ------------------------------------------------------------------------------
-
-; [  ]
-
-_7e6f15:
+        array_label RUIN_LAND_THREAD, RUIN_LAND_THREAD::SUSTAIN
 @6f15:  ldx     $1d
         ldy     $3900,x
         beq     @6f47
@@ -365,20 +389,20 @@ _7e6f15:
 
 ; [  ]
 
-_7e6f4c:
-@6f4c:  jsr     _7e6f83
-        and     #$1f
+UpdateRuinArcExp:
+@6f4c:  jsr     RuinRand
+        and     #%11111
         bne     @6f7a
         lda     #0
-        ldy     #near _7e705a
+        ldy     #near RuinExplosionThread
         jsr     CreateTask
         longa
-        lda     #near _7e70f6
+        lda     #near RuinArcExpAnim
         sta     $3500,x
         shorta
         phx
-        jsr     _7e6f83
-        and     #$03
+        jsr     RuinRand
+        and     #%11
         asl
         tay
         plx
@@ -388,14 +412,15 @@ _7e6f4c:
         sta     $3401,x
 @6f7a:  rts
 
+; (x,y) positions for arc explosions
 _7e6f7b:
 @6f7b:  .byte   $72,$9a,$7a,$92,$62,$aa,$52,$ba
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ get random number (world of ruin cutscene) ]
 
-_7e6f83:
+RuinRand:
 @6f83:  clr_a
         inc     $34
         lda     $34
@@ -409,57 +434,59 @@ _7e6f83:
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ create round explosion ]
 
-_7e6f97:
-@6f97:  jsr     _7e6f83
-        and     #$07
+UpdateRuinRoundExp:
+@6f97:  jsr     RuinRand
+        and     #%111
         bne     @6fc8
         lda     #0
-        ldy     #near _7e705a
+        ldy     #near RuinExplosionThread
         jsr     CreateTask
         longa
-        lda     #near _7e70da
+        lda     #near RuinRoundExpAnim
         sta     $3500,x
         shorta
         phx
-        jsr     _7e6f83
+        jsr     RuinRand
         plx
-        and     #$3f
+        and     #%111111
         adc     #$68
         sta     $3301,x
         phx
-        jsr     _7e6f83
+        jsr     RuinRand
         plx
-        and     #$3f
+        and     #%111111
         adc     #$98
         sta     $3401,x
 @6fc8:  rts
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ crack animation ]
 
-@6fc9:  jsr     _7e6f83
-        and     #$0f
+; unused
+
+@6fc9:  jsr     RuinRand
+        and     #%1111
         bne     @6ffa
         lda     #0
-        ldy     #near _7e705a
+        ldy     #near RuinExplosionThread
         jsr     CreateTask
         longa
-        lda     #near _7e7142
+        lda     #near RuinCrackAnim
         sta     $3500,x
         shorta
         phx
-        jsr     _7e6f83
+        jsr     RuinRand
         plx
-        and     #$1f
+        and     #%11111
         adc     #$68
         sta     $3301,x
         phx
-        jsr     _7e6f83
+        jsr     RuinRand
         plx
-        and     #$1f
+        and     #%11111
         adc     #$98
         sta     $3401,x
 @6ffa:  rts
@@ -469,42 +496,42 @@ _7e6f97:
 ; [ load graphics for world of ruin cutscene ]
 
 LoadWorldOfRuinGfx:
-@6ffb:  ldy     #near RuinCutsceneGfx
+@6ffb:  ldy     #near RuinCutsceneGfxLZ
         sty     $f3
-        lda     #^RuinCutsceneGfx
+        lda     #^RuinCutsceneGfxLZ
         sta     $f5
-        ldy     #$0000      ; destination = $7f0000
+        ldy     #near RuinCutsceneGfxBuf
         sty     $f6
-        lda     #$7f
+        lda     #^RuinCutsceneGfxBuf
         sta     $f8
         jsl     Decompress_ext
-        ldy     #$0000
+        ldy     #near RuinCutsceneBGGfx
         sty     $e7
-        lda     #$7f
+        lda     #^RuinCutsceneBGGfx
         sta     $e9
         stz     $ed
         stz     $ee
-        ldy     #$0fe0
+        ldy     #sizeof_RuinCutsceneBGGfx
         sty     $eb
         ldy     #$3000
         jsr     TfrVRAM
-        ldy     #$0fe0
+        ldy     #near RuinCutsceneBGTiles
         sty     $e7
-        lda     #$7f
+        lda     #^RuinCutsceneBGTiles
         sta     $e9
         stz     $ed
         stz     $ee
-        ldy     #$0700
+        ldy     #sizeof_RuinCutsceneBGTiles
         sty     $eb
         ldy     #$0000
         jsr     TfrVRAM
-        ldy     #$16e0
+        ldy     #near RuinCutsceneSpriteGfx
         sty     $e7
-        lda     #$7f
+        lda     #^RuinCutsceneSpriteGfx
         sta     $e9
         stz     $ed
         stz     $ee
-        ldy     #$0de0
+        ldy     #sizeof_RuinCutsceneSpriteGfx
         sty     $eb
         ldy     #$6000
         jsr     TfrVRAM
@@ -512,13 +539,13 @@ LoadWorldOfRuinGfx:
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ world of ruin cutscene explosion sprite thread ]
 
-_7e705a:
+RuinExplosionThread:
 @705a:  tax
-        jmp     (near _7e705e,x)
+        jmp     (near RuinExplosionThreadTbl,x)
 
-_7e705e:
+RuinExplosionThreadTbl:
 @705e:  .addr   _7e7062
         .addr   _7e706a
 
@@ -545,187 +572,146 @@ _7e706a:
 
 ; ------------------------------------------------------------------------------
 
-WorldOfRuinLandAnim1:
-@707a:  .addr   WorldOfRuinLandSprite1
-        .byte   $fe
+RuinLandUpperAnim:
+        anim_frame_stop RuinLandUpperSprite
 
-WorldOfRuinLandSprite1:
-@707d:  .byte   10
-        .byte   $90,$00,$12,$38
-        .byte   $a0,$00,$14,$38
-        .byte   $b0,$00,$16,$38
-        .byte   $80,$10,$30,$38
-        .byte   $90,$10,$32,$38
-        .byte   $a0,$10,$34,$38
-        .byte   $b0,$10,$36,$38
-        .byte   $80,$20,$50,$38
-        .byte   $90,$20,$52,$38
-        .byte   $a0,$20,$54,$38
+RuinLandUpperSprite:
+        .incbin "assets/gfx/ruin_cutscene/land_upper.obj"
 
 ; ------------------------------------------------------------------------------
 
-WorldOfRuinLandAnim2:
-@70a6:  .addr   WorldOfRuinLandSprite2
-        .byte   $fe
+RuinLandLowerAnim:
+        anim_frame_stop RuinLandLowerSprite
 
-WorldOfRuinLandSprite2:
-@70a9:  .byte   12
-        .byte   $80,$18,$10,$38
-        .byte   $90,$00,$18,$38
-        .byte   $a0,$00,$1a,$38
-        .byte   $b0,$00,$1c,$38
-        .byte   $c0,$00,$1e,$38
-        .byte   $90,$10,$38,$38
-        .byte   $a0,$10,$3a,$38
-        .byte   $b0,$10,$3c,$38
-        .byte   $c0,$10,$3e,$38
-        .byte   $a0,$20,$5a,$38
-        .byte   $b0,$20,$5c,$38
-        .byte   $c0,$20,$5e,$38
+RuinLandLowerSprite:
+        .incbin "assets/gfx/ruin_cutscene/land_lower.obj"
 
 ; ------------------------------------------------------------------------------
 
-_7e70da:
-@70da:  .addr   _7e70e7
-        .byte   $08
-        .addr   _7e70ec
-        .byte   $08
-        .addr   _7e70f1
-        .byte   $08
-        .addr   _7e70e6
-        .byte   $fe
+; round explosion
+RuinRoundExpAnim:
+        anim_frame RuinRoundExpSprite0, 8
+        anim_frame RuinRoundExpSprite1, 8
+        anim_frame RuinRoundExpSprite2, 8
+        anim_frame_stop RuinBlankSprite
 
-_7e70e6:
+RuinBlankSprite:
 @70e6:  .byte   0
 
-_7e70e7:
-@70e7:  .byte   1
-        .byte   $00,$00,$00,$3a
+RuinRoundExpSprite0:
+        .incbin "assets/gfx/ruin_cutscene/round_exp_0.obj"
 
-_7e70ec:
-@70ec:  .byte   1
-        .byte   $00,$00,$01,$3a
+RuinRoundExpSprite1:
+        .incbin "assets/gfx/ruin_cutscene/round_exp_1.obj"
 
-_7e70f1:
-@70f1:  .byte   1
-        .byte   $00,$00,$02,$3a
+RuinRoundExpSprite2:
+        .incbin "assets/gfx/ruin_cutscene/round_exp_2.obj"
 
 ; ------------------------------------------------------------------------------
 
-_7e70f6:
-@70f6:  .addr   _7e7102
-        .byte   $08
-        .addr   _7e7107
-        .byte   $08
-        .addr   _7e710c
-        .byte   $08
-        .addr   _7e710c
-        .byte   $fe
+; arc explosion
+RuinArcExpAnim:
+@70f6:  anim_frame RuinArcExpSprite0, 8
+        anim_frame RuinArcExpSprite1, 8
+        anim_frame RuinArcExpSprite2, 8
+        anim_frame_stop RuinArcExpSprite2
 
-_7e7102:
-@7102:  .byte   1
-        .byte   $04,$04,$03,$3a
+RuinArcExpSprite0:
+        .incbin "assets/gfx/ruin_cutscene/arc_exp_0.obj"
 
-_7e7107:
-@7107:  .byte   1
-        .byte   $02,$02,$04,$3a
+RuinArcExpSprite1:
+        .incbin "assets/gfx/ruin_cutscene/arc_exp_1.obj"
 
-_7e710c:
-@710c:  .byte   3
-        .byte   $00,$00,$05,$3a
-        .byte   $08,$00,$06,$3a
-        .byte   $00,$08,$07,$3a
+RuinArcExpSprite2:
+        .incbin "assets/gfx/ruin_cutscene/arc_exp_2.obj"
 
 ; ------------------------------------------------------------------------------
 
-_7e7119:
-@7119:  .addr   _7e712e
-        .byte   $08
-        .addr   _7e7133
-        .byte   $08
-        .addr   _7e7138
-        .byte   $08
-        .addr   _7e713d
-        .byte   $08
-        .addr   _7e7138
-        .byte   $08
-        .addr   _7e7133
-        .byte   $08
-        .addr   _7e712e
-        .byte   $ff
+; fire
+RuinFireAnim:
+@7119:  anim_frame RuinFireSprite0, 8
+        anim_frame RuinFireSprite1, 8
+        anim_frame RuinFireSprite2, 8
+        anim_frame RuinFireSprite3, 8
+        anim_frame RuinFireSprite2, 8
+        anim_frame RuinFireSprite1, 8
+        anim_frame_loop RuinFireSprite0
 
-_7e712e:
-@712e:  .byte   1
-        .byte   $00,$00,$08,$3a
+RuinFireSprite0:
+        .incbin "assets/gfx/ruin_cutscene/fire_0.obj"
 
-_7e7133:
-@7133:  .byte   1
-        .byte   $00,$00,$09,$3a
+RuinFireSprite1:
+        .incbin "assets/gfx/ruin_cutscene/fire_1.obj"
 
-_7e7138:
-@7138:  .byte   1
-        .byte   $00,$00,$0a,$3a
+RuinFireSprite2:
+        .incbin "assets/gfx/ruin_cutscene/fire_2.obj"
 
-_7e713d:
-@713d:  .byte   1
-        .byte   $00,$00,$0b,$3a
+RuinFireSprite3:
+        .incbin "assets/gfx/ruin_cutscene/fire_3.obj"
 
 ; ------------------------------------------------------------------------------
 
-_7e7142:
-@7142:  .addr   _7e7151
-        .byte   $08
-        .addr   _7e7156
-        .byte   $08
-        .addr   _7e715f
-        .byte   $08
-        .addr   _7e716c
-        .byte   $08
-        .addr   _7e716c
-        .byte   $fe
+; crack (unused)
+RuinCrackAnim:
+@7142:  anim_frame RuinCrackSprite0, 8
+        anim_frame RuinCrackSprite1, 8
+        anim_frame RuinCrackSprite2, 8
+        anim_frame RuinCrackSprite3, 8
+        anim_frame_stop RuinCrackSprite3
 
-_7e7151:
-@7151:  .byte   1
-        .byte   $00,$00,$0c,$3a
+RuinCrackSprite0:
+        .incbin "assets/gfx/ruin_cutscene/crack_0.obj"
 
-_7e7156:
-@7156:  .byte   2
-        .byte   $00,$00,$0c,$3a
-        .byte   $08,$00,$0d,$3a
+RuinCrackSprite1:
+        .incbin "assets/gfx/ruin_cutscene/crack_1.obj"
 
-_7e715f:
-@715f:  .byte   3
-        .byte   $00,$00,$0c,$3a
-        .byte   $08,$00,$0d,$3a
-        .byte   $10,$00,$0e,$3a
+RuinCrackSprite2:
+        .incbin "assets/gfx/ruin_cutscene/crack_2.obj"
 
-_7e716c:
-@716c:  .byte   3                       ; *** bug: should be 4 ***
-        .byte   $00,$00,$0c,$3a
-        .byte   $08,$00,$0d,$3a
-        .byte   $10,$00,$0e,$3a
-        .byte   $18,$00,$0f,$3a
+; *** bug: number of sprites is 3, should be 4 ***
+RuinCrackSprite3:
+        .incbin "assets/gfx/ruin_cutscene/crack_3.obj"
 
 ; ------------------------------------------------------------------------------
 
 ; planet palette (blue)
-_7e717d:
-@717d:  .word   $1ce7,$7bbd,$777a,$7758,$7317,$6ed4,$668f,$624d
-        .word   $59e8,$4d86,$3d25,$30e3,$24a3,$1c82,$1862,$1042
+RuinPlanetPalette:
+        .incbin "assets/gfx/ruin_cutscene/planet.pal"
 
 ; land palette (green with red edges)
-_7e719d:
-@719d:  .word   $0000,$26bf,$01ff,$4295,$3632,$3211,$2df0,$29cf
-        .word   $21ae,$1d8d,$194b,$1509,$10c8,$0ca6,$0159,$00b2
+RuinLandFirePal:
+        .incbin "assets/gfx/ruin_cutscene/land_fire.pal"
 
 ; land palette (green)
-_7e71bd:
-@71bd:  .word   $0000,$29cf,$21ae,$4295,$3632,$3211,$2df0,$29cf
-        .word   $21ae,$1d8d,$194b,$1509,$10c8,$0ca6,$29cf,$21ae
+RuinLandPal:
+        .incbin "assets/gfx/ruin_cutscene/land.pal"
 
 ; explosion palette (red)
-_7e71dd:
-@71dd:  .word   $0000,$477f,$26bf,$01ff,$0159,$00b2,$0000,$0000
-        .word   $0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+RuinExpPal:
+        .incbin "assets/gfx/ruin_cutscene/explosion.pal"
+
+; ------------------------------------------------------------------------------
+
+.pushseg
+.segment "ruin_cutscene_gfx_wram"
+
+RuinCutsceneGfxBuf:
+
+; 7f/0000
+RuinCutsceneBGGfx:
+        .incbin "assets/gfx/ruin_cutscene_bg.4bpp"
+        calc_size RuinCutsceneBGGfx
+
+; 7f/0fe0
+RuinCutsceneBGTiles:
+        .incbin "assets/gfx/ruin_cutscene_bg.scr"
+        calc_size RuinCutsceneBGTiles
+
+; 7f/16e0
+RuinCutsceneSpriteGfx:
+        .incbin "assets/gfx/ruin_cutscene_sprite.4bpp"
+        calc_size RuinCutsceneSpriteGfx
+
+.popseg
 
 ; ------------------------------------------------------------------------------

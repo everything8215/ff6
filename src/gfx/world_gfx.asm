@@ -130,8 +130,8 @@ MinimapGfx2Ptr:
 AirshipGfx2Ptr:
 @b251:  .faraddr AirshipGfx2
 
-EndingAirshipPalPtr:
-@b254:  .faraddr EndingAirshipPal
+FalconEndingPalPtr:
+@b254:  .faraddr FalconEndingPal
 
         end_fixed_block
 
@@ -157,7 +157,7 @@ WorldTilemap1:
 
 ; ef/114f
 WorldGfx1:
-        .incbin "assets/gfx/world_1_bg.4bpp.lz"
+        .incbin "assets/gfx/world_1_bg.bin.lz"
 
 ; ef/3250
 MagitekTrainGfx:
@@ -169,7 +169,7 @@ MagitekTrainPal:
 
 ; ef/4a46
 WorldGfx2:
-        .incbin "assets/gfx/world_2_bg.4bpp.lz"
+        .incbin "assets/gfx/world_2_bg.bin.lz"
 
 ; ef/6a56
 WorldTilemap2:
@@ -181,7 +181,7 @@ WorldTilemap3:
 
 ; ef/b631
 WorldGfx3:
-        .incbin "assets/gfx/world_3_bg.4bpp.lz"
+        .incbin "assets/gfx/world_3_bg.bin.lz"
 
 ; ef/c624
 WorldChocoGfx1:
@@ -220,7 +220,16 @@ AirshipGfx2:
         .incbin "assets/gfx/airship2.4bpp.lz"
 
 ; ef/fac8
-EndingAirshipPal:
-        .incbin "assets/gfx/ending_airship.pal"
+FalconEndingPal:
+        .word   $2926,$7c1f,$7c1f,$7c1f,$7c1f,$7c1f,$7c1f,$7c1f
+        .word   $7c1f,$7c1f,$7c1f,$7c1f,$7c1f,$7c1f,$7c1f,$7c1f
+        .incbin "assets/gfx/falcon_ending.pal"
+        .incbin "assets/gfx/ending/sea.pal"
+        .incbin "assets/gfx/ending/clouds.pal"
+        .incbin "assets/gfx/ending/forest.pal"
+        .word   $0000,$7c1f,$7c1f,$7c1f,$7c1f,$7c1f,$7c1f,$7c1f
+        .word   $7c1f,$7c1f,$7c1f,$7c1f,$7c1f,$7c1f,$7c1f,$7c1f
+        .incbin "assets/gfx/ending/lake.pal"
+        .incbin "assets/gfx/ending/grass.pal"
 
 ; ------------------------------------------------------------------------------

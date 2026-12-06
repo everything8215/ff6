@@ -12,7 +12,7 @@
 ; +----------------------------------------------------------------------------+
 
 .import CreditsGfx, EndingFontGfx
-.import EndingGfx1, EndingGfx2, EndingGfx3, EndingGfx4, EndingGfx5
+.import EndingGfx, EndingAppleGfx, EndingCardGfx, EndingCoinGfx, EndingEyesGfx
 .import WorldBackdropGfxPtr, WorldBackdropTilesPtr
 
 .segment "menu_code"
@@ -165,7 +165,7 @@ EndingLoop:
 
 ; used for clouds scenes
 
-_c3c5dc:
+UseNormalCreditsFontPal:
 @c5dc:  lda     #1
         sta     zb4
         rts
@@ -177,19 +177,19 @@ _c3c5dc:
 ; credits scene 1
 
         array_label ENDING_STATE, ENDING_STATE::CLOUDS_3
-@c5e1:  jsr     _c3c5dc       ; use normal credits palette
+@c5e1:  jsr     UseNormalCreditsFontPal
         jsl     InitHWRegsCredits
-        jsr     _c3d40c       ; load graphics (airship above clouds)
+        jsr     InitCreditsAirshipGfx
         jsr     InitMode7Scroll
         jsl     _d4cbfc
         ldy     #$0010
         sty     z8e
         longa
-        lda     #$fff1
+        lda     #$fff1                  ; fixed bg1 h-scroll for airship region
         sta     $7eb68d
-        lda     #$002e
+        lda     #$002e                  ; fixed bg1 v-scroll for airship region
         sta     $7eb68f
-        lda     #$0071
+        lda     #$0071                  ; fixed center for airship region
         sta     $7eb695
         lda     #$008d
         sta     $7eb697
@@ -211,20 +211,20 @@ _c3c5dc:
         jsr     _c3e2bf
 .endif
         ldy     zZero
-        sty     zcf         ; clear frame counter
+        sty     zcf                     ; clear frame counter
         jsr     LoadCreditsTextScene1
         lda     #2
         ldy     #near CreditsTextTaskScene1
         jsr     CreateTask
         lda     #2
-        ldy     #near _c3c681
+        ldy     #near CreditsAirshipScrollTask
         jsr     CreateTask
         lda     #0
         ldy     #near _c3d0f2
         jsr     CreateTask
-        jsr     _c3d15c       ; clear credits text palettes
-        jsr     LoadCreditsBGPal
-        jsr     _c3d018       ;
+        jsr     _c3d15c                 ; clear credits text palettes
+        jsr     InitCreditsBGPal
+        jsr     _c3d018                 ; load airship bg palette
         lda     #ENDING_STATE::FADE_ENDING
         sta     zEndingState
         ldy     #9 * 60
@@ -261,17 +261,25 @@ EndingWaitVblank:
 
 ; [ airship scaling and bg scrolling task ]
 
-_c3c681:
+CreditsAirshipScrollTask:
 @c681:  tax
-        jmp     (near _c3c685,x)
+        jmp     (near CreditsAirshipScrollTaskTbl,x)
 
-_c3c685:
-@c685:  .addr   _c3c68b, _c3c69a, _c3c6ba
+.enum CREDITS_AIRSHIP_SCROLL_TASK
+        INIT
+        SCALE_AND_SCROLL
+        SCROLL_ONLY
+
+        COUNT
+.endenum
+
+CreditsAirshipScrollTaskTbl:
+        ptr_tbl CREDITS_AIRSHIP_SCROLL_TASK
 
 ; ------------------------------------------------------------------------------
 
 ; 0: init
-_c3c68b:
+        array_label CREDITS_AIRSHIP_SCROLL_TASK, CREDITS_AIRSHIP_SCROLL_TASK::INIT
 @c68b:  ldx     zTaskOffset
         inc     near wTaskProp::State,x
         longa
@@ -280,7 +288,7 @@ _c3c68b:
         shorta
 
 ; 1: scale airship and scroll bg
-_c3c69a:
+        array_label CREDITS_AIRSHIP_SCROLL_TASK, CREDITS_AIRSHIP_SCROLL_TASK::SCALE_AND_SCROLL
 @c69a:  ldx     zTaskOffset
         lda     zFrameCounter
         and     #%1
@@ -289,17 +297,17 @@ _c3c69a:
         inc     z8e
 @c6a6:  longa
         lda     z8e
-        sta     $0600
-        stz     $07c2
-        stz     $0984
-        jsr     _c3c6bf
+        sta     $0600                   ; m7a and m7d (airship region)
+        stz     $07c2                   ; m7b (airship region)
+        stz     $0984                   ; m7c (airship region)
+        jsr     UpdateCreditsAirshipScroll
         shorta
         sec
         rts
 
 ; 2: scroll bg only
-_c3c6ba:
-@c6ba:  jsr     _c3c6bf
+        array_label CREDITS_AIRSHIP_SCROLL_TASK, CREDITS_AIRSHIP_SCROLL_TASK::SCROLL_ONLY
+@c6ba:  jsr     UpdateCreditsAirshipScroll
         sec
         rts
 
@@ -307,7 +315,7 @@ _c3c6ba:
 
 ; [ scroll clouds below airship ]
 
-_c3c6bf:
+UpdateCreditsAirshipScroll:
 @c6bf:  longa
         dec     zBG1HScroll
         dec     zM7X
@@ -356,8 +364,8 @@ FadeOutCreditsPal:
 
 ; used for everything except clouds scenes
 
-_c3c703:
-@c703:  lda     #^_c29754        ; source = $c29754 (inverse credits palette 1)
+InitCreditsInverseFontPal:
+@c703:  lda     #^_c29754        ; source = $c29754 (big font inverse credits palette)
         sta     zed
         lda     #4        ; speed = 4 frames per update
         ldy     #near wPalBuf::SpritePal4
@@ -365,7 +373,7 @@ _c3c703:
         ldx     #near _c29754
         stx     zeb
         jsr     CreateFadePalTask
-        lda     #^_c2974c        ; source = $c2974c (inverse credits palette 2)
+        lda     #^_c2974c        ; source = $c2974c (small font inverse credits palette)
         sta     zed
         lda     #4        ; speed = 4 frames per update
         ldy     #near wPalBuf::SpritePal5
@@ -381,7 +389,7 @@ _c3c703:
 
 ; used for clouds scenes only
 
-_c3c72a:
+InitCreditsFontPal:
 @c72a:  lda     #^_c29744        ; source = $c29744 (normal credits palette 1)
         sta     zed
         lda     #$04        ; speed = 4 frames per update
@@ -404,30 +412,30 @@ _c3c72a:
 
 ; [ load credits sprite palettes ]
 
-LoadCreditsSpritePal:
-@c751:  lda     #^_c297f4
+InitCreditsSpritePal:
+@c751:  lda     #^CreditsBigAirshipUpperPal
         ldy     #near wPalBuf::SpritePal0
-        ldx     #near _c297f4
+        ldx     #near CreditsBigAirshipUpperPal
         jsr     LoadPal
-        lda     #^_c29794
+        lda     #^CreditsAirshipPal
         ldy     #near wPalBuf::SpritePal1
-        ldx     #near _c29794
+        ldx     #near CreditsAirshipPal
         jsr     LoadPal
-        lda     #^_c297b4
+        lda     #^CreditsShipPal
         ldy     #near wPalBuf::SpritePal2
-        ldx     #near _c297b4
+        ldx     #near CreditsShipPal
         jsr     LoadPal
-        lda     #^_c297d4
+        lda     #^CreditsBigAirshipLowerPal
         ldy     #near wPalBuf::SpritePal3
-        ldx     #near _c297d4
+        ldx     #near CreditsBigAirshipLowerPal
         jsr     LoadPal
-        lda     #^_c29834
+        lda     #^CreditsBirdsPal
         ldy     #near wPalBuf::SpritePal6
-        ldx     #near _c29834
+        ldx     #near CreditsBirdsPal
         jsr     LoadPal
-        lda     #^_c29814
+        lda     #^CreditsWaterSplashPal
         ldy     #near wPalBuf::SpritePal7
-        ldx     #near _c29814
+        ldx     #near CreditsWaterSplashPal
         jsr     LoadPal
         rts
 
@@ -481,14 +489,14 @@ LoadCreditsSpritePal:
 ; credits scene 2
 
         array_label ENDING_STATE, ENDING_STATE::TINY_AIRSHIP_1
-@c794:  jsr     _c3c5dc       ; use normal credits palette
+@c794:  jsr     UseNormalCreditsFontPal
         jsl     InitHWRegsCredits
-        jsr     _c3d522
+        jsr     InitCreditsCloudsGfx
         jsr     InitMode7Scroll
         jsl     _d4cb8f
-        jsr     LoadCreditsSpritePal
+        jsr     InitCreditsSpritePal
         jsr     _c3d15c       ; clear credits text palettes
-        jsr     LoadCreditsBGPal
+        jsr     InitCreditsBGPal
         ldy     #near CreditsScrollScene2
         lda     #^CreditsScrollScene2
         jsr     CreateMode7ScrollTask
@@ -617,10 +625,10 @@ InitTinyAirshipMovement:
 
 InitEndingClouds:
 @c87e:  jsl     InitHWRegsCredits
-        jsr     _c3d522
+        jsr     InitCreditsCloudsGfx
         jsr     InitMode7Scroll
         jsl     _d4cb8f
-        jsr     LoadCreditsSpritePal
+        jsr     InitCreditsSpritePal
         jsr     _c3d15c       ; clear credits text palettes
         ldy     #$0200
         sty     zc7
@@ -630,7 +638,7 @@ InitEndingClouds:
 .if !LANG_EN
         jsr     _c3e2bf
 .endif
-        jsr     LoadCreditsBGPal
+        jsr     InitCreditsBGPal
         jsr     _c3d2a0       ; create camera control task
         rts
 
@@ -676,18 +684,18 @@ InitEndingClouds:
         array_label ENDING_STATE, ENDING_STATE::SEA_BOAT_1
 @c8d1:  jsl     InitHWRegsCredits
         jsr     _c3c59f
-        jsr     _c3d5aa
+        jsr     InitCreditsShipGfx
         jsr     InitMode7Scroll
         jsl     _d4cb8f
         ldy     #$1000
         sty     zc5
         jsr     _c3d15c       ; clear credits text palettes
-        jsr     LoadCreditsBGPal
-        jsr     LoadCreditsSpritePal
+        jsr     InitCreditsBGPal
+        jsr     InitCreditsSpritePal
         ldy     #near CreditsScrollScene3
         lda     #^CreditsScrollScene3
         jsr     CreateMode7ScrollTask
-        jsr     _c3cac7       ; create oscillating birds (boat)
+        jsr     CreateCreditsShipBirds
         jsr     LoadCreditsTextScene3
         ldy     zZero
         sty     zcf
@@ -721,12 +729,12 @@ InitEndingClouds:
 
 @c926:  jsr     CreateEndingAnimTask
         longa
-        lda     #near _cff7fd
+        lda     #near CreditsShipFrontAnim
         sta     wTaskProp::AnimPtr,x
         lda     #$ffc0
         sta     wTaskProp::SpeedX,x
         shorta
-        lda     #^_cff7fd
+        lda     #^CreditsShipFrontAnim
         sta     wTaskProp::AnimBank,x
         lda     #$f8
         sta     wTaskProp::PosX_H,x
@@ -739,31 +747,35 @@ InitEndingClouds:
 ; [ create boat tasks ]
 
 _c3c94e:
+
+; back half
 @c94e:  jsr     CreateEndingAnimTask
         longa
-        lda     #near _cff809
+        lda     #near CreditsShipBackAnim
         sta     wTaskProp::AnimPtr,x
         lda     #$ffc0
         sta     wTaskProp::SpeedX,x
         shorta
-        lda     #^_cff809
+        lda     #^CreditsShipBackAnim
         sta     wTaskProp::AnimBank,x
         lda     #$f8
         sta     wTaskProp::PosX_H,x
         lda     #$50
         sta     wTaskProp::PosY_H,x
+
+; front half
         lda     #1
-        ldy     #near _c3c9a2      ; boat task (right half)
+        ldy     #near _c3c9a2           ; boat task (front half only)
         jsr     CreateTask
         longa
-        lda     #near _cff7fd      ; cf/f7fd (boat, right half)
+        lda     #near CreditsShipFrontAnim      ; cf/f7fd (boat, front half)
         sta     wTaskProp::AnimPtr,x
         lda     #$ffc0
         sta     wTaskProp::SpeedX,x
         shorta
-        lda     #^_cff7fd
+        lda     #^CreditsShipFrontAnim
         sta     wTaskProp::AnimBank,x
-        lda     #$f8
+        lda     #$f8                    ; why not shift this by 16 and use a normal task?
         sta     wTaskProp::PosX_H,x
         lda     #$50
         sta     wTaskProp::PosY_H,x
@@ -772,6 +784,9 @@ _c3c94e:
 ; ------------------------------------------------------------------------------
 
 ; [ boat task (right half) ]
+
+; i think this doesn't use the default animation task so that the
+; two boat halves can be perfectly offset and move together
 
 _c3c9a2:
 @c9a2:  tax
@@ -816,11 +831,11 @@ _c3c9bc:
         array_label ENDING_STATE, ENDING_STATE::SEA_AIRSHIP_1
 @c9cd:  jsl     InitHWRegsCredits
         jsr     _c3c59f
-        jsr     _c3d5da
+        jsr     InitCreditsSeaGfx
         jsr     _c3ca71
         jsr     InitCreditsFixedColorHDMA
         jsr     InitCreditsColorMathHDMA
-        jsr     LoadCreditsSpritePal
+        jsr     InitCreditsSpritePal
         ldy     #$0028
         sty     zBG2VScroll
         ldy     #$ff6d
@@ -833,9 +848,9 @@ _c3c9bc:
 .if !LANG_EN
         jsr     _c3e2bf
 .endif
-        jsr     _c3cafd       ; create oscillating birds (sea with airship)
+        jsr     CreateCreditsSeaBirds
         lda     #2
-        ldy     #near _c3cbc6      ; airship position task (going left)
+        ldy     #near AirshipWithSplashTask
         jsr     CreateTask
         longa
         lda     #near AirshipLeftAnim
@@ -858,7 +873,7 @@ _c3c9bc:
         sta     wTaskProp::PosX_H,x
         lda     #$80
         sta     wTaskProp::PosY_H,x
-        jsr     LoadCreditsBGPal
+        jsr     InitCreditsBGPal
         jsr     LoadCreditsTextScene4
         ldy     zZero
         sty     zcf
@@ -891,6 +906,8 @@ _c3ca71:
 ; ------------------------------------------------------------------------------
 
 ; [  ]
+
+; credits
 
 _c3ca80:
 @ca80:  lda     #^_c2953c
@@ -959,12 +976,12 @@ ScrollBG2Lefttask:
 
 ; ------------------------------------------------------------------------------
 
-; [ create oscillating birds (boat) ]
+; [ create oscillating birds (ship) ]
 
-_c3cac7:
+CreateCreditsShipBirds:
 @cac7:  ldx     zZero
 @cac9:  phx
-        jsr     _c3cb5f       ; create oscillating bird task
+        jsr     CreateCreditsBirdTask
         txy
         plx
         phb
@@ -972,14 +989,14 @@ _c3cac7:
         pha
         plb
         longa
-        lda     f:ShipBirdsAnim,x   ; sprite data pointer (+$cf0000)
+        lda     f:ShipBirdsList,x   ; sprite data pointer (+$cf0000)
         inx2
         sta     near wTaskProp::AnimPtr,y
         shorta
-        lda     f:ShipBirdsAnim,x   ; x position
+        lda     f:ShipBirdsList,x   ; x position
         inx
         sta     near wTaskProp::SpeedX_H,y
-        lda     f:ShipBirdsAnim,x   ; y position
+        lda     f:ShipBirdsList,x   ; y position
         inx
         sta     near wTaskProp::PosY_H,y
         lda     #$01
@@ -993,10 +1010,10 @@ _c3cac7:
 
 ; [ create oscillating birds (sea with airship) ]
 
-_c3cafd:
+CreateCreditsSeaBirds:
 @cafd:  ldx     zZero
 @caff:  phx
-        jsr     _c3cb5f       ; create oscillating bird task
+        jsr     CreateCreditsBirdTask
         txy
         plx
         phb
@@ -1004,14 +1021,14 @@ _c3cafd:
         pha
         plb
         longa
-        lda     f:_cff7cd,x
+        lda     f:SeaBirdList,x
         inx2
         sta     near wTaskProp::AnimPtr,y
         shorta
-        lda     f:_cff7cd,x
+        lda     f:SeaBirdList,x
         inx
         sta     near wTaskProp::SpeedX_H,y
-        lda     f:_cff7cd,x
+        lda     f:SeaBirdList,x
         inx
         sta     near wTaskProp::PosY_H,y
         plb
@@ -1023,10 +1040,10 @@ _c3cafd:
 
 ; [ create oscillating birds (land with airship) ]
 
-_c3cb2e:
+CreateCreditsLandBirds:
 @cb2e:  ldx     zZero
 @cb30:  phx
-        jsr     _c3cb5f       ; create oscillating bird task
+        jsr     CreateCreditsBirdTask
         txy
         plx
         phb
@@ -1034,14 +1051,14 @@ _c3cb2e:
         pha
         plb
         longa
-        lda     f:_cff7e5,x
+        lda     f:LandBirdsList,x
         inx2
         sta     near wTaskProp::AnimPtr,y
         shorta
-        lda     f:_cff7e5,x
+        lda     f:LandBirdsList,x
         inx
         sta     near wTaskProp::SpeedX_H,y
-        lda     f:_cff7e5,x
+        lda     f:LandBirdsList,x
         inx
         sta     near wTaskProp::PosY_H,y
         plb
@@ -1053,9 +1070,9 @@ _c3cb2e:
 
 ; [ create oscillating bird task ]
 
-_c3cb5f:
+CreateCreditsBirdTask:
 @cb5f:  lda     #2
-        ldy     #near _c3cb68
+        ldy     #near CreditsBirdTask
         jsr     CreateTask
         rts
 
@@ -1063,28 +1080,37 @@ _c3cb5f:
 
 ; [ oscillating bird task ]
 
-_c3cb68:
+CreditsBirdTask:
 @cb68:  tax
-        jmp     (near _c3cb6c,x)
+        jmp     (near CreditsBirdTaskTbl,x)
 
-_c3cb6c:
-@cb6c:  .addr   _c3cb70, _c3cb87
+.enum CREDITS_BIRD_TASK
+        INIT
+        SUSTAIN
+
+        COUNT
+.endenum
+
+CreditsBirdTaskTbl:
+        ptr_tbl CREDITS_BIRD_TASK
 
 ; ------------------------------------------------------------------------------
 
-_c3cb70:
+        array_label CREDITS_BIRD_TASK, CREDITS_BIRD_TASK::INIT
 @cb70:  ldx     zTaskOffset
         inc     near wTaskProp::State,x
         stz     near wTaskProp::w7e3349_H,x
-        lda     f:_c3cb68,x             ; looks like a bug ???
+
+; looks like a bug ??? or an unorthodox way to generate a random starting offset
+        lda     f:CreditsBirdTask,x
         sta     near wTaskProp::w7e3349,x
-        lda     #^_cff706
+        lda     #^CreditsBird1Anim
         sta     near wTaskProp::AnimBank,x
         jsr     InitAnimTask
 
-_c3cb87:
+        array_label CREDITS_BIRD_TASK, CREDITS_BIRD_TASK::SUSTAIN
 @cb87:  ldx     zTaskOffset
-        jsr     _c3cb94                 ; update oscillating bird position
+        jsr     UpdateCreditsBirdPos
         inc     near wTaskProp::w7e3349,x
         jsr     UpdateEndingAnimTask
         sec
@@ -1094,7 +1120,7 @@ _c3cb87:
 
 ; [ update oscillating bird position ]
 
-_c3cb94:
+UpdateCreditsBirdPos:
 @cb94:  longa
         lda     near wTaskProp::w7e3349,x
         jsr     CalcCosine
@@ -1121,16 +1147,24 @@ _c3cb94:
 
 ; [ airship position task (with splash) ]
 
+AirshipWithSplashTask:
 _c3cbc6:
 @cbc6:  tax
-        jmp     (near _c3cbca,x)
+        jmp     (near AirshipWithSplashTaskTbl,x)
 
-_c3cbca:
-@cbca:  .addr   _c3cbce, _c3cbe6
+.enum AIRSHIP_WITH_SPLASH_TASK
+        INIT
+        SUSTAIN
+
+        COUNT
+.endenum
+
+AirshipWithSplashTaskTbl:
+        ptr_tbl AIRSHIP_WITH_SPLASH_TASK
 
 ; ------------------------------------------------------------------------------
 
-_c3cbce:
+        array_label AIRSHIP_WITH_SPLASH_TASK, AIRSHIP_WITH_SPLASH_TASK::INIT
 @cbce:  ldx     zTaskOffset
         inc     near wTaskProp::State,x
         stz     near wTaskProp::w7e3349_H,x
@@ -1141,15 +1175,15 @@ _c3cbce:
         sta     near wTaskProp::SpeedY_H,x
         jsr     InitAnimTask
 
-_c3cbe6:
+        array_label AIRSHIP_WITH_SPLASH_TASK, AIRSHIP_WITH_SPLASH_TASK::SUSTAIN
 @cbe6:  ldx     zTaskOffset
-        jsr     _c3cbff       ; update airship position (sine)
+        jsr     UpdateAirshipPos
         ldx     zTaskOffset
         inc     near wTaskProp::w7e3349,x
         lda     near wTaskProp::w7e3349,x
-        cmp     #$38
+        cmp     #$38                    ; don't make new splashes when counter >= 56
         bcs     @cbfa
-        jsr     _c3cc38       ; create airship splash task
+        jsr     CreateAirshipSplashTask
 @cbfa:  jsr     UpdateEndingAnimTask
         sec
         rts
@@ -1158,7 +1192,7 @@ _c3cbe6:
 
 ; [ update airship position (sine) ]
 
-_c3cbff:
+UpdateAirshipPos:
 @cbff:  longa
         lda     near wTaskProp::w7e3349,x
         jsr     CalcSine
@@ -1192,15 +1226,15 @@ _c3cc31:
 
 ; [ create airship splash task ]
 
-_c3cc38:
+CreateAirshipSplashTask:
 @cc38:  lda     zFrameCounter
         and     #%11
-        bne     @cc78
+        bne     @cc78                   ; only create a new task every 4th frame
         phb
         lda     #$00
         pha
         plb
-        jsr     _c3c846       ; create generic task w/ counter
+        jsr     _c3c846                 ; create generic task w/ counter
         longa
         lda     #near AirshipSplashAnim
         sta     wTaskProp::AnimPtr,x
@@ -1209,7 +1243,7 @@ _c3cc38:
         lda     #$ff80
         sta     wTaskProp::SpeedY,x
         shorta
-        lda     #$18
+        lda     #$18                    ; terminate after 24 frames
         sta     wTaskProp::w7e3349,x
         lda     #^AirshipSplashAnim
         sta     wTaskProp::AnimBank,x
@@ -1236,10 +1270,10 @@ _c3cc7d:
 _c3cc81:
 @cc81:  ldx     zTaskOffset
         inc     near wTaskProp::State,x
-        lda     #^_cff772
+        lda     #^CreditsBird5Anim
         sta     near wTaskProp::AnimBank,x
         longa
-        lda     #near _cff772      ; cf/f772 (bird 5)
+        lda     #near CreditsBird5Anim      ; cf/f772 (bird 5)
         sta     near wTaskProp::AnimPtr,x
         lda     #$0010
         sta     near wTaskProp::w7e3349,x
@@ -1311,11 +1345,11 @@ _c3cca8:
         array_label ENDING_STATE, ENDING_STATE::LAND_BIRDS_1
 @cd17:  jsl     InitHWRegsCredits
         jsr     _c3c59f
-        jsl     _c3d573
+        jsl     InitCreditsLandGfx
         jsr     _c3ca71
         jsr     InitCreditsFixedColorHDMA
         jsr     InitCreditsColorMathHDMA
-        jsr     LoadCreditsSpritePal
+        jsr     InitCreditsSpritePal
         ldy     #$0028
         sty     zBG2VScroll
         ldy     #$ffcd
@@ -1328,8 +1362,8 @@ _c3cca8:
 .if !LANG_EN
         jsr     _c3e2bf
 .endif
-        jsr     LoadCreditsBGPal
-        jsr     _c3cb2e       ; create oscillating birds (land with airship)
+        jsr     InitCreditsBGPal
+        jsr     CreateCreditsLandBirds
         jsr     _c3cfdc
         longa
         lda     #near AirshipRightAnim
@@ -1423,10 +1457,10 @@ _c3ce00:
 @ce00:  ldx     zTaskOffset
         inc     near wTaskProp::State,x
         longa
-        lda     #near _cff74f      ; cf/f74f (bird 4)
+        lda     #near CreditsBird4Anim      ; cf/f74f (bird 4)
         sta     near wTaskProp::AnimPtr,x
         shorta
-        lda     #^_cff74f
+        lda     #^CreditsBird4Anim
         sta     near wTaskProp::AnimBank,x
         stz     near wTaskProp::w7e35c9,x
         jsr     _c3ce43
@@ -1496,7 +1530,7 @@ _c3ce6e:
         array_label ENDING_STATE, ENDING_STATE::LAND_1
 @cea6:  jsl     InitHWRegsCredits
         jsr     _c3c59f
-        jsl     _c3d573
+        jsl     InitCreditsLandGfx
         jsr     InitMode7Scroll
         jsl     _d4cb8f
         ldy     #$1800
@@ -1506,7 +1540,7 @@ _c3ce6e:
         jsr     _c3e2bf
 .endif
         jsr     _c3d15c       ; clear credits text palettes
-        jsr     LoadCreditsBGPal
+        jsr     InitCreditsBGPal
         ldy     #near CreditsScrollScene6
         lda     #^CreditsScrollScene6
         jsr     CreateMode7ScrollTask
@@ -1535,9 +1569,9 @@ _c3ce6e:
 
 ; credits scene 7
 
-        array_label ENDING_STATE, ENDING_STATE::BIG_AIRSHIP
+        array_label ENDING_STATE, ENDING_STATE::BIG_AIRSHIP_1
 @ceec:  jsl     InitHWRegsCredits
-        jsl     _c3d573
+        jsl     InitCreditsLandGfx
         jsr     _c3d144
         jsr     _c3ca71
         jsr     InitCreditsFixedColorHDMA
@@ -1553,8 +1587,8 @@ _c3ce6e:
         ldy     #$0010
         sty     zBG2VScroll
         jsr     _c3d15c       ; clear credits text palettes
-        jsr     LoadCreditsSpritePal
-        jsr     LoadCreditsBGPal
+        jsr     InitCreditsSpritePal
+        jsr     InitCreditsBGPal
         jsr     LoadCreditsTextScene7
         ldy     zZero
         sty     zcf
@@ -1650,8 +1684,9 @@ InitAirshipPropellerRightAnim:
 
 ; ------------------------------------------------------------------------------
 
-; [ create airship position task (no water splash) ]
+; [ create airship position task (oscillating, no water splash) ]
 
+CreateAirshipPosTask:
 _c3cfdc:
 @cfdc:  lda     #2
         ldy     #near _c3cff8      ; airship position task (no water splash)
@@ -1685,6 +1720,7 @@ DecTaskCounter:
 
 ; [ airship position task (no water splash) ]
 
+AirshipPosTask:
 _c3cff8:
 @cff8:  tax
         jmp     (near _c3cffc,x)
@@ -1702,7 +1738,7 @@ _c3d000:
 
 _c3d00b:
 @d00b:  ldx     zTaskOffset
-        jsr     _c3cbff       ; update airship position (sine)
+        jsr     UpdateAirshipPos
         inc     near wTaskProp::w7e3349,x
         jsr     UpdateAnimTask
         sec
@@ -1720,7 +1756,7 @@ _c3d00b:
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ load bg palette for airship above clouds ]
 
 _c3d018:
 @d018:  lda     #^_c2959c
@@ -1742,7 +1778,7 @@ _c3d018:
         jsr     _c3c59f
         lda     #$80
         sta     hM7SEL
-        jsr     _c3d60a
+        jsr     InitCreditsAirshipJetGfx
         jsr     InitMode7Scroll
         jsl     _d4ce55
         lda     #^_c29754
@@ -1753,7 +1789,7 @@ _c3d018:
         ldy     #near wPalBuf::SpritePal5
         ldx     #near _c2974c
         jsr     LoadPal
-        jsr     LoadCreditsBGPal
+        jsr     InitCreditsBGPal
         jsr     _c3d018
         ldy     #$0001
         sty     zM7A
@@ -1879,6 +1915,10 @@ _c3d10e:
         array_label ENDING_STATE, ENDING_STATE::ENDING_STATE_35
         array_label ENDING_STATE, ENDING_STATE::ENDING_STATE_36
 
+; ------------------------------------------------------------------------------
+
+; [ zoom/scroll task for airship with jet trails ]
+
 _c3d122:
 @d122:  jsr     _c3d127
         sec
@@ -1908,14 +1948,16 @@ _c3d127:
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ transfer big airship graphics to vram ]
+
+; does not include propellers or cockpit
 
 _c3d144:
-@d144:  ldy     #$d7ba
+@d144:  ldy     #near CreditsBigAirshipGfx
         sty     ze7
-        lda     #$7e
+        lda     #^CreditsBigAirshipGfx
         sta     ze9
-        ldy     #$0580
+        ldy     #sizeof_CreditsBigAirshipGfx
         sty     zeb
         stz     zed
         stz     zee
@@ -1941,30 +1983,30 @@ _c3d15c:
 
 ; [ load credits bg palettes ]
 
-LoadCreditsBGPal:
+InitCreditsBGPal:
 @d173:  lda     #^_c295bc
         ldy     #near wPalBuf::BGPal1
         ldx     #near _c295bc
         jsr     LoadPal
-        lda     #^_c295dc
+        lda     #^CreditsSeaPal
         ldy     #near wPalBuf::BGPal2
-        ldx     #near _c295dc
+        ldx     #near CreditsSeaPal
         jsr     LoadPal
-        lda     #^_c295fc
+        lda     #^CreditsCloudsPal
         ldy     #near wPalBuf::BGPal3
-        ldx     #near _c295fc
+        ldx     #near CreditsCloudsPal
         jsr     LoadPal
-        lda     #^_c2961c
+        lda     #^CreditsForestPal
         ldy     #near wPalBuf::BGPal4
-        ldx     #near _c2961c
+        ldx     #near CreditsForestPal
         jsr     LoadPal
-        lda     #^_c2963c
+        lda     #^CreditsLakePal
         ldy     #near wPalBuf::BGPal6
-        ldx     #near _c2963c
+        ldx     #near CreditsLakePal
         jsr     LoadPal
-        lda     #^_c2965c
+        lda     #^CreditsGrassPal
         ldy     #near wPalBuf::BGPal7
-        ldx     #near _c2965c
+        ldx     #near CreditsGrassPal
         jsr     LoadPal
         rts
 
@@ -2092,18 +2134,24 @@ Mode7ScrollTask:
 @d23f:  tax
         jmp     (near Mode7ScrollTaskTbl,x)
 
+.enum ANIM_SCROLL_TASK
+        INIT
+        SUSTAIN
+
+        COUNT
+.endenum
+
 Mode7ScrollTaskTbl:
-@d243:  .addr   Mode7ScrollTask_00
-        .addr   Mode7ScrollTask_01
+        ptr_tbl ANIM_SCROLL_TASK
 
 ; ------------------------------------------------------------------------------
 
-Mode7ScrollTask_00:
+        array_label ANIM_SCROLL_TASK, ANIM_SCROLL_TASK::INIT
 @d247:  ldx     zTaskOffset
         inc     near wTaskProp::State,x
         jsr     InitAnimTask
 
-Mode7ScrollTask_01:
+        array_label ANIM_SCROLL_TASK, ANIM_SCROLL_TASK::SUSTAIN
 @d24f:  ldx     zTaskOffset
         jsr     UpdateAnimData
         clr_a
@@ -2247,12 +2295,16 @@ _c3d2a9:
 .if !LANG_EN
 
 _c3e2bf:
+
+; copy the last value in each hdma table
 @e2bf:  ldy     $07c2
         sty     $07c4
         ldy     $0984
         sty     $0986
         ldy     $0b46
         sty     $0b48
+
+; copy the first value in each hdma table to the relevant hardware register
         ldy     $0602
         sty     zM7A
         sty     zM7D
@@ -2410,29 +2462,29 @@ InitMode7Scroll:
 
 ; [ load graphics (airship above clouds) ]
 
-_c3d40c:
+InitCreditsAirshipGfx:
 @d40c:  jsr     LoadCreditsFontGfx
-        jsr     InitCreditsGfxClouds
-        jsr     _c3d66b       ; load credits palette assignment (clouds/airship)
-        jsr     _c3d552
-        jsr     _c3d42a
-        jsr     _c3d634
-        jsr     _c3d66b       ; load credits palette assignment (clouds/airship)
-        jsr     _c3d562
-        jsr     _c3d42a
-        jmp     _c3d64c
+        jsr     LoadCreditsCloudsGfx
+        jsr     LoadCreditsCloudsPalRows
+        jsr     InterlaceCreditsGfxUpper
+        jsr     LoadCreditsAirshipTiles
+        jsr     TfrCreditsGfxUpper
+        jsr     LoadCreditsCloudsPalRows
+        jsr     InterlaceCreditsGfxLower
+        jsr     LoadCreditsAirshipTiles
+        jmp     TfrCreditsGfxLower
 
 ; ------------------------------------------------------------------------------
 
 ; [  ]
 
-_c3d42a:
-@d42a:  jsr     _c3d68d
-        ldx     #$fc1a      ; credits tilemap (clouds)
+LoadCreditsAirshipTiles:
+@d42a:  jsr     LoadCreditsAirshipSectorData
+        ldx     #near CreditsCloudsTiles
         stx     zf1
-        lda     #$7e
+        lda     #^CreditsCloudsTiles
         sta     zf3
-        jmp     _c3d706
+        jmp     InterlaceCreditsTiles
 
 ; ------------------------------------------------------------------------------
 
@@ -2442,11 +2494,13 @@ LoadCreditsFontGfx:
 @d439:  ldy     #near EndingFontGfx
         lda     #^EndingFontGfx
         jsr     Decompress
-        jsr     _c3d497
+        jsr     ExpandCreditsFont
         ldy     #$c000
         sty     ze7
         lda     #$7e
         sta     ze9
+
+; transfer $0c00 bytes total ($0400 are original 8x8, $0800 are expanded 16x16)
         ldy     #$0c00
         sty     zeb
         ldy     #$7000
@@ -2462,21 +2516,13 @@ LoadCreditsFontGfx:
         ldy     #$0200                  ; 32 tiles
         sty     zeb
         ldy     #$7e00
-.if LANG_EN
-        jsr     TfrGfx2bpp
-        jmp     _c3d46f                 ; load punctuation graphics
-.else
+.if LANG_JP
         jmp     TfrGfx2bpp
-.endif
+.else
+        jsr     TfrGfx2bpp
+        jmp     @d46f                   ; this has no effect
 
-; ------------------------------------------------------------------------------
-
-.if LANG_EN
-
-; [ load punctuation graphics ]
-
-_c3d46f:
-
+; load punctuation graphics
 @PeriodGfx := SmallFontGfx + $0c50
 @SpaceGfx := SmallFontGfx + $0ff0
 
@@ -2501,9 +2547,13 @@ _c3d46f:
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ expand credits font ]
 
-_c3d497:
+; expands the medium size ending font to 16x16 tiles
+; note that this overwrites the larger size ending font
+; expands as 2bpp, 4bpp conversion happens separately
+
+ExpandCreditsFont:
 @d497:  phb
         lda     #$7e
         pha
@@ -2512,21 +2562,21 @@ _c3d497:
         txy
 @d49f:  phx
         clr_a
-        lda     f:_c29854,x
+        lda     f:ExpandCreditsFontTbl,x
         longa
         asl4
         tax
         shorta
         lda     #$10
         sta     ze0
-@d4b2:  lda     $c000,x
+@d4b2:  lda     $c000,x                 ; copy 8x8 font tile
         sta     $c400,y
         inx
         iny
         dec     ze0
         bne     @d4b2
         clr_ax
-@d4c0:  sta     $c400,y
+@d4c0:  sta     $c400,y                 ; copy blank 8x8 tile
         iny
         inx
         cpx     #$0010
@@ -2585,183 +2635,183 @@ _c3d518:
 
 ; [  ]
 
-_c3d522:
+InitCreditsCloudsGfx:
 @d522:  jsr     LoadCreditsFontGfx
-        jsr     InitCreditsGfxClouds
-        jsr     _c3d6d6
-        jsr     _c3d66b       ; load credits palette assignment (clouds/airship)
-        jsr     _c3d552
-        jsr     _c3d543
-        jsr     _c3d634
-        jsr     _c3d66b       ; load credits palette assignment (clouds/airship)
-        jsr     _c3d562
-        jsr     _c3d543
-        jmp     _c3d64c
+        jsr     LoadCreditsCloudsGfx
+        jsr     LoadCreditsSpriteGfx
+        jsr     LoadCreditsCloudsPalRows
+        jsr     InterlaceCreditsGfxUpper
+        jsr     LoadCreditsCloudsTiles
+        jsr     TfrCreditsGfxUpper
+        jsr     LoadCreditsCloudsPalRows
+        jsr     InterlaceCreditsGfxLower
+        jsr     LoadCreditsCloudsTiles
+        jmp     TfrCreditsGfxLower
 
 ; ------------------------------------------------------------------------------
 
-_c3d543:
-@d543:  jsr     _c3d686
-        ldx     #$fc1a      ; credits tilemap (clouds)
+LoadCreditsCloudsTiles:
+@d543:  jsr     LoadCreditsSingleSectorData
+        ldx     #near CreditsCloudsTiles
         stx     zf1
-        lda     #$7e
+        lda     #^CreditsCloudsTiles
         sta     zf3
-        jmp     _c3d706
+        jmp     InterlaceCreditsTiles
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ interlace mode 7 graphics (upper 128 tiles) ]
 
-_c3d552:
-@d552:  stz     ze4
+InterlaceCreditsGfxUpper:
+@d552:  stz     ze4                     ; start at tile 0
         stz     ze5
         lda     #$80
         sta     zed
         ldx     #$9800
         lda     #$7f
-        jmp     _c3d74f
+        jmp     InterlaceMode7Gfx
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ interlace mode 7 graphics (lower 128 tiles) ]
 
-_c3d562:
-@d562:  ldx     #$0080
+InterlaceCreditsGfxLower:
+@d562:  ldx     #$0080                  ; start at tile 128
         stx     ze4
         lda     #$80
         sta     zed
         ldx     #$a800
         lda     #$7f
-        jmp     _c3d74f
+        jmp     InterlaceMode7Gfx
 
 ; ------------------------------------------------------------------------------
 
 ; [  ]
 
-_c3d573:
+InitCreditsLandGfx:
 @d573:  jsr     LoadCreditsFontGfx
-        jsr     InitCreditsGfxLandSea
-        jsr     _c3d6d6
+        jsr     LoadCreditsLandSeaGfx
+        jsr     LoadCreditsSpriteGfx
         jmp     _d582
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ load graphics assets for ending airship scene ]
 
-EndingAirshipScene:
-@d57f:  jsr     InitCreditsGfxLandSea
-_d582:  jsr     _c3d664       ; load credits palette assignment (land/sea)
-        jsr     _c3d552
-        jsr     _c3d59b       ; load credits tile layout (land)
-        jsr     _c3d634
-        jsr     _c3d664       ; load credits palette assignment (land/sea)
-        jsr     _c3d562
-        jsr     _c3d59b       ; load credits tile layout (land)
-        jsr     _c3d64c
+LoadFalconEndingGfx:
+@d57f:  jsr     LoadCreditsLandSeaGfx
+_d582:  jsr     LoadCreditsLandSeaPalRows
+        jsr     InterlaceCreditsGfxUpper
+        jsr     LoadCreditsLandTiles
+        jsr     TfrCreditsGfxUpper
+        jsr     LoadCreditsLandSeaPalRows
+        jsr     InterlaceCreditsGfxLower
+        jsr     LoadCreditsLandTiles
+        jsr     TfrCreditsGfxLower
         rtl
 
 ; ------------------------------------------------------------------------------
 
 ; [  ]
 
-_c3d59b:
-@d59b:  jsr     _c3d675
-        ldx     #$dd3a      ; credits tilemap (land)
+LoadCreditsLandTiles:
+@d59b:  jsr     LoadCreditsQuadSectorData
+        ldx     #near CreditsLandTiles
         stx     zf1
-        lda     #$7e
+        lda     #^CreditsLandTiles
         sta     zf3
-        jmp     _c3d706
+        jmp     InterlaceCreditsTiles
 
 ; ------------------------------------------------------------------------------
 
 ; [  ]
 
-_c3d5aa:
+InitCreditsShipGfx:
 @d5aa:  jsr     LoadCreditsFontGfx
-        jsr     InitCreditsGfxLandSea
-        jsr     _c3d6d6
-        jsr     _c3d664       ; load credits palette assignment (land/sea)
-        jsr     _c3d552
-        jsr     _c3d5cb
-        jsr     _c3d634
-        jsr     _c3d664       ; load credits palette assignment (land/sea)
-        jsr     _c3d562
-        jsr     _c3d5cb
-        jmp     _c3d64c
+        jsr     LoadCreditsLandSeaGfx
+        jsr     LoadCreditsSpriteGfx
+        jsr     LoadCreditsLandSeaPalRows
+        jsr     InterlaceCreditsGfxUpper
+        jsr     LoadCreditsShipTiles
+        jsr     TfrCreditsGfxUpper
+        jsr     LoadCreditsLandSeaPalRows
+        jsr     InterlaceCreditsGfxLower
+        jsr     LoadCreditsShipTiles
+        jmp     TfrCreditsGfxLower
 
 ; ------------------------------------------------------------------------------
 
 ; [  ]
 
-_c3d5cb:
-@d5cb:  jsr     _c3d67f
-        ldx     #$2cfa      ; credits tilemap (sea)
+LoadCreditsShipTiles:
+@d5cb:  jsr     LoadCreditsShipSectorData
+        ldx     #near CreditsSeaTiles
         stx     zf1
-        lda     #$7f
+        lda     #^CreditsSeaTiles
         sta     zf3
-        jmp     _c3d706
+        jmp     InterlaceCreditsTiles
 
 ; ------------------------------------------------------------------------------
 
 ; [  ]
 
-_c3d5da:
+InitCreditsSeaGfx:
 @d5da:  jsr     LoadCreditsFontGfx
-        jsr     InitCreditsGfxLandSea
-        jsr     _c3d6d6
-        jsr     _c3d664       ; load credits palette assignment (land/sea)
-        jsr     _c3d552
-        jsr     _c3d5fb
-        jsr     _c3d634
-        jsr     _c3d664       ; load credits palette assignment (land/sea)
-        jsr     _c3d562
-        jsr     _c3d5fb
-        jmp     _c3d64c
+        jsr     LoadCreditsLandSeaGfx
+        jsr     LoadCreditsSpriteGfx
+        jsr     LoadCreditsLandSeaPalRows
+        jsr     InterlaceCreditsGfxUpper
+        jsr     LoadCreditsSeaTiles
+        jsr     TfrCreditsGfxUpper
+        jsr     LoadCreditsLandSeaPalRows
+        jsr     InterlaceCreditsGfxLower
+        jsr     LoadCreditsSeaTiles
+        jmp     TfrCreditsGfxLower
 
 ; ------------------------------------------------------------------------------
 
 ; [  ]
 
-_c3d5fb:
-@d5fb:  jsr     _c3d686
-        ldx     #$2cfa      ; credits tilemap (sea)
+LoadCreditsSeaTiles:
+@d5fb:  jsr     LoadCreditsSingleSectorData
+        ldx     #near CreditsSeaTiles
         stx     zf1
-        lda     #$7f
+        lda     #^CreditsSeaTiles
         sta     zf3
-        jmp     _c3d706
+        jmp     InterlaceCreditsTiles
+
+; ------------------------------------------------------------------------------
+
+; [ init graphics for airship with jet trails ]
+
+InitCreditsAirshipJetGfx:
+@d60a:  jsr     LoadCreditsCloudsGfx
+        jsr     LoadCreditsCloudsPalRows
+        jsr     InterlaceCreditsGfxUpper
+        jsr     LoadCreditsAirshipJetTiles
+        jsr     TfrCreditsGfxUpper
+        jsr     LoadCreditsCloudsPalRows
+        jsr     InterlaceCreditsGfxLower
+        jsr     LoadCreditsAirshipJetTiles
+        jmp     TfrCreditsGfxLower
 
 ; ------------------------------------------------------------------------------
 
 ; [  ]
 
-_c3d60a:
-@d60a:  jsr     InitCreditsGfxClouds
-        jsr     _c3d66b       ; load credits palette assignment (clouds/airship)
-        jsr     _c3d552
-        jsr     _c3d625
-        jsr     _c3d634
-        jsr     _c3d66b       ; load credits palette assignment (clouds/airship)
-        jsr     _c3d562
-        jsr     _c3d625
-        jmp     _c3d64c
-
-; ------------------------------------------------------------------------------
-
-; [  ]
-
-_c3d625:
-@d625:  jsr     _c3d675
-        ldx     #$041a      ; credits tilemap (airship)
+LoadCreditsAirshipJetTiles:
+@d625:  jsr     LoadCreditsQuadSectorData
+        ldx     #near CreditsAirshipJetTiles
         stx     zf1
-        lda     #$7f
+        lda     #^CreditsAirshipJetTiles
         sta     zf3
-        jmp     _c3d706
+        jmp     InterlaceCreditsTiles
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ transfer credits bg graphics and tilemap to vram (upper half) ]
 
-_c3d634:
+TfrCreditsGfxUpper:
 @d634:  ldy     #$b800
         sty     ze7
         lda     #$7f
@@ -2775,16 +2825,16 @@ _c3d634:
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ transfer credits bg graphics and tilemap to vram (lower half) ]
 
-_c3d64c:
+TfrCreditsGfxLower:
 @d64c:  ldy     #$b800
         sty     ze7
         lda     #$7f
         sta     ze9
         stz     zed
         stz     zee
-        ldy     #$4000
+        ldy     #$4000                  ; size = $4000 bytes
         sty     zeb
         ldy     #$2000
         jmp     EndingTfrVRAM
@@ -2793,75 +2843,75 @@ _c3d64c:
 
 ; [ load credits palette assignments (land/sea) ]
 
-_c3d664:
-@d664:  ldx     #near _cff9e1      ; palette assignment
-        lda     #^_cff9e1
+LoadCreditsLandSeaPalRows:
+@d664:  ldx     #near CreditsLandSeaPalRows
+        lda     #^CreditsLandSeaPalRows
         bra     _d670
 
 ; ------------------------------------------------------------------------------
 
 ; [ load credits palette assignments (airship/clouds) ]
 
-_c3d66b:
-@d66b:  ldx     #near _cff969      ; palette assignment
-        lda     #^_cff969
+LoadCreditsCloudsPalRows:
+@d66b:  ldx     #near CreditsCloudsPalRows
+        lda     #^CreditsCloudsPalRows
 _d670:  stx     z91
         sta     z93
         rts
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ load sector data for credits tilemaps that use 4 different 32x32 sectors ]
 
-_c3d675:
-@d675:  ldx     #near _cffae9
-        lda     #^_cffae9
+LoadCreditsQuadSectorData:
+@d675:  ldx     #near CreditsQuadSectorData
+        lda     #^CreditsQuadSectorData
 _d67a:  stx     zf7
         sta     zf9
         rts
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ load sector data for credits ship tilemap ]
 
-_c3d67f:
-@d67f:  ldx     #near _cffac9
-        lda     #^_cffac9
+LoadCreditsShipSectorData:
+@d67f:  ldx     #near CreditsShipSectorData
+        lda     #^CreditsShipSectorData
         bra     _d67a
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ load sector data for credits tilemaps that only use one 32x32 tilemap ]
 
-_c3d686:
-@d686:  ldx     #near _cffaa9
-        lda     #^_cffaa9
+LoadCreditsSingleSectorData:
+@d686:  ldx     #near CreditsSingleSectorData
+        lda     #^CreditsSingleSectorData
         bra     _d67a
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ load sector data for credits tilemap with the airship above the clouds ]
 
-_c3d68d:
-@d68d:  ldx     #near _cffb09
-        lda     #^_cffb09
+LoadCreditsAirshipSectorData:
+@d68d:  ldx     #near CreditsAirshipSectorData
+        lda     #^CreditsAirshipSectorData
         bra     _d67a
 
 ; ------------------------------------------------------------------------------
 
 ; [ load credits graphics (land/sea) ]
 
-InitCreditsGfxLandSea:
+LoadCreditsLandSeaGfx:
 @d694:  jsr     LoadCreditsGfx
-        ldx     #$141a      ; credits graphics (land/sea)
+        ldx     #near CreditsLandSeaGfx
         stx     ze7
-        lda     #$7f
+        lda     #^CreditsLandSeaGfx
         sta     ze9
         ldy     #$9800
         sty     zeb
         lda     #$7f
         sta     zed
-        ldy     #$18e0
+        ldy     #sizeof_CreditsLandSeaGfx
         sty     zef
         jmp     CopyCreditsGfx
 
@@ -2869,17 +2919,17 @@ InitCreditsGfxLandSea:
 
 ; [ load credits graphics (clouds/airship) ]
 
-InitCreditsGfxClouds:
+LoadCreditsCloudsGfx:
 @d6b1:  jsr     LoadCreditsGfx
-        ldx     #$ed3a      ; credits graphics (clouds/airship)
+        ldx     #near CreditsCloudsGfx
         stx     ze7
-        lda     #$7e
+        lda     #^CreditsCloudsGfx
         sta     ze9
         ldy     #$9800
         sty     zeb
         lda     #$7f
         sta     zed
-        ldy     #$0ee0
+        ldy     #sizeof_CreditsCloudsGfx
         sty     zef
         jmp     CopyCreditsGfx
 
@@ -2894,14 +2944,16 @@ LoadCreditsGfx:
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ transfer credits misc sprite graphics to vram ]
 
-_c3d6d6:
-@d6d6:  ldy     #$c000
+; includes big airship parts, falcon, birds, water splashes
+
+LoadCreditsSpriteGfx:
+@d6d6:  ldy     #near CreditsSpriteGfx
         sty     ze7
-        lda     #$7e
+        lda     #^CreditsSpriteGfx
         sta     ze9
-        ldy     #$17ba      ; size = $17ba
+        ldy     #sizeof_CreditsSpriteGfx
         sty     zeb
         stz     zed
         stz     zee
@@ -2936,7 +2988,7 @@ CopyCreditsGfx:
 
 ; [  ]
 
-_c3d706:
+InterlaceCreditsTiles:
 @d706:  clr_ay
 @d708:  longa
         lda     [zf7],y
@@ -2948,7 +3000,7 @@ _c3d706:
         shorta
         phy
         txy
-        jsr     _c3d723
+        jsr     InterlaceCreditsTileSector
         ply
         cpy     #$0020
         bne     @d708
@@ -2958,14 +3010,14 @@ _c3d706:
 
 ; [  ]
 
-_c3d723:
+InterlaceCreditsTileSector:
 @d723:  phb
         lda     #$7f
         pha
         plb
-        lda     #$20
+        lda     #$20                    ; copy 32 rows
         sta     ze0
-@d72c:  lda     #$20
+@d72c:  lda     #$20                    ; copy 32 tiles per row
         sta     ze1
         ldx     ze7
 @d732:  lda     [zf1],y
@@ -2986,9 +3038,9 @@ _c3d723:
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ convert bitplane to linear and interlace mode 7 graphics ]
 
-_c3d74f:
+InterlaceMode7Gfx:
 @d74f:  sta     ze9
         stx     ze7
         phb
@@ -2996,18 +3048,18 @@ _c3d74f:
         pha
         plb
         clr_ax
-@d75a:  lda     #$08
+@d75a:  lda     #8
         sta     ze6
 @d75e:  longa
         ldy     #$0010
-        lda     [ze7]
+        lda     [ze7]                   ; bitplanes 0 and 1
         sta     zf1
-        lda     [ze7],y
+        lda     [ze7],y                 ; bitplanes 2 and 3
         sta     zef
         shorta0
-        ldy     #$0008
+        ldy     #8
 @d771:  clr_a
-        asl     zf0
+        asl     zf0                     ; convert to linear
         rol
         asl     zef
         rol
@@ -3015,17 +3067,17 @@ _c3d74f:
         rol
         asl     zf1
         rol
-        and     #$0f
+        and     #%1111
         beq     @d792
         sta     ze0
         phy
         ldy     ze4
-        lda     [z91],y
+        lda     [z91],y                 ; get palette row (high 4 bits of color)
         ply
         asl4
         and     #$f0
         ora     ze0
-@d792:  sta     $b801,x
+@d792:  sta     $b801,x                 ; copy to buffer, interlaced with graphics
         inx2
         dey
         bne     @d771
@@ -3450,10 +3502,12 @@ LoadBigCreditsText:
 
 .mac draw_credits_sub scene, page
         .local sprites
-        .define sprites .ident(.sprintf("CreditsSpritesScene%dPage%d", scene, page))
+        sprites = .ident(.sprintf("CreditsSpritesScene%dPage%d", scene, page))
+        .local sizeof_sprites
+        sizeof_sprites = .ident(.sprintf("sizeof_CreditsSpritesScene%dPage%d", scene, page))
 
         .ident(.sprintf("DrawCreditsTextScene%dPage%d", scene, page)) := *
-        ldy     #.sizeof(sprites)
+        ldy     #sizeof_sprites
         ldx     #near sprites
         lda     #^sprites
         jmp     CreateCreditsPageTasks
@@ -3622,7 +3676,7 @@ CreateCreditsTextTask:
         longa
         lda     zf1
         sta     wTaskProp::AnimPtr,x
-        lda     #7*60
+        lda     #7 * 60
         sta     wTaskProp::w7e3349,x               ; frame counter (7.0s)
         shorta
         lda     #$7e
@@ -3644,14 +3698,20 @@ CreditsTextTask:
 @dc44:  tax
         jmp     (near CreditsTextTaskTbl,x)
 
+.enum CREDITS_TEXT_TASK
+        INIT
+        SUSTAIN
+
+        COUNT
+.endenum
+
 CreditsTextTaskTbl:
-@dc48:  .addr   CreditsTextTask_00
-        .addr   CreditsTextTask_01
+        ptr_tbl CREDITS_TEXT_TASK
 
 ; ------------------------------------------------------------------------------
 
 ; state 0: init
-CreditsTextTask_00:
+        array_label CREDITS_TEXT_TASK, CREDITS_TEXT_TASK::INIT
 @dc4c:  ldx     zTaskOffset
         inc     near wTaskProp::State,x
         lda     near wTaskProp::PosY_H,x     ; y position
@@ -3665,22 +3725,22 @@ CreditsTextTask_00:
         shorta
         jsr     InitAnimTask
         lda     zaf         ; branch if credits palette is already fading in
-        bne     CreditsTextTask_01
+        bne     array_item CREDITS_TEXT_TASK, CREDITS_TEXT_TASK::SUSTAIN
         phb
         lda     #$00
         pha
         plb
         lda     zb4
         bne     @dc7c       ; branch if not using inverse credits palette
-        jsr     _c3c703       ; fade in inverse credits palette
+        jsr     InitCreditsInverseFontPal
         bra     @dc7f
-@dc7c:  jsr     _c3c72a       ; fade in normal credits palette
+@dc7c:  jsr     InitCreditsFontPal
 @dc7f:  lda     #1
         sta     zaf         ; disable credits palette fade in
         plb
 
 ; state 1: update
-CreditsTextTask_01:
+        array_label CREDITS_TEXT_TASK, CREDITS_TEXT_TASK::SUSTAIN
 @dc84:  ldx     zTaskOffset
         ldy     near wTaskProp::w7e3349,x     ; frame counter
         beq     @dca9
@@ -4366,23 +4426,23 @@ CreateBigCharNameTask:
         adc     ze0
         tax
         longa
-        lda     f:EndingCharNameAnim,x   ; pointer to animation data (+$c20000)
+        lda     f:EndingCharNameAnimList,x   ; pointer to animation data (+$c20000)
         sta     z4d
         shorta
-        lda     f:EndingCharNameAnim+2,x   ; x position
+        lda     f:EndingCharNameAnimList+2,x   ; x position
         sta     z53
         longa
-        lda     f:EndingCharNameAnim+3,x   ; pointer to animation data (+$c20000)
+        lda     f:EndingCharNameAnimList+3,x   ; pointer to animation data (+$c20000)
         sta     z4f
         shorta
-        lda     f:EndingCharNameAnim+5,x   ; x position
+        lda     f:EndingCharNameAnimList+5,x   ; x position
         sta     z54
         jsr     CreateEndingBigTextTask
         longa
         lda     z4d
         sta     wTaskProp::AnimPtr,x
         shorta
-        lda     #^EndingCharNameAnim
+        lda     #^EndingCharNameAnimList
         sta     wTaskProp::AnimBank,x
         lda     z53
         sta     wTaskProp::PosX_H,x
@@ -4393,7 +4453,7 @@ CreateBigCharNameTask:
         lda     z4f
         sta     wTaskProp::AnimPtr,x
         shorta
-        lda     #^EndingCharNameAnim
+        lda     #^EndingCharNameAnimList
         sta     wTaskProp::AnimBank,x
         lda     z54
         sta     wTaskProp::PosX_H,x
@@ -4542,37 +4602,37 @@ _c3e16b:
 
 ; [ fade in ending bg palettes ]
 
-_c3e192:
-@e192:  lda     #^_c2967c
+FadeInEndingBGPal:
+@e192:  lda     #^EndingDarkBGPal
         sta     zed
         lda     #2
         ldy     #near wPalBuf::BGPal1
         sty     ze7
-        ldx     #near _c2967c
+        ldx     #near EndingDarkBGPal
         stx     zeb
         jsr     CreateFadePalTask
-        lda     #^_c2969c
+        lda     #^EndingBGPal
         sta     zed
         lda     #2
         ldy     #near wPalBuf::BGPal2
         sty     ze7
-        ldx     #near _c2969c
+        ldx     #near EndingBGPal
         stx     zeb
         jsr     CreateFadePalTask
-        lda     #^_c296dc
+        lda     #^EndingLightBGPal
         sta     zed
         lda     #2
         ldy     #near wPalBuf::BGPal5
         sty     ze7
-        ldx     #near _c296dc
+        ldx     #near EndingLightBGPal
         stx     zeb
         jsr     CreateFadePalTask
-        lda     #^_c296fc
+        lda     #^EndingGradientPal
         sta     zed
         lda     #2
         ldy     #near wPalBuf::BGPal6
         sty     ze7
-        ldx     #near _c296fc
+        ldx     #near EndingGradientPal
         stx     zeb
         jsr     CreateFadePalTask
         rts
@@ -4680,7 +4740,7 @@ ExitEnding:
 @e26e:  lda     #CHAR::SHADOW
         jsr     InitEndingGfx
         jsr     _c3ef48
-        jsr     _c3e192       ; fade in ending bg palettes
+        jsr     FadeInEndingBGPal
         jsr     _c3e28a
         jsr     _c3e83f
         ldy     #2 * 60
@@ -4691,12 +4751,12 @@ ExitEnding:
 ; ------------------------------------------------------------------------------
 
 _c3e28a:
-@e28a:  lda     #^_c29774
+@e28a:  lda     #^EndingSpritePal
         sta     zed
         lda     #2
         ldy     #near wPalBuf::SpritePal4
         sty     ze7
-        ldx     #near _c29774
+        ldx     #near EndingSpritePal
         stx     zeb
         jsr     CreateFadePalTask
         rts
@@ -4777,8 +4837,8 @@ _c3e29e:
         array_label ENDING_STATE, ENDING_STATE::CYAN_1
 @e2f8:  lda     #CHAR::CYAN
         jsr     InitEndingGfx
-        jsr     _c3ef68
-        jsr     _c3e192       ; fade in ending bg palettes
+        jsr     DrawCyanSword
+        jsr     FadeInEndingBGPal
         jsr     _c3e468
         ldy     #$ffb8
         sty     zBG1HScroll
@@ -4837,7 +4897,7 @@ _c3e29e:
 @e34b:  lda     #CHAR::EDGAR
         jsr     InitEndingGfx
         jsr     _c3ef7e       ; load coin graphics (sprite)
-        jsr     _c3e192       ; fade in ending bg palettes
+        jsr     FadeInEndingBGPal
         jsr     _c3e28a
         jsr     InitCoinAnim
         ldy     #2 * 60
@@ -4944,8 +5004,8 @@ _c3e29e:
         array_label ENDING_STATE, ENDING_STATE::MOG_1
 @e3e1:  lda     #CHAR::MOG
         jsr     InitEndingGfx
-        jsr     _c3efa2
-        jsr     _c3e192       ; fade in ending bg palettes
+        jsr     DrawMoogleTree
+        jsr     FadeInEndingBGPal
         jsr     _c3e28a
         jsr     _c3e83f
         jsr     _c3ea24
@@ -5002,8 +5062,8 @@ _c3e29e:
         array_label ENDING_STATE, ENDING_STATE::GOGO_1
 @e432:  lda     #CHAR::GOGO
         jsr     InitEndingGfx
-        jsr     _c3efb8
-        jsr     _c3e192       ; fade in ending bg palettes
+        jsr     DrawGogoMask
+        jsr     FadeInEndingBGPal
         jsr     _c3e839
         jsr     _c3e9e4
         lda     #2
@@ -5134,8 +5194,8 @@ _c3e4df:
         array_label ENDING_STATE, ENDING_STATE::GAU_1
 @e4fa:  lda     #CHAR::GAU
         jsr     InitEndingGfx
-        jsr     _c3efce
-        jsr     _c3e192       ; fade in ending bg palettes
+        jsr     DrawGauHelmet
+        jsr     FadeInEndingBGPal
         jsr     _c3e28a
         jsr     _c3e83f
         ldy     #2 * 60
@@ -5192,8 +5252,8 @@ _c3e4df:
         array_label ENDING_STATE, ENDING_STATE::TERRA_1
 @e54b:  lda     #CHAR::TERRA
         jsr     InitEndingGfx
-        jsr     _c3efe4
-        jsr     _c3e192       ; fade in ending bg palettes
+        jsr     DrawTerraWineGlasses
+        jsr     FadeInEndingBGPal
         jsr     _c3e468
         jsr     _c3e83f
         ldy     #2 * 60
@@ -5250,8 +5310,8 @@ _c3e4df:
         array_label ENDING_STATE, ENDING_STATE::LOCKE_CELES_1
 @e59c:  lda     #CHAR::LOCKE
         jsr     InitEndingGfx
-        jsr     _c3effa
-        jsr     _c3e192       ; fade in ending bg palettes
+        jsr     DrawCelesFlowers
+        jsr     FadeInEndingBGPal
         jsr     _c3e83f
         ldy     #$ffe0
         sty     zBG1HScroll
@@ -5359,8 +5419,8 @@ _c3e4df:
         array_label ENDING_STATE, ENDING_STATE::RELM_1
 @e635:  lda     #CHAR::RELM
         jsr     InitEndingGfx
-        jsr     _c3f00d
-        jsr     _c3e192       ; fade in ending bg palettes
+        jsr     DrawRelmBrush
+        jsr     FadeInEndingBGPal
         jsr     _c3e468
         jsr     _c3e83f
         jsr     InitRelmBrushAnim
@@ -5417,8 +5477,8 @@ _c3e4df:
         array_label ENDING_STATE, ENDING_STATE::STRAGO_1
 @e686:  lda     #CHAR::STRAGO
         jsr     InitEndingGfx
-        jsr     _c3f023
-        jsr     _c3e192       ; fade in ending bg palettes
+        jsr     DrawEndingBook
+        jsr     FadeInEndingBGPal
         jsr     _c3ed7f
         ldy     #2 * 60
         sty     zWaitCounter
@@ -5471,8 +5531,8 @@ _c3e4df:
 
         array_label ENDING_STATE, ENDING_STATE::BOOK_1
 @e6ce:  jsr     InitEndingGfx
-        jsr     _c3f023
-        jsr     _c3e192       ; fade in ending bg palettes
+        jsr     DrawEndingBook
+        jsr     FadeInEndingBGPal
         ldy     #12 * 60
         sty     zWaitCounter
         jmp     _c3e13d
@@ -5524,8 +5584,8 @@ _c3e4df:
 
         array_label ENDING_STATE, ENDING_STATE::AND_YOU_1
 @e711:  jsr     InitEndingGfx
-        jsr     _c3f023
-        jsr     _c3e192       ; fade in ending bg palettes
+        jsr     DrawEndingBook
+        jsr     FadeInEndingBGPal
         jsr     _c3eda9
         ldy     #3 * 60
         sty     zWaitCounter
@@ -5583,17 +5643,17 @@ _c3e4df:
 @e75d:  lda     #CHAR::SETZER
         jsr     InitEndingGfx
         jsr     _c3f036       ; load ending sprite graphics 3
-        jsr     _c3e192       ; fade in ending bg palettes
+        jsr     FadeInEndingBGPal
         lda     #^BlackPal
         ldy     #near wPalBuf::SpritePal2
         ldx     #near BlackPal
         jsr     LoadPal
-        lda     #^_c29774
+        lda     #^EndingSpritePal
         sta     zed
         lda     #2
         ldy     #near wPalBuf::SpritePal2
         sty     ze7
-        ldx     #near _c29774
+        ldx     #near EndingSpritePal
         stx     zeb
         jsr     CreateFadePalTask
         jsr     _c3e839
@@ -5670,8 +5730,8 @@ _c3e4df:
         array_label ENDING_STATE, ENDING_STATE::UMARO_1
 @e7e5:  lda     #CHAR::UMARO
         jsr     InitEndingGfx
-        jsr     _c3f072       ; load skull graphics (sprite)
-        jsr     _c3e192       ; fade in ending bg palettes
+        jsr     DrawUmaroSkull
+        jsr     FadeInEndingBGPal
         jsr     _c3e28a
         jsr     _c3e83f
         jsr     InitUmaroSkullAnim
@@ -6022,10 +6082,10 @@ _c3ea03:
 _c3ea24:
 @ea24:  jsr     CreateEndingAnimTask
         longa
-        lda     #near MogMiniMoogleAnim
+        lda     #near MusicBoxKeyAnim
         sta     wTaskProp::AnimPtr,x
         shorta
-        lda     #^MogMiniMoogleAnim
+        lda     #^MusicBoxKeyAnim
         sta     wTaskProp::AnimBank,x
         lda     #$e0
         sta     wTaskProp::PosX_H,x
@@ -6077,7 +6137,7 @@ _c3ea7c:
         longa
         lda     #$01a4
         sta     wTaskProp::w7e3349,x
-        lda     #near UmaroMiniMoogleAnim4
+        lda     #near MiniMoogleAnim4
         sta     wTaskProp::w7e37c9,x
         shorta
         jsr     _c3ea73
@@ -6087,7 +6147,7 @@ _c3ea7c:
         longa
         lda     #$01b8
         sta     wTaskProp::w7e3349,x
-        lda     #near UmaroMiniMoogleAnim5
+        lda     #near MiniMoogleAnim5
         sta     wTaskProp::w7e37c9,x
         shorta
         jsr     _c3ea73
@@ -6097,7 +6157,7 @@ _c3ea7c:
         longa
         lda     #$01cc
         sta     wTaskProp::w7e3349,x
-        lda     #near UmaroMiniMoogleAnim6
+        lda     #near MiniMoogleAnim6
         sta     wTaskProp::w7e37c9,x
         shorta
         jsr     _c3ea73
@@ -6107,7 +6167,7 @@ _c3ea7c:
         longa
         lda     #$01e0
         sta     wTaskProp::w7e3349,x
-        lda     #near UmaroMiniMoogleAnim7
+        lda     #near MiniMoogleAnim7
         sta     wTaskProp::w7e37c9,x
         shorta
         rts
@@ -6137,14 +6197,14 @@ _c3eb10:
 @eb10:  ldx     zTaskOffset
         inc     near wTaskProp::State,x
         longa
-        lda     #near UmaroMiniMoogleAnim1
+        lda     #near MiniMoogleAnim1
         sta     near wTaskProp::AnimPtr,x
         lda     #$0168
         sta     near wTaskProp::w7e3349,x
         shorta
         lda     #$64
         sta     near wTaskProp::PosY_H,x
-        lda     #^UmaroMiniMoogleAnim1
+        lda     #^MiniMoogleAnim1
         sta     near wTaskProp::AnimBank,x
         jsr     _c3ea6c
         jsr     InitAnimTask
@@ -6155,10 +6215,10 @@ _c3eb35:
         bne     @eb56
         inc     near wTaskProp::State,x
         longa
-        lda     #near UmaroMiniMoogleAnim3
+        lda     #near MiniMoogleAnim3
         sta     near wTaskProp::AnimPtr,x
         shorta
-        lda     #^UmaroMiniMoogleAnim3
+        lda     #^MiniMoogleAnim3
         sta     near wTaskProp::AnimBank,x
         lda     #$10
         sta     near wTaskProp::w7e3349,x
@@ -6218,7 +6278,7 @@ _c3eba9:
         lda     near wTaskProp::w7e37c9,x
         sta     near wTaskProp::AnimPtr,x
         shorta
-        lda     #^UmaroMiniMoogleAnim1
+        lda     #^MiniMoogleAnim1
         sta     near wTaskProp::AnimBank,x
         jsr     InitAnimTask
 @ebc8:  jsr     DecTaskCounter
@@ -6236,12 +6296,12 @@ _c3ebd0:
 _c3ebd5:
 @ebd5:  inc     near wTaskProp::State,x
         longa
-        lda     #near UmaroMiniMoogleAnim2
+        lda     #near MiniMoogleAnim2
         sta     near wTaskProp::AnimPtr,x
         lda     #$0040
         sta     near wTaskProp::SpeedX,x
         shorta
-        lda     #^UmaroMiniMoogleAnim2
+        lda     #^MiniMoogleAnim2
         sta     near wTaskProp::AnimBank,x
         jmp     InitAnimTask
 
@@ -6561,7 +6621,14 @@ _c3edbe:
 
 ; ------------------------------------------------------------------------------
 
-_c3edcd:
+; [ copy tilemap to buffer ]
+
+; +$e0 width in bytes (tiles * 2)
+; +$e2 height in tiles
+;   +X source addres (+$7f0000)
+;   +Y destination addres (+$7e0000)
+
+DrawTilemapFrame:
 @edcd:  stx     ze7
         lda     #$7f
         sta     ze9
@@ -6593,6 +6660,8 @@ _c3edcd:
         rts
 
 ; ------------------------------------------------------------------------------
+
+; [ ending book animation thread ]
 
 _c3ee04:
 @ee04:  tax
@@ -6631,19 +6700,19 @@ _c3ee1c:
         longi
         ldy     zZero
         longa
-        lda     [ze7],y
+        lda     [ze7],y                 ; width in bytes
         sta     ze0
         iny2
-        lda     [ze7],y
+        lda     [ze7],y                 ; height in tiles
         sta     ze2
         iny2
-        lda     [ze7],y
+        lda     [ze7],y                 ; source address
         tax
         iny2
-        lda     [ze7],y
+        lda     [ze7],y                 ; destination address
         tay
         shorta
-        jsr     _c3edcd
+        jsr     DrawTilemapFrame
         sec
         rts
 _ee59:  stz     z99
@@ -6680,8 +6749,8 @@ LoadEndingFontGfx:
 ; [ load ending bg graphics ]
 
 LoadEndingBGGfx:
-@ee90:  ldy     #near EndingGfx1
-        lda     #^EndingGfx1
+@ee90:  ldy     #near EndingGfx
+        lda     #^EndingGfx
         jsr     Decompress
         ldy     #near wBG1Tiles::ScreenA
         sty     zeb
@@ -6772,9 +6841,11 @@ _c3ef21:
 
 ; [ load ending sprite graphics 2 ]
 
+; apple and shuriken for shadow's scene
+
 _c3ef48:
-@ef48:  ldy     #near EndingGfx2
-        lda     #^EndingGfx2
+@ef48:  ldy     #near EndingAppleGfx
+        lda     #^EndingAppleGfx
         jsr     Decompress
         ldy     #$c000
         sty     ze7
@@ -6789,15 +6860,17 @@ _c3ef48:
 
 ; ------------------------------------------------------------------------------
 
-_c3ef68:
-@ef68:  jsr     _c3f036       ; load ending sprite graphics 3
-        ldy     #$0026
+; [ copy cyan sword tiles to buffer ]
+
+DrawCyanSword:
+@ef68:  jsr     _c3f036                 ; load ending sprite graphics 3
+        ldy     #$0026                  ; copy 19x2 tiles from 7f/03e0 to 7e/3ba1
         sty     ze0
         ldy     #$0002
         sty     ze2
         ldx     #$03e0
-        ldy     #$3ba1
-        jmp     _c3edcd
+        ldy_pos BG1A, {12, 13}
+        jmp     DrawTilemapFrame
 
 ; ------------------------------------------------------------------------------
 
@@ -6811,8 +6884,8 @@ _c3ef7e:
 ; [ load ending sprite graphics 4 ]
 
 _c3ef87:
-@ef87:  ldy     #near EndingGfx4      ; $d99d4b (ending graphics, coin and skull)
-        lda     #^EndingGfx4
+@ef87:  ldy     #near EndingCoinGfx      ; $d99d4b (ending graphics, coin and skull)
+        lda     #^EndingCoinGfx
         jsr     Decompress
         ldy     #$c000
         sty     ze7
@@ -6826,85 +6899,99 @@ _c3ef87:
 
 ; ------------------------------------------------------------------------------
 
-_c3efa2:
-@efa2:  jsr     _c3f036       ; load ending sprite graphics 3
-        ldy     #$000e
+; [ copy moogle tree tiles to buffer ]
+
+DrawMoogleTree:
+@efa2:  jsr     _c3f036                 ; load ending sprite graphics 3
+        ldy     #$000e                  ; copy 7x8 tiles from 7f/0020
         sty     ze0
         ldy     #$0008
         sty     ze2
         ldx     #$0020
-        ldy     #$3a77
-        jmp     _c3edcd
+        ldy_pos BG1A, {23, 8}
+        jmp     DrawTilemapFrame
 
 ; ------------------------------------------------------------------------------
 
-_c3efb8:
-@efb8:  jsr     _c3f036       ; load ending sprite graphics 3
-        ldy     #$001c
+; [ copy gogo mask tiles to buffer ]
+
+DrawGogoMask:
+@efb8:  jsr     _c3f036                 ; load ending sprite graphics 3
+        ldy     #$001c                  ; copy 14x9 tiles from 7f/002e
         sty     ze0
         ldy     #$0009
         sty     ze2
         ldx     #$002e
-        ldy     #$3a2d
-        jmp     _c3edcd
+        ldy_pos BG1A, {18, 7}
+        jmp     DrawTilemapFrame
 
 ; ------------------------------------------------------------------------------
 
-_c3efce:
+; [ copy helmet tiles to buffer ]
+
+DrawGauHelmet:
 @efce:  jsr     _c3f056
-        ldy     #$000c
+        ldy     #$000c                  ; copy 6x7 bytes from 7f/004a
         sty     ze0
         ldy     #$0007
         sty     ze2
         ldx     #$004a
-        ldy     #$3ab7
-        jmp     _c3edcd
+        ldy_pos BG1A, {23, 9}
+        jmp     DrawTilemapFrame
 
 ; ------------------------------------------------------------------------------
 
-_c3efe4:
-@efe4:  jsr     _c3f036       ; load ending sprite graphics 3
-        ldy     #$000e
+; [ copy wine glasses tiles to buffer ]
+
+DrawTerraWineGlasses:
+@efe4:  jsr     _c3f036                 ; load ending sprite graphics 3
+        ldy     #$000e                  ; copy 7x5 tiles from 7f/0220
         sty     ze0
         ldy     #$0005
         sty     ze2
         ldx     #$0220
-        ldy     #$3b35
-        jmp     _c3edcd
+        ldy_pos BG1A, {22, 11}
+        jmp     DrawTilemapFrame
 
 ; ------------------------------------------------------------------------------
 
-_c3effa:
-@effa:  ldy     #$0018
+; [ copy flowers tiles to buffer ]
+
+DrawCelesFlowers:
+@effa:  ldy     #$0018                  ; copy 12x6 tiles from 7f/0274
         sty     ze0
         ldy     #$0006
         sty     ze2
         ldx     #$0274
-        ldy     #$3b69
-        jmp     _c3edcd
+        ldy_pos BG1A, {16, 12}
+        jmp     DrawTilemapFrame
 
 ; ------------------------------------------------------------------------------
 
-_c3f00d:
-@f00d:  jsr     _c3f036       ; load ending sprite graphics 3
-        ldy     #$0014
+; [ copy paint brush tiles to buffer ]
+
+DrawRelmBrush:
+@f00d:  jsr     _c3f036                 ; load ending sprite graphics 3
+        ldy     #$0014                  ; copy 10x2 tiles from 7f/0360
         sty     ze0
         ldy     #$0002
         sty     ze2
         ldx     #$0360
-        ldy     #$3bf3
-        jmp     _c3edcd
+        ldy_pos BG1A, {21, 14}
+        jmp     DrawTilemapFrame
 
 ; ------------------------------------------------------------------------------
 
-_c3f023:
-@f023:  ldy     #$001c
+; [ copy book tiles to buffer ]
+
+DrawEndingBook:
+@f023:  ldy     #$001c                  ; copy 14x6 tiles from 7f/0bc8
         sty     ze0
         ldy     #$0006
         sty     ze2
         ldx     #$0bc8
-        ldy     #$3ad9
-        jmp     _c3edcd
+        ldy_pos BG1A, {8, 10}
+        jmp     DrawTilemapFrame
 
 ; ------------------------------------------------------------------------------
 
@@ -6913,8 +7000,8 @@ _c3f023:
 ; cards, sparkle, mini-mog, eyes, ...
 
 _c3f036:
-@f036:  ldy     #near EndingGfx3
-        lda     #^EndingGfx3
+@f036:  ldy     #near EndingCardGfx
+        lda     #^EndingCardGfx
         jsr     Decompress
         ldy     #$c000
         sty     ze7
@@ -6932,8 +7019,8 @@ _c3f036:
 ; [ load ending sprite graphics 5 ]
 
 _c3f056:
-@f056:  ldy     #near EndingGfx5
-        lda     #^EndingGfx5
+@f056:  ldy     #near EndingEyesGfx
+        lda     #^EndingEyesGfx
         jsr     Decompress
         ldy     #$c000
         sty     ze7
@@ -6948,17 +7035,60 @@ _c3f056:
 
 ; [ load skull graphics (sprite) ]
 
-_c3f072:
-@f072:  jsr     _c3f036       ; load ending sprite graphics 3
+DrawUmaroSkull:
+@f072:  jsr     _c3f036                 ; load ending sprite graphics 3
         jsr     _c3ef87
         ldy     #$6800
         jsr     EndingTfrVRAM
-        ldy     #$000a
+        ldy     #$000a                  ; copy 5x5 tiles from 7f/0056
         sty     ze0
         ldy     #$0005
         sty     ze2
         ldx     #$0056
-        ldy     #$3b37
-        jmp     _c3edcd
+        ldy_pos BG1A, {23, 11}
+        jmp     DrawTilemapFrame
+
+; ------------------------------------------------------------------------------
+
+.segment "credits_gfx_wram"
+
+; 7e/c000
+CreditsSpriteGfx:
+        .incbin "assets/gfx/ending/credits_sprite.4bpp"
+        calc_size CreditsSpriteGfx
+
+; 7e/d7ba
+CreditsBigAirshipGfx:
+        .incbin "assets/gfx/ending/big_airship.4bpp"
+        calc_size CreditsBigAirshipGfx
+
+; 7e/dd3a
+CreditsLandTiles:
+        .incbin "assets/gfx/ending/land.scr"
+
+; 7e/ed3a
+CreditsCloudsGfx:
+        .incbin "assets/gfx/ending/clouds.4bpp"
+        calc_size CreditsCloudsGfx
+
+; 7e/fc1a
+CreditsCloudsTiles:
+        .incbin "assets/gfx/ending/clouds.scr"
+
+; 7f/041a
+CreditsAirshipJetTiles:
+        .incbin "assets/gfx/ending/airship_jet.scr"
+
+; 7f/141a
+CreditsLandSeaGfx:
+        .incbin "assets/gfx/ending/land_sea.4bpp"
+        calc_size CreditsLandSeaGfx
+
+; 7f/2cfa
+CreditsSeaTiles:
+        .incbin "assets/gfx/ending/sea.scr"
+
+; this byte doesn't need to be here
+        .byte   0
 
 ; ------------------------------------------------------------------------------

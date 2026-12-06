@@ -9,8 +9,6 @@
 ; | description: snes hardware register definitions                            |
 ; |                                                                            |
 ; | created: 8/2/2022                                                          |
-; |                                                                            |
-; | author: everything8215@gmail.com                                           |
 ; +----------------------------------------------------------------------------+
 
 .list off

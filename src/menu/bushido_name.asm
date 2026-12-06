@@ -750,22 +750,17 @@ _c3c335:
 ; ------------------------------------------------------------------------------
 
 ; frame data for flashing up indicator
-NameChangeArrowSprite_00:
-@b448:  .byte   1
-        .byte   $09,$00,$02,$3e
+NameChangeArrowSprite0:
+        .incbin "assets/gfx/menu_sprite/name_change_arrow_0.obj"
 
-NameChangeArrowSprite_01:
-@b44d:  .byte   1
-        .byte   $09,$00,$12,$3e
+NameChangeArrowSprite1:
+        .incbin "assets/gfx/menu_sprite/name_change_arrow_1.obj"
 
 ; flashing up indicator (name change menu)
 NameChangeArrowAnim:
-@b452:  .addr   NameChangeArrowSprite_00
-        .byte   $02
-        .addr   NameChangeArrowSprite_01
-        .byte   $02
-        .addr   NameChangeArrowSprite_00
-        .byte   $ff
+@b452:  anim_frame NameChangeArrowSprite0, 2
+        anim_frame NameChangeArrowSprite1, 2
+        anim_frame_loop NameChangeArrowSprite0
 
 ; ------------------------------------------------------------------------------
 
@@ -815,19 +810,19 @@ _c3c39f:
         .addr   _c3c3ac
 
 _c3c3a3:
-@c3a3:  .addr   HiddenArrowSprite
+@c3a3:  .addr   BlankArrowSprite
         .byte   $10
         .addr   DownArrowSprite
         .byte   $10
-        .addr   HiddenArrowSprite
+        .addr   BlankArrowSprite
         .byte   $ff
 
 _c3c3ac:
-@c3ac:  .addr   HiddenArrowSprite
+@c3ac:  .addr   BlankArrowSprite
         .byte   $10
         .addr   UpArrowSprite
         .byte   $10
-        .addr   HiddenArrowSprite
+        .addr   BlankArrowSprite
         .byte   $ff
 
 .endif
@@ -835,15 +830,13 @@ _c3c3ac:
 ; ------------------------------------------------------------------------------
 
 ; page up and page down frame data
-HiddenArrowSprite:
+BlankArrowSprite:
 @b45b:  .byte   0
 
 DownArrowSprite:
-@b45c:  .byte   1
-        .byte   $80,$82,$03,$3e
+        .incbin "assets/gfx/menu_sprite/down_arrow.obj"
 
 UpArrowSprite:
-@b461:  .byte   1
-        .byte   $80,$00,$03,$be
+        .incbin "assets/gfx/menu_sprite/up_arrow.obj"
 
 ; ------------------------------------------------------------------------------

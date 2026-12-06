@@ -1,9 +1,9 @@
 .export ImpItem
 .export IMP_ITEM_COUNT: zp = 10
 
+; ed/82e4
 .segment "imp_item"
 
-; ed/82e4
 ImpItem:
         .byte ITEM::CURSED_SHLD
         .byte ITEM::THORNLET

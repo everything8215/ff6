@@ -1,0 +1,18 @@
+id = "preset.tilemap.sprite-map"
+name = "FF6 sprite map (8/16)"
+engine_id = "codec.tilemap.sprite-record"
+
+[params]
+layout = "sprite"
+column_major = false
+endian = "little"
+record = [
+  { name = "x",        type = "u8", bits = "sxxx xxxx" },
+  { name = "y",        type = "u8" },
+  { name = "attr",     type = "u16", bits = "vhoo pppi iiii iiii" },
+]
+frame_header = { bytes = 1, count_at = 0, count_type = "u8" }
+cell_column_stride = 1
+cell_row_stride = 8
+subsprite_size = "stated"
+size_pair = [1, 2]

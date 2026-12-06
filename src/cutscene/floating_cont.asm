@@ -11,7 +11,7 @@
 ; | created: 8/2/2022                                                          |
 ; +----------------------------------------------------------------------------+
 
-.import FloatingContGfx
+.import FloatingContGfxLZ
 
 ; ------------------------------------------------------------------------------
 
@@ -91,7 +91,7 @@ FloatingContLoop:
 @6a22:  ldy     #15
         sty     $15
         lda     #0
-        ldy     #near _7e55a0
+        ldy     #near ScreenFadeOutTask
         jsr     CreateTask
 @6a2f:  ldy     $15
         beq     @6a3b
@@ -151,7 +151,7 @@ FloatingContState_01:
         lda     #0
         ldy     #near _7e6b18
         jsr     CreateTask
-@6a9a:  jsr     _7e6acf
+@6a9a:  jsr     UpdateFloatingContZoom
         rts
 
 ; ------------------------------------------------------------------------------
@@ -164,7 +164,7 @@ FloatingContState_02:
         inc     $19
         ldy     #60
         sty     $15
-@6aa9:  jsr     _7e6acf
+@6aa9:  jsr     UpdateFloatingContZoom
         rts
 
 ; ------------------------------------------------------------------------------
@@ -177,7 +177,7 @@ FloatingContState_03:
         inc     $19
         ldy     #1
         sty     $15
-@6ab8:  jsr     _7e6acf
+@6ab8:  jsr     UpdateFloatingContZoom
         rts
 
 ; ------------------------------------------------------------------------------
@@ -188,7 +188,7 @@ FloatingContState_04:
 @6abc:  ldy     $15
         bne     @6ac2
         inc     $19
-@6ac2:  jsr     _7e6acf
+@6ac2:  jsr     UpdateFloatingContZoom
         rts
 
 ; ------------------------------------------------------------------------------
@@ -204,9 +204,9 @@ FloatingContState_05:
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ update mode 7 registers ]
 
-_7e6acf:
+UpdateFloatingContZoom:
 @6acf:  lda     $3f
         sta     f:hM7X
         lda     $40
@@ -328,12 +328,12 @@ _7e6b9d:
         and     #$01
         bne     @6bb5
 @6bad:  longa
-        inc     $44
+        inc     $44                     ; increment M7A and M7D (+1)
         inc     $4a
         shorta
 @6bb5:  rts
 @6bb6:  longa
-        inc     $44
+        inc     $44                     ; increment M7A and M7D (+2)
         inc     $44
         inc     $4a
         inc     $4a
@@ -356,7 +356,7 @@ _7e6bc3:
         clr_ay
         sty     $46
         sty     $48
-        ldy     #$0001
+        ldy     #1                      ; initial M7A and M7D
         sty     $44
         sty     $4a
         rts
@@ -366,24 +366,24 @@ _7e6bc3:
 ; [ load graphic for floating island cutscene ]
 
 LoadFloatingContGfx:
-@6be5:  ldy     #near FloatingContGfx
+@6be5:  ldy     #near FloatingContGfxLZ
         sty     $f3
-        lda     #^FloatingContGfx
+        lda     #^FloatingContGfxLZ
         sta     $f5
-        ldy     #$0000
+        ldy     #near FloatingContGfx
         sty     $f6
-        lda     #$7f
+        lda     #^FloatingContGfx
         sta     $f8
         jsl     Decompress_ext
-        ldy     #$0000
+        ldy     #near FloatingContGfx
         sty     $e7
-        lda     #$7f
+        lda     #^FloatingContGfx
         sta     $e9
         ldy     #$9800
         sty     $eb
         lda     #$7f
         sta     $ed
-        ldy     #$07c0
+        ldy     #sizeof_FloatingContGfx
         sty     $ef
         jsr     CopyData
         lda     #$40
@@ -425,7 +425,7 @@ _7e6c3d:
 @6c56:  lda     #$20
         sta     $e1
         ldx     $e7
-@6c5c:  lda     $07c0,y
+@6c5c:  lda     near FloatingContTiles,y
         sta     $b800,x
         iny
         inx2
@@ -500,7 +500,22 @@ _7e6c7a:
 
 ; palette for floating island cinematic
 FloatingContPal:
-@6cd2:  .word   $5e2f,$3e76,$298e,$210a,$1cc8,$1486,$1464,$1043
-        .word   $0c23,$0422,$0000,$0000,$0000,$0000,$0000,$18a4
+        .incbin "assets/gfx/floating_cont.pal"
+
+; ------------------------------------------------------------------------------
+
+.pushseg
+.segment "floating_cont_gfx_wram"
+
+; 7f/0000
+FloatingContGfx:
+        .incbin "assets/gfx/floating_cont.4bpp"
+        calc_size FloatingContGfx
+
+; 7f/07c0
+FloatingContTiles:
+        .incbin "assets/gfx/floating_cont.scr"
+
+.popseg
 
 ; ------------------------------------------------------------------------------

@@ -2546,10 +2546,10 @@ EquipSlotCursorTask_00:
         lda     #$01
         tsb     z46
         longa
-        lda     #near CursorAnimData
+        lda     #near CursorAnim
         sta     near wTaskProp::AnimPtr,x
         shorta
-        lda     #^CursorAnimData
+        lda     #^CursorAnim
         sta     near wTaskProp::AnimBank,x
         jsr     InitAnimTask
         inc     near wTaskProp::State,x

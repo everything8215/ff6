@@ -37,6 +37,19 @@ _monster_prop_seq .set 0
         _monster_prop_metamorph_items .set 0
         _monster_prop_metamorph_rate .set 0
         _monster_prop_special_anim .set MONSTER_SPECIAL_ANIM::MULTI_PUNCH
+        _monster_prop_rare_steal .set ITEM::EMPTY
+        _monster_prop_common_steal .set ITEM::EMPTY
+        _monster_prop_rare_drop .set ITEM::EMPTY
+        _monster_prop_common_drop .set ITEM::EMPTY
+        _monster_prop_overlap .set 0
+        _monster_prop_rage .set ATTACK::NONE
+        _monster_prop_rare_sketch .set ATTACK::SPECIAL
+        _monster_prop_common_sketch .set ATTACK::BATTLE
+        _monster_prop_control1 .set ATTACK::BATTLE
+        _monster_prop_control2 .set ATTACK::SPECIAL
+        _monster_prop_control3 .set ATTACK::NONE
+        _monster_prop_control4 .set ATTACK::NONE
+        _monster_prop_align .set MONSTER_ALIGN::GROUND
 .endmac
 
 .mac end_monster_prop
@@ -69,8 +82,39 @@ _monster_prop_seq .set 0
         .byte _monster_prop_apply_status3
         .byte _monster_prop_retal_flags
         .byte _monster_prop_special_attack
+
         .segment "monster_special_anim"
         .byte _monster_prop_special_anim
+
+        .segment "monster_items"
+        .byte _monster_prop_rare_steal
+        .byte _monster_prop_common_steal
+        .byte _monster_prop_rare_drop
+        .byte _monster_prop_common_drop
+
+        .segment "monster_overlap"
+        .byte _monster_prop_overlap
+
+        .if _monster_prop_seq < $0100
+        .segment "monster_rage"
+        .byte ATTACK::BATTLE, _monster_prop_rage
+        .endif
+
+        .segment "monster_sketch"
+        .byte _monster_prop_rare_sketch
+        .byte _monster_prop_common_sketch
+
+        .segment "monster_control"
+        .byte _monster_prop_control1
+        .byte _monster_prop_control2
+        .byte _monster_prop_control3
+        .byte _monster_prop_control4
+
+        .if _monster_prop_seq < $0100
+        .segment "monster_align"
+        .byte _monster_prop_align
+        .endif
+
         _monster_prop_seq .set _monster_prop_seq + 1
 .endmac
 
@@ -192,6 +236,53 @@ _monster_prop_seq .set 0
         _monster_prop_metamorph_rate .set rate
 .endmac
 
+.mac steal rare_steal, common_steal
+        _monster_prop_rare_steal .set ITEM::rare_steal
+        .ifblank common_steal
+                _monster_prop_common_steal .set ITEM::rare_steal
+        .else
+                _monster_prop_common_steal .set ITEM::common_steal
+        .endif
+.endmac
+
+.mac drop rare_drop, common_drop
+        _monster_prop_rare_drop .set ITEM::rare_drop
+        .ifblank common_drop
+                _monster_prop_common_drop .set ITEM::rare_drop
+        .else
+                _monster_prop_common_drop .set ITEM::common_drop
+        .endif
+.endmac
+
+.mac overlap overlap_offset
+        _monster_prop_overlap .set overlap_offset
+.endmac
+
+.mac control control2, control3, control4
+        .ifnblank control2
+                _monster_prop_control2 .set ATTACK::control2
+        .endif
+        .ifnblank control3
+                _monster_prop_control3 .set ATTACK::control3
+        .endif
+        .ifnblank control4
+                _monster_prop_control4 .set ATTACK::control4
+        .endif
+.endmac
+
+.mac sketch rare_sketch, common_sketch
+        _monster_prop_rare_sketch .set ATTACK::rare_sketch
+        _monster_prop_common_sketch .set ATTACK::common_sketch
+.endmac
+
+.mac rage rage_attack
+        _monster_prop_rage .set ATTACK::rage_attack
+.endmac
+
+.mac align align_type
+        _monster_prop_align .set MONSTER_ALIGN::align_type
+.endmac
+
 ; ------------------------------------------------------------------------------
 
 .else
@@ -226,6 +317,13 @@ _monster_prop_seq .set 0
 .delmac monster_status
 .delmac retal_flags
 .delmac metamorph
+.delmac steal
+.delmac drop
+.delmac overlap
+.delmac control
+.delmac sketch
+.delmac rage
+.delmac align
 
 .endif
 

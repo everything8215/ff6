@@ -35,6 +35,10 @@ ROM_DIR := $(BUILD_DIR)/rom
 
 ASMFLAGS += -I $(BUILD_DIR) --bin-include-dir $(BUILD_DIR)
 
+CFG_FILE := cfg/ff6-$(LANG).cfg
+
+LINKFLAGS += -C $(CFG_FILE)
+
 # set the ROM version
 ROM_VERSION ?= 0
 ASMFLAGS += -D ROM_VERSION=$(ROM_VERSION)
@@ -48,7 +52,7 @@ OBJ_FILES := $(foreach M,$(MODULES),$(OBJ_DIR)/$(M).o)
 # ROM filename
 ROM_PATH := $(ROM_DIR)/ff6-$(LANG).sfc
 
-.PHONY: all rip clean distclean mml spc wav rng event monster_gfx text dte lz
+.PHONY: all rip clean distclean mml localized spc wav rng event monster_gfx text dte lz
 
 # disable default suffix rules
 .SUFFIXES:
@@ -57,27 +61,35 @@ ROM_PATH := $(ROM_DIR)/ff6-$(LANG).sfc
 # ROM file rule
 # -----------------------------------------------------------------------------
 
-# temporary compressed cutscene program file
-TEMP_LZ_DIR := $(BUILD_DIR)/temp_lz
-CUTSCENE_LZ := $(TEMP_LZ_DIR)/cutscene.lz
-CUTSCENE_LZ_ASM := $(TEMP_LZ_DIR)/cutscene_lz.asm
+# compressed code and data object file
+LZ_ASM := src/lz.asm
+LZ_OBJ := $(OBJ_DIR)/lz.o
 
 # rule for making the ROM file
 # run linker twice: 1st for the cutscene program, 2nd for the ROM itself
-$(ROM_PATH): cfg/ff6-$(LANG).cfg mml localized lz text monster_gfx spc $(OBJ_FILES)
-	@mkdir -p $(TEMP_LZ_DIR) $(ROM_DIR)
-	$(LINK) $(LINKFLAGS) -o "" -C $< $(OBJ_FILES)
-	$(PYTHON) tools/encode_cutscene.py $(CUTSCENE_LZ:lz=bin) $(CUTSCENE_LZ)
-	@printf '.segment "cutscene_lz"\n.incbin "cutscene.lz"' > $(CUTSCENE_LZ_ASM)
-	$(ASM) --bin-include-dir $(TEMP_LZ_DIR) $(CUTSCENE_LZ_ASM) -o $(CUTSCENE_LZ).o
-	$(LINK) $(LINKFLAGS) --dbgfile $(@:sfc=dbg) -m $(@:sfc=map) -o $@ -C $< $(OBJ_FILES) $(CUTSCENE_LZ).o
-	@rm -rf $(TEMP_LZ_DIR)
+$(ROM_PATH): $(LZ_OBJ)
+	@mkdir -p $(ROM_DIR)
+	$(LINK) $(LINKFLAGS) --dbgfile $(@:sfc=dbg) -m $(@:sfc=map) -o $@ $(OBJ_FILES) $(LZ_OBJ)
 	$(PYTHON) tools/fix_checksum.py $@
 
 # make all versions
 all:
 	$(MAKE) LANG=en
 	$(MAKE) LANG=jp
+
+# -----------------------------------------------------------------------------
+# rules to make lz-compressed code and data after the first linker pass
+# -----------------------------------------------------------------------------
+
+# make an object file containing compressed code and data
+$(LZ_OBJ): $(CFG_FILE) mml localized lz text monster_gfx spc $(OBJ_FILES)
+	$(LINK) $(LINKFLAGS) -o "" $(OBJ_FILES)
+	$(PYTHON) tools/ff6_lzss.py $(BIN_DIR)/cutscene.bin $(BIN_DIR)/cutscene.bin.lz
+	$(PYTHON) tools/ff6_lzss.py $(BIN_DIR)/title_intro_gfx.bin $(BIN_DIR)/title_intro_gfx.bin.lz
+	$(PYTHON) tools/ff6_lzss.py $(BIN_DIR)/floating_cont_gfx.bin $(BIN_DIR)/floating_cont_gfx.bin.lz
+	$(PYTHON) tools/ff6_lzss.py $(BIN_DIR)/ruin_cutscene_gfx.bin $(BIN_DIR)/ruin_cutscene_gfx.bin.lz
+	$(PYTHON) tools/ff6_lzss.py $(BIN_DIR)/credits_gfx.bin $(BIN_DIR)/credits_gfx.bin.lz
+	$(ASM) $(ASMFLAGS) $(LZ_ASM) -o $(LZ_OBJ)
 
 # -----------------------------------------------------------------------------
 # rules to build event script only
@@ -105,7 +117,24 @@ $$(OBJ_DIR)/$1.o: src/$1/$1_main.asm
 endef
 
 # this rule applies to all modules and the spc code
-$(foreach M, $(MODULES) spc, $(eval $(call MAKE_MODULE,$(M))))
+$(foreach M, $(MODULES), $(eval $(call MAKE_MODULE,$(M))))
+
+# -----------------------------------------------------------------------------
+# spc code rules
+# -----------------------------------------------------------------------------
+
+# the SPC program
+SPC_PRG := $(BIN_DIR)/spc.bin
+
+$(OBJ_DIR)/spc.o: src/spc/spc_main.asm
+	@mkdir -p $(OBJ_DIR) $(DEP_DIR) $(LST_DIR)
+	$(ASM) $(ASMFLAGS) --create-dep $(DEP_DIR)/spc.d -l $(LST_DIR)/spc.lst $< -o $@
+
+$(SPC_PRG): cfg/ff6-spc.cfg $(OBJ_DIR)/spc.o
+	@mkdir -p $(dir $@)
+	$(LINK) -o $@ -C $< $(OBJ_DIR)/spc.o
+
+spc: $(SPC_PRG)
 
 # -----------------------------------------------------------------------------
 # localized asset rules
@@ -147,6 +176,18 @@ $(foreach pair,$(PAIRED_LIST),\
 	)\
 )
 
+# # -----------------------------------------------------------------------------
+# # world graphics rules
+# # -----------------------------------------------------------------------------
+
+# WORLD_GFX_LIST := $(foreach ID, 1 2 3, $(BUILD_DIR)/assets/gfx/world_$(ID)_bg.bin)
+
+# world_gfx: $(WORLD_GFX_LIST)
+
+# $(BUILD_DIR)/assets/gfx/world_%_bg.bin: assets/gfx/world_%_tileset.bin assets/gfx/world_%_bg.4bpp assets/gfx/world_%_tile_colors.bin
+# 	@mkdir -p $(dir $@)
+# 	cat $^ > $@
+
 # -----------------------------------------------------------------------------
 # lz compression rules
 # -----------------------------------------------------------------------------
@@ -176,19 +217,6 @@ $(BUILD_DIR)/%.lz: %
 $(BUILD_DIR)/%.lz: $(BUILD_DIR)/%
 	@mkdir -p $(dir $@)
 	$(PYTHON) tools/ff6_lzss.py $< $@
-
-# -----------------------------------------------------------------------------
-# spc code rules
-# -----------------------------------------------------------------------------
-
-# the SPC program
-SPC_PRG := $(BIN_DIR)/spc.bin
-
-$(SPC_PRG): cfg/ff6-spc.cfg $(OBJ_DIR)/spc.o
-	@mkdir -p $(dir $@)
-	$(LINK) $(LINKFLAGS) -o $@ -C $< $(OBJ_DIR)/spc.o
-
-spc: $(SPC_PRG)
 
 # -----------------------------------------------------------------------------
 # text rules
@@ -269,12 +297,12 @@ MONSTER_STENCIL_FILES := $(MONSTER_COMPRESSED_FILES:stc=stn)
 monster_gfx: $(MONSTER_COMPRESSED_FILES) $(MONSTER_STENCIL_FILES)
 
 # rule for non-localized files
-$(BUILD_DIR)/%.stc: %
+$(BUILD_DIR)/%.stc $(BUILD_DIR)/%.stn: %
 	@mkdir -p $(dir $@)
 	$(PYTHON) tools/monster_stencil.py $< $@
 
 # rule for localized files
-$(BUILD_DIR)/%.stc: $(BUILD_DIR)/%
+$(BUILD_DIR)/%.stc $(BUILD_DIR)/%.stn: $(BUILD_DIR)/%
 	@mkdir -p $(dir $@)
 	$(PYTHON) tools/monster_stencil.py $< $@
 
@@ -289,6 +317,7 @@ setup:
 # rip data from ROMs
 rip: setup
 	$(PYTHON) tools/extract_assets.py
+	$(PYTHON) tools/remove_anim_frame_terminators.py
 
 # shuffle the RNG table
 rng:

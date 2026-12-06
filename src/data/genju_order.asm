@@ -4,8 +4,8 @@ _genju_order_seq .set 0
 
 ; ------------------------------------------------------------------------------
 
-.scope GENJU_ORDER
-.endscope
+.enum GENJU_ORDER
+.endenum
 
 .mac genju_order val
         .local genju_index
@@ -17,7 +17,7 @@ _genju_order_seq .set 0
 ; ------------------------------------------------------------------------------
 
 ; This is the list of espers in the order that they will appear in the menu.
-; If any espers are missing from this list, there will be an assembler error.
+; If any espers are missing from this list an assembler error will be thrown.
         genju_order RAMUH
         genju_order KIRIN
         genju_order SIREN

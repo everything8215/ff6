@@ -544,6 +544,7 @@ EVENT_CMD_MAC = 1
         make_bitmask prefix, 0, STATUS14, status14
 .endmac
 
+; see HPTbl in src/field/event.asm
 .enum EVENT_HP
         HP_1 = 0
         HP_2 = 1
@@ -555,6 +556,7 @@ EVENT_CMD_MAC = 1
         HP_128 = 7
 .endenum
 
+; see MPTbl in src/field/event.asm
 .enum EVENT_MP
         MP_0 = 0
 .endenum
@@ -691,11 +693,11 @@ EVENT_CMD_MAC = 1
         RUIN = $ad
         TRAIN = $ae
         THE_END = $bb
-        FALCON = $bf
+        FALCON_ENDING = $bf
 .endenum
 
 .enum VEHICLE_CUTSCENE
-        FALCON_ENDING = $f2
+        FALCON_ENDING = $f2  ; unused, same as above but with wonky palette
         JUDGMENT_1 = $f3
         JUDGMENT_2 = $f4
         JUDGMENT_3 = $f5
@@ -706,12 +708,10 @@ EVENT_CMD_MAC = 1
 .endenum
 
 .mac cutscene val
-        .if is_script_mode EVENT
-                _e_cmd_impl EVENT_CUTSCENE::val
-        .elseif is_script_mode VEHICLE
+        .if is_script_mode VEHICLE
                 _v_cmd_impl VEHICLE_CUTSCENE::val
         .else
-                .error "Invalid script mode"
+                _e_cmd_impl EVENT_CUTSCENE::val
         .endif
 .endmac
 
@@ -864,10 +864,10 @@ _multi_switch_index .set 0
 
 ; single if switch
 .mac if_switch switch_id, addr
-        .if is_script_mode EVENT
-                _cmd_impl $c0
-        .elseif (is_script_mode WORLD) || (is_script_mode VEHICLE)
+        .if (is_script_mode WORLD) || (is_script_mode VEHICLE)
                 _cmd_impl $b0
+        .else
+                _e_cmd_impl $c0
         .endif
         _make_if_switch switch_id
         .faraddr _event_addr addr
@@ -876,10 +876,10 @@ _multi_switch_index .set 0
 .mac set_switch switch_id
         .assert (switch_id <= $06ff), error, "Invalid switch"
         .if is_script_mode EVENT
-                _cmd_byte $d0 + (>switch_id) * 2, <switch_id
+                _e_cmd_byte $d0 + (>switch_id) * 2, <switch_id
         .elseif is_script_mode OBJ
                 .assert (switch_id <= $02ff), error, "Invalid switch"
-                _cmd_byte $e1 + (>switch_id), <switch_id
+                _o_cmd_byte $e1 + (>switch_id), <switch_id
         .elseif (is_script_mode WORLD) || (is_script_mode VEHICLE)
                 _cmd_word $c8, switch_id
         .endif
@@ -888,10 +888,10 @@ _multi_switch_index .set 0
 .mac clr_switch switch_id
         .assert (switch_id <= $06ff), error, "Invalid switch"
         .if is_script_mode EVENT
-                _cmd_byte $d1 + (>switch_id) * 2, <switch_id
+                _e_cmd_byte $d1 + (>switch_id) * 2, <switch_id
         .elseif is_script_mode OBJ
                 .assert (switch_id <= $02ff), error, "Invalid switch"
-                _cmd_byte $e4 + (>switch_id), <switch_id
+                _o_cmd_byte $e4 + (>switch_id), <switch_id
         .elseif (is_script_mode WORLD) || (is_script_mode VEHICLE)
                 _cmd_word $c9, switch_id
         .endif
@@ -1053,13 +1053,11 @@ _multi_switch_index .set 0
                 .error "Speed parameter must be one of the following: SLOWER, SLOW, NORMAL, FAST, FASTER, FASTEST"
         .endif
 
-        .if is_script_mode OBJ
-                _cmd_impl $c0 + OBJ_SPEED::val
-        .elseif is_script_mode WORLD
+        .if is_script_mode WORLD
                 .assert OBJ_SPEED::val <> 4, error, "FASTEST speed can't be used on world map"
-                _cmd_impl $c0 + OBJ_SPEED::val
-        .else
-                .error "Invalid script mode"
+                _w_cmd_impl $c0 + OBJ_SPEED::val
+        .elseif is_script_mode OBJ
+                _o_cmd_impl $c0 + OBJ_SPEED::val
         .endif
 .endmac
 
@@ -1076,7 +1074,7 @@ _multi_switch_index .set 0
         .if is_script_mode OBJ
                 _o_cmd_impl $c9
                 make_bitmask .byte, 0, EVENT_VEHICLE, p1
-        .elseif is_script_mode EVENT
+        .else
                 _e_cmd_byte $44, EVENT_OBJ::p1
                 make_bitmask .byte, 0, EVENT_VEHICLE, p2
         .endif
@@ -1101,9 +1099,6 @@ _multi_switch_index .set 0
 .define anim_on _o_cmd_impl $c6
 .define anim_off _o_cmd_impl $c7
 .define layer(ll) _o_cmd_byte $c8, ll
-
-; .define _o_show_obj _o_cmd_impl $d0
-; .define _o_hide_obj _o_cmd_impl $d1
 
 .define pos(xy_pos) _o_cmd_2byte $d5, xy_pos
 

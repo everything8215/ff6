@@ -3,37 +3,112 @@ ATTACK_GFX_PROP_MAC = 1
 
 ; ------------------------------------------------------------------------------
 
+; global attack graphics properties count, checked against enum
 _attack_gfx_prop_seq .set 0
+
+; global frame count, never resets
+_frame_count .set 0
+
+; frame terminator state (0 = placed, 1 = not placed yet)
+_frame_terminator_placed .set 0
 
 .mac attack_gfx_prop gfx_id
         .assert ATTACK_ANIM_SCRIPT::gfx_id = _attack_gfx_prop_seq, error, .sprintf("Attack graphics properties mismatch: %s", .string(gfx_id))
         _attack_gfx_prop_flags .set 0
-        _attack_gfx_prop_num_frames .set 1
+        _attack_gfx_prop_num_frames .set 0
         _attack_gfx_prop_tile_offset .set 0
-        _attack_gfx_prop_frame_offset .set 0
+        _attack_gfx_prop_frame_offset .set _frame_count
         _attack_gfx_prop_frame_width .set 1
         _attack_gfx_prop_frame_height .set 1
+.endmac
+
+; include a sequence of animation frames that can't be re-used by other animations
+.mac inc_anim_frames file_path, begin_frame, end_frame
+        .pushseg
+        .segment "attack_anim_frames"
+; determine the number of frames to include
+        .local num_frames
+        .ifblank end_frame
+        num_frames = 1
+        .else
+        num_frames = end_frame - begin_frame
+        .endif
+        .repeat num_frames, frame_id
+; define pointers to each frame
+        array_item ATTACK_ANIM_FRAMES, {_frame_count + frame_id} := * - AttackAnimFrames
+; include the frame data
+        .incbin .sprintf("assets/data/btlgfx/attack_anim_frames/%s/frame_%d.bin", file_path, begin_frame + frame_id)
+        .endrep
+; increment the total number of frames and the number of frames used by this animation
+        _frame_count .set _frame_count + num_frames
+        _attack_gfx_prop_num_frames .set _attack_gfx_prop_num_frames + num_frames
+        .popseg
+; reset the frame terminator state
+        _frame_terminator_placed .set 0
+.endmac
+
+; include a single animation frame that can be re-used by other animations
+; by invoking ref_label
+.mac labeled_anim_frame ref_label, file_path, frame_id
+        .pushseg
+        .segment "attack_anim_frames"
+; define the reference label
+        ATTACK_ANIM_FRAMES::ref_label := * - AttackAnimFrames
+; define the pointer to this frame
+        array_item ATTACK_ANIM_FRAMES, {_frame_count} := * - AttackAnimFrames
+; include the frame data
+        .incbin .sprintf("assets/data/btlgfx/attack_anim_frames/%s/frame_%d.bin", file_path, frame_id)
+; automatically place a frame terminator
+        .word $ffff
+        _frame_terminator_placed .set 1
+; increment the total number of frames and the number of frames used by this animation
+        _frame_count .set _frame_count + 1
+        _attack_gfx_prop_num_frames .set _attack_gfx_prop_num_frames + 1
+        .popseg
+.endmac
+
+; define a frame terminator at the end of the previous frame data
+.mac frame_terminator
+        .if _frame_terminator_placed = 0
+        .pushseg
+        .segment "attack_anim_frames"
+        .word $ffff
+        .popseg
+        _frame_terminator_placed .set 1
+        .endif
+.endmac
+
+; re-use an animation frame already defined elsewhere (forward declarations are okay)
+.mac reuse_anim_frame ref_label
+; automatically place a frame terminator because the re-used frame will not
+; be sequentially after the previous frame
+        frame_terminator
+; use the reference label to define the pointer to this frame
+        array_item ATTACK_ANIM_FRAMES, {_frame_count} := ATTACK_ANIM_FRAMES::ref_label
+; increment the total number of frames and the number of frames used by this animation
+        _frame_count .set _frame_count + 1
+        _attack_gfx_prop_num_frames .set _attack_gfx_prop_num_frames + 1
+.endmac
+
+; define an unused blank animation frame
+.mac blank_anim_frame
+; automatically place a frame terminator because the blank frame will not
+; be sequentially after the previous frame
+        frame_terminator
+; create the reference label with a value of zero
+        array_item ATTACK_ANIM_FRAMES, {_frame_count} := 0
+; increment the total number of frames and the number of frames used by this animation
+        _frame_count .set _frame_count + 1
+        _attack_gfx_prop_num_frames .set _attack_gfx_prop_num_frames + 1
 .endmac
 
 .mac is_2bpp
         _attack_gfx_prop_flags .set _attack_gfx_prop_flags | $80
 .endmac
 
-.mac is_3bpp
-        _attack_gfx_prop_flags .set _attack_gfx_prop_flags & $7f
-.endmac
-
-.mac frames val
-        _attack_gfx_prop_num_frames .set val
-.endmac
-
 .mac tile_offset val
         _attack_gfx_prop_tile_offset .set val & $ff
         _attack_gfx_prop_flags .set _attack_gfx_prop_flags | ((val >> 2) & $40)
-.endmac
-
-.mac frame_offset val
-        _attack_gfx_prop_frame_offset .set val
 .endmac
 
 .mac _frame_size width, height
@@ -58,10 +133,13 @@ _attack_gfx_prop_seq .set 0
 .else
 
 .delmac attack_gfx_prop
+.delmac inc_anim_frames
+.delmac labeled_anim_frame
+.delmac frame_terminator
+.delmac reuse_anim_frame
+.delmac blank_anim_frame
 .delmac is_2bpp
-.delmac frames
 .delmac tile_offset
-.delmac frame_offset
 .delmac _frame_size
 .delmac frame_size
 .delmac end_attack_gfx_prop

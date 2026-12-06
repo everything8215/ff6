@@ -1,0 +1,354 @@
+{
+  "version": 8,
+  "current": 9,
+  "entries": [
+    {
+      "kind": "file",
+      "name": "beach.2bpp",
+      "path": "../gfx/map_gfx_bg3/beach.2bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "default",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "slice",
+      "name": "beach/palette_rows",
+      "path": "../gfx/map_gfx_bg3/beach.2bpp",
+      "slice_offset": 0,
+      "slice_length": 64,
+      "compression_id": "compression.none",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "format.tilemap.map-bg3-tileset",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 2,
+        "addressing": "ordinal"
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 17,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/map_pal/beach.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "slice",
+      "name": "beach/graphics",
+      "path": "../gfx/map_gfx_bg3/beach.2bpp",
+      "reshape_id": "reshape.bg3-tileset-reshape",
+      "slice_offset": 64,
+      "slice_length": 4096,
+      "compression_id": "compression.none",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-2bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 3,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/map_pal/beach.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "beach.pal",
+      "path": "../gfx/map_pal/beach.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "fire_water.2bpp",
+      "path": "../gfx/map_gfx_bg3/fire_water.2bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "default",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "slice",
+      "name": "fire_water/palette_rows",
+      "path": "../gfx/map_gfx_bg3/fire_water.2bpp",
+      "slice_offset": 0,
+      "slice_length": 64,
+      "compression_id": "compression.none",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "format.tilemap.map-bg3-tileset",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 6,
+        "addressing": "ordinal"
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 1,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/map_pal/village_ext_1.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "slice",
+      "name": "fire_water/graphics",
+      "path": "../gfx/map_gfx_bg3/fire_water.2bpp",
+      "reshape_id": "reshape.bg3-tileset-reshape",
+      "slice_offset": 64,
+      "slice_length": 4096,
+      "compression_id": "compression.none",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-2bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 1,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/map_pal/village_ext_1.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "village_ext_1.pal",
+      "path": "../gfx/map_pal/village_ext_1.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "mountains_int.2bpp",
+      "path": "../gfx/map_gfx_bg3/mountains_int.2bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "default",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "slice",
+      "name": "mountains_int/palette_rows",
+      "path": "../gfx/map_gfx_bg3/mountains_int.2bpp",
+      "slice_offset": 0,
+      "slice_length": 64,
+      "compression_id": "compression.none",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "format.tilemap.map-bg3-tileset",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 10,
+        "addressing": "ordinal"
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 2,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/map_pal/mountains_int.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "slice",
+      "name": "mountains_int/graphics",
+      "path": "../gfx/map_gfx_bg3/mountains_int.2bpp",
+      "reshape_id": "reshape.bg3-tileset-reshape",
+      "slice_offset": 64,
+      "slice_length": 4096,
+      "compression_id": "compression.none",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-2bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 3,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/map_pal/mountains_int.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "mountains_int.pal",
+      "path": "../gfx/map_pal/mountains_int.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    }
+  ]
+}

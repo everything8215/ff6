@@ -637,19 +637,19 @@ InitVehicleHDMA:
         sta     $7e620d
         longa
         lda     #$009f
-        sta     $4342
+        sta     hDMA4::ADDR
         lda     #$00a6
-        sta     $4352
+        sta     hDMA5::ADDR
         lda     #$00ad
-        sta     $4362
+        sta     hDMA6::ADDR
         lda     #$00b4
-        sta     $4372
+        sta     hDMA7::ADDR
         lda     #$00bb
-        sta     $4312
+        sta     hDMA1::ADDR
         lda     #$6000
-        sta     $4322
+        sta     hDMA2::ADDR
         lda     #$6207
-        sta     $4332
+        sta     hDMA3::ADDR
         lda     #$6007
         sta     $7e6001
         lda     #$60ff
@@ -660,49 +660,49 @@ InitVehicleHDMA:
         sta     $7e620b
         shorta
         lda     #$42                    ; indirect, write twice
-        sta     $4340
-        sta     $4350
-        sta     $4360
-        sta     $4370
+        sta     hDMA4::CTRL
+        sta     hDMA5::CTRL
+        sta     hDMA6::CTRL
+        sta     hDMA7::CTRL
         lda     #<hM7A
-        sta     $4341
+        sta     hDMA4::HREG
         lda     #<hM7B
-        sta     $4351
+        sta     hDMA5::HREG
         lda     #<hM7C
-        sta     $4361
+        sta     hDMA6::HREG
         lda     #<hM7D
-        sta     $4371
-        stz     $4344
-        stz     $4354
-        stz     $4364
-        stz     $4374
-        stz     $4347
-        stz     $4357
-        stz     $4367
-        stz     $4377
+        sta     hDMA7::HREG
+        stz     hDMA4::ADDR_B
+        stz     hDMA5::ADDR_B
+        stz     hDMA6::ADDR_B
+        stz     hDMA7::ADDR_B
+        stz     hDMA4::HDMA_B
+        stz     hDMA5::HDMA_B
+        stz     hDMA6::HDMA_B
+        stz     hDMA7::HDMA_B
         lda     #$42                    ; indirect, write twice
-        sta     $4310
+        sta     hDMA1::CTRL
         lda     #<hBG2HOFS
-        sta     $4311
-        stz     $4314
+        sta     hDMA1::HREG
+        stz     hDMA1::ADDR_B
         lda     #$7e
-        sta     $4317
+        sta     hDMA1::HDMA_B
         lda     #$42                    ; indirect, write twice
-        sta     $4320
+        sta     hDMA2::CTRL
         lda     #<hCOLDATA
-        sta     $4321
+        sta     hDMA2::HREG
         lda     #$7e
-        sta     $4324
+        sta     hDMA2::ADDR_B
         lda     #$7e
-        sta     $4327
+        sta     hDMA2::HDMA_B
         lda     #$44                    ; indirect, write 4 registers
-        sta     $4330
+        sta     hDMA3::CTRL
         lda     #<hWH0
-        sta     $4331
+        sta     hDMA3::HREG
         lda     #$7e
-        sta     $4334
+        sta     hDMA3::ADDR_B
         lda     #$7e
-        sta     $4337
+        sta     hDMA3::HDMA_B
         rts
 
 ; ------------------------------------------------------------------------------
@@ -734,17 +734,17 @@ InitWorldHDMA:
         sta     $7e620d
         longa
         lda     #$009f
-        sta     $4342
+        sta     hDMA4::ADDR
         lda     #$00a6
-        sta     $4352
+        sta     hDMA5::ADDR
         lda     #$00ad
-        sta     $4362
+        sta     hDMA6::ADDR
         lda     #$00b4
-        sta     $4372
+        sta     hDMA7::ADDR
         lda     #$6000
-        sta     $4322
+        sta     hDMA2::ADDR
         lda     #$6207
-        sta     $4332
+        sta     hDMA3::ADDR
         lda     #$6007
         sta     $7e6001
         lda     #$60ff
@@ -755,42 +755,42 @@ InitWorldHDMA:
         sta     $7e620b
         shorta
         lda     #$42
-        sta     $4340
-        sta     $4350
-        sta     $4360
-        sta     $4370
+        sta     hDMA4::CTRL
+        sta     hDMA5::CTRL
+        sta     hDMA6::CTRL
+        sta     hDMA7::CTRL
         lda     #<hM7A
-        sta     $4341
+        sta     hDMA4::HREG
         lda     #<hM7B
-        sta     $4351
+        sta     hDMA5::HREG
         lda     #<hM7C
-        sta     $4361
+        sta     hDMA6::HREG
         lda     #<hM7D
-        sta     $4371
-        stz     $4344
-        stz     $4354
-        stz     $4364
-        stz     $4374
-        stz     $4347
-        stz     $4357
-        stz     $4367
-        stz     $4377
+        sta     hDMA7::HREG
+        stz     hDMA4::ADDR_B
+        stz     hDMA5::ADDR_B
+        stz     hDMA6::ADDR_B
+        stz     hDMA7::ADDR_B
+        stz     hDMA4::HDMA_B
+        stz     hDMA5::HDMA_B
+        stz     hDMA6::HDMA_B
+        stz     hDMA7::HDMA_B
         lda     #$42
-        sta     $4320
+        sta     hDMA2::CTRL
         lda     #<hCOLDATA
-        sta     $4321
+        sta     hDMA2::HREG
         lda     #$7e
-        sta     $4324
+        sta     hDMA2::ADDR_B
         lda     #$7e
-        sta     $4327
+        sta     hDMA2::HDMA_B
         lda     #$44
-        sta     $4330
+        sta     hDMA3::CTRL
         lda     #<hWH0
-        sta     $4331
+        sta     hDMA3::HREG
         lda     #$7e
-        sta     $4334
+        sta     hDMA3::ADDR_B
         lda     #$7e
-        sta     $4337
+        sta     hDMA3::HDMA_B
         rts
 
 ; ------------------------------------------------------------------------------

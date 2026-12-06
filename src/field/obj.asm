@@ -4208,7 +4208,7 @@ UpdateCollisionScroll:
         adc     #^EventScript
         sta     $e7
         sta     $05f6
-        ldx     #.loword(EventScript::NoEvent)
+        ldx     #near EventScript::NoEvent
         stx     $0594
         lda     #^EventScript::NoEvent
         sta     $0596                   ; set loop count
@@ -4364,7 +4364,7 @@ UpdateActiveObjAction:
         lda     $e7
         cmp     #^EventScript::NoEvent
         bne     @76db
-        lda     $087d,y
+        lda     $087d,y                 ; no effect
         cpy     $0803
         bne     @769a                   ; branch if not the party object
         lda     $0867,y
@@ -4431,9 +4431,11 @@ ExecObjScript:
         jsr     GetObjMapAdjacent
         ldx     $1e
         lda     $087c,y
-        bmi     @7769
+        bmi     @7769                   ; branch if scrolls with bg2
         and     #$10
-        bne     @773c
+        bne     @773c                   ; branch if can pass through objects
+
+; check if blocked by an adjacent NPC
         lda     $7e2000,x
         bmi     @773c
         longa
@@ -4442,11 +4444,13 @@ ExecObjScript:
         sta     $0873,y
         shorta
         cpy     #$07b0
-        beq     @7736
+        beq     @7736                   ; branch if this is the camera object
         cpy     $0803
-        bne     @7739
+        bne     @7739                   ; branch if this is not the player object
 @7736:  jsr     UpdateScrollRate
 @7739:  jmp     UpdateNextObjAction
+
+; can pass through
 @773c:  sty     hWRDIVL
         lda     #$29
         sta     hWRDIVB
@@ -4461,8 +4465,8 @@ ExecObjScript:
         bne     @7769
         lda     hRDDIVL
         asl
-        sta     $7e2000,x
-        lda     $7f0000,x
+        sta     $7e2000,x               ; add to object map
+        lda     $7f0000,x               ; get bg1 tile id
         tax
         jsr     UpdateObjLayerPriorityBefore
 @7769:  jsr     CalcObjMoveDir
@@ -4471,7 +4475,7 @@ ExecObjScript:
         cpy     $0803
         bne     @7779
 @7776:  jsr     UpdateScrollRate
-@7779:  lda     $0886,y
+@7779:  lda     $0886,y                 ; decrement number of steps to take
         dec
         sta     $0886,y
         jmp     UpdateNextObjAction

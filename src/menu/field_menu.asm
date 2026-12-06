@@ -4425,6 +4425,8 @@ CharBlock4TextPosTbl:
 ; +X: xy position
 ; +Y: pointer to bg tilemap
 
+; almost the same as _c3625b
+
 .proc DrawStatusIcons
 
         stx     ze7

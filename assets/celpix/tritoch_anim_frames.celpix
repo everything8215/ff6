@@ -1,0 +1,1135 @@
+{
+  "version": 8,
+  "current": 3,
+  "entries": [
+    {
+      "kind": "palette",
+      "name": "pal_0038.pal",
+      "path": "../gfx/attack_pal/pal_0038.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "pal_0043.pal",
+      "path": "../gfx/attack_pal/pal_0043.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "tritoch.pal",
+      "path": "../gfx/monster_gfx/tritoch.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "attack_gfx.2bpp",
+      "path": "../gfx/attack_gfx.2bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-2bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "default",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "attack_gfx.en.3bpp",
+      "path": "../gfx/attack_gfx.en.3bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-3bpp-as-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "default",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "tritoch.4bpp",
+      "path": "../gfx/monster_gfx/tritoch.4bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/monster_gfx/tritoch.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "attack_2bpp.scr",
+      "path": "../gfx/attack_2bpp.scr",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.attack-tilemap",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 3
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-2bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/attack_pal/pal_0043.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "slice",
+      "name": "bg3 tiles",
+      "path": "../gfx/attack_2bpp.scr",
+      "slice_offset": 5632,
+      "slice_length": 256,
+      "compression_id": "compression.attack-tiles",
+      "slot_fill": "keep",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.attack-tilemap",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 3
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-2bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/attack_pal/pal_0043.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "attack_3bpp.en.scr",
+      "path": "../gfx/attack_3bpp.en.scr",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.attack-tilemap",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 4
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-3bpp-as-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/attack_pal/pal_0038.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "slice",
+      "name": "bg1 tiles",
+      "path": "../gfx/attack_3bpp.en.scr",
+      "slice_offset": 11008,
+      "slice_length": 320,
+      "compression_id": "compression.attack-tiles",
+      "slot_fill": "keep",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.attack-tilemap",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 4
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-3bpp-as-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/attack_pal/pal_0038.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "tritoch_bg1/frame_0.bin",
+      "path": "../data/btlgfx/attack_anim_frames/tritoch_bg1/frame_0.bin",
+      "compression_id": "compression.attack-frame",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.attack-frame",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 9
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-3bpp-as-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 32,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/attack_pal/pal_0038.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "tritoch_bg1/frame_1.bin",
+      "path": "../data/btlgfx/attack_anim_frames/tritoch_bg1/frame_1.bin",
+      "compression_id": "compression.attack-frame",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.attack-frame",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 9
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-3bpp-as-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 32,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/attack_pal/pal_0038.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "tritoch_bg1/frame_2.bin",
+      "path": "../data/btlgfx/attack_anim_frames/tritoch_bg1/frame_2.bin",
+      "compression_id": "compression.attack-frame",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.attack-frame",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 9
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-3bpp-as-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 32,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/attack_pal/pal_0038.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "tritoch_bg1/frame_3.bin",
+      "path": "../data/btlgfx/attack_anim_frames/tritoch_bg1/frame_3.bin",
+      "compression_id": "compression.attack-frame",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.attack-frame",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 9
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-3bpp-as-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 32,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/attack_pal/pal_0038.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "tritoch_bg1/frame_4.bin",
+      "path": "../data/btlgfx/attack_anim_frames/tritoch_bg1/frame_4.bin",
+      "compression_id": "compression.attack-frame",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.attack-frame",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 9
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-3bpp-as-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 32,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/attack_pal/pal_0038.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "tritoch_bg1/frame_5.bin",
+      "path": "../data/btlgfx/attack_anim_frames/tritoch_bg1/frame_5.bin",
+      "compression_id": "compression.attack-frame",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.attack-frame",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 9
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-3bpp-as-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 32,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/attack_pal/pal_0038.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "tritoch_bg1/frame_6.bin",
+      "path": "../data/btlgfx/attack_anim_frames/tritoch_bg1/frame_6.bin",
+      "compression_id": "compression.attack-frame",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.attack-frame",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 9
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-3bpp-as-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 32,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/attack_pal/pal_0038.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "tritoch_bg1/frame_7.bin",
+      "path": "../data/btlgfx/attack_anim_frames/tritoch_bg1/frame_7.bin",
+      "compression_id": "compression.attack-frame",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.attack-frame",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 9
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-3bpp-as-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 32,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/attack_pal/pal_0038.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "tritoch_bg1/frame_8.bin",
+      "path": "../data/btlgfx/attack_anim_frames/tritoch_bg1/frame_8.bin",
+      "compression_id": "compression.attack-frame",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.attack-frame",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 9
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-3bpp-as-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 32,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/attack_pal/pal_0038.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "tritoch_bg1/frame_9.bin",
+      "path": "../data/btlgfx/attack_anim_frames/tritoch_bg1/frame_9.bin",
+      "compression_id": "compression.attack-frame",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.attack-frame",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 9
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-3bpp-as-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 32,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/attack_pal/pal_0038.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "tritoch_bg1/frame_10.bin",
+      "path": "../data/btlgfx/attack_anim_frames/tritoch_bg1/frame_10.bin",
+      "compression_id": "compression.attack-frame",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.attack-frame",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 9
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-3bpp-as-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 32,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/attack_pal/pal_0038.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "tritoch_bg1/frame_11.bin",
+      "path": "../data/btlgfx/attack_anim_frames/tritoch_bg1/frame_11.bin",
+      "compression_id": "compression.attack-frame",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.attack-frame",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 9
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-3bpp-as-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 32,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/attack_pal/pal_0038.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "tritoch_bg1/frame_12.bin",
+      "path": "../data/btlgfx/attack_anim_frames/tritoch_bg1/frame_12.bin",
+      "compression_id": "compression.attack-frame",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.attack-frame",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 9
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-3bpp-as-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 32,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/attack_pal/pal_0038.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "tritoch_bg1/frame_13.bin",
+      "path": "../data/btlgfx/attack_anim_frames/tritoch_bg1/frame_13.bin",
+      "compression_id": "compression.attack-frame",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.attack-frame",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 9
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-3bpp-as-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 32,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/attack_pal/pal_0038.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "tritoch_bg3/frame_0.bin",
+      "path": "../data/btlgfx/attack_anim_frames/tritoch_bg3/frame_0.bin",
+      "compression_id": "compression.attack-frame",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.attack-frame",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 7
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-2bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 32,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/attack_pal/pal_0043.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "tritoch_bg3/frame_1.bin",
+      "path": "../data/btlgfx/attack_anim_frames/tritoch_bg3/frame_1.bin",
+      "compression_id": "compression.attack-frame",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.attack-frame",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 7
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-2bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 32,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/attack_pal/pal_0043.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "tritoch_bg3/frame_2.bin",
+      "path": "../data/btlgfx/attack_anim_frames/tritoch_bg3/frame_2.bin",
+      "compression_id": "compression.attack-frame",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.attack-frame",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 7
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-2bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 32,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/attack_pal/pal_0043.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "tritoch_bg3/frame_3.bin",
+      "path": "../data/btlgfx/attack_anim_frames/tritoch_bg3/frame_3.bin",
+      "compression_id": "compression.attack-frame",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.attack-frame",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 7
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-2bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 32,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/attack_pal/pal_0043.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "tritoch_bg3/frame_4.bin",
+      "path": "../data/btlgfx/attack_anim_frames/tritoch_bg3/frame_4.bin",
+      "compression_id": "compression.attack-frame",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.attack-frame",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 7
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-2bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 32,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/attack_pal/pal_0043.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "tritoch_bg3/frame_5.bin",
+      "path": "../data/btlgfx/attack_anim_frames/tritoch_bg3/frame_5.bin",
+      "compression_id": "compression.attack-frame",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.attack-frame",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 7
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-2bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 32,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/attack_pal/pal_0043.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "tritoch_bg3/frame_6.bin",
+      "path": "../data/btlgfx/attack_anim_frames/tritoch_bg3/frame_6.bin",
+      "compression_id": "compression.attack-frame",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.attack-frame",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 7
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-2bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 32,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/attack_pal/pal_0043.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "tritoch_bg3/frame_7.bin",
+      "path": "../data/btlgfx/attack_anim_frames/tritoch_bg3/frame_7.bin",
+      "compression_id": "compression.attack-frame",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.attack-frame",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 7
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-2bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 32,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/attack_pal/pal_0043.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "tritoch_bg3/frame_8.bin",
+      "path": "../data/btlgfx/attack_anim_frames/tritoch_bg3/frame_8.bin",
+      "compression_id": "compression.attack-frame",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.attack-frame",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 7
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-2bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 32,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/attack_pal/pal_0043.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "tritoch_sprite/frame_0.bin",
+      "path": "../data/btlgfx/attack_anim_frames/tritoch_sprite/frame_0.bin",
+      "compression_id": "compression.attack-frame",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "preset.tilemap.attack-frame",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 5
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-3bpp-as-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "transparent_zero": true
+      },
+      "palette": {
+        "path": "../gfx/monster_gfx/tritoch.pal",
+        "offset": 0
+      }
+    }
+  ]
+}

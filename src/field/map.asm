@@ -1569,7 +1569,7 @@ TfrBG12Gfx:
         longa
         lda     f:MapGfxPtrs,x   ; ++$2a = pointer to tileset
         clc
-        adc     #.loword(MapGfx)
+        adc     #near MapGfx
         sta     $2a
         sta     hDMA0::ADDR
         shorta

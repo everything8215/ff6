@@ -1,0 +1,553 @@
+{
+  "version": 8,
+  "current": 10,
+  "entries": [
+    {
+      "kind": "palette",
+      "name": "world_1_bg.pal",
+      "path": "../gfx/world_1_bg.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "world_backdrop.4bpp",
+      "path": "../gfx/world_backdrop/world_backdrop.4bpp",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/world_1_bg.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "world_backdrop.scr",
+      "path": "../gfx/world_backdrop/world_backdrop.scr",
+      "content_kind": "tilemap",
+      "palette_row_base": 0,
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 1
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 64,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0,
+        "pages_across": 2
+      },
+      "palette": {
+        "path": "../gfx/world_1_bg.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "world_2_bg.pal",
+      "path": "../gfx/world_2_bg.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "world_3.pal",
+      "path": "../gfx/world_3.pal",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "world_1_bg.bin",
+      "path": "../gfx/world_1_bg.bin",
+      "session": {
+        "pixel_preset_id": "preset.pixel.gba-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/world_1_bg.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "slice",
+      "name": "world_1/tileset",
+      "path": "../gfx/world_1_bg.bin",
+      "reshape_id": "reshape.world-tileset-reshape",
+      "slice_offset": 0,
+      "slice_length": 1024,
+      "compression_id": "compression.none",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "format.tilemap.world-tileset",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 8
+      },
+      "inputs": {
+        "format.tilemap.world-tileset": {
+          "table": {
+            "offset": 9216,
+            "length": 128
+          }
+        }
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.gba-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 32,
+        "rows": 16,
+        "palette_row": 1,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/world_1_bg.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "slice",
+      "name": "world_1/graphics",
+      "path": "../gfx/world_1_bg.bin",
+      "slice_offset": 1024,
+      "slice_length": 8192,
+      "compression_id": "compression.none",
+      "session": {
+        "pixel_preset_id": "preset.pixel.gba-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/world_1_bg.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "slice",
+      "name": "world_1/palette_rows",
+      "path": "../gfx/world_1_bg.bin",
+      "slice_offset": 9216,
+      "slice_length": 128,
+      "compression_id": "compression.split-nibbles",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "format.tilemap.world-pal-assign",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 7
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.gba-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/world_1_bg.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "world_2_bg.bin",
+      "path": "../gfx/world_2_bg.bin",
+      "session": {
+        "pixel_preset_id": "preset.pixel.gba-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/world_2_bg.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "slice",
+      "name": "world_2/tileset",
+      "path": "../gfx/world_2_bg.bin",
+      "reshape_id": "reshape.world-tileset-reshape",
+      "slice_offset": 0,
+      "slice_length": 1024,
+      "compression_id": "compression.none",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "format.tilemap.world-tileset",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 12
+      },
+      "inputs": {
+        "format.tilemap.world-tileset": {
+          "table": {
+            "offset": 9216,
+            "length": 128
+          }
+        }
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.gba-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 32,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/world_2_bg.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "slice",
+      "name": "world_2/graphics",
+      "path": "../gfx/world_2_bg.bin",
+      "slice_offset": 1024,
+      "slice_length": 8192,
+      "compression_id": "compression.none",
+      "session": {
+        "pixel_preset_id": "preset.pixel.gba-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/world_2_bg.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "slice",
+      "name": "world_2/palette_rows",
+      "path": "../gfx/world_2_bg.bin",
+      "slice_offset": 9216,
+      "slice_length": 128,
+      "compression_id": "compression.split-nibbles",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "format.tilemap.world-pal-assign",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 11
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.gba-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/world_2_bg.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "world_3_bg.bin",
+      "path": "../gfx/world_3_bg.bin",
+      "session": {
+        "pixel_preset_id": "preset.pixel.gba-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/world_3.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "slice",
+      "name": "world_3/tileset",
+      "path": "../gfx/world_3_bg.bin",
+      "reshape_id": "reshape.world-tileset-reshape",
+      "slice_offset": 0,
+      "slice_length": 1024,
+      "compression_id": "compression.none",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "format.tilemap.world-tileset",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 16
+      },
+      "inputs": {
+        "format.tilemap.world-tileset": {
+          "table": {
+            "offset": 9216,
+            "length": 128
+          }
+        }
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.gba-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 32,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/world_3.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "slice",
+      "name": "world_3/graphics",
+      "path": "../gfx/world_3_bg.bin",
+      "slice_offset": 1024,
+      "slice_length": 8192,
+      "compression_id": "compression.none",
+      "session": {
+        "pixel_preset_id": "preset.pixel.gba-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/world_3.pal",
+        "offset": 0
+      }
+    },
+    {
+      "kind": "slice",
+      "name": "world_3/palette_rows",
+      "path": "../gfx/world_3_bg.bin",
+      "slice_offset": 9216,
+      "slice_length": 128,
+      "compression_id": "compression.split-nibbles",
+      "content_kind": "tilemap",
+      "tilemap_preset_id": "format.tilemap.world-pal-assign",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 15
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.gba-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "path": "../gfx/world_3.pal",
+        "offset": 0
+      }
+    }
+  ]
+}

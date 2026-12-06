@@ -1,0 +1,9 @@
+id = "preset.tilemap.attack-tilemap"
+name = "Attack tilemap"
+engine_id = "codec.tilemap.packed"
+
+[params]
+fields = "vhii iiii iiii iiii"
+bytes = 2
+endian = "little"
+cell_tiles = [1, 1]

@@ -6576,6 +6576,8 @@ ListTextCmd_0e:
 
 .if LANG_EN
 
+; [ list text command $11: attack name for control menu ]
+
 ListTextCmd_11:
 @6585:  jsr     ListTextCmd_0f          ; attack name
         lda     (z4f)
@@ -6686,7 +6688,7 @@ ListTextCmd_0f:
 
 ; draw genju name
 @65cc:  sec
-        sbc     #$36
+        sbc     #ATTACK::FIRST_GENJU
         xba
         lda     #GENJU_NAME::ITEM_SIZE
         sta     $2e
@@ -6838,7 +6840,7 @@ DrawBlankListItem:
 ; decodes raw menu text to a tile buffer
 
 DrawMenuText:
-@66b1:  lda     near w7e88dc
+@66b1:  lda     near w7e88dc            ; tile flags
         sta     z4e
         asl     near w7e88db
         ldx     near w7e88d7
@@ -7625,7 +7627,7 @@ MenuTextCmd_0e:
 
 .else
 
-; [ menu text special string $11:  ]
+; [ menu text special string $11: attack name for control menu ]
 
 MenuTextCmd_11:
 @6aaf:  jsr     MenuTextCmd_0f

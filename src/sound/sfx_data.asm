@@ -3,14 +3,14 @@
 ; c5/1ec9
 SfxBRR:
         spc_block
-        .incbin "assets/sound/sfx_brr/sfx_0000.brr"
-        .incbin "assets/sound/sfx_brr/sfx_0001.brr"
-        .incbin "assets/sound/sfx_brr/sfx_0002.brr"
-        .incbin "assets/sound/sfx_brr/sfx_0003.brr"
-        .incbin "assets/sound/sfx_brr/sfx_0004.brr"
-        .incbin "assets/sound/sfx_brr/sfx_0005.brr"
-        .incbin "assets/sound/sfx_brr/sfx_0006.brr"
-        .incbin "assets/sound/sfx_brr/sfx_0007.brr"
+        .incbin "assets/sound/sfx_brr/sfx_0.brr"
+        .incbin "assets/sound/sfx_brr/sfx_1.brr"
+        .incbin "assets/sound/sfx_brr/sfx_2.brr"
+        .incbin "assets/sound/sfx_brr/sfx_3.brr"
+        .incbin "assets/sound/sfx_brr/sfx_4.brr"
+        .incbin "assets/sound/sfx_brr/sfx_5.brr"
+        .incbin "assets/sound/sfx_brr/sfx_6.brr"
+        .incbin "assets/sound/sfx_brr/sfx_7.brr"
         end_spc_block
 
 ; ------------------------------------------------------------------------------

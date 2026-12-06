@@ -696,6 +696,8 @@ VehicleCmd_e0:
 
 ; [ vehicle event command $e1-$f2: ending airship scene ]
 
+; never used, this scene is accessed via event command $bf
+
 VehicleCmd_e1:
 @74a4:  php
         phb

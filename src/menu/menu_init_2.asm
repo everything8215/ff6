@@ -343,6 +343,9 @@ _d4cbfc:
 ; ------------------------------------------------------------------------------
 
 ; fixed color hdma table
+
+; this puts the color gradient between the airship region and the clouds region
+
 FixedColorHDMATbl:
         hdma_4byte 99, {$80, $01, $e0, $00}
         hdma_4byte 1, {$80, $01, $e1, $00}
@@ -377,8 +380,9 @@ FixedColorHDMATbl:
 ; ------------------------------------------------------------------------------
 
 ; hdma tables for clouds 3 (mode 7 airship above clouds)
-;   the first value writes then waits 124 frames (airship)
-;   the second value writes every frame for 100 frames (clouds)
+;   the first value writes then waits 124 frames (airship region)
+;   the second value writes every frame for 100 frames (clouds region)
+;   this effectively allows there to be two independent mode 7 background layers
 
 ; m7a & m7d hdma table
 _d4cd25:

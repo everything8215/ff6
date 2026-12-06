@@ -40,7 +40,7 @@ def write_asset_file(asset_bytes, asset_path, format=None):
             f.write(raw_bytes)
 
     if format is None:
-        return
+        return asset_bytes
 
     # create paths to the build directory
     raw_build_path, asset_lang = make_build_path(asset_path)
@@ -57,6 +57,8 @@ def write_asset_file(asset_bytes, asset_path, format=None):
         os.makedirs(os.path.dirname(build_path), exist_ok=True)
         with open(build_path, 'wb') as f:
             f.write(asset_bytes)
+
+    return raw_bytes
 
 
 def extract_text(ae, text_def):
@@ -254,7 +256,7 @@ def extract_data(ae, data_def):
         file_list = data_def['file_list']
         assert len(file_list) == len(item_ranges), 'array length mismatch'
     else:
-        file_list = [('%04x' % i) for i in range(len(item_ranges))]
+        file_list = [('%d' % i) for i in range(len(item_ranges))]
     path_list = [
         asset_path.replace('%s', file_list[i])
         for i in range(len(item_ranges))
@@ -273,7 +275,11 @@ def extract_data(ae, data_def):
             extracted_one = True
             print(f'{asset_range} -> {asset_path}')
         data_bytes = asset_bytes[item_range.begin:item_range.end + 1]
-        write_asset_file(data_bytes, path_list[i], format)
+        raw_bytes = write_asset_file(data_bytes, path_list[i], format)
+
+        if 'sub_assets' in data_def:
+            child_ae = rt.AssetExtractor(raw_bytes, 'none')
+            [extract_data(child_ae, child_def) for child_def in data_def['sub_assets']]
 
 
 def extract_array(ae, array_def):

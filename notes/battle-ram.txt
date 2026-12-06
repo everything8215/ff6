@@ -2288,7 +2288,7 @@ $7FF800-$7FFFFF Decompression Buffer
 
 VRAM
 ----
-$0000 BG1 Animation Graphics (20 16x16 tiles)
+$0000 BG1 Animation Graphics (40 16x16 tiles)
 $0A00 Menu Window Graphics (for messages at top of screen, bg1)
 $0C00 Battlefield BG1 Tilemap (32x32 tiles, uses 16x16 tiles)
 $1000 Battle BG Graphics (BG2)
@@ -2296,7 +2296,7 @@ $2000 Character Sprite Graphics
 $2200 Status Effect Graphics
 $22C0 Character Shadow Graphics
 $22E0 Active Character Pointer Graphics
-$2400 Battle Animation Sprite Graphics
+$2400 Battle Animation Sprite Graphics (32 16x16 tiles)
 $2C00 Damage Numeral Graphics
 $2CC0 "Miss" Graphics
 $2E00 Hand Pointer Graphics
@@ -2311,7 +2311,7 @@ $4080 Small Font Graphics (4bpp)
 $4200 Menu Window Graphics
 $4400 Slot Graphics
 $4800 Add'l Battle BG Graphics (BG2)
-$5000 BG3 Animation Graphics, large font graphics for messages (2bpp)
+$5000 BG3 Animation Graphics (32 16x16 tiles), large font graphics for messages (2bpp)
 $5400 Battlefield BG3 Tilemap (32x32 tiles)
 $5800 Large Font Graphics for dialogue (2bpp)
 $5C00 Small Font Graphics (2bpp)

@@ -1222,10 +1222,10 @@ InitSnakeRoad:
 
 ; [ init ending airship scene ]
 
-EndingAirshipScene2:
+FalconEnding:
 @8ed4:  shorta
         longi
-        jsl     EndingAirshipScene_ext
+        jsl     LoadFalconEndingGfx_ext ; menu bank, only loads graphics
         clr_a
         pha
         plb
@@ -1257,11 +1257,11 @@ EndingAirshipScene2:
         cpx     #$0020
         bne     @8f13
         shorta
-        lda     f:EndingAirshipPalPtr
+        lda     f:FalconEndingPalPtr
         sta     $d2
-        lda     f:EndingAirshipPalPtr+1
+        lda     f:FalconEndingPalPtr+1
         sta     $d3
-        lda     f:EndingAirshipPalPtr+2
+        lda     f:FalconEndingPalPtr+2
         sta     $d4
         longa
         ldy     #$0000
@@ -1306,9 +1306,9 @@ EndingAirshipScene2:
         jsr     TfrSpriteGfx
         lda     #$5c
         sta     $1500
-        ldx     #near EndingAirshipSceneNMI
+        ldx     #near FalconEndingNMI
         stx     $1501
-        lda     #^EndingAirshipSceneNMI
+        lda     #^FalconEndingNMI
         sta     $1503
         jmp     FalconEndingMain
 
