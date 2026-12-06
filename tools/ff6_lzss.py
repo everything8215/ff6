@@ -155,16 +155,16 @@ def decode_lzss(src):
 
 
 vanilla_path_list = [
-    (0x2B78E490, 'build/jp/vanilla/cutscene.bin.lz'),
-    (0x8F821696, 'build/en/vanilla/cutscene.bin.lz'),
-    (0x116530A9, 'build/jp/vanilla/title_opening.bin.lz'),
-    (0x88E093A0, 'build/en/vanilla/title_opening.bin.lz'),
-    (0xD951C835, 'build/en/vanilla/floating_cont_gfx.bin.lz'),
-    (0xD951C835, 'build/jp/vanilla/floating_cont_gfx.bin.lz'),
-    (0x7AEC9309, 'build/en/vanilla/ruin_cutscene_gfx.bin.lz'),
-    (0x7AEC9309, 'build/jp/vanilla/ruin_cutscene_gfx.bin.lz'),
-    (0x3E255B75, 'build/en/vanilla/credits_gfx.bin.lz'),
-    (0x3E255B75, 'build/jp/vanilla/credits_gfx.bin.lz'),
+    (0x2B78E490, 11301, 'build/jp/vanilla/cutscene.bin.lz'),
+    (0x8F821696, 11363, 'build/en/vanilla/cutscene.bin.lz'),
+    (0x116530A9, 43584, 'build/jp/vanilla/title_opening.bin.lz'),
+    (0x88E093A0, 44712, 'build/en/vanilla/title_opening.bin.lz'),
+    (0xD951C835, 2304, 'build/en/vanilla/floating_cont_gfx.bin.lz'),
+    (0xD951C835, 2304, 'build/jp/vanilla/floating_cont_gfx.bin.lz'),
+    (0x7AEC9309, 9408, 'build/en/vanilla/ruin_cutscene_gfx.bin.lz'),
+    (0x7AEC9309, 9408, 'build/jp/vanilla/ruin_cutscene_gfx.bin.lz'),
+    (0x3E255B75, 29947, 'build/en/vanilla/credits_gfx.bin.lz'),
+    (0x3E255B75, 29947, 'build/jp/vanilla/credits_gfx.bin.lz'),
 ]
 
 if __name__ == '__main__':
@@ -185,15 +185,15 @@ if __name__ == '__main__':
 
     # check if it matches a vanilla lz file
     vanilla_match = False
-    for vanilla_crc32, vanilla_path in vanilla_path_list:
-        if crc32 == vanilla_crc32 and os.path.exists(vanilla_path):
+    for vanilla_crc32, vanilla_length, vanilla_path in vanilla_path_list:
+        if crc32 == vanilla_crc32 and len(src_bytes) == vanilla_length and os.path.exists(vanilla_path):
             vanilla_match = True
-            print('Matching CRC32: 0x%08X, copying vanilla lz file' % crc32)
+            print('Matching CRC32: 0x%08X, copying vanilla lz file (length: %d)' % (crc32, len(src_bytes)))
             with open(vanilla_path, 'rb') as f:
                 lz_bytes = bytearray(f.read())
             break
     if not vanilla_match:
-        print('Non-matching CRC32: 0x%08X' % crc32)
+        # print('Non-matching CRC32: 0x%08X' % crc32)
         lz_bytes = encode_lzss(src_bytes)
 
     # write the lz-encoded data to the destination file
