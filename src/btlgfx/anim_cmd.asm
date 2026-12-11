@@ -4694,6 +4694,7 @@ _d367:  sta     $24
 
 ; [ battle animation command $80/$30: load animation palette for character 1 ]
 
+; unused
 ; b1: palette index
 
         array_label ANIM_CMD_00, $30
@@ -4716,6 +4717,8 @@ magic_init_48:
 
 ; [ battle animation command $80/$2f:  ]
 
+; unused
+
         array_label ANIM_CMD_00, $2f
 magic_init_47:
 @d3af:  ldx     near wAnimThreadPtr
@@ -4723,7 +4726,7 @@ magic_init_47:
         sta     near w7e60af
         stz     near w7e60b0
         jsr     Rand
-        and     #$07
+        and     #%111
         sta     $22
         lda     near wAnimThread::w7e6f87,x
         bne     @d3ca       ; branch if mirrored

@@ -1,3 +1,5 @@
+.include "src/gfx/attack_pal.inc"
+
 ; ------------------------------------------------------------------------------
 
 _c2bb70:
@@ -69,7 +71,14 @@ Rand_near:
 
 ; rainbow palette indexes (orange, purple, blue, green, gray, red, purple, green)
 RainbowPalTbl:
-@bbf2:  .byte   $c0,$c1,$c2,$c3,$c4,$c5,$c1,$c3
+        .byte   ATTACK_PAL::RAINBOW_ORANGE
+        .byte   ATTACK_PAL::RAINBOW_PURPLE
+        .byte   ATTACK_PAL::RAINBOW_BLUE
+        .byte   ATTACK_PAL::RAINBOW_GREEN
+        .byte   ATTACK_PAL::RAINBOW_GRAY
+        .byte   ATTACK_PAL::RAINBOW_RED
+        .byte   ATTACK_PAL::RAINBOW_PURPLE
+        .byte   ATTACK_PAL::RAINBOW_GREEN
 
 ; ------------------------------------------------------------------------------
 
@@ -86,6 +95,8 @@ AnimCmd_00_66_far:
 ; ------------------------------------------------------------------------------
 
 ; [ battle animation command $80/$65: change rainbow palette ]
+
+; used by cure 3, megalixir, 7-flush
 
 AnimCmd_00_65_far:
         lda     z0e         ; frame counter

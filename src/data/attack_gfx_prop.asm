@@ -1747,7 +1747,6 @@ AttackGfxProp:
         attack_gfx_prop REGEN_BG3
         is_2bpp
         reuse_anim_frame REGEN_BG3
-        ; inc_anim_frames "regen_bg3", 0
         tile_offset 59
         frame_size {16, 10}
         end_attack_gfx_prop
@@ -1892,7 +1891,6 @@ AttackGfxProp:
 ; 207: METEOR_BG1
         attack_gfx_prop METEOR_BG1
         reuse_anim_frame GRANDTRAIN_BG1
-        ; inc_anim_frames "meteor_bg1", 0
         tile_offset 64
         frame_size {16, 10}
         end_attack_gfx_prop
@@ -1922,7 +1920,6 @@ AttackGfxProp:
         attack_gfx_prop DEZONE_BG3
         is_2bpp
         reuse_anim_frame METEOR_BG3
-        ; inc_anim_frames "dezone_bg3", 0
         tile_offset 53
         frame_size {16, 10}
         end_attack_gfx_prop
@@ -1942,7 +1939,6 @@ AttackGfxProp:
         attack_gfx_prop GRANDTRAIN_BG3
         is_2bpp
         reuse_anim_frame METEOR_BG3
-        ; inc_anim_frames "grandtrain_bg3", 0
         tile_offset 53
         frame_size {16, 10}
         end_attack_gfx_prop
@@ -2456,8 +2452,6 @@ AttackGfxProp:
         attack_gfx_prop KIRIN_BG1
         is_2bpp
         reuse_anim_frame REGEN_BG3
-        ; reuse_anim_frame ATTACK_ANIM_SCRIPT_150, 0
-        ; inc_anim_frames "kirin_bg1", 0
         tile_offset 59
         frame_size {16, 10}
         end_attack_gfx_prop
@@ -2564,7 +2558,6 @@ AttackGfxProp:
 ; 277: STARLET_BG1
         attack_gfx_prop STARLET_BG1
         reuse_anim_frame GRANDTRAIN_BG1
-        ; inc_anim_frames "starlet_bg1", 0
         tile_offset 64
         frame_size {16, 10}
         end_attack_gfx_prop
@@ -2611,7 +2604,6 @@ AttackGfxProp:
 ; 282: MADUIN_BG1
         attack_gfx_prop MADUIN_BG1
         reuse_anim_frame GRANDTRAIN_BG1
-        ; inc_anim_frames "maduin_bg1", 0
         tile_offset 69
         frame_size {16, 10}
         end_attack_gfx_prop
@@ -2758,7 +2750,6 @@ AttackGfxProp:
 ; 298: SAND_STORM_BG1
         attack_gfx_prop SAND_STORM_BG1
         reuse_anim_frame AIR_BLADE_BG1
-        ; inc_anim_frames "sand_storm_bg1", 0
         tile_offset 88
         frame_size {16, 10}
         end_attack_gfx_prop
@@ -2806,7 +2797,6 @@ AttackGfxProp:
 ; 303: WIND_SLASH_BG1
         attack_gfx_prop WIND_SLASH_BG1
         reuse_anim_frame AIR_BLADE_BG1
-        ; inc_anim_frames "wind_slash_bg1", 0
         tile_offset 88
         frame_size {16, 10}
         end_attack_gfx_prop
@@ -2844,7 +2834,6 @@ AttackGfxProp:
 ; 307: WAVECANNON_BG1
         attack_gfx_prop WAVECANNON_BG1
         reuse_anim_frame GONER_BG1
-        ; inc_anim_frames "wavecannon_bg1", 0
         tile_offset 92
         frame_size {16, 10}
         end_attack_gfx_prop
@@ -3363,7 +3352,6 @@ AttackGfxProp:
 ; 363: SNOWSTORM_BG1
         attack_gfx_prop SNOWSTORM_BG1
         reuse_anim_frame SHIVA_BG1
-        ; inc_anim_frames "snowstorm_bg1", 0
         tile_offset 85
         frame_size {16, 10}
         end_attack_gfx_prop
@@ -3373,7 +3361,6 @@ AttackGfxProp:
 ; 364: FLASH_RAIN_BG1
         attack_gfx_prop FLASH_RAIN_BG1
         reuse_anim_frame REMEDY_BG1
-        ; inc_anim_frames "flash_rain_bg1", 0
         tile_offset 86
         frame_size {16, 16}
         end_attack_gfx_prop
@@ -3427,7 +3414,6 @@ AttackGfxProp:
         attack_gfx_prop IMP_SONG_BG1
         is_2bpp
         reuse_anim_frame SIREN_BG3
-        ; inc_anim_frames "imp_song_bg1", 0
         tile_offset 91
         frame_size {16, 10}
         end_attack_gfx_prop
@@ -3589,7 +3575,6 @@ AttackGfxProp:
 ; 387: TRAIN_BG1
         attack_gfx_prop TRAIN_BG1
         reuse_anim_frame GRANDTRAIN_BG1
-        ; inc_anim_frames "train_bg1", 0
         tile_offset 69
         frame_size {16, 10}
         end_attack_gfx_prop
@@ -3600,7 +3585,6 @@ AttackGfxProp:
         attack_gfx_prop TRAIN_BG3
         is_2bpp
         reuse_anim_frame REGEN_BG3
-        ; inc_anim_frames "train_bg3", 0
         tile_offset 60
         frame_size {16, 10}
         end_attack_gfx_prop
@@ -3691,7 +3675,6 @@ AttackGfxProp:
         attack_gfx_prop SLOW_BG3
         is_2bpp
         reuse_anim_frame HASTE_BG3
-        ; inc_anim_frames "slow_bg3", 0
         tile_offset 60
         frame_size {16, 10}
         end_attack_gfx_prop
@@ -3908,7 +3891,6 @@ AttackGfxProp:
         attack_gfx_prop FLARE_STAR_BG3
         is_2bpp
         reuse_anim_frame METEOR_BG3
-        ; inc_anim_frames "flare_star_bg3", 0
         tile_offset 53
         frame_size {16, 10}
         end_attack_gfx_prop
@@ -4004,7 +3986,6 @@ AttackGfxProp:
         attack_gfx_prop FORCEFIELD_BG3
         is_2bpp
         reuse_anim_frame AURABOLT_BG3
-        ; inc_anim_frames "forcefield_bg3", 0
         tile_offset 57
         frame_size {16, 10}
         end_attack_gfx_prop
@@ -4102,7 +4083,6 @@ AttackGfxProp:
 ; 444: BLIZZARD_FIST_BG1
         attack_gfx_prop BLIZZARD_FIST_BG1
         reuse_anim_frame SHIVA_BG1
-        ; inc_anim_frames "blizzard_fist_bg1", 0
         tile_offset 85
         frame_size {16, 10}
         end_attack_gfx_prop
@@ -4334,7 +4314,6 @@ AttackGfxProp:
 ; 469: UNUSED_BUSHIDO_BG1
         attack_gfx_prop UNUSED_BUSHIDO_BG1
         reuse_anim_frame AIR_BLADE_BG1
-        ; inc_anim_frames "unused_bushido_bg1", 0
         tile_offset 88
         frame_size {16, 10}
         end_attack_gfx_prop
@@ -4840,7 +4819,6 @@ AttackGfxProp:
         attack_gfx_prop HYPERDRIVE_BG1
         is_2bpp
         reuse_anim_frame AURABOLT_BG3
-        ; inc_anim_frames "hyperdrive_bg1", 0
         tile_offset 13
         frame_size {16, 10}
         end_attack_gfx_prop
@@ -4975,7 +4953,6 @@ AttackGfxProp:
 ; 540: STORM_BG1
         attack_gfx_prop STORM_BG1
         reuse_anim_frame SHIVA_BG1
-        ; inc_anim_frames "storm_bg1", 0
         tile_offset 85
         frame_size {16, 10}
         end_attack_gfx_prop
@@ -5245,7 +5222,6 @@ AttackGfxProp:
         attack_gfx_prop TRANSFORM_MAGICITE_BG3
         is_2bpp
         reuse_anim_frame METEOR_BG3
-        ; inc_anim_frames "transform_magicite_bg3", 0
         tile_offset 53
         frame_size {16, 10}
         end_attack_gfx_prop
@@ -5364,7 +5340,6 @@ AttackGfxProp:
         attack_gfx_prop FADE_UP_ENTRY_BG3
         is_2bpp
         reuse_anim_frame FADE_DOWN_EXIT_BG3
-        ; inc_anim_frames "fade_up_entry_bg3", 0
         tile_offset 99
         frame_size {9, 13}
         end_attack_gfx_prop
@@ -5375,7 +5350,6 @@ AttackGfxProp:
         attack_gfx_prop FADE_UP_EXIT_BG3
         is_2bpp
         reuse_anim_frame FADE_DOWN_ENTRY_BG3
-        ; inc_anim_frames "fade_up_exit_bg3", 0
         tile_offset 99
         frame_size {9, 13}
         end_attack_gfx_prop
@@ -5393,7 +5367,6 @@ AttackGfxProp:
         reuse_anim_frame MATERIALIZE_EXIT_BG3_FRAME_2
         reuse_anim_frame MATERIALIZE_EXIT_BG3_FRAME_1
         reuse_anim_frame MATERIALIZE_EXIT_BG3_FRAME_0
-        ; inc_anim_frames "materialize_entry_bg3", 0, 8
         tile_offset 16
         frame_size {9, 9}
         end_attack_gfx_prop
@@ -5433,7 +5406,6 @@ AttackGfxProp:
         is_2bpp
         reuse_anim_frame HORZ_FADE_ENTRY_BG3_FRAME_0
         reuse_anim_frame HORZ_FADE_ENTRY_BG3_FRAME_1
-        ; inc_anim_frames "horz_fade_exit_bg3", 0, 2
         tile_offset 99
         frame_size {16, 8}
         end_attack_gfx_prop

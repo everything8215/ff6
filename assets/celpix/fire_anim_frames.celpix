@@ -25,14 +25,14 @@
         "bitmap_width": 0
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0038.pal",
+        "path": "../gfx/attack_pal/fire.pal",
         "offset": 0
       }
     },
     {
       "kind": "palette",
-      "name": "pal_0038.pal",
-      "path": "../gfx/attack_pal/pal_0038.pal",
+      "name": "fire.pal",
+      "path": "../gfx/attack_pal/fire.pal",
       "palette_preset_id": "preset.palette.bgr555",
       "session": {
         "pixel_preset_id": "preset.pixel.view-as-palette",
@@ -83,7 +83,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0038.pal",
+        "path": "../gfx/attack_pal/fire.pal",
         "offset": 0
       }
     },
@@ -121,14 +121,14 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0038.pal",
+        "path": "../gfx/attack_pal/fire.pal",
         "offset": 0
       }
     },
     {
       "kind": "palette",
-      "name": "pal_0078.pal",
-      "path": "../gfx/attack_pal/pal_0078.pal",
+      "name": "blue_gradient.pal",
+      "path": "../gfx/attack_pal/blue_gradient.pal",
       "palette_preset_id": "preset.palette.bgr555",
       "session": {
         "pixel_preset_id": "preset.pixel.view-as-palette",
@@ -180,7 +180,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0038.pal",
+        "path": "../gfx/attack_pal/fire.pal",
         "offset": 0
       }
     },
@@ -215,7 +215,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0038.pal",
+        "path": "../gfx/attack_pal/fire.pal",
         "offset": 0
       }
     },
@@ -250,7 +250,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0038.pal",
+        "path": "../gfx/attack_pal/fire.pal",
         "offset": 0
       }
     },
@@ -285,7 +285,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0038.pal",
+        "path": "../gfx/attack_pal/fire.pal",
         "offset": 0
       }
     },
@@ -320,7 +320,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0038.pal",
+        "path": "../gfx/attack_pal/fire.pal",
         "offset": 0
       }
     }

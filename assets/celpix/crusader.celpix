@@ -1,6 +1,6 @@
 {
   "version": 8,
-  "current": 9,
+  "current": 15,
   "entries": [
     {
       "kind": "file",
@@ -25,7 +25,7 @@
         "bitmap_width": 0
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_00e8.pal",
+        "path": "../gfx/attack_pal/crusader_bg3.pal",
         "offset": 0
       }
     },
@@ -157,8 +157,8 @@
     },
     {
       "kind": "palette",
-      "name": "pal_00e8.pal",
-      "path": "../gfx/attack_pal/pal_00e8.pal",
+      "name": "crusader_bg3.pal",
+      "path": "../gfx/attack_pal/crusader_bg3.pal",
       "palette_preset_id": "preset.palette.bgr555",
       "session": {
         "pixel_preset_id": "preset.pixel.view-as-palette",
@@ -209,7 +209,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_00e8.pal",
+        "path": "../gfx/attack_pal/crusader_bg3.pal",
         "offset": 0
       }
     },
@@ -247,7 +247,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_00e8.pal",
+        "path": "../gfx/attack_pal/crusader_bg3.pal",
         "offset": 0
       }
     },
@@ -317,7 +317,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_00e8.pal",
+        "path": "../gfx/attack_pal/crusader_bg3.pal",
         "offset": 0
       }
     },
@@ -352,7 +352,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_00e8.pal",
+        "path": "../gfx/attack_pal/crusader_bg3.pal",
         "offset": 0
       }
     },
@@ -387,7 +387,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_00e8.pal",
+        "path": "../gfx/attack_pal/crusader_bg3.pal",
         "offset": 0
       }
     },
@@ -422,7 +422,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_00e8.pal",
+        "path": "../gfx/attack_pal/crusader_bg3.pal",
         "offset": 0
       }
     },
@@ -457,7 +457,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_00e8.pal",
+        "path": "../gfx/attack_pal/crusader_bg3.pal",
         "offset": 0
       }
     },
@@ -492,7 +492,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_00e8.pal",
+        "path": "../gfx/attack_pal/crusader_bg3.pal",
         "offset": 0
       }
     },
@@ -527,7 +527,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_00e8.pal",
+        "path": "../gfx/attack_pal/crusader_bg3.pal",
         "offset": 0
       }
     },
@@ -562,7 +562,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_00e8.pal",
+        "path": "../gfx/attack_pal/crusader_bg3.pal",
         "offset": 0
       }
     },
@@ -597,7 +597,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_00e8.pal",
+        "path": "../gfx/attack_pal/crusader_bg3.pal",
         "offset": 0
       }
     },

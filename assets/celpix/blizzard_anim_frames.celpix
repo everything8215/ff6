@@ -1,6 +1,6 @@
 {
   "version": 8,
-  "current": 1,
+  "current": 16,
   "entries": [
     {
       "kind": "file",
@@ -25,7 +25,7 @@
         "bitmap_width": 0
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0056.pal",
+        "path": "../gfx/attack_pal/blizzard_bg1.pal",
         "offset": 0
       }
     },
@@ -59,7 +59,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0056.pal",
+        "path": "../gfx/attack_pal/blizzard_bg1.pal",
         "offset": 0
       }
     },
@@ -96,7 +96,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0052.pal",
+        "path": "../gfx/attack_pal/blizzard_sprite.pal",
         "offset": 0
       }
     },
@@ -134,14 +134,14 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0056.pal",
+        "path": "../gfx/attack_pal/blizzard_bg1.pal",
         "offset": 0
       }
     },
     {
       "kind": "palette",
-      "name": "pal_0052.pal",
-      "path": "../gfx/attack_pal/pal_0052.pal",
+      "name": "blizzard_sprite.pal",
+      "path": "../gfx/attack_pal/blizzard_sprite.pal",
       "palette_preset_id": "preset.palette.bgr555",
       "session": {
         "pixel_preset_id": "preset.pixel.view-as-palette",
@@ -164,8 +164,8 @@
     },
     {
       "kind": "palette",
-      "name": "pal_0056.pal",
-      "path": "../gfx/attack_pal/pal_0056.pal",
+      "name": "blizzard_bg1.pal",
+      "path": "../gfx/attack_pal/blizzard_bg1.pal",
       "palette_preset_id": "preset.palette.bgr555",
       "session": {
         "pixel_preset_id": "preset.pixel.view-as-palette",
@@ -217,7 +217,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0056.pal",
+        "path": "../gfx/attack_pal/blizzard_bg1.pal",
         "offset": 0
       }
     },
@@ -252,7 +252,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0056.pal",
+        "path": "../gfx/attack_pal/blizzard_bg1.pal",
         "offset": 0
       }
     },
@@ -287,7 +287,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0056.pal",
+        "path": "../gfx/attack_pal/blizzard_bg1.pal",
         "offset": 0
       }
     },
@@ -322,7 +322,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0056.pal",
+        "path": "../gfx/attack_pal/blizzard_bg1.pal",
         "offset": 0
       }
     },
@@ -357,7 +357,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0056.pal",
+        "path": "../gfx/attack_pal/blizzard_bg1.pal",
         "offset": 0
       }
     },
@@ -392,7 +392,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0056.pal",
+        "path": "../gfx/attack_pal/blizzard_bg1.pal",
         "offset": 0
       }
     },
@@ -427,7 +427,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0052.pal",
+        "path": "../gfx/attack_pal/blizzard_sprite.pal",
         "offset": 0
       }
     },
@@ -462,7 +462,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0052.pal",
+        "path": "../gfx/attack_pal/blizzard_sprite.pal",
         "offset": 0
       }
     },
@@ -497,7 +497,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0052.pal",
+        "path": "../gfx/attack_pal/blizzard_sprite.pal",
         "offset": 0
       }
     },
@@ -532,7 +532,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0052.pal",
+        "path": "../gfx/attack_pal/blizzard_sprite.pal",
         "offset": 0
       }
     },
@@ -567,7 +567,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0052.pal",
+        "path": "../gfx/attack_pal/blizzard_sprite.pal",
         "offset": 0
       }
     },
@@ -602,7 +602,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0052.pal",
+        "path": "../gfx/attack_pal/blizzard_sprite.pal",
         "offset": 0
       }
     },
@@ -637,7 +637,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0052.pal",
+        "path": "../gfx/attack_pal/blizzard_sprite.pal",
         "offset": 0
       }
     },
@@ -672,7 +672,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0052.pal",
+        "path": "../gfx/attack_pal/blizzard_sprite.pal",
         "offset": 0
       }
     },
@@ -707,7 +707,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0052.pal",
+        "path": "../gfx/attack_pal/blizzard_sprite.pal",
         "offset": 0
       }
     },
@@ -742,7 +742,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0052.pal",
+        "path": "../gfx/attack_pal/blizzard_sprite.pal",
         "offset": 0
       }
     },
@@ -777,7 +777,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0052.pal",
+        "path": "../gfx/attack_pal/blizzard_sprite.pal",
         "offset": 0
       }
     },
@@ -812,7 +812,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0052.pal",
+        "path": "../gfx/attack_pal/blizzard_sprite.pal",
         "offset": 0
       }
     },
@@ -847,7 +847,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0052.pal",
+        "path": "../gfx/attack_pal/blizzard_sprite.pal",
         "offset": 0
       }
     },
@@ -882,7 +882,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0052.pal",
+        "path": "../gfx/attack_pal/blizzard_sprite.pal",
         "offset": 0
       }
     },
@@ -917,7 +917,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0052.pal",
+        "path": "../gfx/attack_pal/blizzard_sprite.pal",
         "offset": 0
       }
     },
@@ -952,7 +952,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0052.pal",
+        "path": "../gfx/attack_pal/blizzard_sprite.pal",
         "offset": 0
       }
     },
@@ -987,7 +987,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0052.pal",
+        "path": "../gfx/attack_pal/blizzard_sprite.pal",
         "offset": 0
       }
     },
@@ -1022,7 +1022,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0052.pal",
+        "path": "../gfx/attack_pal/blizzard_sprite.pal",
         "offset": 0
       }
     },
@@ -1057,7 +1057,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0052.pal",
+        "path": "../gfx/attack_pal/blizzard_sprite.pal",
         "offset": 0
       }
     },
@@ -1092,7 +1092,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0052.pal",
+        "path": "../gfx/attack_pal/blizzard_sprite.pal",
         "offset": 0
       }
     }

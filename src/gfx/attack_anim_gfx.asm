@@ -18,16 +18,6 @@ AttackTiles3bpp:
 
 ; ------------------------------------------------------------------------------
 
-.segment "attack_pal"
-
-; d2/6000
-AttackPal:
-.repeat AttackPal::COUNT, i
-        .incbin .sprintf("assets/gfx/attack_pal/pal_%d.pal", i)
-.endrep
-
-; ------------------------------------------------------------------------------
-
 .segment "attack_tiles_2bpp"
 
 ; d2/c000

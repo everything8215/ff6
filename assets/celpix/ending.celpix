@@ -1,6 +1,6 @@
 {
   "version": 8,
-  "current": 0,
+  "current": 168,
   "entries": [
     {
       "kind": "file",
@@ -3232,7 +3232,7 @@
       "view": {
         "columns": 64,
         "rows": 16,
-        "palette_row": 8,
+        "palette_row": 7,
         "offset": 0,
         "byte_nudge": 0,
         "block_columns": 1,

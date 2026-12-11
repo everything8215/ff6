@@ -1,11 +1,11 @@
 {
   "version": 8,
-  "current": 3,
+  "current": 33,
   "entries": [
     {
       "kind": "palette",
-      "name": "pal_0038.pal",
-      "path": "../gfx/attack_pal/pal_0038.pal",
+      "name": "fire.pal",
+      "path": "../gfx/attack_pal/fire.pal",
       "palette_preset_id": "preset.palette.bgr555",
       "session": {
         "pixel_preset_id": "preset.pixel.view-as-palette",
@@ -28,8 +28,8 @@
     },
     {
       "kind": "palette",
-      "name": "pal_0043.pal",
-      "path": "../gfx/attack_pal/pal_0043.pal",
+      "name": "firaga_bg1.pal",
+      "path": "../gfx/attack_pal/firaga_bg1.pal",
       "palette_preset_id": "preset.palette.bgr555",
       "session": {
         "pixel_preset_id": "preset.pixel.view-as-palette",
@@ -177,7 +177,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0043.pal",
+        "path": "../gfx/attack_pal/firaga_bg1.pal",
         "offset": 0
       }
     },
@@ -215,7 +215,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0043.pal",
+        "path": "../gfx/attack_pal/firaga_bg1.pal",
         "offset": 0
       }
     },
@@ -249,7 +249,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0038.pal",
+        "path": "../gfx/attack_pal/fire.pal",
         "offset": 0
       }
     },
@@ -287,7 +287,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0038.pal",
+        "path": "../gfx/attack_pal/fire.pal",
         "offset": 0
       }
     },
@@ -322,7 +322,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0038.pal",
+        "path": "../gfx/attack_pal/fire.pal",
         "offset": 0
       }
     },
@@ -357,7 +357,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0038.pal",
+        "path": "../gfx/attack_pal/fire.pal",
         "offset": 0
       }
     },
@@ -392,7 +392,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0038.pal",
+        "path": "../gfx/attack_pal/fire.pal",
         "offset": 0
       }
     },
@@ -427,7 +427,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0038.pal",
+        "path": "../gfx/attack_pal/fire.pal",
         "offset": 0
       }
     },
@@ -462,7 +462,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0038.pal",
+        "path": "../gfx/attack_pal/fire.pal",
         "offset": 0
       }
     },
@@ -497,7 +497,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0038.pal",
+        "path": "../gfx/attack_pal/fire.pal",
         "offset": 0
       }
     },
@@ -532,7 +532,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0038.pal",
+        "path": "../gfx/attack_pal/fire.pal",
         "offset": 0
       }
     },
@@ -567,7 +567,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0038.pal",
+        "path": "../gfx/attack_pal/fire.pal",
         "offset": 0
       }
     },
@@ -602,7 +602,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0038.pal",
+        "path": "../gfx/attack_pal/fire.pal",
         "offset": 0
       }
     },
@@ -637,7 +637,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0038.pal",
+        "path": "../gfx/attack_pal/fire.pal",
         "offset": 0
       }
     },
@@ -672,7 +672,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0038.pal",
+        "path": "../gfx/attack_pal/fire.pal",
         "offset": 0
       }
     },
@@ -707,7 +707,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0038.pal",
+        "path": "../gfx/attack_pal/fire.pal",
         "offset": 0
       }
     },
@@ -742,7 +742,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0038.pal",
+        "path": "../gfx/attack_pal/fire.pal",
         "offset": 0
       }
     },
@@ -777,7 +777,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0038.pal",
+        "path": "../gfx/attack_pal/fire.pal",
         "offset": 0
       }
     },
@@ -812,7 +812,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0043.pal",
+        "path": "../gfx/attack_pal/firaga_bg1.pal",
         "offset": 0
       }
     },
@@ -847,7 +847,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0043.pal",
+        "path": "../gfx/attack_pal/firaga_bg1.pal",
         "offset": 0
       }
     },
@@ -882,7 +882,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0043.pal",
+        "path": "../gfx/attack_pal/firaga_bg1.pal",
         "offset": 0
       }
     },
@@ -917,7 +917,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0043.pal",
+        "path": "../gfx/attack_pal/firaga_bg1.pal",
         "offset": 0
       }
     },
@@ -952,7 +952,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0043.pal",
+        "path": "../gfx/attack_pal/firaga_bg1.pal",
         "offset": 0
       }
     },
@@ -987,7 +987,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0043.pal",
+        "path": "../gfx/attack_pal/firaga_bg1.pal",
         "offset": 0
       }
     },
@@ -1022,7 +1022,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0043.pal",
+        "path": "../gfx/attack_pal/firaga_bg1.pal",
         "offset": 0
       }
     },
@@ -1057,7 +1057,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0043.pal",
+        "path": "../gfx/attack_pal/firaga_bg1.pal",
         "offset": 0
       }
     },
@@ -1092,7 +1092,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0043.pal",
+        "path": "../gfx/attack_pal/firaga_bg1.pal",
         "offset": 0
       }
     },

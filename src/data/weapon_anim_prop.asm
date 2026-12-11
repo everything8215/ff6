@@ -1,3 +1,4 @@
+.include "src/gfx/attack_pal.inc"
 
 .export WeaponAnimProp
 .export MonsterAttackAnimProp
@@ -7,9 +8,9 @@
 .mac weapon_anim_prop item_id
         _weapon_anim_prop_r_script .set 0
         _weapon_anim_prop_l_script .set 0
-        _weapon_anim_prop_weapon_pal .set 0
+        _weapon_anim_prop_weapon_pal .set ATTACK_PAL::NONE
         _weapon_anim_prop_hit_script .set 0
-        _weapon_anim_prop_hit_pal .set 0
+        _weapon_anim_prop_hit_pal .set ATTACK_PAL::NONE
         _weapon_anim_prop_init_fn .set 0
         _weapon_anim_prop_hit_is_sprite .set 0
         _weapon_anim_prop_sfx .set 0
@@ -402,9 +403,9 @@ WeaponAnimProp:
 ; 29: ATMA_WEAPON_1
         weapon_anim_prop ATMA_WEAPON_1
         weapon_script ATMA_WEAPON_1_SPRITE
-        weapon_pal 31
+        weapon_pal ATTACK_PAL::ATMA_WEAPON
         hit_script THICK_DIAG_HIT_BG1
-        hit_pal 120
+        hit_pal ATTACK_PAL::BLUE_GRADIENT
         sfx SWORD_SLASH
         init_fn 4
         end_weapon_anim_prop
@@ -681,7 +682,7 @@ WeaponAnimProp:
 ; 54: FIRE_ROD
         weapon_anim_prop FIRE_ROD
         weapon_script ROD_SPRITE
-        weapon_pal 45
+        weapon_pal ATTACK_PAL::FIRE_ROD
         hit_script ROD_HIT_BG1
         hit_pal 52
         sfx ROD
@@ -839,7 +840,7 @@ WeaponAnimProp:
 ; 68: TACK_STAR
         weapon_anim_prop TACK_STAR
         weapon_script SHURIKEN_SPRITE
-        weapon_pal 46
+        weapon_pal ATTACK_PAL::TACK_STAR
         hit_script SHURIKEN_HIT_SPRITE
         hit_pal 24
         hit_is_sprite
@@ -863,9 +864,9 @@ WeaponAnimProp:
 ; 70: FULL_MOON
         weapon_anim_prop FULL_MOON
         weapon_script FULL_MOON_SPRITE
-        weapon_pal 28
+        weapon_pal ATTACK_PAL::FULL_MOON
         hit_script FULL_MOON_HIT_SPRITE
-        hit_pal 28
+        hit_pal ATTACK_PAL::FULL_MOON
         hit_is_sprite
         sfx EVENT_JUMP
         init_fn 2
@@ -900,9 +901,9 @@ WeaponAnimProp:
 ; 73: RISING_SUN
         weapon_anim_prop RISING_SUN
         weapon_script FULL_MOON_SPRITE
-        weapon_pal 36
+        weapon_pal ATTACK_PAL::RISING_SUN
         hit_script FULL_MOON_HIT_SPRITE
-        hit_pal 36
+        hit_pal ATTACK_PAL::RISING_SUN
         hit_is_sprite
         sfx EVENT_JUMP
         init_fn 2
@@ -1117,9 +1118,9 @@ WeaponAnimProp:
 ; 91: ATMA_WEAPON_2
         weapon_anim_prop ATMA_WEAPON_2
         weapon_script ATMA_WEAPON_2_SPRITE
-        weapon_pal 31
+        weapon_pal ATTACK_PAL::ATMA_WEAPON
         hit_script THICK_DIAG_HIT_BG1
-        hit_pal 120
+        hit_pal ATTACK_PAL::BLUE_GRADIENT
         sfx SWORD_SLASH
         init_fn 4
         end_weapon_anim_prop
@@ -1129,9 +1130,9 @@ WeaponAnimProp:
 ; 92: ATMA_WEAPON_3
         weapon_anim_prop ATMA_WEAPON_3
         weapon_script ATMA_WEAPON_3_SPRITE
-        weapon_pal 31
+        weapon_pal ATTACK_PAL::ATMA_WEAPON
         hit_script THICK_DIAG_HIT_BG1
-        hit_pal 120
+        hit_pal ATTACK_PAL::BLUE_GRADIENT
         sfx SWORD_SLASH
         init_fn 3
         end_weapon_anim_prop
@@ -1146,7 +1147,6 @@ MonsterAttackAnimProp:
 ; 93: MULTI_PUNCH
         weapon_anim_prop MULTI_PUNCH
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script UNARMED_HIT_BG1
         hit_pal 54
         sfx PUNCH
@@ -1157,7 +1157,6 @@ MonsterAttackAnimProp:
 ; 94: THICK_DIAG_SLASH
         weapon_anim_prop THICK_DIAG_SLASH
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script THICK_DIAG_HIT_BG1
         hit_pal 54
         sfx SWORD_SLASH
@@ -1168,7 +1167,6 @@ MonsterAttackAnimProp:
 ; 95: THIN_DIAG_SLASH
         weapon_anim_prop THIN_DIAG_SLASH
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script THIN_DIAG_HIT_BG1
         hit_pal 54
         sfx THROW
@@ -1179,7 +1177,6 @@ MonsterAttackAnimProp:
 ; 96: RED_STAB
         weapon_anim_prop RED_STAB
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script STAB_HIT_1_BG1
         hit_pal 52
         sfx SWORD_SLASH
@@ -1190,7 +1187,6 @@ MonsterAttackAnimProp:
 ; 97: BLUE_STAB_1
         weapon_anim_prop BLUE_STAB_1
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script STAB_HIT_2_BG1
         hit_pal 50
         sfx SWORD_SLASH
@@ -1201,7 +1197,6 @@ MonsterAttackAnimProp:
 ; 98: BLUE_STAB_2
         weapon_anim_prop BLUE_STAB_2
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script STAB_HIT_3_BG1
         hit_pal 50
         sfx SWORD_SLASH
@@ -1212,7 +1207,6 @@ MonsterAttackAnimProp:
 ; 99: THICK_HORZ_SLASH
         weapon_anim_prop THICK_HORZ_SLASH
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script HORZ_HIT_BG1
         hit_pal 50
         sfx SWORD_SLASH
@@ -1223,7 +1217,6 @@ MonsterAttackAnimProp:
 ; 100: ARC_SLASH
         weapon_anim_prop ARC_SLASH
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script KATANA_HIT_BG1
         hit_pal 50
         sfx SWORD_SLASH
@@ -1234,7 +1227,6 @@ MonsterAttackAnimProp:
 ; 101: DIAG_CLAW
         weapon_anim_prop DIAG_CLAW
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script CLAW_HIT_BG1
         hit_pal 52
         sfx SWORD_SLASH
@@ -1245,7 +1237,6 @@ MonsterAttackAnimProp:
 ; 102: LARGE_PIERCE
         weapon_anim_prop LARGE_PIERCE
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script ROD_HIT_BG1
         hit_pal 48
         sfx CLAW
@@ -1256,7 +1247,6 @@ MonsterAttackAnimProp:
 ; 103: HORZ_CLAW
         weapon_anim_prop HORZ_CLAW
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script TRIPLE_HORZ_HIT_BG1
         hit_pal 54
         sfx CLAW
@@ -1267,7 +1257,6 @@ MonsterAttackAnimProp:
 ; 104: THIN_HORZ_SLASH
         weapon_anim_prop THIN_HORZ_SLASH
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script THIN_HORZ_HIT_BG1
         hit_pal 54
         sfx CLAW
@@ -1278,7 +1267,6 @@ MonsterAttackAnimProp:
 ; 105: SINGLE_PUNCH
         weapon_anim_prop SINGLE_PUNCH
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script STAR_HIT_BG1
         hit_pal 54
         sfx PUNCH
@@ -1289,7 +1277,6 @@ MonsterAttackAnimProp:
 ; 106: VERT_SLASH
         weapon_anim_prop VERT_SLASH
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script VERTICAL_HIT_BG1
         hit_pal 54
         sfx SWORD_SLASH
@@ -1300,7 +1287,6 @@ MonsterAttackAnimProp:
 ; 107: SMALL_PIERCE
         weapon_anim_prop SMALL_PIERCE
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script BIT_HIT_BG1
         hit_pal 54
         sfx THROW
@@ -1311,7 +1297,6 @@ MonsterAttackAnimProp:
 ; 108: STING
         weapon_anim_prop STING
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script NEEDLE_HIT_BG1
         hit_pal 58
         sfx NEEDLES
@@ -1323,7 +1308,6 @@ MonsterAttackAnimProp:
 ; 109: BLACK_CLOUD
         weapon_anim_prop BLACK_CLOUD
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script INK_HIT_BG1
         hit_pal 171
         sfx SMOKE_BOMB
@@ -1335,7 +1319,6 @@ MonsterAttackAnimProp:
 ; 110: HAMMER
         weapon_anim_prop HAMMER
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script HAMMER_HIT_BG1
         hit_pal 24
         sfx TREASURE_POT
@@ -1347,7 +1330,6 @@ MonsterAttackAnimProp:
 ; 111: BONE
         weapon_anim_prop BONE
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script BONE_HIT_BG1
         hit_pal 24
         sfx WRENCH
@@ -1359,7 +1341,6 @@ MonsterAttackAnimProp:
 ; 112: WRENCH
         weapon_anim_prop WRENCH
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script WRENCH_HIT_BG1
         hit_pal 24
         sfx WRENCH
@@ -1371,7 +1352,6 @@ MonsterAttackAnimProp:
 ; 113: LIGHTNING
         weapon_anim_prop LIGHTNING
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script LIGHTNING_HIT_BG1
         hit_pal 201
         sfx THUNDARA
@@ -1382,9 +1362,8 @@ MonsterAttackAnimProp:
 ; 114: LIGHT_BEAM
         weapon_anim_prop LIGHT_BEAM
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script BEAM_HIT_BG1
-        hit_pal 120
+        hit_pal ATTACK_PAL::BLUE_GRADIENT
         sfx CALMNESS
         end_weapon_anim_prop
 
@@ -1393,9 +1372,8 @@ MonsterAttackAnimProp:
 ; 115: AIR_ANCHOR
         weapon_anim_prop AIR_ANCHOR
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script ROBOT_HIT_BG1
-        hit_pal 1
+        hit_pal ATTACK_PAL::TOOLS
         sfx AIR_ANCHOR
         init_fn 2
         end_weapon_anim_prop
@@ -1405,9 +1383,8 @@ MonsterAttackAnimProp:
 ; 116: BLOB_MAN
         weapon_anim_prop BLOB_MAN
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script SLIME_HIT_BG1
-        hit_pal 120
+        hit_pal ATTACK_PAL::BLUE_GRADIENT
         sfx BLUE_MAN
         init_fn 2
         end_weapon_anim_prop
@@ -1417,9 +1394,8 @@ MonsterAttackAnimProp:
 ; 117: BUBBLE
         weapon_anim_prop BUBBLE
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script BUBBLE_HIT_BG1
-        hit_pal 120
+        hit_pal ATTACK_PAL::BLUE_GRADIENT
         sfx AQUA_RAKE
         end_weapon_anim_prop
 
@@ -1428,7 +1404,6 @@ MonsterAttackAnimProp:
 ; 118: MUSIC_NOTE
         weapon_anim_prop MUSIC_NOTE
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script MUSIC_HIT_BG1
         hit_pal 60
         sfx SHELL
@@ -1440,7 +1415,6 @@ MonsterAttackAnimProp:
 ; 119: HEART
         weapon_anim_prop HEART
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script HEART_HIT_BG1
         hit_pal 187
         sfx SHELL
@@ -1452,7 +1426,6 @@ MonsterAttackAnimProp:
 ; 120: WHEEL
         weapon_anim_prop WHEEL
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script WHEEL_HIT_BG1
         hit_pal 24
         sfx WRENCH
@@ -1464,7 +1437,6 @@ MonsterAttackAnimProp:
 ; 121: FLOWER
         weapon_anim_prop FLOWER
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script FLOWER_HIT_BG1
         hit_pal 57
         sfx BLASTER
@@ -1476,7 +1448,6 @@ MonsterAttackAnimProp:
 ; 122: MISSILE
         weapon_anim_prop MISSILE
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script MISSILE_HIT_BG1
         hit_pal 162
         sfx AIR_ANCHOR
@@ -1488,9 +1459,8 @@ MonsterAttackAnimProp:
 ; 123: NET
         weapon_anim_prop NET
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script NET_HIT_BG1
-        hit_pal 120
+        hit_pal ATTACK_PAL::BLUE_GRADIENT
         sfx BLASTER
         init_fn 2
         end_weapon_anim_prop
@@ -1500,9 +1470,8 @@ MonsterAttackAnimProp:
 ; 124: DRILL
         weapon_anim_prop DRILL
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script DRILL_HIT_BG1
-        hit_pal 1
+        hit_pal ATTACK_PAL::TOOLS
         sfx DRILL
         init_fn 2
         end_weapon_anim_prop
@@ -1512,7 +1481,6 @@ MonsterAttackAnimProp:
 ; 125: BLACK_BALL
         weapon_anim_prop BLACK_BALL
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script BALL_HIT_BG1
         hit_pal 225
         sfx CAVE_IN
@@ -1524,7 +1492,6 @@ MonsterAttackAnimProp:
 ; 126: SKULL_SLASH
         weapon_anim_prop SKULL_SLASH
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script SKULL_HIT_BG1
         hit_pal 231
         sfx PUNCH
@@ -1536,9 +1503,7 @@ MonsterAttackAnimProp:
 ; 127: WEAPON_ANIM_127
         weapon_anim_prop WEAPON_ANIM_127
         weapon_script MONSTER_ATTACK_SPRITE
-        weapon_pal 0
         hit_script THICK_DIAG_HIT_BG1
-        hit_pal 0
         init_fn 2
         end_weapon_anim_prop
 

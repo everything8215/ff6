@@ -1726,7 +1726,7 @@ LoadBG3AnimPal:
 
 ; ------------------------------------------------------------------------------
 
-; [  ]
+; [ apply the flashback filter to the bg3 animation palette ]
 
 FilterBG3AnimPal:
 @9c8a:  lda     near wEnableFlashback

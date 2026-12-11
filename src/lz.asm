@@ -8,7 +8,7 @@
 
 ; d8/f000
 .segment "title_opening_gfx"
-        .incbin "bin/title_intro_gfx.bin.lz"
+        .incbin "bin/title_opening_gfx.bin.lz"
 
 ; ------------------------------------------------------------------------------
 

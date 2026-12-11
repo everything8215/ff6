@@ -8,6 +8,7 @@
 ; ------------------------------------------------------------------------------
 
 .include "attack_anim_gfx.asm"
+.include "attack_pal.asm"
 .include "battle_bg.asm"
 .include "battle_pal.asm"
 .include "cutscene_gfx.asm"

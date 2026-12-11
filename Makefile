@@ -41,7 +41,9 @@ LINKFLAGS += -C $(CFG_FILE)
 
 # set the ROM version
 ROM_VERSION ?= 0
-ASMFLAGS += -D ROM_VERSION=$(ROM_VERSION)
+ifneq ($(ROM_VERSION), 0)
+  ASMFLAGS += -D ROM_VERSION=$(ROM_VERSION)
+endif
 
 # list of modules
 MODULES := field btlgfx battle data menu sound cutscene event world gfx text
@@ -85,7 +87,7 @@ all:
 $(LZ_OBJ): $(CFG_FILE) mml localized lz text monster_gfx spc $(OBJ_FILES)
 	$(LINK) $(LINKFLAGS) -o "" $(OBJ_FILES)
 	$(PYTHON) tools/ff6_lzss.py $(BIN_DIR)/cutscene.bin $(BIN_DIR)/cutscene.bin.lz
-	$(PYTHON) tools/ff6_lzss.py $(BIN_DIR)/title_intro_gfx.bin $(BIN_DIR)/title_intro_gfx.bin.lz
+	$(PYTHON) tools/ff6_lzss.py $(BIN_DIR)/title_opening_gfx.bin $(BIN_DIR)/title_opening_gfx.bin.lz
 	$(PYTHON) tools/ff6_lzss.py $(BIN_DIR)/floating_cont_gfx.bin $(BIN_DIR)/floating_cont_gfx.bin.lz
 	$(PYTHON) tools/ff6_lzss.py $(BIN_DIR)/ruin_cutscene_gfx.bin $(BIN_DIR)/ruin_cutscene_gfx.bin.lz
 	$(PYTHON) tools/ff6_lzss.py $(BIN_DIR)/credits_gfx.bin $(BIN_DIR)/credits_gfx.bin.lz
@@ -315,7 +317,7 @@ setup:
 	git submodule update --init --recursive --remote --force
 
 # rip data from ROMs
-rip: setup
+rip: #setup
 	$(PYTHON) tools/extract_assets.py
 	$(PYTHON) tools/remove_anim_frame_terminators.py
 

@@ -1,6 +1,6 @@
 {
   "version": 8,
-  "current": 3,
+  "current": 15,
   "entries": [
     {
       "kind": "file",
@@ -25,7 +25,7 @@
         "bitmap_width": 0
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0036.pal",
+        "path": "../gfx/attack_pal/gray_hit.pal",
         "offset": 0
       }
     },
@@ -59,7 +59,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0033.pal",
+        "path": "../gfx/attack_pal/green_hit.pal",
         "offset": 0
       }
     },
@@ -97,7 +97,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0033.pal",
+        "path": "../gfx/attack_pal/green_hit.pal",
         "offset": 0
       }
     },
@@ -132,7 +132,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0033.pal",
+        "path": "../gfx/attack_pal/green_hit.pal",
         "offset": 0
       }
     },
@@ -167,7 +167,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0033.pal",
+        "path": "../gfx/attack_pal/green_hit.pal",
         "offset": 0
       }
     },
@@ -202,7 +202,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0033.pal",
+        "path": "../gfx/attack_pal/green_hit.pal",
         "offset": 0
       }
     },
@@ -237,7 +237,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0033.pal",
+        "path": "../gfx/attack_pal/green_hit.pal",
         "offset": 0
       }
     },
@@ -272,7 +272,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0033.pal",
+        "path": "../gfx/attack_pal/green_hit.pal",
         "offset": 0
       }
     },
@@ -307,7 +307,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0033.pal",
+        "path": "../gfx/attack_pal/green_hit.pal",
         "offset": 0
       }
     },
@@ -342,7 +342,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0033.pal",
+        "path": "../gfx/attack_pal/green_hit.pal",
         "offset": 0
       }
     },
@@ -377,7 +377,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0033.pal",
+        "path": "../gfx/attack_pal/green_hit.pal",
         "offset": 0
       }
     },
@@ -412,7 +412,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0033.pal",
+        "path": "../gfx/attack_pal/green_hit.pal",
         "offset": 0
       }
     },
@@ -447,7 +447,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0033.pal",
+        "path": "../gfx/attack_pal/green_hit.pal",
         "offset": 0
       }
     },
@@ -482,7 +482,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0033.pal",
+        "path": "../gfx/attack_pal/green_hit.pal",
         "offset": 0
       }
     },
@@ -517,7 +517,7 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0033.pal",
+        "path": "../gfx/attack_pal/green_hit.pal",
         "offset": 0
       }
     },
@@ -552,14 +552,14 @@
         "transparent_zero": true
       },
       "palette": {
-        "path": "../gfx/attack_pal/pal_0033.pal",
+        "path": "../gfx/attack_pal/green_hit.pal",
         "offset": 0
       }
     },
     {
       "kind": "palette",
-      "name": "pal_0032.pal",
-      "path": "../gfx/attack_pal/pal_0032.pal",
+      "name": "dark_green_hit.pal",
+      "path": "../gfx/attack_pal/dark_green_hit.pal",
       "palette_preset_id": "preset.palette.bgr555",
       "session": {
         "pixel_preset_id": "preset.pixel.view-as-palette",
@@ -582,8 +582,8 @@
     },
     {
       "kind": "palette",
-      "name": "pal_0033.pal",
-      "path": "../gfx/attack_pal/pal_0033.pal",
+      "name": "green_hit.pal",
+      "path": "../gfx/attack_pal/green_hit.pal",
       "palette_preset_id": "preset.palette.bgr555",
       "session": {
         "pixel_preset_id": "preset.pixel.view-as-palette",
@@ -606,8 +606,8 @@
     },
     {
       "kind": "palette",
-      "name": "pal_0036.pal",
-      "path": "../gfx/attack_pal/pal_0036.pal",
+      "name": "gray_hit.pal",
+      "path": "../gfx/attack_pal/gray_hit.pal",
       "palette_preset_id": "preset.palette.bgr555",
       "session": {
         "pixel_preset_id": "preset.pixel.view-as-palette",
@@ -630,8 +630,8 @@
     },
     {
       "kind": "palette",
-      "name": "pal_0037.pal",
-      "path": "../gfx/attack_pal/pal_0037.pal",
+      "name": "yellow_hit.pal",
+      "path": "../gfx/attack_pal/yellow_hit.pal",
       "palette_preset_id": "preset.palette.bgr555",
       "session": {
         "pixel_preset_id": "preset.pixel.view-as-palette",
@@ -654,8 +654,8 @@
     },
     {
       "kind": "palette",
-      "name": "pal_0078.pal",
-      "path": "../gfx/attack_pal/pal_0078.pal",
+      "name": "blue_gradient.pal",
+      "path": "../gfx/attack_pal/blue_gradient.pal",
       "palette_preset_id": "preset.palette.bgr555",
       "session": {
         "pixel_preset_id": "preset.pixel.view-as-palette",

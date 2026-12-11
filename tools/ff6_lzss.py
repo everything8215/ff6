@@ -154,11 +154,11 @@ def decode_lzss(src):
     return dest[:d]
 
 
-vanilla_path_list = [
+VANILLA_PATH_LIST = [
     (0x2B78E490, 11301, 'build/jp/vanilla/cutscene.bin.lz'),
     (0x8F821696, 11363, 'build/en/vanilla/cutscene.bin.lz'),
-    (0x116530A9, 43584, 'build/jp/vanilla/title_opening.bin.lz'),
-    (0x88E093A0, 44712, 'build/en/vanilla/title_opening.bin.lz'),
+    (0x116530A9, 43584, 'build/jp/vanilla/title_opening_gfx.bin.lz'),
+    (0x88E093A0, 44712, 'build/en/vanilla/title_opening_gfx.bin.lz'),
     (0xD951C835, 2304, 'build/en/vanilla/floating_cont_gfx.bin.lz'),
     (0xD951C835, 2304, 'build/jp/vanilla/floating_cont_gfx.bin.lz'),
     (0x7AEC9309, 9408, 'build/en/vanilla/ruin_cutscene_gfx.bin.lz'),
@@ -185,7 +185,7 @@ if __name__ == '__main__':
 
     # check if it matches a vanilla lz file
     vanilla_match = False
-    for vanilla_crc32, vanilla_length, vanilla_path in vanilla_path_list:
+    for vanilla_crc32, vanilla_length, vanilla_path in VANILLA_PATH_LIST:
         if crc32 == vanilla_crc32 and len(src_bytes) == vanilla_length and os.path.exists(vanilla_path):
             vanilla_match = True
             print('Matching CRC32: 0x%08X, copying vanilla lz file (length: %d)' % (crc32, len(src_bytes)))

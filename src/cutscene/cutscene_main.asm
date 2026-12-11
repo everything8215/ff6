@@ -1603,7 +1603,7 @@ TitleTownPal1:
 ; ------------------------------------------------------------------------------
 
 .pushseg
-.segment "title_intro_gfx_wram"
+.segment "title_opening_gfx_wram"
 
 ; 7f/0000
 OpeningSpriteGfx:
