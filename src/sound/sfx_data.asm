@@ -61,789 +61,789 @@ SfxPtrs:
         spc_block
 
 .repeat 256, i
-        .addr .ident(.sprintf("SfxScript_%04x_1", i)) - SfxStart + $3000
-        .addr .ident(.sprintf("SfxScript_%04x_2", i)) - SfxStart + $3000
+        .addr .ident(.sprintf("SfxScript_%d_1", i)) - SfxStart + $3000
+        .addr .ident(.sprintf("SfxScript_%d_2", i)) - SfxStart + $3000
 .endrep
 
 ; c5/245e
 SfxStart:
-        .scope SfxScript_0000
-        .include "assets/mml/sfx/sfx_script_0000.asm"
+        .scope SfxScript_0
+        .include "assets/mml/sfx/pre_lore.asm"
         .endscope
-        .scope SfxScript_0001
-        .include "assets/mml/sfx/sfx_script_0001.asm"
+        .scope SfxScript_1
+        .include "assets/mml/sfx/pre_black.asm"
         .endscope
-        .scope SfxScript_0002
-        .include "assets/mml/sfx/sfx_script_0002.asm"
+        .scope SfxScript_2
+        .include "assets/mml/sfx/pre_white_effect.asm"
         .endscope
-        .scope SfxScript_0003
-        .include "assets/mml/sfx/sfx_script_0003.asm"
+        .scope SfxScript_3
+        .include "assets/mml/sfx/pre_genju_a.asm"
         .endscope
-        .scope SfxScript_0004
-        .include "assets/mml/sfx/sfx_script_0004.asm"
+        .scope SfxScript_4
+        .include "assets/mml/sfx/escape.asm"
         .endscope
-        .scope SfxScript_0005
-        .include "assets/mml/sfx/sfx_script_0005.asm"
+        .scope SfxScript_5
+        .include "assets/mml/sfx/ultima.asm"
         .endscope
-        .scope SfxScript_0006
-        .include "assets/mml/sfx/sfx_script_0006.asm"
+        .scope SfxScript_6
+        .include "assets/mml/sfx/quake.asm"
         .endscope
-        .scope SfxScript_0007
-        .include "assets/mml/sfx/sfx_script_0007.asm"
+        .scope SfxScript_7
+        .include "assets/mml/sfx/haste.asm"
         .endscope
-        .scope SfxScript_0008
-        .include "assets/mml/sfx/sfx_script_0008.asm"
+        .scope SfxScript_8
+        .include "assets/mml/sfx/palidor.asm"
         .endscope
-        .scope SfxScript_0009
-        .include "assets/mml/sfx/sfx_script_0009.asm"
+        .scope SfxScript_9
+        .include "assets/mml/sfx/scan.asm"
         .endscope
-        .scope SfxScript_000a
-        .include "assets/mml/sfx/sfx_script_000a.asm"
+        .scope SfxScript_10
+        .include "assets/mml/sfx/rasp_a.asm"
         .endscope
-        .scope SfxScript_000b
-        .include "assets/mml/sfx/sfx_script_000b.asm"
+        .scope SfxScript_11
+        .include "assets/mml/sfx/rasp_b.asm"
         .endscope
-        .scope SfxScript_000c
-        .include "assets/mml/sfx/sfx_script_000c.asm"
+        .scope SfxScript_12
+        .include "assets/mml/sfx/shiva.asm"
         .endscope
-        .scope SfxScript_000d
-        .include "assets/mml/sfx/sfx_script_000d.asm"
+        .scope SfxScript_13
+        .include "assets/mml/sfx/miss.asm"
         .endscope
-        .scope SfxScript_000e
-        .include "assets/mml/sfx/sfx_script_000e.asm"
+        .scope SfxScript_14
+        .include "assets/mml/sfx/ramuh.asm"
         .endscope
-        .scope SfxScript_000f
-        .include "assets/mml/sfx/sfx_script_000f.asm"
+        .scope SfxScript_15
+        .include "assets/mml/sfx/siren.asm"
         .endscope
-        .scope SfxScript_0010
-        .include "assets/mml/sfx/sfx_script_0010.asm"
+        .scope SfxScript_16
+        .include "assets/mml/sfx/bum_rush.asm"
         .endscope
-        .scope SfxScript_0011
-        .include "assets/mml/sfx/sfx_script_0011.asm"
+        .scope SfxScript_17
+        .include "assets/mml/sfx/alexandr_a.asm"
         .endscope
-        .scope SfxScript_0012
-        .include "assets/mml/sfx/sfx_script_0012.asm"
+        .scope SfxScript_18
+        .include "assets/mml/sfx/alexandr_b.asm"
         .endscope
-        .scope SfxScript_0013
-        .include "assets/mml/sfx/sfx_script_0013.asm"
+        .scope SfxScript_19
+        .include "assets/mml/sfx/flare_b.asm"
         .endscope
-        .scope SfxScript_0014
-        .include "assets/mml/sfx/sfx_script_0014.asm"
+        .scope SfxScript_20
+        .include "assets/mml/sfx/phoenix.asm"
         .endscope
-        .scope SfxScript_0015
-        .include "assets/mml/sfx/sfx_script_0015.asm"
+        .scope SfxScript_21
+        .include "assets/mml/sfx/thundaga.asm"
         .endscope
-        .scope SfxScript_0016
-        .include "assets/mml/sfx/sfx_script_0016.asm"
+        .scope SfxScript_22
+        .include "assets/mml/sfx/fire.asm"
         .endscope
-        .scope SfxScript_0017
-        .include "assets/mml/sfx/sfx_script_0017.asm"
+        .scope SfxScript_23
+        .include "assets/mml/sfx/blizzard.asm"
         .endscope
-        .scope SfxScript_0018
-        .include "assets/mml/sfx/sfx_script_0018.asm"
+        .scope SfxScript_24
+        .include "assets/mml/sfx/drain.asm"
         .endscope
-        .scope SfxScript_0019
-        .include "assets/mml/sfx/sfx_script_0019.asm"
+        .scope SfxScript_25
+        .include "assets/mml/sfx/firaga.asm"
         .endscope
-        .scope SfxScript_001a
-        .include "assets/mml/sfx/sfx_script_001a.asm"
+        .scope SfxScript_26
+        .include "assets/mml/sfx/meteor.asm"
         .endscope
-        .scope SfxScript_001b
-        .include "assets/mml/sfx/sfx_script_001b.asm"
+        .scope SfxScript_27
+        .include "assets/mml/sfx/treasure_pot.asm"
         .endscope
-        .scope SfxScript_001c
-        .include "assets/mml/sfx/sfx_script_001c.asm"
+        .scope SfxScript_28
+        .include "assets/mml/sfx/air_anchor.asm"
         .endscope
-        .scope SfxScript_001d
-        .include "assets/mml/sfx/sfx_script_001d.asm"
+        .scope SfxScript_29
+        .include "assets/mml/sfx/smoke_bomb.asm"
         .endscope
-        .scope SfxScript_001e
-        .include "assets/mml/sfx/sfx_script_001e.asm"
+        .scope SfxScript_30
+        .include "assets/mml/sfx/fenix_down.asm"
         .endscope
-        .scope SfxScript_001f
-        .include "assets/mml/sfx/sfx_script_001f.asm"
+        .scope SfxScript_31
+        .include "assets/mml/sfx/demi.asm"
         .endscope
-        .scope SfxScript_0020
-        .include "assets/mml/sfx/sfx_script_0020.asm"
+        .scope SfxScript_32
+        .include "assets/mml/sfx/poison.asm"
         .endscope
-        .scope SfxScript_0021
-        .include "assets/mml/sfx/sfx_script_0021.asm"
+        .scope SfxScript_33
+        .include "assets/mml/sfx/pummel.asm"
         .endscope
-        .scope SfxScript_0022
-        .include "assets/mml/sfx/sfx_script_0022.asm"
+        .scope SfxScript_34
+        .include "assets/mml/sfx/bio.asm"
         .endscope
-        .scope SfxScript_0023
-        .include "assets/mml/sfx/sfx_script_0023.asm"
+        .scope SfxScript_35
+        .include "assets/mml/sfx/esuna.asm"
         .endscope
-        .scope SfxScript_0024
-        .include "assets/mml/sfx/sfx_script_0024.asm"
+        .scope SfxScript_36
+        .include "assets/mml/sfx/dezone.asm"
         .endscope
-        .scope SfxScript_0025
-        .include "assets/mml/sfx/sfx_script_0025.asm"
+        .scope SfxScript_37
+        .include "assets/mml/sfx/terrato.asm"
         .endscope
-        .scope SfxScript_0026
-        .include "assets/mml/sfx/sfx_script_0026.asm"
+        .scope SfxScript_38
+        .include "assets/mml/sfx/ifrit.asm"
         .endscope
-        .scope SfxScript_0027
-        .include "assets/mml/sfx/sfx_script_0027.asm"
+        .scope SfxScript_39
+        .include "assets/mml/sfx/starlet.asm"
         .endscope
-        .scope SfxScript_0028
-        .include "assets/mml/sfx/sfx_script_0028.asm"
+        .scope SfxScript_40
+        .include "assets/mml/sfx/event_jump.asm"
         .endscope
-        .scope SfxScript_0029
-        .include "assets/mml/sfx/sfx_script_0029.asm"
+        .scope SfxScript_41
+        .include "assets/mml/sfx/cure_b.asm"
         .endscope
-        .scope SfxScript_002a
-        .include "assets/mml/sfx/sfx_script_002a.asm"
+        .scope SfxScript_42
+        .include "assets/mml/sfx/cure_a.asm"
         .endscope
-        .scope SfxScript_002b
-        .include "assets/mml/sfx/sfx_script_002b.asm"
+        .scope SfxScript_43
+        .include "assets/mml/sfx/tornado.asm"
         .endscope
-        .scope SfxScript_002c
-        .include "assets/mml/sfx/sfx_script_002c.asm"
+        .scope SfxScript_44
+        .include "assets/mml/sfx/door_open.asm"
         .endscope
-        .scope SfxScript_002d
-        .include "assets/mml/sfx/sfx_script_002d.asm"
+        .scope SfxScript_45
+        .include "assets/mml/sfx/monster_death.asm"
         .endscope
-        .scope SfxScript_002e
-        .include "assets/mml/sfx/sfx_script_002e.asm"
+        .scope SfxScript_46
+        .include "assets/mml/sfx/sword.asm"
         .endscope
-        .scope SfxScript_002f
-        .include "assets/mml/sfx/sfx_script_002f.asm"
+        .scope SfxScript_47
+        .include "assets/mml/sfx/arise.asm"
         .endscope
-        .scope SfxScript_0030
-        .include "assets/mml/sfx/sfx_script_0030.asm"
+        .scope SfxScript_48
+        .include "assets/mml/sfx/grand_train.asm"
         .endscope
-        .scope SfxScript_0031
-        .include "assets/mml/sfx/sfx_script_0031.asm"
+        .scope SfxScript_49
+        .include "assets/mml/sfx/flare_a.asm"
         .endscope
-        .scope SfxScript_0032
-        .include "assets/mml/sfx/sfx_script_0032.asm"
+        .scope SfxScript_50
+        .include "assets/mml/sfx/soul_out.asm"
         .endscope
-        .scope SfxScript_0033
-        .include "assets/mml/sfx/sfx_script_0033.asm"
+        .scope SfxScript_51
+        .include "assets/mml/sfx/punch.asm"
         .endscope
-        .scope SfxScript_0034
-        .include "assets/mml/sfx/sfx_script_0034.asm"
+        .scope SfxScript_52
+        .include "assets/mml/sfx/sfx_34.asm"
         .endscope
-        .scope SfxScript_0035
-        .include "assets/mml/sfx/sfx_script_0035.asm"
+        .scope SfxScript_53
+        .include "assets/mml/sfx/dispel.asm"
         .endscope
-        .scope SfxScript_0036
-        .include "assets/mml/sfx/sfx_script_0036.asm"
+        .scope SfxScript_54
+        .include "assets/mml/sfx/blizzara_a.asm"
         .endscope
-        .scope SfxScript_0037
-        .include "assets/mml/sfx/sfx_script_0037.asm"
+        .scope SfxScript_55
+        .include "assets/mml/sfx/blizzara_b.asm"
         .endscope
-        .scope SfxScript_0038
-        .include "assets/mml/sfx/sfx_script_0038.asm"
+        .scope SfxScript_56
+        .include "assets/mml/sfx/slow.asm"
         .endscope
-        .scope SfxScript_0039
-        .include "assets/mml/sfx/sfx_script_0039.asm"
+        .scope SfxScript_57
+        .include "assets/mml/sfx/confuse.asm"
         .endscope
-        .scope SfxScript_003a
-        .include "assets/mml/sfx/sfx_script_003a.asm"
+        .scope SfxScript_58
+        .include "assets/mml/sfx/kirin.asm"
         .endscope
-        .scope SfxScript_003b
-        .include "assets/mml/sfx/sfx_script_003b.asm"
+        .scope SfxScript_59
+        .include "assets/mml/sfx/carbunkl.asm"
         .endscope
-        .scope SfxScript_003c
-        .include "assets/mml/sfx/sfx_script_003c.asm"
+        .scope SfxScript_60
+        .include "assets/mml/sfx/shoat.asm"
         .endscope
-        .scope SfxScript_003d
-        .include "assets/mml/sfx/sfx_script_003d.asm"
+        .scope SfxScript_61
+        .include "assets/mml/sfx/thundara.asm"
         .endscope
-        .scope SfxScript_003e
-        .include "assets/mml/sfx/sfx_script_003e.asm"
+        .scope SfxScript_62
+        .include "assets/mml/sfx/holy.asm"
         .endscope
-        .scope SfxScript_003f
-        .include "assets/mml/sfx/sfx_script_003f.asm"
+        .scope SfxScript_63
+        .include "assets/mml/sfx/meltdown.asm"
         .endscope
-        .scope SfxScript_0040
-        .include "assets/mml/sfx/sfx_script_0040.asm"
+        .scope SfxScript_64
+        .include "assets/mml/sfx/pre_bushido.asm"
         .endscope
-        .scope SfxScript_0041
-        .include "assets/mml/sfx/sfx_script_0041.asm"
+        .scope SfxScript_65
+        .include "assets/mml/sfx/calmness.asm"
         .endscope
-        .scope SfxScript_0042
-        .include "assets/mml/sfx/sfx_script_0042.asm"
+        .scope SfxScript_66
+        .include "assets/mml/sfx/fira.asm"
         .endscope
-        .scope SfxScript_0043
-        .include "assets/mml/sfx/sfx_script_0043.asm"
+        .scope SfxScript_67
+        .include "assets/mml/sfx/thunder.asm"
         .endscope
-        .scope SfxScript_0044
-        .include "assets/mml/sfx/sfx_script_0044.asm"
+        .scope SfxScript_68
+        .include "assets/mml/sfx/runic.asm"
         .endscope
-        .scope SfxScript_0045
-        .include "assets/mml/sfx/sfx_script_0045.asm"
+        .scope SfxScript_69
+        .include "assets/mml/sfx/shell.asm"
         .endscope
-        .scope SfxScript_0046
-        .include "assets/mml/sfx/sfx_script_0046.asm"
+        .scope SfxScript_70
+        .include "assets/mml/sfx/pre_genju_b.asm"
         .endscope
-        .scope SfxScript_0047
-        .include "assets/mml/sfx/sfx_script_0047.asm"
+        .scope SfxScript_71
+        .include "assets/mml/sfx/quick_a.asm"
         .endscope
-        .scope SfxScript_0048
-        .include "assets/mml/sfx/sfx_script_0048.asm"
+        .scope SfxScript_72
+        .include "assets/mml/sfx/safe.asm"
         .endscope
-        .scope SfxScript_0049
-        .include "assets/mml/sfx/sfx_script_0049.asm"
+        .scope SfxScript_73
+        .include "assets/mml/sfx/wrench.asm"
         .endscope
-        .scope SfxScript_004a
-        .include "assets/mml/sfx/sfx_script_004a.asm"
+        .scope SfxScript_74
+        .include "assets/mml/sfx/chainsaw.asm"
         .endscope
-        .scope SfxScript_004b
-        .include "assets/mml/sfx/sfx_script_004b.asm"
+        .scope SfxScript_75
+        .include "assets/mml/sfx/raise_a.asm"
         .endscope
-        .scope SfxScript_004c
-        .include "assets/mml/sfx/sfx_script_004c.asm"
+        .scope SfxScript_76
+        .include "assets/mml/sfx/warp.asm"
         .endscope
-        .scope SfxScript_004d
-        .include "assets/mml/sfx/sfx_script_004d.asm"
+        .scope SfxScript_77
+        .include "assets/mml/sfx/blizzaga.asm"
         .endscope
-        .scope SfxScript_004e
-        .include "assets/mml/sfx/sfx_script_004e.asm"
+        .scope SfxScript_78
+        .include "assets/mml/sfx/doom.asm"
         .endscope
-        .scope SfxScript_004f
-        .include "assets/mml/sfx/sfx_script_004f.asm"
+        .scope SfxScript_79
+        .include "assets/mml/sfx/lagomorph.asm"
         .endscope
-        .scope SfxScript_0050
-        .include "assets/mml/sfx/sfx_script_0050.asm"
+        .scope SfxScript_80
+        .include "assets/mml/sfx/shock_b.asm"
         .endscope
-        .scope SfxScript_0051
-        .include "assets/mml/sfx/sfx_script_0051.asm"
+        .scope SfxScript_81
+        .include "assets/mml/sfx/xfer.asm"
         .endscope
-        .scope SfxScript_0052
-        .include "assets/mml/sfx/sfx_script_0052.asm"
+        .scope SfxScript_82
+        .include "assets/mml/sfx/shock_a.asm"
         .endscope
-        .scope SfxScript_0053
-        .include "assets/mml/sfx/sfx_script_0053.asm"
+        .scope SfxScript_83
+        .include "assets/mml/sfx/break_a.asm"
         .endscope
-        .scope SfxScript_0054
-        .include "assets/mml/sfx/sfx_script_0054.asm"
+        .scope SfxScript_84
+        .include "assets/mml/sfx/cleave.asm"
         .endscope
-        .scope SfxScript_0055
-        .include "assets/mml/sfx/sfx_script_0055.asm"
+        .scope SfxScript_85
+        .include "assets/mml/sfx/kitty.asm"
         .endscope
-        .scope SfxScript_0056
-        .include "assets/mml/sfx/sfx_script_0056.asm"
+        .scope SfxScript_86
+        .include "assets/mml/sfx/shrapnel.asm"
         .endscope
-        .scope SfxScript_0057
-        .include "assets/mml/sfx/sfx_script_0057.asm"
+        .scope SfxScript_87
+        .include "assets/mml/sfx/mantra.asm"
         .endscope
-        .scope SfxScript_0058
-        .include "assets/mml/sfx/sfx_script_0058.asm"
+        .scope SfxScript_88
+        .include "assets/mml/sfx/sleep.asm"
         .endscope
-        .scope SfxScript_0059
-        .include "assets/mml/sfx/sfx_script_0059.asm"
+        .scope SfxScript_89
+        .include "assets/mml/sfx/vanish.asm"
         .endscope
-        .scope SfxScript_005a
-        .include "assets/mml/sfx/sfx_script_005a.asm"
+        .scope SfxScript_90
+        .include "assets/mml/sfx/runic_absorb.asm"
         .endscope
-        .scope SfxScript_005b
-        .include "assets/mml/sfx/sfx_script_005b.asm"
+        .scope SfxScript_91
+        .include "assets/mml/sfx/steal.asm"
         .endscope
-        .scope SfxScript_005c
-        .include "assets/mml/sfx/sfx_script_005c.asm"
+        .scope SfxScript_92
+        .include "assets/mml/sfx/reflect.asm"
         .endscope
-        .scope SfxScript_005d
-        .include "assets/mml/sfx/sfx_script_005d.asm"
+        .scope SfxScript_93
+        .include "assets/mml/sfx/fenrir.asm"
         .endscope
-        .scope SfxScript_005e
-        .include "assets/mml/sfx/sfx_script_005e.asm"
+        .scope SfxScript_94
+        .include "assets/mml/sfx/el_nino.asm"
         .endscope
-        .scope SfxScript_005f
-        .include "assets/mml/sfx/sfx_script_005f.asm"
+        .scope SfxScript_95
+        .include "assets/mml/sfx/cleansweep.asm"
         .endscope
-        .scope SfxScript_0060
-        .include "assets/mml/sfx/sfx_script_0060.asm"
+        .scope SfxScript_96
+        .include "assets/mml/sfx/event_hit.asm"
         .endscope
-        .scope SfxScript_0061
-        .include "assets/mml/sfx/sfx_script_0061.asm"
+        .scope SfxScript_97
+        .include "assets/mml/sfx/sketch.asm"
         .endscope
-        .scope SfxScript_0062
-        .include "assets/mml/sfx/sfx_script_0062.asm"
+        .scope SfxScript_98
+        .include "assets/mml/sfx/magitek_beam.asm"
         .endscope
-        .scope SfxScript_0063
-        .include "assets/mml/sfx/sfx_script_0063.asm"
+        .scope SfxScript_99
+        .include "assets/mml/sfx/bio_blaster.asm"
         .endscope
-        .scope SfxScript_0064
-        .include "assets/mml/sfx/sfx_script_0064.asm"
+        .scope SfxScript_100
+        .include "assets/mml/sfx/fire_dance.asm"
         .endscope
-        .scope SfxScript_0065
-        .include "assets/mml/sfx/sfx_script_0065.asm"
+        .scope SfxScript_101
+        .include "assets/mml/sfx/retort.asm"
         .endscope
-        .scope SfxScript_0066
-        .include "assets/mml/sfx/sfx_script_0066.asm"
+        .scope SfxScript_102
+        .include "assets/mml/sfx/sun_bath.asm"
         .endscope
-        .scope SfxScript_0067
-        .include "assets/mml/sfx/sfx_script_0067.asm"
+        .scope SfxScript_103
+        .include "assets/mml/sfx/berserk.asm"
         .endscope
-        .scope SfxScript_0068
-        .include "assets/mml/sfx/sfx_script_0068.asm"
+        .scope SfxScript_104
+        .include "assets/mml/sfx/lifeshaver.asm"
         .endscope
-        .scope SfxScript_0069
-        .include "assets/mml/sfx/sfx_script_0069.asm"
+        .scope SfxScript_105
+        .include "assets/mml/sfx/plasma.asm"
         .endscope
-        .scope SfxScript_006a
-        .include "assets/mml/sfx/sfx_script_006a.asm"
+        .scope SfxScript_106
+        .include "assets/mml/sfx/jump.asm"
         .endscope
-        .scope SfxScript_006b
-        .include "assets/mml/sfx/sfx_script_006b.asm"
+        .scope SfxScript_107
+        .include "assets/mml/sfx/pearl_lore.asm"
         .endscope
-        .scope SfxScript_006c
-        .include "assets/mml/sfx/sfx_script_006c.asm"
+        .scope SfxScript_108
+        .include "assets/mml/sfx/magitek_barrier.asm"
         .endscope
-        .scope SfxScript_006d
-        .include "assets/mml/sfx/sfx_script_006d.asm"
+        .scope SfxScript_109
+        .include "assets/mml/sfx/magicite.asm"
         .endscope
-        .scope SfxScript_006e
-        .include "assets/mml/sfx/sfx_script_006e.asm"
+        .scope SfxScript_110
+        .include "assets/mml/sfx/acid_rain.asm"
         .endscope
-        .scope SfxScript_006f
-        .include "assets/mml/sfx/sfx_script_006f.asm"
+        .scope SfxScript_111
+        .include "assets/mml/sfx/slash.asm"
         .endscope
-        .scope SfxScript_0070
-        .include "assets/mml/sfx/sfx_script_0070.asm"
+        .scope SfxScript_112
+        .include "assets/mml/sfx/slimer.asm"
         .endscope
-        .scope SfxScript_0071
-        .include "assets/mml/sfx/sfx_script_0071.asm"
+        .scope SfxScript_113
+        .include "assets/mml/sfx/delta_hit.asm"
         .endscope
-        .scope SfxScript_0072
-        .include "assets/mml/sfx/sfx_script_0072.asm"
+        .scope SfxScript_114
+        .include "assets/mml/sfx/surge.asm"
         .endscope
-        .scope SfxScript_0073
-        .include "assets/mml/sfx/sfx_script_0073.asm"
+        .scope SfxScript_115
+        .include "assets/mml/sfx/sand_storm.asm"
         .endscope
-        .scope SfxScript_0074
-        .include "assets/mml/sfx/sfx_script_0074.asm"
+        .scope SfxScript_116
+        .include "assets/mml/sfx/goner.asm"
         .endscope
-        .scope SfxScript_0075
-        .include "assets/mml/sfx/sfx_script_0075.asm"
+        .scope SfxScript_117
+        .include "assets/mml/sfx/land_slide.asm"
         .endscope
-        .scope SfxScript_0076
-        .include "assets/mml/sfx/sfx_script_0076.asm"
+        .scope SfxScript_118
+        .include "assets/mml/sfx/rage_dance.asm"
         .endscope
-        .scope SfxScript_0077
-        .include "assets/mml/sfx/sfx_script_0077.asm"
+        .scope SfxScript_119
+        .include "assets/mml/sfx/haste_2.asm"
         .endscope
-        .scope SfxScript_0078
-        .include "assets/mml/sfx/sfx_script_0078.asm"
+        .scope SfxScript_120
+        .include "assets/mml/sfx/magitek_step.asm"
         .endscope
-        .scope SfxScript_0079
-        .include "assets/mml/sfx/sfx_script_0079.asm"
+        .scope SfxScript_121
+        .include "assets/mml/sfx/aqua_rake.asm"
         .endscope
-        .scope SfxScript_007a
-        .include "assets/mml/sfx/sfx_script_007a.asm"
+        .scope SfxScript_122
+        .include "assets/mml/sfx/phantom.asm"
         .endscope
-        .scope SfxScript_007b
-        .include "assets/mml/sfx/sfx_script_007b.asm"
+        .scope SfxScript_123
+        .include "assets/mml/sfx/flash_rain.asm"
         .endscope
-        .scope SfxScript_007c
-        .include "assets/mml/sfx/sfx_script_007c.asm"
+        .scope SfxScript_124
+        .include "assets/mml/sfx/aura_bolt.asm"
         .endscope
-        .scope SfxScript_007d
-        .include "assets/mml/sfx/sfx_script_007d.asm"
+        .scope SfxScript_125
+        .include "assets/mml/sfx/cura.asm"
         .endscope
-        .scope SfxScript_007e
-        .include "assets/mml/sfx/sfx_script_007e.asm"
+        .scope SfxScript_126
+        .include "assets/mml/sfx/snare.asm"
         .endscope
-        .scope SfxScript_007f
-        .include "assets/mml/sfx/sfx_script_007f.asm"
+        .scope SfxScript_127
+        .include "assets/mml/sfx/odin.asm"
         .endscope
-        .scope SfxScript_0080
-        .include "assets/mml/sfx/sfx_script_0080.asm"
+        .scope SfxScript_128
+        .include "assets/mml/sfx/bahamut.asm"
         .endscope
-        .scope SfxScript_0081
-        .include "assets/mml/sfx/sfx_script_0081.asm"
+        .scope SfxScript_129
+        .include "assets/mml/sfx/bismarck.asm"
         .endscope
-        .scope SfxScript_0082
-        .include "assets/mml/sfx/sfx_script_0082.asm"
+        .scope SfxScript_130
+        .include "assets/mml/sfx/drill.asm"
         .endscope
-        .scope SfxScript_0083
-        .include "assets/mml/sfx/sfx_script_0083.asm"
+        .scope SfxScript_131
+        .include "assets/mml/sfx/chocobop.asm"
         .endscope
-        .scope SfxScript_0084
-        .include "assets/mml/sfx/sfx_script_0084.asm"
+        .scope SfxScript_132
+        .include "assets/mml/sfx/quasar.asm"
         .endscope
-        .scope SfxScript_0085
-        .include "assets/mml/sfx/sfx_script_0085.asm"
+        .scope SfxScript_133
+        .include "assets/mml/sfx/l4_flare.asm"
         .endscope
-        .scope SfxScript_0086
-        .include "assets/mml/sfx/sfx_script_0086.asm"
+        .scope SfxScript_134
+        .include "assets/mml/sfx/crusader.asm"
         .endscope
-        .scope SfxScript_0087
-        .include "assets/mml/sfx/sfx_script_0087.asm"
+        .scope SfxScript_135
+        .include "assets/mml/sfx/rippler.asm"
         .endscope
-        .scope SfxScript_0088
-        .include "assets/mml/sfx/sfx_script_0088.asm"
+        .scope SfxScript_136
+        .include "assets/mml/sfx/diffuser.asm"
         .endscope
-        .scope SfxScript_0089
-        .include "assets/mml/sfx/sfx_script_0089.asm"
+        .scope SfxScript_137
+        .include "assets/mml/sfx/burning_house.asm"
         .endscope
-        .scope SfxScript_008a
-        .include "assets/mml/sfx/sfx_script_008a.asm"
+        .scope SfxScript_138
+        .include "assets/mml/sfx/autocrossbow.asm"
         .endscope
-        .scope SfxScript_008b
-        .include "assets/mml/sfx/sfx_script_008b.asm"
+        .scope SfxScript_139
+        .include "assets/mml/sfx/claw.asm"
         .endscope
-        .scope SfxScript_008c
-        .include "assets/mml/sfx/sfx_script_008c.asm"
+        .scope SfxScript_140
+        .include "assets/mml/sfx/rod.asm"
         .endscope
-        .scope SfxScript_008d
-        .include "assets/mml/sfx/sfx_script_008d.asm"
+        .scope SfxScript_141
+        .include "assets/mml/sfx/magicite_pickup.asm"
         .endscope
-        .scope SfxScript_008e
-        .include "assets/mml/sfx/sfx_script_008e.asm"
+        .scope SfxScript_142
+        .include "assets/mml/sfx/cards.asm"
         .endscope
-        .scope SfxScript_008f
-        .include "assets/mml/sfx/sfx_script_008f.asm"
+        .scope SfxScript_143
+        .include "assets/mml/sfx/confuser.asm"
         .endscope
-        .scope SfxScript_0090
-        .include "assets/mml/sfx/sfx_script_0090.asm"
+        .scope SfxScript_144
+        .include "assets/mml/sfx/magitek_missile.asm"
         .endscope
-        .scope SfxScript_0091
-        .include "assets/mml/sfx/sfx_script_0091.asm"
+        .scope SfxScript_145
+        .include "assets/mml/sfx/needles.asm"
         .endscope
-        .scope SfxScript_0092
-        .include "assets/mml/sfx/sfx_script_0092.asm"
+        .scope SfxScript_146
+        .include "assets/mml/sfx/train_whistle.asm"
         .endscope
-        .scope SfxScript_0093
-        .include "assets/mml/sfx/sfx_script_0093.asm"
+        .scope SfxScript_147
+        .include "assets/mml/sfx/stone_a.asm"
         .endscope
-        .scope SfxScript_0094
-        .include "assets/mml/sfx/sfx_script_0094.asm"
+        .scope SfxScript_148
+        .include "assets/mml/sfx/throw.asm"
         .endscope
-        .scope SfxScript_0095
-        .include "assets/mml/sfx/sfx_script_0095.asm"
+        .scope SfxScript_149
+        .include "assets/mml/sfx/net.asm"
         .endscope
-        .scope SfxScript_0096
-        .include "assets/mml/sfx/sfx_script_0096.asm"
+        .scope SfxScript_150
+        .include "assets/mml/sfx/wall_switch.asm"
         .endscope
-        .scope SfxScript_0097
-        .include "assets/mml/sfx/sfx_script_0097.asm"
+        .scope SfxScript_151
+        .include "assets/mml/sfx/dog_bark.asm"
         .endscope
-        .scope SfxScript_0098
-        .include "assets/mml/sfx/sfx_script_0098.asm"
+        .scope SfxScript_152
+        .include "assets/mml/sfx/sfx_152.asm"
         .endscope
-        .scope SfxScript_0099
-        .include "assets/mml/sfx/sfx_script_0099.asm"
+        .scope SfxScript_153
+        .include "assets/mml/sfx/snow_footstep.asm"
         .endscope
-        .scope SfxScript_009a
-        .include "assets/mml/sfx/sfx_script_009a.asm"
+        .scope SfxScript_154
+        .include "assets/mml/sfx/sfx_154.asm"
         .endscope
-        .scope SfxScript_009b
-        .include "assets/mml/sfx/sfx_script_009b.asm"
+        .scope SfxScript_155
+        .include "assets/mml/sfx/shock_wave_a.asm"
         .endscope
-        .scope SfxScript_009c
-        .include "assets/mml/sfx/sfx_script_009c.asm"
+        .scope SfxScript_156
+        .include "assets/mml/sfx/atomic_ray_a.asm"
         .endscope
-        .scope SfxScript_009d
-        .include "assets/mml/sfx/sfx_script_009d.asm"
+        .scope SfxScript_157
+        .include "assets/mml/sfx/step_mine.asm"
         .endscope
-        .scope SfxScript_009e
-        .include "assets/mml/sfx/sfx_script_009e.asm"
+        .scope SfxScript_158
+        .include "assets/mml/sfx/regen.asm"
         .endscope
-        .scope SfxScript_009f
-        .include "assets/mml/sfx/sfx_script_009f.asm"
+        .scope SfxScript_159
+        .include "assets/mml/sfx/flash.asm"
         .endscope
-        .scope SfxScript_00a0
-        .include "assets/mml/sfx/sfx_script_00a0.asm"
+        .scope SfxScript_160
+        .include "assets/mml/sfx/shield_block.asm"
         .endscope
-        .scope SfxScript_00a1
-        .include "assets/mml/sfx/sfx_script_00a1.asm"
+        .scope SfxScript_161
+        .include "assets/mml/sfx/imp_song.asm"
         .endscope
-        .scope SfxScript_00a2
-        .include "assets/mml/sfx/sfx_script_00a2.asm"
+        .scope SfxScript_162
+        .include "assets/mml/sfx/gravity_bomb.asm"
         .endscope
-        .scope SfxScript_00a3
-        .include "assets/mml/sfx/sfx_script_00a3.asm"
+        .scope SfxScript_163
+        .include "assets/mml/sfx/blaster.asm"
         .endscope
-        .scope SfxScript_00a4
-        .include "assets/mml/sfx/sfx_script_00a4.asm"
+        .scope SfxScript_164
+        .include "assets/mml/sfx/sword_slash.asm"
         .endscope
-        .scope SfxScript_00a5
-        .include "assets/mml/sfx/sfx_script_00a5.asm"
+        .scope SfxScript_165
+        .include "assets/mml/sfx/rumble.asm"
         .endscope
-        .scope SfxScript_00a6
-        .include "assets/mml/sfx/sfx_script_00a6.asm"
+        .scope SfxScript_166
+        .include "assets/mml/sfx/treasure_chest.asm"
         .endscope
-        .scope SfxScript_00a7
-        .include "assets/mml/sfx/sfx_script_00a7.asm"
+        .scope SfxScript_167
+        .include "assets/mml/sfx/sfx_167.asm"
         .endscope
-        .scope SfxScript_00a8
-        .include "assets/mml/sfx/sfx_script_00a8.asm"
+        .scope SfxScript_168
+        .include "assets/mml/sfx/spear.asm"
         .endscope
-        .scope SfxScript_00a9
-        .include "assets/mml/sfx/sfx_script_00a9.asm"
+        .scope SfxScript_169
+        .include "assets/mml/sfx/umaro_tackle.asm"
         .endscope
-        .scope SfxScript_00aa
-        .include "assets/mml/sfx/sfx_script_00aa.asm"
+        .scope SfxScript_170
+        .include "assets/mml/sfx/white_wind.asm"
         .endscope
-        .scope SfxScript_00ab
-        .include "assets/mml/sfx/sfx_script_00ab.asm"
+        .scope SfxScript_171
+        .include "assets/mml/sfx/flare_c.asm"
         .endscope
-        .scope SfxScript_00ac
-        .include "assets/mml/sfx/sfx_script_00ac.asm"
+        .scope SfxScript_172
+        .include "assets/mml/sfx/quadra_slam.asm"
         .endscope
-        .scope SfxScript_00ad
-        .include "assets/mml/sfx/sfx_script_00ad.asm"
+        .scope SfxScript_173
+        .include "assets/mml/sfx/sfx_173.asm"
         .endscope
-        .scope SfxScript_00ae
-        .include "assets/mml/sfx/sfx_script_00ae.asm"
+        .scope SfxScript_174
+        .include "assets/mml/sfx/overcast.asm"
         .endscope
-        .scope SfxScript_00af
-        .include "assets/mml/sfx/sfx_script_00af.asm"
+        .scope SfxScript_175
+        .include "assets/mml/sfx/tentacle.asm"
         .endscope
-        .scope SfxScript_00b0
-        .include "assets/mml/sfx/sfx_script_00b0.asm"
+        .scope SfxScript_176
+        .include "assets/mml/sfx/force_field.asm"
         .endscope
-        .scope SfxScript_00b1
-        .include "assets/mml/sfx/sfx_script_00b1.asm"
+        .scope SfxScript_177
+        .include "assets/mml/sfx/snowstorm.asm"
         .endscope
-        .scope SfxScript_00b2
-        .include "assets/mml/sfx/sfx_script_00b2.asm"
+        .scope SfxScript_178
+        .include "assets/mml/sfx/mind_blast.asm"
         .endscope
-        .scope SfxScript_00b3
-        .include "assets/mml/sfx/sfx_script_00b3.asm"
+        .scope SfxScript_179
+        .include "assets/mml/sfx/tritoch_event.asm"
         .endscope
-        .scope SfxScript_00b4
-        .include "assets/mml/sfx/sfx_script_00b4.asm"
+        .scope SfxScript_180
+        .include "assets/mml/sfx/s_cross.asm"
         .endscope
-        .scope SfxScript_00b5
-        .include "assets/mml/sfx/sfx_script_00b5.asm"
+        .scope SfxScript_181
+        .include "assets/mml/sfx/jump_land.asm"
         .endscope
-        .scope SfxScript_00b6
-        .include "assets/mml/sfx/sfx_script_00b6.asm"
+        .scope SfxScript_182
+        .include "assets/mml/sfx/will_o_the_wisp.asm"
         .endscope
-        .scope SfxScript_00b7
-        .include "assets/mml/sfx/sfx_script_00b7.asm"
+        .scope SfxScript_183
+        .include "assets/mml/sfx/flare_star.asm"
         .endscope
-        .scope SfxScript_00b8
-        .include "assets/mml/sfx/sfx_script_00b8.asm"
+        .scope SfxScript_184
+        .include "assets/mml/sfx/whistle.asm"
         .endscope
-        .scope SfxScript_00b9
-        .include "assets/mml/sfx/sfx_script_00b9.asm"
+        .scope SfxScript_185
+        .include "assets/mml/sfx/esper_terra_scream.asm"
         .endscope
-        .scope SfxScript_00ba
-        .include "assets/mml/sfx/sfx_script_00ba.asm"
+        .scope SfxScript_186
+        .include "assets/mml/sfx/falling.asm"
         .endscope
-        .scope SfxScript_00bb
-        .include "assets/mml/sfx/sfx_script_00bb.asm"
+        .scope SfxScript_187
+        .include "assets/mml/sfx/floor_switch.asm"
         .endscope
-        .scope SfxScript_00bc
-        .include "assets/mml/sfx/sfx_script_00bc.asm"
+        .scope SfxScript_188
+        .include "assets/mml/sfx/revenge.asm"
         .endscope
-        .scope SfxScript_00bd
-        .include "assets/mml/sfx/sfx_script_00bd.asm"
+        .scope SfxScript_189
+        .include "assets/mml/sfx/maduin.asm"
         .endscope
-        .scope SfxScript_00be
-        .include "assets/mml/sfx/sfx_script_00be.asm"
+        .scope SfxScript_190
+        .include "assets/mml/sfx/odin_death.asm"
         .endscope
-        .scope SfxScript_00bf
-        .include "assets/mml/sfx/sfx_script_00bf.asm"
+        .scope SfxScript_191
+        .include "assets/mml/sfx/cash_register.asm"
         .endscope
-        .scope SfxScript_00c0
-        .include "assets/mml/sfx/sfx_script_00c0.asm"
+        .scope SfxScript_192
+        .include "assets/mml/sfx/bird_chirp.asm"
         .endscope
-        .scope SfxScript_00c1
-        .include "assets/mml/sfx/sfx_script_00c1.asm"
+        .scope SfxScript_193
+        .include "assets/mml/sfx/battle_sfx.asm"
         .endscope
-        .scope SfxScript_00c2
-        .include "assets/mml/sfx/sfx_script_00c2.asm"
+        .scope SfxScript_194
+        .include "assets/mml/sfx/parry.asm"
         .endscope
-        .scope SfxScript_00c3
-        .include "assets/mml/sfx/sfx_script_00c3.asm"
+        .scope SfxScript_195
+        .include "assets/mml/sfx/esper_terra_zozo.asm"
         .endscope
-        .scope SfxScript_00c4
-        .include "assets/mml/sfx/sfx_script_00c4.asm"
+        .scope SfxScript_196
+        .include "assets/mml/sfx/sfx_196.asm"
         .endscope
-        .scope SfxScript_00c5
-        .include "assets/mml/sfx/sfx_script_00c5.asm"
+        .scope SfxScript_197
+        .include "assets/mml/sfx/menu_cure.asm"
         .endscope
-        .scope SfxScript_00c6
-        .include "assets/mml/sfx/sfx_script_00c6.asm"
+        .scope SfxScript_198
+        .include "assets/mml/sfx/pre_blitz.asm"
         .endscope
-        .scope SfxScript_00c7
-        .include "assets/mml/sfx/sfx_script_00c7.asm"
+        .scope SfxScript_199
+        .include "assets/mml/sfx/sfx_199.asm"
         .endscope
-        .scope SfxScript_00c8
-        .include "assets/mml/sfx/sfx_script_00c8.asm"
+        .scope SfxScript_200
+        .include "assets/mml/sfx/sfx_200.asm"
         .endscope
-        .scope SfxScript_00c9
-        .include "assets/mml/sfx/sfx_script_00c9.asm"
+        .scope SfxScript_201
+        .include "assets/mml/sfx/reverse_polarity.asm"
         .endscope
-        .scope SfxScript_00ca
-        .include "assets/mml/sfx/sfx_script_00ca.asm"
+        .scope SfxScript_202
+        .include "assets/mml/sfx/stray_cat.asm"
         .endscope
-        .scope SfxScript_00cb
-        .include "assets/mml/sfx/sfx_script_00cb.asm"
+        .scope SfxScript_203
+        .include "assets/mml/sfx/curaga_b.asm"
         .endscope
-        .scope SfxScript_00cc
-        .include "assets/mml/sfx/sfx_script_00cc.asm"
+        .scope SfxScript_204
+        .include "assets/mml/sfx/security_checkpoint.asm"
         .endscope
-        .scope SfxScript_00cd
-        .include "assets/mml/sfx/sfx_script_00cd.asm"
+        .scope SfxScript_205
+        .include "assets/mml/sfx/kefka_laugh.asm"
         .endscope
-        .scope SfxScript_00ce
-        .include "assets/mml/sfx/sfx_script_00ce.asm"
+        .scope SfxScript_206
+        .include "assets/mml/sfx/splash.asm"
         .endscope
-        .scope SfxScript_00cf
-        .include "assets/mml/sfx/sfx_script_00cf.asm"
+        .scope SfxScript_207
+        .include "assets/mml/sfx/golem.asm"
         .endscope
-        .scope SfxScript_00d0
-        .include "assets/mml/sfx/sfx_script_00d0.asm"
+        .scope SfxScript_208
+        .include "assets/mml/sfx/applause.asm"
         .endscope
-        .scope SfxScript_00d1
-        .include "assets/mml/sfx/sfx_script_00d1.asm"
+        .scope SfxScript_209
+        .include "assets/mml/sfx/save_point.asm"
         .endscope
-        .scope SfxScript_00d2
-        .include "assets/mml/sfx/sfx_script_00d2.asm"
+        .scope SfxScript_210
+        .include "assets/mml/sfx/wave_cannon.asm"
         .endscope
-        .scope SfxScript_00d3
-        .include "assets/mml/sfx/sfx_script_00d3.asm"
+        .scope SfxScript_211
+        .include "assets/mml/sfx/tek_laser.asm"
         .endscope
-        .scope SfxScript_00d4
-        .include "assets/mml/sfx/sfx_script_00d4.asm"
+        .scope SfxScript_212
+        .include "assets/mml/sfx/blue_man.asm"
         .endscope
-        .scope SfxScript_00d5
-        .include "assets/mml/sfx/sfx_script_00d5.asm"
+        .scope SfxScript_213
+        .include "assets/mml/sfx/big_guard.asm"
         .endscope
-        .scope SfxScript_00d6
-        .include "assets/mml/sfx/sfx_script_00d6.asm"
+        .scope SfxScript_214
+        .include "assets/mml/sfx/blizzard_fist.asm"
         .endscope
-        .scope SfxScript_00d7
-        .include "assets/mml/sfx/sfx_script_00d7.asm"
+        .scope SfxScript_215
+        .include "assets/mml/sfx/bubbles.asm"
         .endscope
-        .scope SfxScript_00d8
-        .include "assets/mml/sfx/sfx_script_00d8.asm"
+        .scope SfxScript_216
+        .include "assets/mml/sfx/noiseblaster.asm"
         .endscope
-        .scope SfxScript_00d9
-        .include "assets/mml/sfx/sfx_script_00d9.asm"
+        .scope SfxScript_217
+        .include "assets/mml/sfx/chocobo.asm"
         .endscope
-        .scope SfxScript_00da
-        .include "assets/mml/sfx/sfx_script_00da.asm"
+        .scope SfxScript_218
+        .include "assets/mml/sfx/flail.asm"
         .endscope
-        .scope SfxScript_00db
-        .include "assets/mml/sfx/sfx_script_00db.asm"
+        .scope SfxScript_219
+        .include "assets/mml/sfx/sfx_219.asm"
         .endscope
-        .scope SfxScript_00dc
-        .include "assets/mml/sfx/sfx_script_00dc.asm"
+        .scope SfxScript_220
+        .include "assets/mml/sfx/pre_dance_a.asm"
         .endscope
-        .scope SfxScript_00dd
-        .include "assets/mml/sfx/sfx_script_00dd.asm"
+        .scope SfxScript_221
+        .include "assets/mml/sfx/opera_fail.asm"
         .endscope
-        .scope SfxScript_00de
-        .include "assets/mml/sfx/sfx_script_00de.asm"
+        .scope SfxScript_222
+        .include "assets/mml/sfx/mine_cart_brake.asm"
         .endscope
-        .scope SfxScript_00df
-        .include "assets/mml/sfx/sfx_script_00df.asm"
+        .scope SfxScript_223
+        .include "assets/mml/sfx/elevator.asm"
         .endscope
-        .scope SfxScript_00e0
-        .include "assets/mml/sfx/sfx_script_00e0.asm"
+        .scope SfxScript_224
+        .include "assets/mml/sfx/sfx_224.asm"
         .endscope
-        .scope SfxScript_00e1
-        .include "assets/mml/sfx/sfx_script_00e1.asm"
+        .scope SfxScript_225
+        .include "assets/mml/sfx/auction_house.asm"
         .endscope
-        .scope SfxScript_00e2
-        .include "assets/mml/sfx/sfx_script_00e2.asm"
+        .scope SfxScript_226
+        .include "assets/mml/sfx/sfx_226.asm"
         .endscope
-        .scope SfxScript_00e3
-        .include "assets/mml/sfx/sfx_script_00e3.asm"
+        .scope SfxScript_227
+        .include "assets/mml/sfx/sealed_gate_thunder.asm"
         .endscope
-        .scope SfxScript_00e4
-        .include "assets/mml/sfx/sfx_script_00e4.asm"
+        .scope SfxScript_228
+        .include "assets/mml/sfx/sfx_228.asm"
         .endscope
-        .scope SfxScript_00e5
-        .include "assets/mml/sfx/sfx_script_00e5.asm"
+        .scope SfxScript_229
+        .include "assets/mml/sfx/revivify.asm"
         .endscope
-        .scope SfxScript_00e6
-        .include "assets/mml/sfx/sfx_script_00e6.asm"
+        .scope SfxScript_230
+        .include "assets/mml/sfx/door_knock.asm"
         .endscope
-        .scope SfxScript_00e7
-        .include "assets/mml/sfx/sfx_script_00e7.asm"
+        .scope SfxScript_231
+        .include "assets/mml/sfx/sfx_231.asm"
         .endscope
-        .scope SfxScript_00e8
-        .include "assets/mml/sfx/sfx_script_00e8.asm"
+        .scope SfxScript_232
+        .include "assets/mml/sfx/big_footstep.asm"
         .endscope
-        .scope SfxScript_00e9
-        .include "assets/mml/sfx/sfx_script_00e9.asm"
+        .scope SfxScript_233
+        .include "assets/mml/sfx/recovery_spring.asm"
         .endscope
-        .scope SfxScript_00ea
-        .include "assets/mml/sfx/sfx_script_00ea.asm"
+        .scope SfxScript_234
+        .include "assets/mml/sfx/draining_water.asm"
         .endscope
-        .scope SfxScript_00eb
-        .include "assets/mml/sfx/sfx_script_00eb.asm"
+        .scope SfxScript_235
+        .include "assets/mml/sfx/filling_water.asm"
         .endscope
-        .scope SfxScript_00ec
-        .include "assets/mml/sfx/sfx_script_00ec.asm"
+        .scope SfxScript_236
+        .include "assets/mml/sfx/poison_dmg.asm"
         .endscope
-        .scope SfxScript_00ed
-        .include "assets/mml/sfx/sfx_script_00ed.asm"
+        .scope SfxScript_237
+        .include "assets/mml/sfx/sfx_237.asm"
         .endscope
-        .scope SfxScript_00ee
-        .include "assets/mml/sfx/sfx_script_00ee.asm"
+        .scope SfxScript_238
+        .include "assets/mml/sfx/blizzard_b.asm"
         .endscope
-        .scope SfxScript_00ef
-        .include "assets/mml/sfx/sfx_script_00ef.asm"
+        .scope SfxScript_239
+        .include "assets/mml/sfx/boss_death_a.asm"
         .endscope
-        .scope SfxScript_00f0
-        .include "assets/mml/sfx/sfx_script_00f0.asm"
+        .scope SfxScript_240
+        .include "assets/mml/sfx/cave_in.asm"
         .endscope
-        .scope SfxScript_00f1
-        .include "assets/mml/sfx/sfx_script_00f1.asm"
+        .scope SfxScript_241
+        .include "assets/mml/sfx/sfx_241.asm"
         .endscope
-        .scope SfxScript_00f2
-        .include "assets/mml/sfx/sfx_script_00f2.asm"
+        .scope SfxScript_242
+        .include "assets/mml/sfx/horz_fade_entry.asm"
         .endscope
-        .scope SfxScript_00f3
-        .include "assets/mml/sfx/sfx_script_00f3.asm"
+        .scope SfxScript_243
+        .include "assets/mml/sfx/sfx_243.asm"
         .endscope
-        .scope SfxScript_00f4
-        .include "assets/mml/sfx/sfx_script_00f4.asm"
+        .scope SfxScript_244
+        .include "assets/mml/sfx/engulf.asm"
         .endscope
-        .scope SfxScript_00f5
-        .include "assets/mml/sfx/sfx_script_00f5.asm"
+        .scope SfxScript_245
+        .include "assets/mml/sfx/sfx_245.asm"
         .endscope
-        .scope SfxScript_00f6
-        .include "assets/mml/sfx/sfx_script_00f6.asm"
+        .scope SfxScript_246
+        .include "assets/mml/sfx/boss_death_b.asm"
         .endscope
-        .scope SfxScript_00f7
-        .include "assets/mml/sfx/sfx_script_00f7.asm"
+        .scope SfxScript_247
+        .include "assets/mml/sfx/fire_dmg.asm"
         .endscope
-        .scope SfxScript_00f8
-        .include "assets/mml/sfx/sfx_script_00f8.asm"
+        .scope SfxScript_248
+        .include "assets/mml/sfx/shadow_edge.asm"
         .endscope
-        .scope SfxScript_00f9
-        .include "assets/mml/sfx/sfx_script_00f9.asm"
+        .scope SfxScript_249
+        .include "assets/mml/sfx/pre_dance_b.asm"
         .endscope
-        .scope SfxScript_00fa
-        .include "assets/mml/sfx/sfx_script_00fa.asm"
+        .scope SfxScript_250
+        .include "assets/mml/sfx/sfx_250.asm"
         .endscope
-        .scope SfxScript_00fb
-        .include "assets/mml/sfx/sfx_script_00fb.asm"
+        .scope SfxScript_251
+        .include "assets/mml/sfx/screams.asm"
         .endscope
-        .scope SfxScript_00fc
-        .include "assets/mml/sfx/sfx_script_00fc.asm"
+        .scope SfxScript_252
+        .include "assets/mml/sfx/control.asm"
         .endscope
-        .scope SfxScript_00fd
+        .scope SfxScript_253
         .endscope
-        .scope SfxScript_00fe
+        .scope SfxScript_254
         .endscope
-        .scope SfxScript_00ff
+        .scope SfxScript_255
         .endscope
 
 ; set undefined sfx pointers to zero
 .repeat 256, i
-        .ifdef .ident(.sprintf("SfxScript_%04x", i))::Channel1
-                .ident(.sprintf("SfxScript_%04x_1", i)) := .ident(.sprintf("SfxScript_%04x", i))::Channel1
+        .ifdef .ident(.sprintf("SfxScript_%d", i))::Channel1
+                .ident(.sprintf("SfxScript_%d_1", i)) := .ident(.sprintf("SfxScript_%d", i))::Channel1
         .else
-                .ident(.sprintf("SfxScript_%04x_1", i)) := SfxStart - $3000
+                .ident(.sprintf("SfxScript_%d_1", i)) := SfxStart - $3000
         .endif
-        .ifdef .ident(.sprintf("SfxScript_%04x", i))::Channel2
-                .ident(.sprintf("SfxScript_%04x_2", i)) := .ident(.sprintf("SfxScript_%04x", i))::Channel2
+        .ifdef .ident(.sprintf("SfxScript_%d", i))::Channel2
+                .ident(.sprintf("SfxScript_%d_2", i)) := .ident(.sprintf("SfxScript_%d", i))::Channel2
         .else
-                .ident(.sprintf("SfxScript_%04x_2", i)) := SfxStart - $3000
+                .ident(.sprintf("SfxScript_%d_2", i)) := SfxStart - $3000
         .endif
 .endrep
 
