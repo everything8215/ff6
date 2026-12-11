@@ -32,7 +32,7 @@
 .endmac
 
 .mac weapon_pal val
-        _weapon_anim_prop_weapon_pal .set val
+        _weapon_anim_prop_weapon_pal .set ATTACK_PAL::val
 .endmac
 
 .mac hit_script val
@@ -46,7 +46,7 @@
 .endmac
 
 .mac hit_pal val
-        _weapon_anim_prop_hit_pal .set val
+        _weapon_anim_prop_hit_pal .set ATTACK_PAL::val
 .endmac
 
 .mac init_fn val
@@ -84,9 +84,9 @@ WeaponAnimProp:
 ; 0: UNARMED
         weapon_anim_prop UNARMED
         weapon_script UNARMED_SPRITE
-        weapon_pal 35
+        weapon_pal UNARMED
         hit_script UNARMED_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx PUNCH
         end_weapon_anim_prop
 
@@ -95,9 +95,9 @@ WeaponAnimProp:
 ; 1: DIRK
         weapon_anim_prop DIRK
         weapon_script KNIFE_SPRITE
-        weapon_pal 24
+        weapon_pal WEAPON_BLUE_SWING
         hit_script THIN_HORZ_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx THROW
         end_weapon_anim_prop
 
@@ -106,9 +106,9 @@ WeaponAnimProp:
 ; 2: MITHRILKNIFE
         weapon_anim_prop MITHRILKNIFE
         weapon_script KNIFE_SPRITE
-        weapon_pal 24
+        weapon_pal WEAPON_BLUE_SWING
         hit_script THIN_DIAG_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx THROW
         end_weapon_anim_prop
 
@@ -117,9 +117,9 @@ WeaponAnimProp:
 ; 3: MAIN_GAUCHE
         weapon_anim_prop MAIN_GAUCHE
         weapon_script MAIN_GAUCHE_SPRITE
-        weapon_pal 25
+        weapon_pal WEAPON_GREEN_SWING
         hit_script THIN_DIAG_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx THROW
         end_weapon_anim_prop
 
@@ -128,9 +128,9 @@ WeaponAnimProp:
 ; 4: AIR_LANCET
         weapon_anim_prop AIR_LANCET
         weapon_script AIR_LANCET_SPRITE
-        weapon_pal 25
+        weapon_pal WEAPON_GREEN_SWING
         hit_script THIN_HORZ_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx THROW
         end_weapon_anim_prop
 
@@ -139,9 +139,9 @@ WeaponAnimProp:
 ; 5: THIEFKNIFE
         weapon_anim_prop THIEFKNIFE
         weapon_script KNIFE_SPRITE
-        weapon_pal 24
+        weapon_pal WEAPON_BLUE_SWING
         hit_script THIN_DIAG_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx THROW
         end_weapon_anim_prop
 
@@ -150,9 +150,9 @@ WeaponAnimProp:
 ; 6: ASSASSIN
         weapon_anim_prop ASSASSIN
         weapon_script KNIFE_SPRITE
-        weapon_pal 33
+        weapon_pal ASSASSIN
         hit_script THIN_HORZ_HIT_BG1
-        hit_pal 55
+        hit_pal YELLOW_HIT
         sfx THROW
         end_weapon_anim_prop
 
@@ -161,9 +161,9 @@ WeaponAnimProp:
 ; 7: MAN_EATER
         weapon_anim_prop MAN_EATER
         weapon_script MAIN_GAUCHE_SPRITE
-        weapon_pal 40
+        weapon_pal WEAPON_RED_SWING
         hit_script THIN_HORZ_HIT_BG1
-        hit_pal 53
+        hit_pal PURPLE_HIT
         sfx THROW
         end_weapon_anim_prop
 
@@ -172,9 +172,9 @@ WeaponAnimProp:
 ; 8: SWORDBREAKER
         weapon_anim_prop SWORDBREAKER
         weapon_script SHORT_SWORD_SPRITE
-        weapon_pal 24
+        weapon_pal WEAPON_BLUE_SWING
         hit_script THIN_DIAG_HIT_BG1
-        hit_pal 50
+        hit_pal DARK_BLUE_HIT
         sfx THROW
         end_weapon_anim_prop
 
@@ -183,9 +183,9 @@ WeaponAnimProp:
 ; 9: GRAEDUS
         weapon_anim_prop GRAEDUS
         weapon_script SHORT_SWORD_SPRITE
-        weapon_pal 25
+        weapon_pal WEAPON_GREEN_SWING
         hit_script THIN_DIAG_HIT_BG1
-        hit_pal 49
+        hit_pal GREEN_HIT
         sfx THROW
         end_weapon_anim_prop
 
@@ -194,9 +194,9 @@ WeaponAnimProp:
 ; 10: VALIANTKNIFE
         weapon_anim_prop VALIANTKNIFE
         weapon_script VALIANTKNIFE_SPRITE
-        weapon_pal 24
+        weapon_pal WEAPON_BLUE_SWING
         hit_script HORZ_HIT_BG1
-        hit_pal 51
+        hit_pal BLUE_HIT
         sfx THROW
         end_weapon_anim_prop
 
@@ -205,9 +205,9 @@ WeaponAnimProp:
 ; 11: MITHRILBLADE
         weapon_anim_prop MITHRILBLADE
         weapon_script SHORT_SWORD_SPRITE
-        weapon_pal 24
+        weapon_pal WEAPON_BLUE_SWING
         hit_script THIN_DIAG_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx SWORD_SLASH
         end_weapon_anim_prop
 
@@ -216,9 +216,9 @@ WeaponAnimProp:
 ; 12: REGAL_CUTLASS
         weapon_anim_prop REGAL_CUTLASS
         weapon_script SHORT_SWORD_SPRITE
-        weapon_pal 24
+        weapon_pal WEAPON_BLUE_SWING
         hit_script THIN_DIAG_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx SWORD_SLASH
         end_weapon_anim_prop
 
@@ -227,9 +227,9 @@ WeaponAnimProp:
 ; 13: RUNE_EDGE
         weapon_anim_prop RUNE_EDGE
         weapon_script RUNE_BLADE_SPRITE
-        weapon_pal 32
+        weapon_pal GOLD_WEAPON
         hit_script THIN_DIAG_HIT_BG1
-        hit_pal 55
+        hit_pal YELLOW_HIT
         sfx SWORD_SLASH
         end_weapon_anim_prop
 
@@ -238,9 +238,9 @@ WeaponAnimProp:
 ; 14: FLAME_SABRE
         weapon_anim_prop FLAME_SABRE
         weapon_script FLAME_SABRE_SPRITE
-        weapon_pal 41
+        weapon_pal RED_WEAPON
         hit_script STAB_HIT_1_BG1
-        hit_pal 52
+        hit_pal RED_HIT
         sfx SWORD_SLASH
         end_weapon_anim_prop
 
@@ -249,9 +249,9 @@ WeaponAnimProp:
 ; 15: BLIZZARD
         weapon_anim_prop BLIZZARD
         weapon_script FLAME_SABRE_SPRITE
-        weapon_pal 34
+        weapon_pal BLUE_WEAPON
         hit_script STAB_HIT_2_BG1
-        hit_pal 50
+        hit_pal DARK_BLUE_HIT
         sfx SWORD_SLASH
         end_weapon_anim_prop
 
@@ -260,9 +260,9 @@ WeaponAnimProp:
 ; 16: THUNDERBLADE
         weapon_anim_prop THUNDERBLADE
         weapon_script THUNDERBLADE_SPRITE
-        weapon_pal 32
+        weapon_pal GOLD_WEAPON
         hit_script THIN_DIAG_HIT_BG1
-        hit_pal 55
+        hit_pal YELLOW_HIT
         sfx SWORD_SLASH
         end_weapon_anim_prop
 
@@ -271,9 +271,9 @@ WeaponAnimProp:
 ; 17: EPEE
         weapon_anim_prop EPEE
         weapon_script SHORT_SWORD_SPRITE
-        weapon_pal 24
+        weapon_pal WEAPON_BLUE_SWING
         hit_script THIN_DIAG_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx SWORD_SLASH
         end_weapon_anim_prop
 
@@ -282,9 +282,9 @@ WeaponAnimProp:
 ; 18: BREAK_BLADE
         weapon_anim_prop BREAK_BLADE
         weapon_script SHORT_SWORD_SPRITE
-        weapon_pal 42
+        weapon_pal GRAY_WEAPON
         hit_script THIN_DIAG_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx SWORD_SLASH
         end_weapon_anim_prop
 
@@ -293,9 +293,9 @@ WeaponAnimProp:
 ; 19: DRAINER
         weapon_anim_prop DRAINER
         weapon_script MYSTIC_SWORD_SPRITE
-        weapon_pal 41
+        weapon_pal RED_WEAPON
         hit_script STAB_HIT_3_BG1
-        hit_pal 53
+        hit_pal PURPLE_HIT
         sfx SWORD_SLASH
         end_weapon_anim_prop
 
@@ -304,9 +304,9 @@ WeaponAnimProp:
 ; 20: ENHANCER
         weapon_anim_prop ENHANCER
         weapon_script RUNE_BLADE_SPRITE
-        weapon_pal 24
+        weapon_pal WEAPON_BLUE_SWING
         hit_script THIN_DIAG_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx SWORD_SLASH
         end_weapon_anim_prop
 
@@ -315,9 +315,9 @@ WeaponAnimProp:
 ; 21: CRYSTAL
         weapon_anim_prop CRYSTAL
         weapon_script SHORT_SWORD_SPRITE
-        weapon_pal 25
+        weapon_pal WEAPON_GREEN_SWING
         hit_script THIN_DIAG_HIT_BG1
-        hit_pal 50
+        hit_pal DARK_BLUE_HIT
         sfx SWORD_SLASH
         end_weapon_anim_prop
 
@@ -326,9 +326,9 @@ WeaponAnimProp:
 ; 22: FALCHION
         weapon_anim_prop FALCHION
         weapon_script FALCHION_SPRITE
-        weapon_pal 24
+        weapon_pal WEAPON_BLUE_SWING
         hit_script THIN_DIAG_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx SWORD_SLASH
         end_weapon_anim_prop
 
@@ -337,9 +337,9 @@ WeaponAnimProp:
 ; 23: SOUL_SABRE
         weapon_anim_prop SOUL_SABRE
         weapon_script SOUL_SABRE_SPRITE
-        weapon_pal 42
+        weapon_pal GRAY_WEAPON
         hit_script THICK_DIAG_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx SWORD_SLASH
         end_weapon_anim_prop
 
@@ -348,9 +348,9 @@ WeaponAnimProp:
 ; 24: OGRE_NIX
         weapon_anim_prop OGRE_NIX
         weapon_script SOUL_SABRE_SPRITE
-        weapon_pal 29
+        weapon_pal DARK_BLUE_WEAPON
         hit_script THICK_DIAG_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx SWORD_SLASH
         end_weapon_anim_prop
 
@@ -359,9 +359,9 @@ WeaponAnimProp:
 ; 25: EXCALIBUR
         weapon_anim_prop EXCALIBUR
         weapon_script MYSTIC_SWORD_SPRITE
-        weapon_pal 32
+        weapon_pal GOLD_WEAPON
         hit_script STAB_HIT_1_BG1
-        hit_pal 55
+        hit_pal YELLOW_HIT
         sfx SWORD_SLASH
         end_weapon_anim_prop
 
@@ -370,9 +370,9 @@ WeaponAnimProp:
 ; 26: SCIMITAR
         weapon_anim_prop SCIMITAR
         weapon_script SCIMITAR_SPRITE
-        weapon_pal 42
+        weapon_pal GRAY_WEAPON
         hit_script HORZ_HIT_BG1
-        hit_pal 50
+        hit_pal DARK_BLUE_HIT
         sfx SWORD_SLASH
         end_weapon_anim_prop
 
@@ -381,9 +381,9 @@ WeaponAnimProp:
 ; 27: ILLUMINA
         weapon_anim_prop ILLUMINA
         weapon_script ILLUMINA_SPRITE
-        weapon_pal 32
+        weapon_pal GOLD_WEAPON
         hit_script THIN_DIAG_HIT_BG1
-        hit_pal 55
+        hit_pal YELLOW_HIT
         sfx SWORD_SLASH
         end_weapon_anim_prop
 
@@ -392,9 +392,9 @@ WeaponAnimProp:
 ; 28: RAGNAROK
         weapon_anim_prop RAGNAROK
         weapon_script MYSTIC_SWORD_SPRITE
-        weapon_pal 32
+        weapon_pal GOLD_WEAPON
         hit_script THICK_DIAG_HIT_BG1
-        hit_pal 55
+        hit_pal YELLOW_HIT
         sfx SWORD_SLASH
         end_weapon_anim_prop
 
@@ -403,9 +403,9 @@ WeaponAnimProp:
 ; 29: ATMA_WEAPON_1
         weapon_anim_prop ATMA_WEAPON_1
         weapon_script ATMA_WEAPON_1_SPRITE
-        weapon_pal ATTACK_PAL::ATMA_WEAPON
+        weapon_pal ATMA_WEAPON
         hit_script THICK_DIAG_HIT_BG1
-        hit_pal ATTACK_PAL::BLUE_GRADIENT
+        hit_pal BLUE_GRADIENT
         sfx SWORD_SLASH
         init_fn 4
         end_weapon_anim_prop
@@ -415,9 +415,9 @@ WeaponAnimProp:
 ; 30: MITHRIL_PIKE
         weapon_anim_prop MITHRIL_PIKE
         weapon_script SPEAR_SPRITE
-        weapon_pal 42
+        weapon_pal GRAY_WEAPON
         hit_script THIN_HORZ_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx SPEAR
         end_weapon_anim_prop
 
@@ -426,9 +426,9 @@ WeaponAnimProp:
 ; 31: TRIDENT
         weapon_anim_prop TRIDENT
         weapon_script TRIDENT_SPRITE
-        weapon_pal 42
+        weapon_pal GRAY_WEAPON
         hit_script THIN_HORZ_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx SPEAR
         end_weapon_anim_prop
 
@@ -437,9 +437,9 @@ WeaponAnimProp:
 ; 32: STOUT_SPEAR
         weapon_anim_prop STOUT_SPEAR
         weapon_script SPEAR_SPRITE
-        weapon_pal 24
+        weapon_pal WEAPON_BLUE_SWING
         hit_script THIN_HORZ_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx SPEAR
         end_weapon_anim_prop
 
@@ -448,9 +448,9 @@ WeaponAnimProp:
 ; 33: PARTISAN
         weapon_anim_prop PARTISAN
         weapon_script TRIDENT_SPRITE
-        weapon_pal 41
+        weapon_pal RED_WEAPON
         hit_script TRIPLE_HORZ_HIT_BG1
-        hit_pal 52
+        hit_pal RED_HIT
         sfx SPEAR
         end_weapon_anim_prop
 
@@ -459,9 +459,9 @@ WeaponAnimProp:
 ; 34: PEARL_LANCE
         weapon_anim_prop PEARL_LANCE
         weapon_script TRIDENT_SPRITE
-        weapon_pal 34
+        weapon_pal BLUE_WEAPON
         hit_script TRIPLE_HORZ_HIT_BG1
-        hit_pal 50
+        hit_pal DARK_BLUE_HIT
         sfx SPEAR
         end_weapon_anim_prop
 
@@ -470,9 +470,9 @@ WeaponAnimProp:
 ; 35: GOLD_LANCE
         weapon_anim_prop GOLD_LANCE
         weapon_script SPEAR_SPRITE
-        weapon_pal 32
+        weapon_pal GOLD_WEAPON
         hit_script HORZ_HIT_BG1
-        hit_pal 55
+        hit_pal YELLOW_HIT
         sfx SPEAR
         end_weapon_anim_prop
 
@@ -481,9 +481,9 @@ WeaponAnimProp:
 ; 36: AURA_LANCE
         weapon_anim_prop AURA_LANCE
         weapon_script AURA_LANCE_SPRITE
-        weapon_pal 43
+        weapon_pal AURA_LANCE
         hit_script HORZ_HIT_BG1
-        hit_pal 51
+        hit_pal BLUE_HIT
         sfx SPEAR
         end_weapon_anim_prop
 
@@ -492,9 +492,9 @@ WeaponAnimProp:
 ; 37: IMP_HALBERD
         weapon_anim_prop IMP_HALBERD
         weapon_script IMP_HALBERD_SPRITE
-        weapon_pal 29
+        weapon_pal DARK_BLUE_WEAPON
         hit_script HORZ_HIT_BG1
-        hit_pal 50
+        hit_pal DARK_BLUE_HIT
         sfx SPEAR
         end_weapon_anim_prop
 
@@ -504,9 +504,9 @@ WeaponAnimProp:
         weapon_anim_prop IMPERIAL
         r_script NINJA_SWORD_SPRITE
         l_script NINJA_SWORD_ALT_SPRITE
-        weapon_pal 24
+        weapon_pal WEAPON_BLUE_SWING
         hit_script THIN_HORZ_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx THROW
         end_weapon_anim_prop
 
@@ -516,9 +516,9 @@ WeaponAnimProp:
         weapon_anim_prop KODACHI
         r_script NINJA_SWORD_SPRITE
         l_script NINJA_SWORD_ALT_SPRITE
-        weapon_pal 24
+        weapon_pal WEAPON_BLUE_SWING
         hit_script THIN_HORZ_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx THROW
         end_weapon_anim_prop
 
@@ -528,9 +528,9 @@ WeaponAnimProp:
         weapon_anim_prop BLOSSOM
         r_script NINJA_SWORD_SPRITE
         l_script NINJA_SWORD_ALT_SPRITE
-        weapon_pal 41
+        weapon_pal RED_WEAPON
         hit_script THIN_HORZ_HIT_BG1
-        hit_pal 53
+        hit_pal PURPLE_HIT
         sfx THROW
         end_weapon_anim_prop
 
@@ -539,9 +539,9 @@ WeaponAnimProp:
 ; 41: HARDENED
         weapon_anim_prop HARDENED
         weapon_script SHORT_KATANA_SPRITE
-        weapon_pal 24
+        weapon_pal WEAPON_BLUE_SWING
         hit_script STAB_HIT_2_BG1
-        hit_pal 51
+        hit_pal BLUE_HIT
         sfx THROW
         end_weapon_anim_prop
 
@@ -550,9 +550,9 @@ WeaponAnimProp:
 ; 42: STRIKER
         weapon_anim_prop STRIKER
         weapon_script SHORT_KATANA_SPRITE
-        weapon_pal 34
+        weapon_pal BLUE_WEAPON
         hit_script STAB_HIT_2_BG1
-        hit_pal 50
+        hit_pal DARK_BLUE_HIT
         sfx THROW
         end_weapon_anim_prop
 
@@ -561,9 +561,9 @@ WeaponAnimProp:
 ; 43: STUNNER
         weapon_anim_prop STUNNER
         weapon_script SHORT_KATANA_SPRITE
-        weapon_pal 32
+        weapon_pal GOLD_WEAPON
         hit_script STAB_HIT_2_BG1
-        hit_pal 55
+        hit_pal YELLOW_HIT
         sfx THROW
         end_weapon_anim_prop
 
@@ -572,9 +572,9 @@ WeaponAnimProp:
 ; 44: ASHURA
         weapon_anim_prop ASHURA
         weapon_script SHORT_KATANA_SPRITE
-        weapon_pal 25
+        weapon_pal WEAPON_GREEN_SWING
         hit_script KATANA_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx SWORD
         end_weapon_anim_prop
 
@@ -583,9 +583,9 @@ WeaponAnimProp:
 ; 45: KOTETSU
         weapon_anim_prop KOTETSU
         weapon_script SHORT_KATANA_SPRITE
-        weapon_pal 24
+        weapon_pal WEAPON_BLUE_SWING
         hit_script KATANA_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx SWORD
         end_weapon_anim_prop
 
@@ -594,9 +594,9 @@ WeaponAnimProp:
 ; 46: FORGED
         weapon_anim_prop FORGED
         weapon_script SHORT_KATANA_SPRITE
-        weapon_pal 24
+        weapon_pal WEAPON_BLUE_SWING
         hit_script THIN_DIAG_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx SWORD
         end_weapon_anim_prop
 
@@ -605,9 +605,9 @@ WeaponAnimProp:
 ; 47: TEMPEST
         weapon_anim_prop TEMPEST
         weapon_script SHORT_KATANA_SPRITE
-        weapon_pal 34
+        weapon_pal BLUE_WEAPON
         hit_script HORZ_HIT_BG1
-        hit_pal 50
+        hit_pal DARK_BLUE_HIT
         sfx SWORD
         end_weapon_anim_prop
 
@@ -616,9 +616,9 @@ WeaponAnimProp:
 ; 48: MURASAME
         weapon_anim_prop MURASAME
         weapon_script LONG_KATANA_SPRITE
-        weapon_pal 24
+        weapon_pal WEAPON_BLUE_SWING
         hit_script KATANA_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx SWORD
         end_weapon_anim_prop
 
@@ -627,9 +627,9 @@ WeaponAnimProp:
 ; 49: AURA
         weapon_anim_prop AURA
         weapon_script LONG_KATANA_SPRITE
-        weapon_pal 29
+        weapon_pal DARK_BLUE_WEAPON
         hit_script THICK_DIAG_HIT_BG1
-        hit_pal 51
+        hit_pal BLUE_HIT
         sfx SWORD
         end_weapon_anim_prop
 
@@ -638,9 +638,9 @@ WeaponAnimProp:
 ; 50: STRATO
         weapon_anim_prop STRATO
         weapon_script LONG_KATANA_SPRITE
-        weapon_pal 34
+        weapon_pal BLUE_WEAPON
         hit_script STAB_HIT_3_BG1
-        hit_pal 50
+        hit_pal DARK_BLUE_HIT
         sfx SWORD
         end_weapon_anim_prop
 
@@ -649,9 +649,9 @@ WeaponAnimProp:
 ; 51: SKY_RENDER
         weapon_anim_prop SKY_RENDER
         weapon_script LONG_KATANA_SPRITE
-        weapon_pal 32
+        weapon_pal GOLD_WEAPON
         hit_script STAB_HIT_2_BG1
-        hit_pal 55
+        hit_pal YELLOW_HIT
         sfx SWORD
         end_weapon_anim_prop
 
@@ -660,9 +660,9 @@ WeaponAnimProp:
 ; 52: HEAL_ROD
         weapon_anim_prop HEAL_ROD
         weapon_script ROD_SPRITE
-        weapon_pal 25
+        weapon_pal WEAPON_GREEN_SWING
         hit_script ROD_HIT_BG1
-        hit_pal 48
+        hit_pal DARK_GREEN_HIT
         sfx ROD
         end_weapon_anim_prop
 
@@ -671,9 +671,9 @@ WeaponAnimProp:
 ; 53: MITHRIL_ROD
         weapon_anim_prop MITHRIL_ROD
         weapon_script ROD_SPRITE
-        weapon_pal 42
+        weapon_pal GRAY_WEAPON
         hit_script ROD_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx ROD
         end_weapon_anim_prop
 
@@ -682,9 +682,9 @@ WeaponAnimProp:
 ; 54: FIRE_ROD
         weapon_anim_prop FIRE_ROD
         weapon_script ROD_SPRITE
-        weapon_pal ATTACK_PAL::FIRE_ROD
+        weapon_pal FIRE_ROD
         hit_script ROD_HIT_BG1
-        hit_pal 52
+        hit_pal RED_HIT
         sfx ROD
         end_weapon_anim_prop
 
@@ -693,9 +693,9 @@ WeaponAnimProp:
 ; 55: ICE_ROD
         weapon_anim_prop ICE_ROD
         weapon_script ROD_SPRITE
-        weapon_pal 44
+        weapon_pal LIGHT_BLUE_WEAPON
         hit_script ROD_HIT_BG1
-        hit_pal 50
+        hit_pal DARK_BLUE_HIT
         sfx ROD
         end_weapon_anim_prop
 
@@ -704,9 +704,9 @@ WeaponAnimProp:
 ; 56: THUNDER_ROD
         weapon_anim_prop THUNDER_ROD
         weapon_script ROD_SPRITE
-        weapon_pal 37
+        weapon_pal YELLOW_WEAPON
         hit_script ROD_HIT_BG1
-        hit_pal 55
+        hit_pal YELLOW_HIT
         sfx ROD
         end_weapon_anim_prop
 
@@ -715,9 +715,9 @@ WeaponAnimProp:
 ; 57: POISON_ROD
         weapon_anim_prop POISON_ROD
         weapon_script ROD_SPRITE
-        weapon_pal 42
+        weapon_pal GRAY_WEAPON
         hit_script ROD_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx ROD
         end_weapon_anim_prop
 
@@ -726,9 +726,9 @@ WeaponAnimProp:
 ; 58: PEARL_ROD
         weapon_anim_prop PEARL_ROD
         weapon_script ROD_SPRITE
-        weapon_pal 44
+        weapon_pal LIGHT_BLUE_WEAPON
         hit_script UNARMED_HIT_BG1
-        hit_pal 51
+        hit_pal BLUE_HIT
         sfx ROD
         end_weapon_anim_prop
 
@@ -737,9 +737,9 @@ WeaponAnimProp:
 ; 59: GRAVITY_ROD
         weapon_anim_prop GRAVITY_ROD
         weapon_script ROD_SPRITE
-        weapon_pal 42
+        weapon_pal GRAY_WEAPON
         hit_script UNARMED_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx ROD
         end_weapon_anim_prop
 
@@ -748,9 +748,9 @@ WeaponAnimProp:
 ; 60: PUNISHER
         weapon_anim_prop PUNISHER
         weapon_script PUNISHER_SPRITE
-        weapon_pal 32
+        weapon_pal GOLD_WEAPON
         hit_script UNARMED_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx ROD
         end_weapon_anim_prop
 
@@ -759,9 +759,9 @@ WeaponAnimProp:
 ; 61: MAGUS_ROD
         weapon_anim_prop MAGUS_ROD
         weapon_script ROD_SPRITE
-        weapon_pal 41
+        weapon_pal RED_WEAPON
         hit_script UNARMED_HIT_BG1
-        hit_pal 53
+        hit_pal PURPLE_HIT
         sfx ROD
         end_weapon_anim_prop
 
@@ -770,9 +770,9 @@ WeaponAnimProp:
 ; 62: CHOCOBO_BRSH
         weapon_anim_prop CHOCOBO_BRSH
         weapon_script CHOCO_BRUSH_SPRITE
-        weapon_pal 37
+        weapon_pal YELLOW_WEAPON
         hit_script STAB_HIT_3_BG1
-        hit_pal 55
+        hit_pal YELLOW_HIT
         sfx THROW
         end_weapon_anim_prop
 
@@ -781,9 +781,9 @@ WeaponAnimProp:
 ; 63: DAVINCI_BRSH
         weapon_anim_prop DAVINCI_BRSH
         weapon_script DAVINCI_BRUSH_SPRITE
-        weapon_pal 25
+        weapon_pal WEAPON_GREEN_SWING
         hit_script STAB_HIT_3_BG1
-        hit_pal 50
+        hit_pal DARK_BLUE_HIT
         sfx THROW
         end_weapon_anim_prop
 
@@ -792,9 +792,9 @@ WeaponAnimProp:
 ; 64: MAGICAL_BRSH
         weapon_anim_prop MAGICAL_BRSH
         weapon_script SHORT_BRUSH_SPRITE
-        weapon_pal 37
+        weapon_pal YELLOW_WEAPON
         hit_script STAB_HIT_3_BG1
-        hit_pal 53
+        hit_pal PURPLE_HIT
         sfx THROW
         end_weapon_anim_prop
 
@@ -803,9 +803,9 @@ WeaponAnimProp:
 ; 65: RAINBOW_BRSH
         weapon_anim_prop RAINBOW_BRSH
         weapon_script SHORT_BRUSH_SPRITE
-        weapon_pal 25
+        weapon_pal WEAPON_GREEN_SWING
         hit_script STAB_HIT_3_BG1
-        hit_pal 48
+        hit_pal DARK_GREEN_HIT
         sfx THROW
         end_weapon_anim_prop
 
@@ -814,9 +814,9 @@ WeaponAnimProp:
 ; 66: SHURIKEN
         weapon_anim_prop SHURIKEN
         weapon_script SHURIKEN_SPRITE
-        weapon_pal 24
+        weapon_pal WEAPON_BLUE_SWING
         hit_script SHURIKEN_HIT_SPRITE
-        hit_pal 24
+        hit_pal WEAPON_BLUE_SWING
         hit_is_sprite
         sfx STEAL
         init_fn 1
@@ -827,9 +827,9 @@ WeaponAnimProp:
 ; 67: NINJA_STAR
         weapon_anim_prop NINJA_STAR
         weapon_script NINJA_STAR_SPRITE
-        weapon_pal 24
+        weapon_pal WEAPON_BLUE_SWING
         hit_script NINJA_STAR_HIT_SPRITE
-        hit_pal 24
+        hit_pal WEAPON_BLUE_SWING
         hit_is_sprite
         sfx STEAL
         init_fn 1
@@ -840,9 +840,9 @@ WeaponAnimProp:
 ; 68: TACK_STAR
         weapon_anim_prop TACK_STAR
         weapon_script SHURIKEN_SPRITE
-        weapon_pal ATTACK_PAL::TACK_STAR
+        weapon_pal TACK_STAR
         hit_script SHURIKEN_HIT_SPRITE
-        hit_pal 24
+        hit_pal WEAPON_BLUE_SWING
         hit_is_sprite
         sfx STEAL
         init_fn 1
@@ -853,9 +853,9 @@ WeaponAnimProp:
 ; 69: FLAIL
         weapon_anim_prop FLAIL
         weapon_script FLAIL_SPRITE
-        weapon_pal 25
+        weapon_pal WEAPON_GREEN_SWING
         hit_script UNARMED_HIT_BG1
-        hit_pal 25
+        hit_pal WEAPON_GREEN_SWING
         sfx FLAIL
         end_weapon_anim_prop
 
@@ -864,9 +864,9 @@ WeaponAnimProp:
 ; 70: FULL_MOON
         weapon_anim_prop FULL_MOON
         weapon_script FULL_MOON_SPRITE
-        weapon_pal ATTACK_PAL::FULL_MOON
+        weapon_pal FULL_MOON
         hit_script FULL_MOON_HIT_SPRITE
-        hit_pal ATTACK_PAL::FULL_MOON
+        hit_pal FULL_MOON
         hit_is_sprite
         sfx EVENT_JUMP
         init_fn 2
@@ -877,9 +877,9 @@ WeaponAnimProp:
 ; 71: MORNING_STAR
         weapon_anim_prop MORNING_STAR
         weapon_script FLAIL_SPRITE
-        weapon_pal 25
+        weapon_pal WEAPON_GREEN_SWING
         hit_script UNARMED_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx FLAIL
         end_weapon_anim_prop
 
@@ -888,9 +888,9 @@ WeaponAnimProp:
 ; 72: BOOMERANG
         weapon_anim_prop BOOMERANG
         weapon_script BOOMERANG_SPRITE
-        weapon_pal 24
+        weapon_pal WEAPON_BLUE_SWING
         hit_script BOOMERANG_HIT_SPRITE
-        hit_pal 24
+        hit_pal WEAPON_BLUE_SWING
         hit_is_sprite
         sfx SHRAPNEL
         init_fn 2
@@ -901,9 +901,9 @@ WeaponAnimProp:
 ; 73: RISING_SUN
         weapon_anim_prop RISING_SUN
         weapon_script FULL_MOON_SPRITE
-        weapon_pal ATTACK_PAL::RISING_SUN
+        weapon_pal RISING_SUN
         hit_script FULL_MOON_HIT_SPRITE
-        hit_pal ATTACK_PAL::RISING_SUN
+        hit_pal RISING_SUN
         hit_is_sprite
         sfx EVENT_JUMP
         init_fn 2
@@ -914,9 +914,9 @@ WeaponAnimProp:
 ; 74: HAWK_EYE
         weapon_anim_prop HAWK_EYE
         weapon_script HAWK_EYE_SPRITE
-        weapon_pal 29
+        weapon_pal DARK_BLUE_WEAPON
         hit_script KATANA_HIT_BG1
-        hit_pal 50
+        hit_pal DARK_BLUE_HIT
         sfx PUNCH
         end_weapon_anim_prop
 
@@ -925,9 +925,9 @@ WeaponAnimProp:
 ; 75: BONE_CLUB
         weapon_anim_prop BONE_CLUB
         weapon_script BONE_CLUB_SPRITE
-        weapon_pal 38
+        weapon_pal BONE_CLUB
         hit_script UNARMED_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx PUNCH
         end_weapon_anim_prop
 
@@ -936,9 +936,9 @@ WeaponAnimProp:
 ; 76: SNIPER
         weapon_anim_prop SNIPER
         weapon_script HAWK_EYE_SPRITE
-        weapon_pal 37
+        weapon_pal YELLOW_WEAPON
         hit_script KATANA_HIT_BG1
-        hit_pal 52
+        hit_pal RED_HIT
         sfx PUNCH
         end_weapon_anim_prop
 
@@ -947,9 +947,9 @@ WeaponAnimProp:
 ; 77: WING_EDGE
         weapon_anim_prop WING_EDGE
         weapon_script BOOMERANG_SPRITE
-        weapon_pal 34
+        weapon_pal BLUE_WEAPON
         hit_script BOOMERANG_HIT_SPRITE
-        hit_pal 54
+        hit_pal GRAY_HIT
         hit_is_sprite
         sfx STEAL
         init_fn 2
@@ -960,9 +960,9 @@ WeaponAnimProp:
 ; 78: CARDS
         weapon_anim_prop CARDS
         weapon_script CARDS_SPRITE
-        weapon_pal 24
+        weapon_pal WEAPON_BLUE_SWING
         hit_script CARDS_HIT_SPRITE
-        hit_pal 54
+        hit_pal GRAY_HIT
         hit_is_sprite
         sfx STEAL
         init_fn 1
@@ -973,9 +973,9 @@ WeaponAnimProp:
 ; 79: DARTS
         weapon_anim_prop DARTS
         weapon_script DARTS_SPRITE
-        weapon_pal 24
+        weapon_pal WEAPON_BLUE_SWING
         hit_script DARTS_HIT_SPRITE
-        hit_pal 54
+        hit_pal GRAY_HIT
         hit_is_sprite
         sfx STEAL
         init_fn 1
@@ -986,9 +986,9 @@ WeaponAnimProp:
 ; 80: DOOM_DARTS
         weapon_anim_prop DOOM_DARTS
         weapon_script DOOM_DARTS_SPRITE
-        weapon_pal 25
+        weapon_pal WEAPON_GREEN_SWING
         hit_script CARDS_HIT_SPRITE
-        hit_pal 54
+        hit_pal GRAY_HIT
         hit_is_sprite
         sfx STEAL
         init_fn 1
@@ -999,9 +999,9 @@ WeaponAnimProp:
 ; 81: TRUMP
         weapon_anim_prop TRUMP
         weapon_script TRUMP_SPRITE
-        weapon_pal 25
+        weapon_pal WEAPON_GREEN_SWING
         hit_script DARTS_HIT_SPRITE
-        hit_pal 54
+        hit_pal GRAY_HIT
         hit_is_sprite
         sfx STEAL
         init_fn 1
@@ -1012,9 +1012,9 @@ WeaponAnimProp:
 ; 82: DICE
         weapon_anim_prop DICE
         weapon_script DICE_SPRITE
-        weapon_pal 30
+        weapon_pal DICE
         hit_script DARTS_HIT_SPRITE
-        hit_pal 54
+        hit_pal GRAY_HIT
         hit_is_sprite
         sfx STEAL
         init_fn 1
@@ -1025,9 +1025,9 @@ WeaponAnimProp:
 ; 83: FIXED_DICE
         weapon_anim_prop FIXED_DICE
         weapon_script DICE_SPRITE
-        weapon_pal 30
+        weapon_pal DICE
         hit_script DARTS_HIT_SPRITE
-        hit_pal 54
+        hit_pal GRAY_HIT
         hit_is_sprite
         sfx STEAL
         init_fn 1
@@ -1038,9 +1038,9 @@ WeaponAnimProp:
 ; 84: METALKNUCKLE
         weapon_anim_prop METALKNUCKLE
         weapon_script CLAW_PUNCH_SPRITE
-        weapon_pal 24
+        weapon_pal WEAPON_BLUE_SWING
         hit_script TRIPLE_HORZ_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx CLAW
         end_weapon_anim_prop
 
@@ -1050,9 +1050,9 @@ WeaponAnimProp:
         weapon_anim_prop MITHRIL_CLAW
         r_script CLAW_RIGHT_SPRITE
         l_script CLAW_LEFT_SPRITE
-        weapon_pal 25
+        weapon_pal WEAPON_GREEN_SWING
         hit_script CLAW_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx CLAW
         end_weapon_anim_prop
 
@@ -1061,9 +1061,9 @@ WeaponAnimProp:
 ; 86: KAISER
         weapon_anim_prop KAISER
         weapon_script CLAW_ALT_SPRITE
-        weapon_pal 25
+        weapon_pal WEAPON_GREEN_SWING
         hit_script CLAW_HIT_BG1
-        hit_pal 49
+        hit_pal GREEN_HIT
         sfx CLAW
         end_weapon_anim_prop
 
@@ -1072,9 +1072,9 @@ WeaponAnimProp:
 ; 87: POISON_CLAW
         weapon_anim_prop POISON_CLAW
         weapon_script CLAW_PUNCH_SPRITE
-        weapon_pal 42
+        weapon_pal GRAY_WEAPON
         hit_script TRIPLE_HORZ_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx CLAW
         end_weapon_anim_prop
 
@@ -1084,9 +1084,9 @@ WeaponAnimProp:
         weapon_anim_prop FIRE_KNUCKLE
         r_script CLAW_RIGHT_SPRITE
         l_script CLAW_LEFT_SPRITE
-        weapon_pal 24
+        weapon_pal WEAPON_BLUE_SWING
         hit_script TRIPLE_HORZ_HIT_BG1
-        hit_pal 51
+        hit_pal BLUE_HIT
         sfx CLAW
         end_weapon_anim_prop
 
@@ -1096,9 +1096,9 @@ WeaponAnimProp:
         weapon_anim_prop DRAGON_CLAW
         r_script CLAW_RIGHT_SPRITE
         l_script CLAW_LEFT_SPRITE
-        weapon_pal 40
+        weapon_pal WEAPON_RED_SWING
         hit_script CLAW_HIT_BG1
-        hit_pal 52
+        hit_pal RED_HIT
         sfx CLAW
         end_weapon_anim_prop
 
@@ -1107,9 +1107,9 @@ WeaponAnimProp:
 ; 90: TIGER_FANGS
         weapon_anim_prop TIGER_FANGS
         weapon_script CLAW_ALT_SPRITE
-        weapon_pal 32
+        weapon_pal GOLD_WEAPON
         hit_script CLAW_HIT_BG1
-        hit_pal 55
+        hit_pal YELLOW_HIT
         sfx CLAW
         end_weapon_anim_prop
 
@@ -1118,9 +1118,9 @@ WeaponAnimProp:
 ; 91: ATMA_WEAPON_2
         weapon_anim_prop ATMA_WEAPON_2
         weapon_script ATMA_WEAPON_2_SPRITE
-        weapon_pal ATTACK_PAL::ATMA_WEAPON
+        weapon_pal ATMA_WEAPON
         hit_script THICK_DIAG_HIT_BG1
-        hit_pal ATTACK_PAL::BLUE_GRADIENT
+        hit_pal BLUE_GRADIENT
         sfx SWORD_SLASH
         init_fn 4
         end_weapon_anim_prop
@@ -1130,9 +1130,9 @@ WeaponAnimProp:
 ; 92: ATMA_WEAPON_3
         weapon_anim_prop ATMA_WEAPON_3
         weapon_script ATMA_WEAPON_3_SPRITE
-        weapon_pal ATTACK_PAL::ATMA_WEAPON
+        weapon_pal ATMA_WEAPON
         hit_script THICK_DIAG_HIT_BG1
-        hit_pal ATTACK_PAL::BLUE_GRADIENT
+        hit_pal BLUE_GRADIENT
         sfx SWORD_SLASH
         init_fn 3
         end_weapon_anim_prop
@@ -1148,7 +1148,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop MULTI_PUNCH
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script UNARMED_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx PUNCH
         end_weapon_anim_prop
 
@@ -1158,7 +1158,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop THICK_DIAG_SLASH
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script THICK_DIAG_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx SWORD_SLASH
         end_weapon_anim_prop
 
@@ -1168,7 +1168,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop THIN_DIAG_SLASH
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script THIN_DIAG_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx THROW
         end_weapon_anim_prop
 
@@ -1178,7 +1178,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop RED_STAB
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script STAB_HIT_1_BG1
-        hit_pal 52
+        hit_pal RED_HIT
         sfx SWORD_SLASH
         end_weapon_anim_prop
 
@@ -1188,7 +1188,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop BLUE_STAB_1
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script STAB_HIT_2_BG1
-        hit_pal 50
+        hit_pal DARK_BLUE_HIT
         sfx SWORD_SLASH
         end_weapon_anim_prop
 
@@ -1198,7 +1198,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop BLUE_STAB_2
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script STAB_HIT_3_BG1
-        hit_pal 50
+        hit_pal DARK_BLUE_HIT
         sfx SWORD_SLASH
         end_weapon_anim_prop
 
@@ -1208,7 +1208,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop THICK_HORZ_SLASH
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script HORZ_HIT_BG1
-        hit_pal 50
+        hit_pal DARK_BLUE_HIT
         sfx SWORD_SLASH
         end_weapon_anim_prop
 
@@ -1218,7 +1218,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop ARC_SLASH
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script KATANA_HIT_BG1
-        hit_pal 50
+        hit_pal DARK_BLUE_HIT
         sfx SWORD_SLASH
         end_weapon_anim_prop
 
@@ -1228,7 +1228,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop DIAG_CLAW
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script CLAW_HIT_BG1
-        hit_pal 52
+        hit_pal RED_HIT
         sfx SWORD_SLASH
         end_weapon_anim_prop
 
@@ -1238,7 +1238,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop LARGE_PIERCE
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script ROD_HIT_BG1
-        hit_pal 48
+        hit_pal DARK_GREEN_HIT
         sfx CLAW
         end_weapon_anim_prop
 
@@ -1248,7 +1248,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop HORZ_CLAW
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script TRIPLE_HORZ_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx CLAW
         end_weapon_anim_prop
 
@@ -1258,7 +1258,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop THIN_HORZ_SLASH
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script THIN_HORZ_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx CLAW
         end_weapon_anim_prop
 
@@ -1268,7 +1268,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop SINGLE_PUNCH
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script STAR_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx PUNCH
         end_weapon_anim_prop
 
@@ -1278,7 +1278,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop VERT_SLASH
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script VERTICAL_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx SWORD_SLASH
         end_weapon_anim_prop
 
@@ -1288,7 +1288,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop SMALL_PIERCE
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script BIT_HIT_BG1
-        hit_pal 54
+        hit_pal GRAY_HIT
         sfx THROW
         end_weapon_anim_prop
 
@@ -1298,7 +1298,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop STING
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script NEEDLE_HIT_BG1
-        hit_pal 58
+        hit_pal SCAN_SPRITE
         sfx NEEDLES
         init_fn 2
         end_weapon_anim_prop
@@ -1309,7 +1309,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop BLACK_CLOUD
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script INK_HIT_BG1
-        hit_pal 171
+        hit_pal SNEEZE
         sfx SMOKE_BOMB
         init_fn 2
         end_weapon_anim_prop
@@ -1320,7 +1320,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop HAMMER
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script HAMMER_HIT_BG1
-        hit_pal 24
+        hit_pal WEAPON_BLUE_SWING
         sfx TREASURE_POT
         init_fn 2
         end_weapon_anim_prop
@@ -1331,7 +1331,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop BONE
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script BONE_HIT_BG1
-        hit_pal 24
+        hit_pal WEAPON_BLUE_SWING
         sfx WRENCH
         init_fn 2
         end_weapon_anim_prop
@@ -1342,7 +1342,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop WRENCH
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script WRENCH_HIT_BG1
-        hit_pal 24
+        hit_pal WEAPON_BLUE_SWING
         sfx WRENCH
         init_fn 2
         end_weapon_anim_prop
@@ -1353,7 +1353,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop LIGHTNING
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script LIGHTNING_HIT_BG1
-        hit_pal 201
+        hit_pal BLIZZAGA
         sfx THUNDARA
         end_weapon_anim_prop
 
@@ -1363,7 +1363,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop LIGHT_BEAM
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script BEAM_HIT_BG1
-        hit_pal ATTACK_PAL::BLUE_GRADIENT
+        hit_pal BLUE_GRADIENT
         sfx CALMNESS
         end_weapon_anim_prop
 
@@ -1373,7 +1373,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop AIR_ANCHOR
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script ROBOT_HIT_BG1
-        hit_pal ATTACK_PAL::TOOLS
+        hit_pal TOOLS
         sfx AIR_ANCHOR
         init_fn 2
         end_weapon_anim_prop
@@ -1384,7 +1384,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop BLOB_MAN
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script SLIME_HIT_BG1
-        hit_pal ATTACK_PAL::BLUE_GRADIENT
+        hit_pal BLUE_GRADIENT
         sfx BLUE_MAN
         init_fn 2
         end_weapon_anim_prop
@@ -1395,7 +1395,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop BUBBLE
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script BUBBLE_HIT_BG1
-        hit_pal ATTACK_PAL::BLUE_GRADIENT
+        hit_pal BLUE_GRADIENT
         sfx AQUA_RAKE
         end_weapon_anim_prop
 
@@ -1405,7 +1405,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop MUSIC_NOTE
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script MUSIC_HIT_BG1
-        hit_pal 60
+        hit_pal YELLOW_GRADIENT
         sfx SHELL
         init_fn 2
         end_weapon_anim_prop
@@ -1416,7 +1416,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop HEART
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script HEART_HIT_BG1
-        hit_pal 187
+        hit_pal CHARM
         sfx SHELL
         init_fn 2
         end_weapon_anim_prop
@@ -1427,7 +1427,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop WHEEL
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script WHEEL_HIT_BG1
-        hit_pal 24
+        hit_pal WEAPON_BLUE_SWING
         sfx WRENCH
         init_fn 2
         end_weapon_anim_prop
@@ -1438,7 +1438,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop FLOWER
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script FLOWER_HIT_BG1
-        hit_pal 57
+        hit_pal FIRE_BEAM
         sfx BLASTER
         init_fn 2
         end_weapon_anim_prop
@@ -1449,7 +1449,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop MISSILE
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script MISSILE_HIT_BG1
-        hit_pal 162
+        hit_pal MISSILE
         sfx AIR_ANCHOR
         init_fn 2
         end_weapon_anim_prop
@@ -1460,7 +1460,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop NET
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script NET_HIT_BG1
-        hit_pal ATTACK_PAL::BLUE_GRADIENT
+        hit_pal BLUE_GRADIENT
         sfx BLASTER
         init_fn 2
         end_weapon_anim_prop
@@ -1471,7 +1471,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop DRILL
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script DRILL_HIT_BG1
-        hit_pal ATTACK_PAL::TOOLS
+        hit_pal TOOLS
         sfx DRILL
         init_fn 2
         end_weapon_anim_prop
@@ -1482,7 +1482,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop BLACK_BALL
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script BALL_HIT_BG1
-        hit_pal 225
+        hit_pal DEMI
         sfx CAVE_IN
         init_fn 2
         end_weapon_anim_prop
@@ -1493,7 +1493,7 @@ MonsterAttackAnimProp:
         weapon_anim_prop SKULL_SLASH
         weapon_script MONSTER_ATTACK_SPRITE
         hit_script SKULL_HIT_BG1
-        hit_pal 231
+        hit_pal SKULL
         sfx PUNCH
         init_fn 2
         end_weapon_anim_prop
