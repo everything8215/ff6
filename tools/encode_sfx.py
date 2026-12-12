@@ -16,12 +16,14 @@ def akao_sfx_to_asm(data, channels):
     # range for sfx channel 1
     range1 = rt.Range(0x26, channels[2] - 1)
     if not range1.is_empty():
-        label_list.append((range1.begin - 0x26, 'Channel1'))
+        # label_list.append((range1.begin - 0x26, 'Channel1:'))
+        label_list.append((range1.begin - 0x26, '        sfx_ch1'))
 
     # range for sfx channel 2
     range2 = rt.Range(channels[2], channels[3] - 1)
     if not range2.is_empty():
-        label_list.append((range2.begin - 0x26, 'Channel2'))
+        # label_list.append((range2.begin - 0x26, 'Channel2:'))
+        label_list.append((range2.begin - 0x26, '        sfx_ch2'))
 
     # convert bytes to asm text
     asm_string += rt.bytes_to_asm(data[0x26:], labels=label_list)
@@ -33,8 +35,6 @@ if __name__ == '__main__':
 
     mml_path = sys.argv[1]
     asm_path = sys.argv[2]
-    # mml_root, mml_ext = os.path.splitext(mml_path)
-    # asm_path = mml_root + '.asm'
 
     mml = []
     # read mml file

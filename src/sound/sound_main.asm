@@ -78,7 +78,7 @@ TfrSongScript_ext:
 ; pointers to spc blocks (+$c50000)
 InitTfrSrcTbl:
 @0010:  .addr   SPCCode
-        .addr   SfxPtrs
+        .addr   SfxScripts
         .addr   SfxBRR
         .addr   SfxLoopStart
         .addr   SfxADSR
@@ -301,7 +301,7 @@ PlaySong:
         beq     @01a4                   ; branch if current song is $53 (ending theme 1)
 @019d:  lda     $f3
         beq     @01a4                   ; branch if previous song was not > $1000 bytes
-        jsr     TfrGameSfxPtrs
+        jsr     TfrGameSfxScripts
 @01a4:  shorta
         lda     $02                     ;
         sta     hAPUIO2
@@ -898,13 +898,13 @@ CheckPauseSong:
 
 ; ------------------------------------------------------------------------------
 
-; [ transfer pointers to game sound effects to spc ]
+; [ transfer game sound effect scripts to spc ]
 
 ; Ending theme 1 is too long to fit in the spc's ram, so it overwrites the
 ; pointers to game sound effects that are stored right afterward. This
 ; function puts them back
 
-TfrGameSfxPtrs:
+TfrGameSfxScripts:
 @0640:  shorta
         lda     #$fe                    ; spc command $fe
 @0644:  sta     hAPUIO0
@@ -924,14 +924,14 @@ TfrGameSfxPtrs:
         inc
         and     #$7f
         sta     $1e
-        lda     f:SfxPtrs               ; size of data ($1c00)
+        lda     f:SfxScripts               ; size of data ($1c00)
         sta     $1c
-        lda     f:SfxPtrs+1
+        lda     f:SfxScripts+1
         sta     $1d
         ldx     #0
-@0678:  lda     f:SfxPtrs+2,x           ; transfer data (pointers to sound effect data)
+@0678:  lda     f:SfxScripts+2,x           ; transfer data (sound effect scripts)
         sta     hAPUIO2
-        lda     f:SfxPtrs+3,x
+        lda     f:SfxScripts+3,x
         sta     hAPUIO3
         inx2                            ; next two bytes
         lda     $1e

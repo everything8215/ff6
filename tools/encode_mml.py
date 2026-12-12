@@ -14,28 +14,28 @@ def akao_to_asm(data, channels, mfvi_labels):
     symbol_list.append((0, '.word', 'SongEnd - Header'))
 
     # add labels and symbols for the start and end addresses
-    label_list.append((2, 'Header'))
-    label_list.append((38, 'SongStart'))
+    label_list.append((2, 'Header:'))
+    label_list.append((38, 'SongStart:'))
     symbol_list.append((2, '.addr', 'SongStart'))
     symbol_list.append((4, '.addr', 'SongEnd'))
 
     # add symbols for channel start addresses
     for i in range(1, 9):
         # normal start
-        label_list.append((channels[i], f'Channel{i}'))
+        label_list.append((channels[i], f'Channel{i}:'))
         symbol_list.append((4 + i * 2, '.addr', f'Channel{i}'))
         # alternate start
-        label_list.append((channels[i + 8], f'AltChannel{i}'))
+        label_list.append((channels[i + 8], f'AltChannel{i}:'))
         symbol_list.append((20 + i * 2, '.addr', f'AltChannel{i}'))
 
     for ref_offset in mfvi_labels:
         label_offset = mfvi_labels[ref_offset]
         label_str = '_%04x' % label_offset
-        label_list.append((label_offset, label_str))
+        label_list.append((label_offset, label_str + ':'))
         symbol_list.append((ref_offset, '.addr', label_str))
 
     # add a label for the end of the song
-    label_list.append((len(data), 'SongEnd'))
+    label_list.append((len(data), 'SongEnd:'))
 
     # file header with song label
     asm_string = '        .list off\n\n'

@@ -1,3 +1,5 @@
+        .include "sfx.inc"
+
 ; ------------------------------------------------------------------------------
 
 ; c5/1ec9
@@ -56,800 +58,298 @@ SfxFreqMult:
 
 ; ------------------------------------------------------------------------------
 
-; c5/205e
-SfxPtrs:
+; array for sound effect script pointers, 2 pointers per script
+.enum SFX_SCRIPT
+        BASE_PTR = SfxStart - $3000
+        COUNT = 512
+.endenum
+
+; macro to include a sound effect script
+.mac inc_sfx_script sfx_id, filename
+        _sfx_script_id .set SFX::sfx_id
+        .include .sprintf("assets/mml/sfx/%s.asm", filename)
+.endmac
+
+; macros used in sound effect scripts to define 1st and 2nd script pointers
+.mac sfx_ch1
+        array_label SFX_SCRIPT, _sfx_script_id * 2
+.endmac
+
+.mac sfx_ch2
+        array_label SFX_SCRIPT, _sfx_script_id * 2 + 1
+.endmac
+
+SfxScripts:
         spc_block
 
-.repeat 256, i
-        .addr .ident(.sprintf("SfxScript_%d_1", i)) - SfxStart + $3000
-        .addr .ident(.sprintf("SfxScript_%d_2", i)) - SfxStart + $3000
-.endrep
+; c5/205e
+        fixed_block $1c00
+        ptr_tbl SFX_SCRIPT
 
 ; c5/245e
 SfxStart:
-        .scope SfxScript_0
-        .include "assets/mml/sfx/pre_lore.asm"
-        .endscope
-        .scope SfxScript_1
-        .include "assets/mml/sfx/pre_black.asm"
-        .endscope
-        .scope SfxScript_2
-        .include "assets/mml/sfx/pre_white_effect.asm"
-        .endscope
-        .scope SfxScript_3
-        .include "assets/mml/sfx/pre_genju_a.asm"
-        .endscope
-        .scope SfxScript_4
-        .include "assets/mml/sfx/escape.asm"
-        .endscope
-        .scope SfxScript_5
-        .include "assets/mml/sfx/ultima.asm"
-        .endscope
-        .scope SfxScript_6
-        .include "assets/mml/sfx/quake.asm"
-        .endscope
-        .scope SfxScript_7
-        .include "assets/mml/sfx/haste.asm"
-        .endscope
-        .scope SfxScript_8
-        .include "assets/mml/sfx/palidor.asm"
-        .endscope
-        .scope SfxScript_9
-        .include "assets/mml/sfx/scan.asm"
-        .endscope
-        .scope SfxScript_10
-        .include "assets/mml/sfx/rasp_a.asm"
-        .endscope
-        .scope SfxScript_11
-        .include "assets/mml/sfx/rasp_b.asm"
-        .endscope
-        .scope SfxScript_12
-        .include "assets/mml/sfx/shiva.asm"
-        .endscope
-        .scope SfxScript_13
-        .include "assets/mml/sfx/miss.asm"
-        .endscope
-        .scope SfxScript_14
-        .include "assets/mml/sfx/ramuh.asm"
-        .endscope
-        .scope SfxScript_15
-        .include "assets/mml/sfx/siren.asm"
-        .endscope
-        .scope SfxScript_16
-        .include "assets/mml/sfx/bum_rush.asm"
-        .endscope
-        .scope SfxScript_17
-        .include "assets/mml/sfx/alexandr_a.asm"
-        .endscope
-        .scope SfxScript_18
-        .include "assets/mml/sfx/alexandr_b.asm"
-        .endscope
-        .scope SfxScript_19
-        .include "assets/mml/sfx/flare_b.asm"
-        .endscope
-        .scope SfxScript_20
-        .include "assets/mml/sfx/phoenix.asm"
-        .endscope
-        .scope SfxScript_21
-        .include "assets/mml/sfx/thundaga.asm"
-        .endscope
-        .scope SfxScript_22
-        .include "assets/mml/sfx/fire.asm"
-        .endscope
-        .scope SfxScript_23
-        .include "assets/mml/sfx/blizzard.asm"
-        .endscope
-        .scope SfxScript_24
-        .include "assets/mml/sfx/drain.asm"
-        .endscope
-        .scope SfxScript_25
-        .include "assets/mml/sfx/firaga.asm"
-        .endscope
-        .scope SfxScript_26
-        .include "assets/mml/sfx/meteor.asm"
-        .endscope
-        .scope SfxScript_27
-        .include "assets/mml/sfx/treasure_pot.asm"
-        .endscope
-        .scope SfxScript_28
-        .include "assets/mml/sfx/air_anchor.asm"
-        .endscope
-        .scope SfxScript_29
-        .include "assets/mml/sfx/smoke_bomb.asm"
-        .endscope
-        .scope SfxScript_30
-        .include "assets/mml/sfx/fenix_down.asm"
-        .endscope
-        .scope SfxScript_31
-        .include "assets/mml/sfx/demi.asm"
-        .endscope
-        .scope SfxScript_32
-        .include "assets/mml/sfx/poison.asm"
-        .endscope
-        .scope SfxScript_33
-        .include "assets/mml/sfx/pummel.asm"
-        .endscope
-        .scope SfxScript_34
-        .include "assets/mml/sfx/bio.asm"
-        .endscope
-        .scope SfxScript_35
-        .include "assets/mml/sfx/esuna.asm"
-        .endscope
-        .scope SfxScript_36
-        .include "assets/mml/sfx/dezone.asm"
-        .endscope
-        .scope SfxScript_37
-        .include "assets/mml/sfx/terrato.asm"
-        .endscope
-        .scope SfxScript_38
-        .include "assets/mml/sfx/ifrit.asm"
-        .endscope
-        .scope SfxScript_39
-        .include "assets/mml/sfx/starlet.asm"
-        .endscope
-        .scope SfxScript_40
-        .include "assets/mml/sfx/event_jump.asm"
-        .endscope
-        .scope SfxScript_41
-        .include "assets/mml/sfx/cure_b.asm"
-        .endscope
-        .scope SfxScript_42
-        .include "assets/mml/sfx/cure_a.asm"
-        .endscope
-        .scope SfxScript_43
-        .include "assets/mml/sfx/tornado.asm"
-        .endscope
-        .scope SfxScript_44
-        .include "assets/mml/sfx/door_open.asm"
-        .endscope
-        .scope SfxScript_45
-        .include "assets/mml/sfx/monster_death.asm"
-        .endscope
-        .scope SfxScript_46
-        .include "assets/mml/sfx/sword.asm"
-        .endscope
-        .scope SfxScript_47
-        .include "assets/mml/sfx/arise.asm"
-        .endscope
-        .scope SfxScript_48
-        .include "assets/mml/sfx/grand_train.asm"
-        .endscope
-        .scope SfxScript_49
-        .include "assets/mml/sfx/flare_a.asm"
-        .endscope
-        .scope SfxScript_50
-        .include "assets/mml/sfx/soul_out.asm"
-        .endscope
-        .scope SfxScript_51
-        .include "assets/mml/sfx/punch.asm"
-        .endscope
-        .scope SfxScript_52
-        .include "assets/mml/sfx/sfx_34.asm"
-        .endscope
-        .scope SfxScript_53
-        .include "assets/mml/sfx/dispel.asm"
-        .endscope
-        .scope SfxScript_54
-        .include "assets/mml/sfx/blizzara_a.asm"
-        .endscope
-        .scope SfxScript_55
-        .include "assets/mml/sfx/blizzara_b.asm"
-        .endscope
-        .scope SfxScript_56
-        .include "assets/mml/sfx/slow.asm"
-        .endscope
-        .scope SfxScript_57
-        .include "assets/mml/sfx/confuse.asm"
-        .endscope
-        .scope SfxScript_58
-        .include "assets/mml/sfx/kirin.asm"
-        .endscope
-        .scope SfxScript_59
-        .include "assets/mml/sfx/carbunkl.asm"
-        .endscope
-        .scope SfxScript_60
-        .include "assets/mml/sfx/shoat.asm"
-        .endscope
-        .scope SfxScript_61
-        .include "assets/mml/sfx/thundara.asm"
-        .endscope
-        .scope SfxScript_62
-        .include "assets/mml/sfx/holy.asm"
-        .endscope
-        .scope SfxScript_63
-        .include "assets/mml/sfx/meltdown.asm"
-        .endscope
-        .scope SfxScript_64
-        .include "assets/mml/sfx/pre_bushido.asm"
-        .endscope
-        .scope SfxScript_65
-        .include "assets/mml/sfx/calmness.asm"
-        .endscope
-        .scope SfxScript_66
-        .include "assets/mml/sfx/fira.asm"
-        .endscope
-        .scope SfxScript_67
-        .include "assets/mml/sfx/thunder.asm"
-        .endscope
-        .scope SfxScript_68
-        .include "assets/mml/sfx/runic.asm"
-        .endscope
-        .scope SfxScript_69
-        .include "assets/mml/sfx/shell.asm"
-        .endscope
-        .scope SfxScript_70
-        .include "assets/mml/sfx/pre_genju_b.asm"
-        .endscope
-        .scope SfxScript_71
-        .include "assets/mml/sfx/quick_a.asm"
-        .endscope
-        .scope SfxScript_72
-        .include "assets/mml/sfx/safe.asm"
-        .endscope
-        .scope SfxScript_73
-        .include "assets/mml/sfx/wrench.asm"
-        .endscope
-        .scope SfxScript_74
-        .include "assets/mml/sfx/chainsaw.asm"
-        .endscope
-        .scope SfxScript_75
-        .include "assets/mml/sfx/raise_a.asm"
-        .endscope
-        .scope SfxScript_76
-        .include "assets/mml/sfx/warp.asm"
-        .endscope
-        .scope SfxScript_77
-        .include "assets/mml/sfx/blizzaga.asm"
-        .endscope
-        .scope SfxScript_78
-        .include "assets/mml/sfx/doom.asm"
-        .endscope
-        .scope SfxScript_79
-        .include "assets/mml/sfx/lagomorph.asm"
-        .endscope
-        .scope SfxScript_80
-        .include "assets/mml/sfx/shock_b.asm"
-        .endscope
-        .scope SfxScript_81
-        .include "assets/mml/sfx/xfer.asm"
-        .endscope
-        .scope SfxScript_82
-        .include "assets/mml/sfx/shock_a.asm"
-        .endscope
-        .scope SfxScript_83
-        .include "assets/mml/sfx/break_a.asm"
-        .endscope
-        .scope SfxScript_84
-        .include "assets/mml/sfx/cleave.asm"
-        .endscope
-        .scope SfxScript_85
-        .include "assets/mml/sfx/kitty.asm"
-        .endscope
-        .scope SfxScript_86
-        .include "assets/mml/sfx/shrapnel.asm"
-        .endscope
-        .scope SfxScript_87
-        .include "assets/mml/sfx/mantra.asm"
-        .endscope
-        .scope SfxScript_88
-        .include "assets/mml/sfx/sleep.asm"
-        .endscope
-        .scope SfxScript_89
-        .include "assets/mml/sfx/vanish.asm"
-        .endscope
-        .scope SfxScript_90
-        .include "assets/mml/sfx/runic_absorb.asm"
-        .endscope
-        .scope SfxScript_91
-        .include "assets/mml/sfx/steal.asm"
-        .endscope
-        .scope SfxScript_92
-        .include "assets/mml/sfx/reflect.asm"
-        .endscope
-        .scope SfxScript_93
-        .include "assets/mml/sfx/fenrir.asm"
-        .endscope
-        .scope SfxScript_94
-        .include "assets/mml/sfx/el_nino.asm"
-        .endscope
-        .scope SfxScript_95
-        .include "assets/mml/sfx/cleansweep.asm"
-        .endscope
-        .scope SfxScript_96
-        .include "assets/mml/sfx/event_hit.asm"
-        .endscope
-        .scope SfxScript_97
-        .include "assets/mml/sfx/sketch.asm"
-        .endscope
-        .scope SfxScript_98
-        .include "assets/mml/sfx/magitek_beam.asm"
-        .endscope
-        .scope SfxScript_99
-        .include "assets/mml/sfx/bio_blaster.asm"
-        .endscope
-        .scope SfxScript_100
-        .include "assets/mml/sfx/fire_dance.asm"
-        .endscope
-        .scope SfxScript_101
-        .include "assets/mml/sfx/retort.asm"
-        .endscope
-        .scope SfxScript_102
-        .include "assets/mml/sfx/sun_bath.asm"
-        .endscope
-        .scope SfxScript_103
-        .include "assets/mml/sfx/berserk.asm"
-        .endscope
-        .scope SfxScript_104
-        .include "assets/mml/sfx/lifeshaver.asm"
-        .endscope
-        .scope SfxScript_105
-        .include "assets/mml/sfx/plasma.asm"
-        .endscope
-        .scope SfxScript_106
-        .include "assets/mml/sfx/jump.asm"
-        .endscope
-        .scope SfxScript_107
-        .include "assets/mml/sfx/pearl_lore.asm"
-        .endscope
-        .scope SfxScript_108
-        .include "assets/mml/sfx/magitek_barrier.asm"
-        .endscope
-        .scope SfxScript_109
-        .include "assets/mml/sfx/magicite.asm"
-        .endscope
-        .scope SfxScript_110
-        .include "assets/mml/sfx/acid_rain.asm"
-        .endscope
-        .scope SfxScript_111
-        .include "assets/mml/sfx/slash.asm"
-        .endscope
-        .scope SfxScript_112
-        .include "assets/mml/sfx/slimer.asm"
-        .endscope
-        .scope SfxScript_113
-        .include "assets/mml/sfx/delta_hit.asm"
-        .endscope
-        .scope SfxScript_114
-        .include "assets/mml/sfx/surge.asm"
-        .endscope
-        .scope SfxScript_115
-        .include "assets/mml/sfx/sand_storm.asm"
-        .endscope
-        .scope SfxScript_116
-        .include "assets/mml/sfx/goner.asm"
-        .endscope
-        .scope SfxScript_117
-        .include "assets/mml/sfx/land_slide.asm"
-        .endscope
-        .scope SfxScript_118
-        .include "assets/mml/sfx/rage_dance.asm"
-        .endscope
-        .scope SfxScript_119
-        .include "assets/mml/sfx/haste_2.asm"
-        .endscope
-        .scope SfxScript_120
-        .include "assets/mml/sfx/magitek_step.asm"
-        .endscope
-        .scope SfxScript_121
-        .include "assets/mml/sfx/aqua_rake.asm"
-        .endscope
-        .scope SfxScript_122
-        .include "assets/mml/sfx/phantom.asm"
-        .endscope
-        .scope SfxScript_123
-        .include "assets/mml/sfx/flash_rain.asm"
-        .endscope
-        .scope SfxScript_124
-        .include "assets/mml/sfx/aura_bolt.asm"
-        .endscope
-        .scope SfxScript_125
-        .include "assets/mml/sfx/cura.asm"
-        .endscope
-        .scope SfxScript_126
-        .include "assets/mml/sfx/snare.asm"
-        .endscope
-        .scope SfxScript_127
-        .include "assets/mml/sfx/odin.asm"
-        .endscope
-        .scope SfxScript_128
-        .include "assets/mml/sfx/bahamut.asm"
-        .endscope
-        .scope SfxScript_129
-        .include "assets/mml/sfx/bismarck.asm"
-        .endscope
-        .scope SfxScript_130
-        .include "assets/mml/sfx/drill.asm"
-        .endscope
-        .scope SfxScript_131
-        .include "assets/mml/sfx/chocobop.asm"
-        .endscope
-        .scope SfxScript_132
-        .include "assets/mml/sfx/quasar.asm"
-        .endscope
-        .scope SfxScript_133
-        .include "assets/mml/sfx/l4_flare.asm"
-        .endscope
-        .scope SfxScript_134
-        .include "assets/mml/sfx/crusader.asm"
-        .endscope
-        .scope SfxScript_135
-        .include "assets/mml/sfx/rippler.asm"
-        .endscope
-        .scope SfxScript_136
-        .include "assets/mml/sfx/diffuser.asm"
-        .endscope
-        .scope SfxScript_137
-        .include "assets/mml/sfx/burning_house.asm"
-        .endscope
-        .scope SfxScript_138
-        .include "assets/mml/sfx/autocrossbow.asm"
-        .endscope
-        .scope SfxScript_139
-        .include "assets/mml/sfx/claw.asm"
-        .endscope
-        .scope SfxScript_140
-        .include "assets/mml/sfx/rod.asm"
-        .endscope
-        .scope SfxScript_141
-        .include "assets/mml/sfx/magicite_pickup.asm"
-        .endscope
-        .scope SfxScript_142
-        .include "assets/mml/sfx/cards.asm"
-        .endscope
-        .scope SfxScript_143
-        .include "assets/mml/sfx/confuser.asm"
-        .endscope
-        .scope SfxScript_144
-        .include "assets/mml/sfx/magitek_missile.asm"
-        .endscope
-        .scope SfxScript_145
-        .include "assets/mml/sfx/needles.asm"
-        .endscope
-        .scope SfxScript_146
-        .include "assets/mml/sfx/train_whistle.asm"
-        .endscope
-        .scope SfxScript_147
-        .include "assets/mml/sfx/stone_a.asm"
-        .endscope
-        .scope SfxScript_148
-        .include "assets/mml/sfx/throw.asm"
-        .endscope
-        .scope SfxScript_149
-        .include "assets/mml/sfx/net.asm"
-        .endscope
-        .scope SfxScript_150
-        .include "assets/mml/sfx/wall_switch.asm"
-        .endscope
-        .scope SfxScript_151
-        .include "assets/mml/sfx/dog_bark.asm"
-        .endscope
-        .scope SfxScript_152
-        .include "assets/mml/sfx/sfx_152.asm"
-        .endscope
-        .scope SfxScript_153
-        .include "assets/mml/sfx/snow_footstep.asm"
-        .endscope
-        .scope SfxScript_154
-        .include "assets/mml/sfx/sfx_154.asm"
-        .endscope
-        .scope SfxScript_155
-        .include "assets/mml/sfx/shock_wave_a.asm"
-        .endscope
-        .scope SfxScript_156
-        .include "assets/mml/sfx/atomic_ray_a.asm"
-        .endscope
-        .scope SfxScript_157
-        .include "assets/mml/sfx/step_mine.asm"
-        .endscope
-        .scope SfxScript_158
-        .include "assets/mml/sfx/regen.asm"
-        .endscope
-        .scope SfxScript_159
-        .include "assets/mml/sfx/flash.asm"
-        .endscope
-        .scope SfxScript_160
-        .include "assets/mml/sfx/shield_block.asm"
-        .endscope
-        .scope SfxScript_161
-        .include "assets/mml/sfx/imp_song.asm"
-        .endscope
-        .scope SfxScript_162
-        .include "assets/mml/sfx/gravity_bomb.asm"
-        .endscope
-        .scope SfxScript_163
-        .include "assets/mml/sfx/blaster.asm"
-        .endscope
-        .scope SfxScript_164
-        .include "assets/mml/sfx/sword_slash.asm"
-        .endscope
-        .scope SfxScript_165
-        .include "assets/mml/sfx/rumble.asm"
-        .endscope
-        .scope SfxScript_166
-        .include "assets/mml/sfx/treasure_chest.asm"
-        .endscope
-        .scope SfxScript_167
-        .include "assets/mml/sfx/sfx_167.asm"
-        .endscope
-        .scope SfxScript_168
-        .include "assets/mml/sfx/spear.asm"
-        .endscope
-        .scope SfxScript_169
-        .include "assets/mml/sfx/umaro_tackle.asm"
-        .endscope
-        .scope SfxScript_170
-        .include "assets/mml/sfx/white_wind.asm"
-        .endscope
-        .scope SfxScript_171
-        .include "assets/mml/sfx/flare_c.asm"
-        .endscope
-        .scope SfxScript_172
-        .include "assets/mml/sfx/quadra_slam.asm"
-        .endscope
-        .scope SfxScript_173
-        .include "assets/mml/sfx/sfx_173.asm"
-        .endscope
-        .scope SfxScript_174
-        .include "assets/mml/sfx/overcast.asm"
-        .endscope
-        .scope SfxScript_175
-        .include "assets/mml/sfx/tentacle.asm"
-        .endscope
-        .scope SfxScript_176
-        .include "assets/mml/sfx/force_field.asm"
-        .endscope
-        .scope SfxScript_177
-        .include "assets/mml/sfx/snowstorm.asm"
-        .endscope
-        .scope SfxScript_178
-        .include "assets/mml/sfx/mind_blast.asm"
-        .endscope
-        .scope SfxScript_179
-        .include "assets/mml/sfx/tritoch_event.asm"
-        .endscope
-        .scope SfxScript_180
-        .include "assets/mml/sfx/s_cross.asm"
-        .endscope
-        .scope SfxScript_181
-        .include "assets/mml/sfx/jump_land.asm"
-        .endscope
-        .scope SfxScript_182
-        .include "assets/mml/sfx/will_o_the_wisp.asm"
-        .endscope
-        .scope SfxScript_183
-        .include "assets/mml/sfx/flare_star.asm"
-        .endscope
-        .scope SfxScript_184
-        .include "assets/mml/sfx/whistle.asm"
-        .endscope
-        .scope SfxScript_185
-        .include "assets/mml/sfx/esper_terra_scream.asm"
-        .endscope
-        .scope SfxScript_186
-        .include "assets/mml/sfx/falling.asm"
-        .endscope
-        .scope SfxScript_187
-        .include "assets/mml/sfx/floor_switch.asm"
-        .endscope
-        .scope SfxScript_188
-        .include "assets/mml/sfx/revenge.asm"
-        .endscope
-        .scope SfxScript_189
-        .include "assets/mml/sfx/maduin.asm"
-        .endscope
-        .scope SfxScript_190
-        .include "assets/mml/sfx/odin_death.asm"
-        .endscope
-        .scope SfxScript_191
-        .include "assets/mml/sfx/cash_register.asm"
-        .endscope
-        .scope SfxScript_192
-        .include "assets/mml/sfx/bird_chirp.asm"
-        .endscope
-        .scope SfxScript_193
-        .include "assets/mml/sfx/battle_sfx.asm"
-        .endscope
-        .scope SfxScript_194
-        .include "assets/mml/sfx/parry.asm"
-        .endscope
-        .scope SfxScript_195
-        .include "assets/mml/sfx/esper_terra_zozo.asm"
-        .endscope
-        .scope SfxScript_196
-        .include "assets/mml/sfx/sfx_196.asm"
-        .endscope
-        .scope SfxScript_197
-        .include "assets/mml/sfx/menu_cure.asm"
-        .endscope
-        .scope SfxScript_198
-        .include "assets/mml/sfx/pre_blitz.asm"
-        .endscope
-        .scope SfxScript_199
-        .include "assets/mml/sfx/sfx_199.asm"
-        .endscope
-        .scope SfxScript_200
-        .include "assets/mml/sfx/sfx_200.asm"
-        .endscope
-        .scope SfxScript_201
-        .include "assets/mml/sfx/reverse_polarity.asm"
-        .endscope
-        .scope SfxScript_202
-        .include "assets/mml/sfx/stray_cat.asm"
-        .endscope
-        .scope SfxScript_203
-        .include "assets/mml/sfx/curaga_b.asm"
-        .endscope
-        .scope SfxScript_204
-        .include "assets/mml/sfx/security_checkpoint.asm"
-        .endscope
-        .scope SfxScript_205
-        .include "assets/mml/sfx/kefka_laugh.asm"
-        .endscope
-        .scope SfxScript_206
-        .include "assets/mml/sfx/splash.asm"
-        .endscope
-        .scope SfxScript_207
-        .include "assets/mml/sfx/golem.asm"
-        .endscope
-        .scope SfxScript_208
-        .include "assets/mml/sfx/applause.asm"
-        .endscope
-        .scope SfxScript_209
-        .include "assets/mml/sfx/save_point.asm"
-        .endscope
-        .scope SfxScript_210
-        .include "assets/mml/sfx/wave_cannon.asm"
-        .endscope
-        .scope SfxScript_211
-        .include "assets/mml/sfx/tek_laser.asm"
-        .endscope
-        .scope SfxScript_212
-        .include "assets/mml/sfx/blue_man.asm"
-        .endscope
-        .scope SfxScript_213
-        .include "assets/mml/sfx/big_guard.asm"
-        .endscope
-        .scope SfxScript_214
-        .include "assets/mml/sfx/blizzard_fist.asm"
-        .endscope
-        .scope SfxScript_215
-        .include "assets/mml/sfx/bubbles.asm"
-        .endscope
-        .scope SfxScript_216
-        .include "assets/mml/sfx/noiseblaster.asm"
-        .endscope
-        .scope SfxScript_217
-        .include "assets/mml/sfx/chocobo.asm"
-        .endscope
-        .scope SfxScript_218
-        .include "assets/mml/sfx/flail.asm"
-        .endscope
-        .scope SfxScript_219
-        .include "assets/mml/sfx/sfx_219.asm"
-        .endscope
-        .scope SfxScript_220
-        .include "assets/mml/sfx/pre_dance_a.asm"
-        .endscope
-        .scope SfxScript_221
-        .include "assets/mml/sfx/opera_fail.asm"
-        .endscope
-        .scope SfxScript_222
-        .include "assets/mml/sfx/mine_cart_brake.asm"
-        .endscope
-        .scope SfxScript_223
-        .include "assets/mml/sfx/elevator.asm"
-        .endscope
-        .scope SfxScript_224
-        .include "assets/mml/sfx/sfx_224.asm"
-        .endscope
-        .scope SfxScript_225
-        .include "assets/mml/sfx/auction_house.asm"
-        .endscope
-        .scope SfxScript_226
-        .include "assets/mml/sfx/sfx_226.asm"
-        .endscope
-        .scope SfxScript_227
-        .include "assets/mml/sfx/sealed_gate_thunder.asm"
-        .endscope
-        .scope SfxScript_228
-        .include "assets/mml/sfx/sfx_228.asm"
-        .endscope
-        .scope SfxScript_229
-        .include "assets/mml/sfx/revivify.asm"
-        .endscope
-        .scope SfxScript_230
-        .include "assets/mml/sfx/door_knock.asm"
-        .endscope
-        .scope SfxScript_231
-        .include "assets/mml/sfx/sfx_231.asm"
-        .endscope
-        .scope SfxScript_232
-        .include "assets/mml/sfx/big_footstep.asm"
-        .endscope
-        .scope SfxScript_233
-        .include "assets/mml/sfx/recovery_spring.asm"
-        .endscope
-        .scope SfxScript_234
-        .include "assets/mml/sfx/draining_water.asm"
-        .endscope
-        .scope SfxScript_235
-        .include "assets/mml/sfx/filling_water.asm"
-        .endscope
-        .scope SfxScript_236
-        .include "assets/mml/sfx/poison_dmg.asm"
-        .endscope
-        .scope SfxScript_237
-        .include "assets/mml/sfx/sfx_237.asm"
-        .endscope
-        .scope SfxScript_238
-        .include "assets/mml/sfx/blizzard_b.asm"
-        .endscope
-        .scope SfxScript_239
-        .include "assets/mml/sfx/boss_death_a.asm"
-        .endscope
-        .scope SfxScript_240
-        .include "assets/mml/sfx/cave_in.asm"
-        .endscope
-        .scope SfxScript_241
-        .include "assets/mml/sfx/sfx_241.asm"
-        .endscope
-        .scope SfxScript_242
-        .include "assets/mml/sfx/horz_fade_entry.asm"
-        .endscope
-        .scope SfxScript_243
-        .include "assets/mml/sfx/sfx_243.asm"
-        .endscope
-        .scope SfxScript_244
-        .include "assets/mml/sfx/engulf.asm"
-        .endscope
-        .scope SfxScript_245
-        .include "assets/mml/sfx/sfx_245.asm"
-        .endscope
-        .scope SfxScript_246
-        .include "assets/mml/sfx/boss_death_b.asm"
-        .endscope
-        .scope SfxScript_247
-        .include "assets/mml/sfx/fire_dmg.asm"
-        .endscope
-        .scope SfxScript_248
-        .include "assets/mml/sfx/shadow_edge.asm"
-        .endscope
-        .scope SfxScript_249
-        .include "assets/mml/sfx/pre_dance_b.asm"
-        .endscope
-        .scope SfxScript_250
-        .include "assets/mml/sfx/sfx_250.asm"
-        .endscope
-        .scope SfxScript_251
-        .include "assets/mml/sfx/screams.asm"
-        .endscope
-        .scope SfxScript_252
-        .include "assets/mml/sfx/control.asm"
-        .endscope
-        .scope SfxScript_253
-        .endscope
-        .scope SfxScript_254
-        .endscope
-        .scope SfxScript_255
-        .endscope
+        inc_sfx_script PRE_LORE, "pre_lore"
+        inc_sfx_script PRE_BLACK, "pre_black"
+        inc_sfx_script PRE_WHITE_EFFECT, "pre_white_effect"
+        inc_sfx_script PRE_GENJU_A, "pre_genju_a"
+        inc_sfx_script ESCAPE, "escape"
+        inc_sfx_script ULTIMA, "ultima"
+        inc_sfx_script QUAKE, "quake"
+        inc_sfx_script HASTE, "haste"
+        inc_sfx_script PALIDOR, "palidor"
+        inc_sfx_script SCAN, "scan"
+        inc_sfx_script RASP_A, "rasp_a"
+        inc_sfx_script RASP_B, "rasp_b"
+        inc_sfx_script SHIVA, "shiva"
+        inc_sfx_script MISS, "miss"
+        inc_sfx_script RAMUH, "ramuh"
+        inc_sfx_script SIREN, "siren"
+        inc_sfx_script BUM_RUSH, "bum_rush"
+        inc_sfx_script ALEXANDR_A, "alexandr_a"
+        inc_sfx_script ALEXANDR_B, "alexandr_b"
+        inc_sfx_script FLARE_B, "flare_b"
+        inc_sfx_script PHOENIX, "phoenix"
+        inc_sfx_script THUNDAGA, "thundaga"
+        inc_sfx_script FIRE, "fire"
+        inc_sfx_script BLIZZARD, "blizzard"
+        inc_sfx_script DRAIN, "drain"
+        inc_sfx_script FIRAGA, "firaga"
+        inc_sfx_script METEOR, "meteor"
+        inc_sfx_script TREASURE_POT, "treasure_pot"
+        inc_sfx_script AIR_ANCHOR, "air_anchor"
+        inc_sfx_script SMOKE_BOMB, "smoke_bomb"
+        inc_sfx_script FENIX_DOWN, "fenix_down"
+        inc_sfx_script DEMI, "demi"
+        inc_sfx_script POISON, "poison"
+        inc_sfx_script PUMMEL, "pummel"
+        inc_sfx_script BIO, "bio"
+        inc_sfx_script ESUNA, "esuna"
+        inc_sfx_script DEZONE, "dezone"
+        inc_sfx_script TERRATO, "terrato"
+        inc_sfx_script IFRIT, "ifrit"
+        inc_sfx_script STARLET, "starlet"
+        inc_sfx_script EVENT_JUMP, "event_jump"
+        inc_sfx_script CURE_B, "cure_b"
+        inc_sfx_script CURE_A, "cure_a"
+        inc_sfx_script TORNADO, "tornado"
+        inc_sfx_script DOOR_OPEN, "door_open"
+        inc_sfx_script MONSTER_DEATH, "monster_death"
+        inc_sfx_script SWORD, "sword"
+        inc_sfx_script ARISE, "arise"
+        inc_sfx_script GRAND_TRAIN, "grand_train"
+        inc_sfx_script FLARE_A, "flare_a"
+        inc_sfx_script SOUL_OUT, "soul_out"
+        inc_sfx_script PUNCH, "punch"
+        inc_sfx_script SFX_34, "sfx_34"
+        inc_sfx_script DISPEL, "dispel"
+        inc_sfx_script BLIZZARA_A, "blizzara_a"
+        inc_sfx_script BLIZZARA_B, "blizzara_b"
+        inc_sfx_script SLOW, "slow"
+        inc_sfx_script CONFUSE, "confuse"
+        inc_sfx_script KIRIN, "kirin"
+        inc_sfx_script CARBUNKL, "carbunkl"
+        inc_sfx_script SHOAT, "shoat"
+        inc_sfx_script THUNDARA, "thundara"
+        inc_sfx_script HOLY, "holy"
+        inc_sfx_script MELTDOWN, "meltdown"
+        inc_sfx_script PRE_BUSHIDO, "pre_bushido"
+        inc_sfx_script CALMNESS, "calmness"
+        inc_sfx_script FIRA, "fira"
+        inc_sfx_script THUNDER, "thunder"
+        inc_sfx_script RUNIC, "runic"
+        inc_sfx_script SHELL, "shell"
+        inc_sfx_script PRE_GENJU_B, "pre_genju_b"
+        inc_sfx_script QUICK_A, "quick_a"
+        inc_sfx_script SAFE, "safe"
+        inc_sfx_script WRENCH, "wrench"
+        inc_sfx_script CHAINSAW, "chainsaw"
+        inc_sfx_script RAISE_A, "raise_a"
+        inc_sfx_script WARP, "warp"
+        inc_sfx_script BLIZZAGA, "blizzaga"
+        inc_sfx_script DOOM, "doom"
+        inc_sfx_script LAGOMORPH, "lagomorph"
+        inc_sfx_script SHOCK_B, "shock_b"
+        inc_sfx_script XFER, "xfer"
+        inc_sfx_script SHOCK_A, "shock_a"
+        inc_sfx_script BREAK_A, "break_a"
+        inc_sfx_script CLEAVE, "cleave"
+        inc_sfx_script KITTY, "kitty"
+        inc_sfx_script SHRAPNEL, "shrapnel"
+        inc_sfx_script MANTRA, "mantra"
+        inc_sfx_script SLEEP, "sleep"
+        inc_sfx_script VANISH, "vanish"
+        inc_sfx_script RUNIC_ABSORB, "runic_absorb"
+        inc_sfx_script STEAL, "steal"
+        inc_sfx_script REFLECT, "reflect"
+        inc_sfx_script FENRIR, "fenrir"
+        inc_sfx_script EL_NINO, "el_nino"
+        inc_sfx_script CLEANSWEEP, "cleansweep"
+        inc_sfx_script EVENT_HIT, "event_hit"
+        inc_sfx_script SKETCH, "sketch"
+        inc_sfx_script MAGITEK_BEAM, "magitek_beam"
+        inc_sfx_script BIO_BLASTER, "bio_blaster"
+        inc_sfx_script FIRE_DANCE, "fire_dance"
+        inc_sfx_script RETORT, "retort"
+        inc_sfx_script SUN_BATH, "sun_bath"
+        inc_sfx_script BERSERK, "berserk"
+        inc_sfx_script LIFESHAVER, "lifeshaver"
+        inc_sfx_script PLASMA, "plasma"
+        inc_sfx_script JUMP, "jump"
+        inc_sfx_script PEARL_LORE, "pearl_lore"
+        inc_sfx_script MAGITEK_BARRIER, "magitek_barrier"
+        inc_sfx_script MAGICITE, "magicite"
+        inc_sfx_script ACID_RAIN, "acid_rain"
+        inc_sfx_script SLASH, "slash"
+        inc_sfx_script SLIMER, "slimer"
+        inc_sfx_script DELTA_HIT, "delta_hit"
+        inc_sfx_script SURGE, "surge"
+        inc_sfx_script SAND_STORM, "sand_storm"
+        inc_sfx_script GONER, "goner"
+        inc_sfx_script LAND_SLIDE, "land_slide"
+        inc_sfx_script RAGE_DANCE, "rage_dance"
+        inc_sfx_script HASTE_2, "haste_2"
+        inc_sfx_script MAGITEK_STEP, "magitek_step"
+        inc_sfx_script AQUA_RAKE, "aqua_rake"
+        inc_sfx_script PHANTOM, "phantom"
+        inc_sfx_script FLASH_RAIN, "flash_rain"
+        inc_sfx_script AURA_BOLT, "aura_bolt"
+        inc_sfx_script CURA, "cura"
+        inc_sfx_script SNARE, "snare"
+        inc_sfx_script ODIN, "odin"
+        inc_sfx_script BAHAMUT, "bahamut"
+        inc_sfx_script BISMARCK, "bismarck"
+        inc_sfx_script DRILL, "drill"
+        inc_sfx_script CHOCOBOP, "chocobop"
+        inc_sfx_script QUASAR, "quasar"
+        inc_sfx_script L4_FLARE, "l4_flare"
+        inc_sfx_script CRUSADER, "crusader"
+        inc_sfx_script RIPPLER, "rippler"
+        inc_sfx_script DIFFUSER, "diffuser"
+        inc_sfx_script BURNING_HOUSE, "burning_house"
+        inc_sfx_script AUTOCROSSBOW, "autocrossbow"
+        inc_sfx_script CLAW, "claw"
+        inc_sfx_script ROD, "rod"
+        inc_sfx_script MAGICITE_PICKUP, "magicite_pickup"
+        inc_sfx_script CARDS, "cards"
+        inc_sfx_script CONFUSER, "confuser"
+        inc_sfx_script MAGITEK_MISSILE, "magitek_missile"
+        inc_sfx_script NEEDLES, "needles"
+        inc_sfx_script TRAIN_WHISTLE, "train_whistle"
+        inc_sfx_script STONE_A, "stone_a"
+        inc_sfx_script THROW, "throw"
+        inc_sfx_script NET, "net"
+        inc_sfx_script WALL_SWITCH, "wall_switch"
+        inc_sfx_script DOG_BARK, "dog_bark"
+        inc_sfx_script SFX_152, "sfx_152"
+        inc_sfx_script SNOW_FOOTSTEP, "snow_footstep"
+        inc_sfx_script SFX_154, "sfx_154"
+        inc_sfx_script SHOCK_WAVE_A, "shock_wave_a"
+        inc_sfx_script ATOMIC_RAY_A, "atomic_ray_a"
+        inc_sfx_script STEP_MINE, "step_mine"
+        inc_sfx_script REGEN, "regen"
+        inc_sfx_script FLASH, "flash"
+        inc_sfx_script SHIELD_BLOCK, "shield_block"
+        inc_sfx_script IMP_SONG, "imp_song"
+        inc_sfx_script GRAVITY_BOMB, "gravity_bomb"
+        inc_sfx_script BLASTER, "blaster"
+        inc_sfx_script SWORD_SLASH, "sword_slash"
+        inc_sfx_script RUMBLE, "rumble"
+        inc_sfx_script TREASURE_CHEST, "treasure_chest"
+        inc_sfx_script SFX_167, "sfx_167"
+        inc_sfx_script SPEAR, "spear"
+        inc_sfx_script UMARO_TACKLE, "umaro_tackle"
+        inc_sfx_script WHITE_WIND, "white_wind"
+        inc_sfx_script FLARE_C, "flare_c"
+        inc_sfx_script QUADRA_SLAM, "quadra_slam"
+        inc_sfx_script SFX_173, "sfx_173"
+        inc_sfx_script OVERCAST, "overcast"
+        inc_sfx_script TENTACLE, "tentacle"
+        inc_sfx_script FORCE_FIELD, "force_field"
+        inc_sfx_script SNOWSTORM, "snowstorm"
+        inc_sfx_script MIND_BLAST, "mind_blast"
+        inc_sfx_script TRITOCH_EVENT, "tritoch_event"
+        inc_sfx_script S_CROSS, "s_cross"
+        inc_sfx_script JUMP_LAND, "jump_land"
+        inc_sfx_script WILL_O_THE_WISP, "will_o_the_wisp"
+        inc_sfx_script FLARE_STAR, "flare_star"
+        inc_sfx_script WHISTLE, "whistle"
+        inc_sfx_script ESPER_TERRA_SCREAM, "esper_terra_scream"
+        inc_sfx_script FALLING, "falling"
+        inc_sfx_script FLOOR_SWITCH, "floor_switch"
+        inc_sfx_script REVENGE, "revenge"
+        inc_sfx_script MADUIN, "maduin"
+        inc_sfx_script ODIN_DEATH, "odin_death"
+        inc_sfx_script CASH_REGISTER, "cash_register"
+        inc_sfx_script BIRD_CHIRP, "bird_chirp"
+        inc_sfx_script BATTLE_SFX, "battle_sfx"
+        inc_sfx_script PARRY, "parry"
+        inc_sfx_script ESPER_TERRA_ZOZO, "esper_terra_zozo"
+        inc_sfx_script SFX_196, "sfx_196"
+        inc_sfx_script MENU_CURE, "menu_cure"
+        inc_sfx_script PRE_BLITZ, "pre_blitz"
+        inc_sfx_script SFX_199, "sfx_199"
+        inc_sfx_script SFX_200, "sfx_200"
+        inc_sfx_script REVERSE_POLARITY, "reverse_polarity"
+        inc_sfx_script STRAY_CAT, "stray_cat"
+        inc_sfx_script CURAGA_B, "curaga_b"
+        inc_sfx_script SECURITY_CHECKPOINT, "security_checkpoint"
+        inc_sfx_script KEFKA_LAUGH, "kefka_laugh"
+        inc_sfx_script SPLASH, "splash"
+        inc_sfx_script GOLEM, "golem"
+        inc_sfx_script APPLAUSE, "applause"
+        inc_sfx_script SAVE_POINT, "save_point"
+        inc_sfx_script WAVE_CANNON, "wave_cannon"
+        inc_sfx_script TEK_LASER, "tek_laser"
+        inc_sfx_script BLUE_MAN, "blue_man"
+        inc_sfx_script BIG_GUARD, "big_guard"
+        inc_sfx_script BLIZZARD_FIST, "blizzard_fist"
+        inc_sfx_script BUBBLES, "bubbles"
+        inc_sfx_script NOISEBLASTER, "noiseblaster"
+        inc_sfx_script CHOCOBO, "chocobo"
+        inc_sfx_script FLAIL, "flail"
+        inc_sfx_script SFX_219, "sfx_219"
+        inc_sfx_script PRE_DANCE_A, "pre_dance_a"
+        inc_sfx_script OPERA_FAIL, "opera_fail"
+        inc_sfx_script MINE_CART_BRAKE, "mine_cart_brake"
+        inc_sfx_script ELEVATOR, "elevator"
+        inc_sfx_script SFX_224, "sfx_224"
+        inc_sfx_script AUCTION_HOUSE, "auction_house"
+        inc_sfx_script SFX_226, "sfx_226"
+        inc_sfx_script SEALED_GATE_THUNDER, "sealed_gate_thunder"
+        inc_sfx_script SFX_228, "sfx_228"
+        inc_sfx_script REVIVIFY, "revivify"
+        inc_sfx_script DOOR_KNOCK, "door_knock"
+        inc_sfx_script SFX_231, "sfx_231"
+        inc_sfx_script BIG_FOOTSTEP, "big_footstep"
+        inc_sfx_script RECOVERY_SPRING, "recovery_spring"
+        inc_sfx_script DRAINING_WATER, "draining_water"
+        inc_sfx_script FILLING_WATER, "filling_water"
+        inc_sfx_script POISON_DMG, "poison_dmg"
+        inc_sfx_script SFX_237, "sfx_237"
+        inc_sfx_script BLIZZARD_B, "blizzard_b"
+        inc_sfx_script BOSS_DEATH_A, "boss_death_a"
+        inc_sfx_script CAVE_IN, "cave_in"
+        inc_sfx_script SFX_241, "sfx_241"
+        inc_sfx_script HORZ_FADE_ENTRY, "horz_fade_entry"
+        inc_sfx_script SFX_243, "sfx_243"
+        inc_sfx_script ENGULF, "engulf"
+        inc_sfx_script SFX_245, "sfx_245"
+        inc_sfx_script BOSS_DEATH_B, "boss_death_b"
+        inc_sfx_script FIRE_DMG, "fire_dmg"
+        inc_sfx_script SHADOW_EDGE, "shadow_edge"
+        inc_sfx_script PRE_DANCE_B, "pre_dance_b"
+        inc_sfx_script SFX_250, "sfx_250"
+        inc_sfx_script SCREAMS, "screams"
+        inc_sfx_script CONTROL, "control"
+
+        end_fixed_block
+        end_spc_block
 
 ; set undefined sfx pointers to zero
-.repeat 256, i
-        .ifdef .ident(.sprintf("SfxScript_%d", i))::Channel1
-                .ident(.sprintf("SfxScript_%d_1", i)) := .ident(.sprintf("SfxScript_%d", i))::Channel1
-        .else
-                .ident(.sprintf("SfxScript_%d_1", i)) := SfxStart - $3000
-        .endif
-        .ifdef .ident(.sprintf("SfxScript_%d", i))::Channel2
-                .ident(.sprintf("SfxScript_%d_2", i)) := .ident(.sprintf("SfxScript_%d", i))::Channel2
-        .else
-                .ident(.sprintf("SfxScript_%d_2", i)) := SfxStart - $3000
+.repeat SFX_SCRIPT::COUNT, i
+        .ifndef array_item SFX_SCRIPT, i
+                array_item SFX_SCRIPT, {i} := SFX_SCRIPT::BASE_PTR
         .endif
 .endrep
-
-; c5/3c4e
-        .res $10
-
-        end_spc_block
 
 ; ------------------------------------------------------------------------------
