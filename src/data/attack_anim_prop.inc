@@ -366,8 +366,8 @@ ATTACK_ANIM_PROP_INC = 1
         WARP_STONE                      ; 358
         DRIED_MEAT                      ; 359
         SMOKE_ENTRY                     ; 360
-        CEILING_EXIT                    ; 361
-        CEILING_ENTRY                   ; 362
+        TOP_EXIT                        ; 361
+        TOP_ENTRY                       ; 362
         SIDE_EXIT                       ; 363
         SIDE_ENTRY                      ; 364
         WATER_EXIT                      ; 365

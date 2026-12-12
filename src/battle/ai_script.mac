@@ -175,27 +175,6 @@ AI_SCRIPT_MAC = 1
         .endif
 .endmac
 
-.enum MONSTER_ENTRY_EXIT_ANIM
-        INSTANT
-        SMOKE
-        TOP
-        SIDE
-        WATER
-        CEILING
-        SAND
-        SIDE_TOGETHER
-        FADE_DOWN
-        FADE_UP
-        MATERIALIZE
-        FADE_HORIZONTAL
-        BOSS_DEATH
-        FLASH
-        CHADARNOOK
-        KEFKA_ENTRY
-        SCROLL_BG
-        KEFKA_DEATH
-.endenum
-
 .mac _op_monster_entry_exit op, monster_mask, anim
         ai_cmd_op MONSTER_ENTRY_EXIT
         .byte MONSTER_ENTRY_EXIT_ANIM::anim
@@ -269,85 +248,85 @@ AI_SCRIPT_MAC = 1
 ; flash monster red (umaro)
 .mac flash_red monster_slot
         ai_cmd_op MONSTER_ANIM
-        .byte $00, MONSTER_MASK::monster_slot, 0
+        .byte MONSTER_ANIM::FLASH_RED, MONSTER_MASK::monster_slot, 0
 .endmac
 
 ; move monster back 8 pixels (slow)
 .mac move_back_slow monster_slot
         ai_cmd_op MONSTER_ANIM
-        .byte $01, MONSTER_MASK::monster_slot, 0
+        .byte MONSTER_ANIM::MOVE_BACK_SLOW, MONSTER_MASK::monster_slot, 0
 .endmac
 
 ; move monster forward 8 pixels (slow)
 .mac move_forward_slow monster_slot
         ai_cmd_op MONSTER_ANIM
-        .byte $02, MONSTER_MASK::monster_slot, 0
+        .byte MONSTER_ANIM::MOVE_FORWARD_SLOW, MONSTER_MASK::monster_slot, 0
 .endmac
 
 ; move monster back 8 pixels (fast)
-.mac move_back_fast monster_slot
+.mac move_back_8 monster_slot
         ai_cmd_op MONSTER_ANIM
-        .byte $03, MONSTER_MASK::monster_slot, 0
+        .byte MONSTER_ANIM::MOVE_BACK_8, MONSTER_MASK::monster_slot, 0
 .endmac
 
 ; move monster forward 8 pixels (fast)
-.mac move_forward_fast monster_slot
+.mac move_forward_8 monster_slot
         ai_cmd_op MONSTER_ANIM
-        .byte $04, MONSTER_MASK::monster_slot, 0
+        .byte MONSTER_ANIM::MOVE_FORWARD_8, MONSTER_MASK::monster_slot, 0
 .endmac
 
 ; characters run from left to right side of the screen
 .mac chars_run_right
         ai_cmd_op MONSTER_ANIM
-        .byte $05, 0, 0
+        .byte MONSTER_ANIM::CHARS_RUN_RIGHT, 0, 0
 .endmac
 
 ; characters run from right to left side of the screen
 .mac chars_run_left
         ai_cmd_op MONSTER_ANIM
-        .byte $06, 0, 0
+        .byte MONSTER_ANIM::CHARS_RUN_LEFT, 0, 0
 .endmac
 
 ; move monster back 64 pixels
 .mac move_back_64 monster_slot
         ai_cmd_op MONSTER_ANIM
-        .byte $07, MONSTER_MASK::monster_slot, 0
+        .byte MONSTER_ANIM::MOVE_BACK_64, MONSTER_MASK::monster_slot, 0
 .endmac
 
 ; move monster forward 64 pixels
 .mac move_forward_64 monster_slot
         ai_cmd_op MONSTER_ANIM
-        .byte $08, MONSTER_MASK::monster_slot, 0
+        .byte MONSTER_ANIM::MOVE_FORWARD_64, MONSTER_MASK::monster_slot, 0
 .endmac
 
 ; play sound effect
 .mac sfx sfx_id, pan
         ai_cmd_op MONSTER_ANIM
-        .byte $09, pan, sfx_id
+        .byte MONSTER_ANIM::SFX, pan, sfx_id
 .endmac
 
 ; show kefka head animation
 .mac kefka_head monster_slot
         ai_cmd_op MONSTER_ANIM
-        .byte $0a, MONSTER_MASK::monster_slot, 0
+        .byte MONSTER_ANIM::KEFKA_HEAD, MONSTER_MASK::monster_slot, 0
 .endmac
 
 ; long monster glow (atma)
-.mac long_glow monster_slot
+.mac glow_long monster_slot
         ai_cmd_op MONSTER_ANIM
-        .byte $0b, MONSTER_MASK::monster_slot, 0
+        .byte MONSTER_ANIM::GLOW_LONG, MONSTER_MASK::monster_slot, 0
 .endmac
 
 ; short monster glow (atma)
-.mac short_glow monster_slot
+.mac glow_short monster_slot
         ai_cmd_op MONSTER_ANIM
-        .byte $0c, MONSTER_MASK::monster_slot, 0
+        .byte MONSTER_ANIM::GLOW_SHORT, MONSTER_MASK::monster_slot, 0
 .endmac
 
 ; kefka death animation
 .mac kefka_death monster_slot
         ai_cmd_op MONSTER_ANIM
-        .byte $0d, MONSTER_MASK::monster_slot, 0
+        .byte MONSTER_ANIM::KEFKA_DEATH, MONSTER_MASK::monster_slot, 0
 .endmac
 
 ; reset the timer for this monster

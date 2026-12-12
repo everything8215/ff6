@@ -727,8 +727,7 @@ GetMPCost:
         lda     #$ff
         sta     near w7e3a95       ; don't allow battle to end
         pla
-        array_op bra, MONSTER_ENTRY_EXIT, MONSTER_ENTRY_EXIT::HIDE_MONSTERS
-        ; bra     array_item MONSTER_ENTRY_EXIT, MONSTER_ENTRY_EXIT::HIDE_MONSTERS
+        bra     array_item MONSTER_ENTRY_EXIT, MONSTER_ENTRY_EXIT::HIDE_MONSTERS
 
 ; ------------------------------------------------------------------------------
 

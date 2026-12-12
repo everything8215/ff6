@@ -5075,19 +5075,19 @@ AttackGfxProp:
 
 ; ------------------------------------------------------------------------------
 
-; 554: CEILING_ENTRY_SPRITE
-        attack_gfx_prop CEILING_ENTRY_SPRITE
+; 554: TOP_ENTRY_SPRITE
+        attack_gfx_prop TOP_ENTRY_SPRITE
         is_2bpp
-        inc_anim_frames "ceiling_entry_sprite", 0
+        inc_anim_frames "top_entry_sprite", 0
         tile_offset 60
         end_attack_gfx_prop
 
 ; ------------------------------------------------------------------------------
 
-; 555: CEILING_EXIT_SPRITE
-        attack_gfx_prop CEILING_EXIT_SPRITE
+; 555: TOP_EXIT_SPRITE
+        attack_gfx_prop TOP_EXIT_SPRITE
         is_2bpp
-        inc_anim_frames "ceiling_exit_sprite", 0
+        inc_anim_frames "top_exit_sprite", 0
         tile_offset 60
         end_attack_gfx_prop
 

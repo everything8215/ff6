@@ -2909,10 +2909,10 @@ _d0103e:
 
 ; ------------------------------------------------------------------------------
 
-; [ Animation Script $022B: Monster Exit $02: Ceiling (sprite) ]
+; [ Animation Script $022B: Monster Exit $02: Top (sprite) ]
 
 ; d0/1088
-        anim_script_label CEILING_EXIT_SPRITE
+        anim_script_label TOP_EXIT_SPRITE
         anim_script SPRITE
         match_target_dir
         fixed_draw_order
@@ -2929,10 +2929,10 @@ _d0103e:
 
 ; ------------------------------------------------------------------------------
 
-; [ Animation Script $022A: Monster Entry $02: Ceiling (sprite) ]
+; [ Animation Script $022A: Monster Entry $02: Top (sprite) ]
 
 ; d0/109c
-        anim_script_label CEILING_ENTRY_SPRITE
+        anim_script_label TOP_ENTRY_SPRITE
         anim_script SPRITE
         match_target_dir
         fixed_draw_order

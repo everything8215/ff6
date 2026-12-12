@@ -4137,9 +4137,9 @@ AttackAnimProp:
 
 ; ------------------------------------------------------------------------------
 
-; 361: CEILING_EXIT
-        attack_anim_prop CEILING_EXIT
-        sprite_script CEILING_EXIT_SPRITE
+; 361: TOP_EXIT
+        attack_anim_prop TOP_EXIT
+        sprite_script TOP_EXIT_SPRITE
         sprite_pal BLIZZARD_SPRITE
         init_fn 16
         delay 4
@@ -4147,9 +4147,9 @@ AttackAnimProp:
 
 ; ------------------------------------------------------------------------------
 
-; 362: CEILING_ENTRY
-        attack_anim_prop CEILING_ENTRY
-        sprite_script CEILING_ENTRY_SPRITE
+; 362: TOP_ENTRY
+        attack_anim_prop TOP_ENTRY
+        sprite_script TOP_ENTRY_SPRITE
         sprite_pal BLIZZARD_SPRITE
         init_fn 16
         delay 4

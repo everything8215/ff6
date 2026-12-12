@@ -2014,7 +2014,7 @@ PortraitTaskTbl:
         lda     #12
         sta     near wTaskProp::w7e3349,x
         shorta
-        array_op bra, PORTRAIT_TASK, PORTRAIT_TASK::WAIT_SLIDE
+        bra     array_item PORTRAIT_TASK, PORTRAIT_TASK::WAIT_SLIDE
 
 ; ------------------------------------------------------------------------------
 

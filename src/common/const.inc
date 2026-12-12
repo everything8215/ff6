@@ -2496,6 +2496,48 @@ CHAR_PROP_FIXED_EQUIP                   = %00010000
         COUNT
 .endenum
 
+.enum MONSTER_ENTRY_EXIT_ANIM
+        INSTANT
+        SMOKE
+        TOP
+        SIDE
+        WATER
+        FLOAT
+        SAND
+        SIDE_INSTANT
+        FADE_DOWN
+        FADE_UP
+        MATERIALIZE
+        HORZ_FADE
+        BOSS_DEATH
+        FLASH
+        CHADARNOOK
+        KEFKA_ENTRY
+        SCROLL_BG
+        KEFKA_DEATH
+
+        COUNT
+.endenum
+
+.enum MONSTER_ANIM
+        FLASH_RED
+        MOVE_BACK_SLOW
+        MOVE_FORWARD_SLOW
+        MOVE_BACK_8
+        MOVE_FORWARD_8
+        CHARS_RUN_RIGHT
+        CHARS_RUN_LEFT
+        MOVE_BACK_64
+        MOVE_FORWARD_64
+        SFX
+        KEFKA_HEAD
+        GLOW_LONG
+        GLOW_SHORT
+        KEFKA_DEATH
+
+        COUNT ;= 14
+.endenum
+
 .enum BATTLE_EVENT_CMD
         BATTLE_MSG                      ; = 0
         BATTLE_DLG                      ; = 1

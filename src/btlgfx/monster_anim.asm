@@ -1,16 +1,78 @@
 ; ------------------------------------------------------------------------------
 
 .enum MONSTER_EXIT_SCRIPT
-        COUNT = 18
+        COUNT = MONSTER_ENTRY_EXIT_ANIM::COUNT
 .endenum
 
 .enum MONSTER_ENTRY_SCRIPT
-        COUNT = 18
+        COUNT = MONSTER_ENTRY_EXIT_ANIM::COUNT
 .endenum
 
 .enum MONSTER_ANIM_SCRIPT
-        COUNT = 14
+        COUNT = MONSTER_ANIM::COUNT
 .endenum
+
+.enum MONSTER_ANIM_CMD
+        RESET_ANIM
+        EXEC_ANIM
+        SINGLE_ANIM
+        EXIT_ANIM
+        ENTRY_ANIM
+        CHAR_ANIM
+
+        COUNT ;= 6
+
+        TERMINATE_CHAR = $fe
+        TERMINATE_MONSTER = $ff
+.endenum
+
+.mac monster_anim_script script_id
+        array_label MONSTER_ANIM_SCRIPT, MONSTER_ANIM::script_id
+.endmac
+
+.mac monster_entry_script script_id
+        array_label MONSTER_ENTRY_SCRIPT, MONSTER_ENTRY_EXIT_ANIM::script_id
+.endmac
+
+.mac monster_exit_script script_id
+        array_label MONSTER_EXIT_SCRIPT, MONSTER_ENTRY_EXIT_ANIM::script_id
+.endmac
+
+.mac reset_anim
+        .byte MONSTER_ANIM_CMD::RESET_ANIM
+.endmac
+
+.mac exec_anim
+        .byte MONSTER_ANIM_CMD::EXEC_ANIM
+.endmac
+
+.mac single_anim anim_id
+        .byte MONSTER_ANIM_CMD::SINGLE_ANIM
+        .word attack_anim_prop_offset anim_id
+.endmac
+
+.mac exit_anim anim_id
+        .byte MONSTER_ANIM_CMD::EXIT_ANIM
+        .word attack_anim_prop_offset anim_id
+.endmac
+
+.mac entry_anim anim_id
+        .byte MONSTER_ANIM_CMD::ENTRY_ANIM
+        .word attack_anim_prop_offset anim_id
+.endmac
+
+.mac char_anim anim_id
+        .byte MONSTER_ANIM_CMD::CHAR_ANIM
+        .word attack_anim_prop_offset anim_id
+.endmac
+
+.mac end_script_char
+        .byte MONSTER_ANIM_CMD::TERMINATE_CHAR
+.endmac
+
+.mac end_script
+        .byte MONSTER_ANIM_CMD::TERMINATE_MONSTER
+.endmac
 
 ; ------------------------------------------------------------------------------
 
@@ -25,150 +87,178 @@ MonsterEntryScriptPtrs:
 ; ------------------------------------------------------------------------------
 
 ; monster entry/exit animation scripts
-        array_label MONSTER_ENTRY_SCRIPT, 14
-@e533:  .byte   $00,$04
-        .word   attack_anim_prop_offset CHARDARNOOK_ENTRY
-        .byte   $01,$ff
+        monster_entry_script CHADARNOOK
+        reset_anim
+        entry_anim CHARDARNOOK_ENTRY
+        exec_anim
+        end_script
 
-        array_label MONSTER_EXIT_SCRIPT, 14
-@e539:  .byte   $00,$03
-        .word   attack_anim_prop_offset CHARDARNOOK_EXIT
-        .byte   $01,$ff
+        monster_exit_script CHADARNOOK
+        reset_anim
+        exit_anim CHARDARNOOK_EXIT
+        exec_anim
+        end_script
 
-        array_label MONSTER_EXIT_SCRIPT, 0
-        array_label MONSTER_EXIT_SCRIPT, 13
-        array_label MONSTER_EXIT_SCRIPT, 15
-        array_label MONSTER_EXIT_SCRIPT, 16
-        array_label MONSTER_EXIT_SCRIPT, 17
-        array_label MONSTER_ENTRY_SCRIPT, 0
-        array_label MONSTER_ENTRY_SCRIPT, 12
-        array_label MONSTER_ENTRY_SCRIPT, 13
-        array_label MONSTER_ENTRY_SCRIPT, 16
-        array_label MONSTER_ENTRY_SCRIPT, 17
-@e53f:  .byte   $ff
+        monster_exit_script INSTANT
+        monster_exit_script FLASH
+        monster_exit_script KEFKA_ENTRY
+        monster_exit_script SCROLL_BG
+        monster_exit_script KEFKA_DEATH
+        monster_entry_script INSTANT
+        monster_entry_script BOSS_DEATH
+        monster_entry_script FLASH
+        monster_entry_script SCROLL_BG
+        monster_entry_script KEFKA_DEATH
+        end_script
 
-        array_label MONSTER_ENTRY_SCRIPT, 1
-@e540:  .byte   $00,$04
-        .word   attack_anim_prop_offset SMOKE_ENTRY
-        .byte   $01,$ff
+        monster_entry_script SMOKE
+        reset_anim
+        entry_anim SMOKE_ENTRY
+        exec_anim
+        end_script
 
-        array_label MONSTER_EXIT_SCRIPT, 1
-@e546:  .byte   $00,$03
-        .word   attack_anim_prop_offset SMOKE_EXIT
-        .byte   $01,$ff
+        monster_exit_script SMOKE
+        reset_anim
+        exit_anim SMOKE_EXIT
+        exec_anim
+        end_script
 
-        array_label MONSTER_ENTRY_SCRIPT, 2
-@e54c:  .byte   $00,$04
-        .word   attack_anim_prop_offset CEILING_ENTRY
-        .byte   $01,$ff
+        monster_entry_script TOP
+        reset_anim
+        entry_anim TOP_ENTRY
+        exec_anim
+        end_script
 
-        array_label MONSTER_EXIT_SCRIPT, 2
-@e552:  .byte   $00,$03
-        .word   attack_anim_prop_offset CEILING_EXIT
-        .byte   $01,$ff
+        monster_exit_script TOP
+        reset_anim
+        exit_anim TOP_EXIT
+        exec_anim
+        end_script
 
-        array_label MONSTER_ENTRY_SCRIPT, 3
-@e558:  .byte   $00,$04
-        .word   attack_anim_prop_offset SIDE_ENTRY
-        .byte   $01,$ff
+        monster_entry_script SIDE
+        reset_anim
+        entry_anim SIDE_ENTRY
+        exec_anim
+        end_script
 
-        array_label MONSTER_EXIT_SCRIPT, 3
-@e55e:  .byte   $00,$03
-        .word   attack_anim_prop_offset SIDE_EXIT
-        .byte   $01,$ff
+        monster_exit_script SIDE
+        reset_anim
+        exit_anim SIDE_EXIT
+        exec_anim
+        end_script
 
-        array_label MONSTER_ENTRY_SCRIPT, 4
-@e564:  .byte   $00,$04
-        .word   attack_anim_prop_offset WATER_ENTRY
-        .byte   $01,$ff
+        monster_entry_script WATER
+        reset_anim
+        entry_anim WATER_ENTRY
+        exec_anim
+        end_script
 
-        array_label MONSTER_EXIT_SCRIPT, 4
-@e56a:  .byte   $00,$03
-        .word   attack_anim_prop_offset WATER_EXIT
-        .byte   $01,$ff
+        monster_exit_script WATER
+        reset_anim
+        exit_anim WATER_EXIT
+        exec_anim
+        end_script
 
-        array_label MONSTER_ENTRY_SCRIPT, 5
-@e570:  .byte   $00,$04
-        .word   attack_anim_prop_offset FLOAT_ENTRY
-        .byte   $01,$ff
+        monster_entry_script FLOAT
+        reset_anim
+        entry_anim FLOAT_ENTRY
+        exec_anim
+        end_script
 
-        array_label MONSTER_EXIT_SCRIPT, 5
-@e576:  .byte   $00,$03
-        .word   attack_anim_prop_offset FLOAT_EXIT
-        .byte   $01,$ff
+        monster_exit_script FLOAT
+        reset_anim
+        exit_anim FLOAT_EXIT
+        exec_anim
+        end_script
 
-        array_label MONSTER_ENTRY_SCRIPT, 6
-@e57c:  .byte   $00,$04
-        .word   attack_anim_prop_offset SAND_ENTRY
-        .byte   $01,$ff
+        monster_entry_script SAND
+        reset_anim
+        entry_anim SAND_ENTRY
+        exec_anim
+        end_script
 
-        array_label MONSTER_EXIT_SCRIPT, 6
-@e582:  .byte   $00,$03
-        .word   attack_anim_prop_offset SAND_EXIT
-        .byte   $01,$ff
+        monster_exit_script SAND
+        reset_anim
+        exit_anim SAND_EXIT
+        exec_anim
+        end_script
 
-        array_label MONSTER_ENTRY_SCRIPT, 8
-@e588:  .byte   $00,$04
-        .word   attack_anim_prop_offset FADE_DOWN_ENTRY
-        .byte   $01,$ff
+        monster_entry_script FADE_DOWN
+        reset_anim
+        entry_anim FADE_DOWN_ENTRY
+        exec_anim
+        end_script
 
-        array_label MONSTER_EXIT_SCRIPT, 8
-@e58e:  .byte   $00,$03
-        .word   attack_anim_prop_offset FADE_DOWN_EXIT
-        .byte   $01,$ff
+        monster_exit_script FADE_DOWN
+        reset_anim
+        exit_anim FADE_DOWN_EXIT
+        exec_anim
+        end_script
 
-        array_label MONSTER_ENTRY_SCRIPT, 9
-@e594:  .byte   $00,$04
-        .word   attack_anim_prop_offset FADE_UP_ENTRY
-        .byte   $01,$ff
+        monster_entry_script FADE_UP
+        reset_anim
+        entry_anim FADE_UP_ENTRY
+        exec_anim
+        end_script
 
-        array_label MONSTER_EXIT_SCRIPT, 9
-@e59a:  .byte   $00,$03
-        .word   attack_anim_prop_offset FADE_UP_EXIT
-        .byte   $01,$ff
+        monster_exit_script FADE_UP
+        reset_anim
+        exit_anim FADE_UP_EXIT
+        exec_anim
+        end_script
 
-        array_label MONSTER_ENTRY_SCRIPT, 10
-@e5a0:  .byte   $00,$04
-        .word   attack_anim_prop_offset MATERIALIZE_ENTRY
-        .byte   $01,$ff
+        monster_entry_script MATERIALIZE
+        reset_anim
+        entry_anim MATERIALIZE_ENTRY
+        exec_anim
+        end_script
 
-        array_label MONSTER_EXIT_SCRIPT, 10
-@e5a6:  .byte   $00,$03
-        .word   attack_anim_prop_offset MATERIALIZE_EXIT
-        .byte   $01,$ff
+        monster_exit_script MATERIALIZE
+        reset_anim
+        exit_anim MATERIALIZE_EXIT
+        exec_anim
+        end_script
 
-        array_label MONSTER_ENTRY_SCRIPT, 11
-@e5ac:  .byte   $00,$04
-        .word   attack_anim_prop_offset HORZ_FADE_ENTRY
-        .byte   $01,$ff
+        monster_entry_script HORZ_FADE
+        reset_anim
+        entry_anim HORZ_FADE_ENTRY
+        exec_anim
+        end_script
 
-        array_label MONSTER_EXIT_SCRIPT, 11
-@e5b2:  .byte   $00,$03
-        .word   attack_anim_prop_offset HORZ_FADE_EXIT
-        .byte   $01,$ff
+        monster_exit_script HORZ_FADE
+        reset_anim
+        exit_anim HORZ_FADE_EXIT
+        exec_anim
+        end_script
 
-        array_label MONSTER_EXIT_SCRIPT, 12
-@e5b8:  .byte   $00,$03
-        .word   attack_anim_prop_offset BOSS_DEATH
-        .byte   $01,$ff
+        monster_exit_script BOSS_DEATH
+        reset_anim
+        exit_anim BOSS_DEATH
+        exec_anim
+        end_script
 
-; unused
-@e5be:  .byte   $00,$e0,$ff
+; unused, not clear what this was intended to be
+        reset_anim
+        .byte   $e0
+        end_script
 
-        array_label MONSTER_ENTRY_SCRIPT, 7
-@e5c1:  .byte   $00,$04
-        .word   attack_anim_prop_offset SIDE_ENTRY_INSTANT
-        .byte   $01,$ff
+        monster_entry_script SIDE_INSTANT
+        reset_anim
+        entry_anim SIDE_ENTRY_INSTANT
+        exec_anim
+        end_script
 
-        array_label MONSTER_EXIT_SCRIPT, 7
-@e5c7:  .byte   $00,$03
-        .word   attack_anim_prop_offset SIDE_EXIT_INSTANT
-        .byte   $01,$ff
+        monster_exit_script SIDE_INSTANT
+        reset_anim
+        exit_anim SIDE_EXIT_INSTANT
+        exec_anim
+        end_script
 
-        array_label MONSTER_ENTRY_SCRIPT, 15
-@e5cd:  .byte   $00,$04
-        .word   attack_anim_prop_offset KEFKA_ENTRY
-        .byte   $01,$ff
+        monster_entry_script KEFKA_ENTRY
+        reset_anim
+        entry_anim KEFKA_ENTRY
+        exec_anim
+        end_script
 
 ; ------------------------------------------------------------------------------
 
@@ -183,86 +273,99 @@ MonsterAnimScriptPtrs:
 MonsterAnimScript:
 
 ; final kefka death animation
-        array_label MONSTER_ANIM_SCRIPT, 13
-@e5ef:  .byte   $00,$04
-        .word   attack_anim_prop_offset KEFKA_DEATH
-        .byte   $01,$ff
+        monster_anim_script KEFKA_DEATH
+        reset_anim
+        entry_anim KEFKA_DEATH
+        exec_anim
+        end_script
 
 ; short atma glow
-        array_label MONSTER_ANIM_SCRIPT, 12
-@e5f5:  .byte   $00,$04
-        .word   attack_anim_prop_offset MONSTER_GLOW_SHORT
-        .byte   $01,$ff
+        monster_anim_script GLOW_SHORT
+        reset_anim
+        entry_anim MONSTER_GLOW_SHORT
+        exec_anim
+        end_script
 
 ; long atma glow
-        array_label MONSTER_ANIM_SCRIPT, 11
-@e5fb:  .byte   $00,$04
-        .word   attack_anim_prop_offset MONSTER_GLOW_LONG
-        .byte   $01,$ff
+        monster_anim_script GLOW_LONG
+        reset_anim
+        entry_anim MONSTER_GLOW_LONG
+        exec_anim
+        end_script
 
 ; final kefka disembodied head
-        array_label MONSTER_ANIM_SCRIPT, 10
-@e601:  .byte   $00,$04
-        .word   attack_anim_prop_offset KEFKA_HEAD
-        .byte   $01,$ff
+        monster_anim_script KEFKA_HEAD
+        reset_anim
+        entry_anim KEFKA_HEAD
+        exec_anim
+        end_script
 
 ; all characters run from left to right side of screen (unused)
-        array_label MONSTER_ANIM_SCRIPT, 5
-@e607:  .byte   $00,$05
-        .word   attack_anim_prop_offset CHARS_RUN_RIGHT
-        .byte   $01,$fe
+        monster_anim_script CHARS_RUN_RIGHT
+        reset_anim
+        char_anim CHARS_RUN_RIGHT
+        exec_anim
+        end_script_char
 
 ; all characters run from right to left side of screen (SrBehemoth)
-        array_label MONSTER_ANIM_SCRIPT, 6
-@e60d:  .byte   $00,$05
-        .word   attack_anim_prop_offset CHARS_RUN_LEFT
-        .byte   $01,$fe
+        monster_anim_script CHARS_RUN_LEFT
+        reset_anim
+        char_anim CHARS_RUN_LEFT
+        exec_anim
+        end_script_char
 
 ; play sound effect (Telstar/Chaser/Dadaluma)
 ; handled manually (see below)
-        array_label MONSTER_ANIM_SCRIPT, 9
+        monster_anim_script SFX
 
 ; flash monster red (Ultros/Umaro)
-        array_label MONSTER_ANIM_SCRIPT, 0
-@e613:  .byte   $00,$04
-        .word   attack_anim_prop_offset FLASH_RED
-        .byte   $01,$ff
+        monster_anim_script FLASH_RED
+        reset_anim
+        entry_anim FLASH_RED
+        exec_anim
+        end_script
 
 ; move monster back 8 pixels (slowly, Ultros)
-        array_label MONSTER_ANIM_SCRIPT, 1
-@e619:  .byte   $00,$04
-        .word   attack_anim_prop_offset MOVE_BACK_SLOW
-        .byte   $01,$ff
+        monster_anim_script MOVE_BACK_SLOW
+        reset_anim
+        entry_anim MOVE_BACK_SLOW
+        exec_anim
+        end_script
 
 ; move monster forward 8 pixels (slowly, Ultros)
-        array_label MONSTER_ANIM_SCRIPT, 2
-@e61f:  .byte   $00,$04
-        .word   attack_anim_prop_offset MOVE_FORWARD_SLOW
-        .byte   $01,$ff
+        monster_anim_script MOVE_FORWARD_SLOW
+        reset_anim
+        entry_anim MOVE_FORWARD_SLOW
+        exec_anim
+        end_script
 
 ; move monster back 8 pixels (instantly, Pugs)
-        array_label MONSTER_ANIM_SCRIPT, 3
-@e625:  .byte   $00,$04
-        .word   attack_anim_prop_offset MOVE_BACK_8
-        .byte   $01,$ff
+        monster_anim_script MOVE_BACK_8
+        reset_anim
+        entry_anim MOVE_BACK_8
+        exec_anim
+        end_script
 
 ; move monster forward 8 pixels (instantly, Pugs/Master Pug)
-        array_label MONSTER_ANIM_SCRIPT, 4
-@e62b:  .byte   $00,$04
-        .word   attack_anim_prop_offset MOVE_FORWARD_8
-        .byte   $01,$ff
+        monster_anim_script MOVE_FORWARD_8
+        reset_anim
+        entry_anim MOVE_FORWARD_8
+        exec_anim
+        end_script
 
 ; move monster back 64 pixels (instantly, Ultros/Pugs/Master Pug)
-        array_label MONSTER_ANIM_SCRIPT, 7
-@e631:  .byte   $00,$04
-        .word   attack_anim_prop_offset MOVE_BACK_64
-        .byte   $01,$ff
+        monster_anim_script MOVE_BACK_64
+        reset_anim
+        entry_anim MOVE_BACK_64
+        exec_anim
+        end_script
 
 ; move monster forward 64 pixels (instantly, unused)
-        array_label MONSTER_ANIM_SCRIPT, 8
-@e637:  .byte   $00,$04
-        .word   attack_anim_prop_offset MOVE_FORWARD_64
-        .byte   $01,$ff
+        monster_anim_script MOVE_FORWARD_64
+        reset_anim
+        entry_anim MOVE_FORWARD_64
+        exec_anim
+        end_script
 
 ; ------------------------------------------------------------------------------
 
@@ -274,7 +377,7 @@ DoMonsterAnim:
         sta     near w7ee9fc       ; target monster
         dey
         lda     (z76),y     ; ai command $fa subcommand
-        cmp     #$09
+        cmp     #MONSTER_ANIM::SFX
         bne     @e659       ; branch if not $09 (play sound effect)
 
 ; play sound effect
@@ -303,11 +406,11 @@ DoMonsterEntryExit:
 @e668:  jsr     WaitLine160_near
         ldy     #1
         lda     (z76),y     ; entry/exit type
-        cmp     #$0d
+        cmp     #MONSTER_ENTRY_EXIT_ANIM::FLASH
         bne     @e67a       ; branch if not $0d (flash in/out)
         jsr     _c2e806
         jmp     _c2e88e
-@e67a:  cmp     #$11
+@e67a:  cmp     #MONSTER_ENTRY_EXIT_ANIM::KEFKA_DEATH
         bne     @e691       ; branch if not $11 (final kefka death)
 
 ; final kefka death
@@ -339,10 +442,10 @@ mon_mode_chg_main:
 _e6b1:  lda     #^*
         sta     z8f_B
 @e6b5:  lda     [z8f]
-        cmp     #$ff
-        beq     @e6cb       ; branch if end of data
-        cmp     #$fe
-        beq     @e6d0       ;
+        cmp     #MONSTER_ANIM_CMD::TERMINATE_MONSTER
+        beq     @e6cb                   ; branch if end of data
+        cmp     #MONSTER_ANIM_CMD::TERMINATE_CHAR
+        beq     @e6d0
         asl
         tax
         jsr     (near MonsterAnimCmdTbl,x)
@@ -351,16 +454,12 @@ _e6b1:  lda     #^*
         sty     z8f
         bra     @e6b5
 @e6cb:  lda     #$ff
-        sta     near w7e6191                 ; show all monsters
+        sta     near w7e6191            ; show all monsters
 @e6d0:  lda     near w7e2f2f
-        sta     near w7e201e
+        sta     near w7e201e            ; show relevant characters
         rtl
 
 ; ------------------------------------------------------------------------------
-
-.enum MONSTER_ANIM_CMD
-        COUNT = 6
-.endenum
 
 ; monster animation script command jump table
 MonsterAnimCmdTbl:
@@ -577,12 +676,12 @@ get_mode_bit:
 ; ------------------------------------------------------------------------------
 
 ; number of frames to wait to show monsters flashing out
-_c2e84c:
+MonsterFlashExitTbl:
 @e84c:  .byte   12,11,10,9,8,7,6,7,4,3,2,2,2,2,2,2
         .byte   2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
 
 ; number of frames to wait to show monsters flashing in
-_c2e86c:
+MonsterFlashEntryTbl:
 @e86c:  .byte   2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
         .byte   2,2,2,2,2,2,2,2,3,4,5,6,7,8,9,10
         .byte   11,12
@@ -600,13 +699,13 @@ mode_chg_00:
         sta     near w7e201e
         lda     near w7eecb3
         tax
-        lda     f:_c2e84c,x
+        lda     f:MonsterFlashExitTbl,x
         jsl     WaitA_far
         lda     near w7ee9fc                 ; monsters entering
         sta     near w7e201e
         lda     near w7eecb3
         tax
-        lda     f:_c2e86c,x
+        lda     f:MonsterFlashEntryTbl,x
         jsl     WaitA_far
         inc     near w7eecb3
         lda     near w7eecb3
@@ -619,3 +718,15 @@ mode_chg_00:
         rtl
 
 ; ------------------------------------------------------------------------------
+
+
+.delmac monster_anim_script
+.delmac monster_entry_script
+.delmac monster_exit_script
+.delmac reset_anim
+.delmac exec_anim
+.delmac single_anim
+.delmac exit_anim
+.delmac entry_anim
+.delmac char_anim
+.delmac end_script

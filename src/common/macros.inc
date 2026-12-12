@@ -292,10 +292,6 @@ PSW_C = %00000001
         array_item array, {index} := *
 .endmac
 
-.mac array_op op, array, index
-        op array_item array, index
-.endmac
-
 ; PTR_OFFSET gets added to every pointer
 ; BASE_PTR gets subtracted from every pointer
 .mac _ptr_tbl op, label, count

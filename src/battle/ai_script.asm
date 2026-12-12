@@ -1164,7 +1164,7 @@ ai_script CHASER
 
         if_battle_id 122
         if_self_dead
-                kill_monsters_wait MONSTER_1, FADE_HORIZONTAL
+                kill_monsters_wait MONSTER_1, HORZ_FADE
                 sfx 48, 241
                 restore_monsters MONSTER_5, TOP
                 restore_monsters MONSTER_4, TOP
@@ -3495,9 +3495,9 @@ ai_script GUARDIAN_BOSS
                 wait
                 dlg $65
 ; Vast energy focused
-                short_glow MONSTER_1
-                short_glow MONSTER_1
-                short_glow MONSTER_1
+                glow_short MONSTER_1
+                glow_short MONSTER_1
+                glow_short MONSTER_1
                 set_target NOTHING
                 attack FLARE_STAR
                 clr_monster_switch 4
@@ -3940,7 +3940,7 @@ ai_script SRBEHEMOTH_UNDEAD
         end
 
         if_self_dead
-                kill_monsters ALL, FADE_HORIZONTAL
+                kill_monsters ALL, HORZ_FADE
                 end_if
         if_hit
                 attack BATTLE, NOTHING, NOTHING
@@ -3958,7 +3958,7 @@ ai_script PUGS
                 show_monsters MONSTER_3, MATERIALIZE
                 end_if
         if_self_in_slot MONSTER_3
-                move_forward_fast MONSTER_3
+                move_forward_8 MONSTER_3
                 attack BATTLE
                 add_monster_var 1
                 end_if
@@ -3971,7 +3971,7 @@ ai_script PUGS
                 show_monsters MONSTER_4, MATERIALIZE
                 end_if
         if_self_in_slot MONSTER_4
-                move_forward_fast MONSTER_4
+                move_forward_8 MONSTER_4
                 attack BATTLE
                 add_monster_var 1
                 end_if
@@ -3984,14 +3984,14 @@ ai_script PUGS
                 show_monsters MONSTER_5, MATERIALIZE
                 end_if
         if_self_in_slot MONSTER_5
-                move_forward_fast MONSTER_5
+                move_forward_8 MONSTER_5
                 attack BATTLE
                 add_monster_var 1
                 end_if
         end
 
         if_self_dead
-                kill_monsters SELF, FADE_HORIZONTAL
+                kill_monsters SELF, HORZ_FADE
                 end_if
         if_self_in_slot MONSTER_3
         if_cmd FIGHT
@@ -3999,7 +3999,7 @@ ai_script PUGS
                 if_battle_var_greater 36, 2
                 if_battle_var_greater 0, 3
                         set_battle_var 0, 0
-                        move_back_fast MONSTER_3
+                        move_back_8 MONSTER_3
                         sub_monster_var 1
                         end_if
         if_self_in_slot MONSTER_4
@@ -4008,7 +4008,7 @@ ai_script PUGS
                 if_battle_var_greater 36, 2
                 if_battle_var_greater 1, 3
                         set_battle_var 1, 0
-                        move_back_fast MONSTER_4
+                        move_back_8 MONSTER_4
                         sub_monster_var 1
                         end_if
         if_self_in_slot MONSTER_5
@@ -4017,7 +4017,7 @@ ai_script PUGS
                 if_battle_var_greater 36, 2
                 if_battle_var_greater 2, 3
                         set_battle_var 2, 0
-                        move_back_fast MONSTER_5
+                        move_back_8 MONSTER_5
                         sub_monster_var 1
                         end_if
         if_cmd MAGIC
@@ -4115,7 +4115,7 @@ ai_script VARGAS
                 end_if
         if_attack PUMMEL
                 battle_event VARGAS_DEFEATED
-                kill_monsters ALL, FADE_HORIZONTAL
+                kill_monsters ALL, HORZ_FADE
                 end_if
         if_hit
         if_hp SELF, 10880
@@ -4895,13 +4895,13 @@ ai_script ATMAWEAPON
                 set_status SHELL
                 set_status SAFE
                 set_status HASTE
-                short_glow MONSTER_1
+                glow_short MONSTER_1
                 attack NOTHING, NOTHING, NOTHING
                 wait
-                short_glow MONSTER_1
+                glow_short MONSTER_1
                 attack NOTHING, NOTHING, NOTHING
                 wait
-                long_glow MONSTER_1
+                glow_long MONSTER_1
                 set_target NOTHING
                 attack FLARE_STAR
                 clr_monster_switch 0
@@ -5048,7 +5048,7 @@ ai_script SRBEHEMOTH
 
         if_monsters_dead MONSTER_1
                 set_battle_switch 10, 0
-                hide_monsters SELF, FADE_HORIZONTAL
+                hide_monsters SELF, HORZ_FADE
                 dlg $7c
 ; Enemy’s coming from behind!
                 chars_run_left
@@ -5444,7 +5444,7 @@ ai_script HIDON
                 end_if
         if_monster_switch_clr 0
         if_num_monsters 1
-                short_glow MONSTER_1
+                glow_short MONSTER_1
                 set_target NOTHING
                 attack GRANDTRAIN
                 clr_battle_switch 0, 0
@@ -5494,7 +5494,7 @@ ai_script HIDON
 ai_script KATANASOUL
         if_monster_switch_clr 0
         if_battle_timer 40
-                short_glow MONSTER_1
+                glow_short MONSTER_1
                 dlg $63
 ; KatanaSoul’s power up!
                 set_target SELF
@@ -5598,8 +5598,8 @@ ai_script DOOM
                 add_battle_var 3, 1
                 if_hp SELF, 32640
                 if_monster_switch_clr 1
-                        short_glow MONSTER_1
-                        short_glow MONSTER_1
+                        glow_short MONSTER_1
+                        glow_short MONSTER_1
                         dlg $88
 ; Doom’s aura is shaking!
                         set_target SELF
@@ -6083,7 +6083,7 @@ ai_script SIEGFRIED_2
         end
 
         if_self_dead
-                kill_monsters ALL, FADE_HORIZONTAL
+                kill_monsters ALL, HORZ_FADE
                 end_if
         end_retal
 
@@ -6169,7 +6169,7 @@ ai_script MASTER_PUG
         if_monster_timer 15
                 reset_monster_timer
                 attack WALLCHANGE
-                move_forward_fast MONSTER_3
+                move_forward_8 MONSTER_3
                 add_battle_var 3, 1
                 if_battle_var_greater 3, 7
                         set_battle_var 3, 0
@@ -7585,7 +7585,7 @@ ai_script KEFKA_VS_LEO
         end
 
         if_self_dead
-                hide_monsters MONSTER_2, FADE_HORIZONTAL
+                hide_monsters MONSTER_2, HORZ_FADE
                 battle_event KEFKA_KILLS_LEO
                 end_battle
                 end_retal
@@ -7721,13 +7721,13 @@ ai_script ATMA
         if_monster_switch_set 0
                 dlg $83
 ; Unknown light surrounded Atma!
-                short_glow MONSTER_1
+                glow_short MONSTER_1
                 attack NOTHING
                 wait
-                short_glow MONSTER_1
+                glow_short MONSTER_1
                 attack NOTHING
                 wait
-                long_glow MONSTER_1
+                glow_long MONSTER_1
                 set_target NOTHING
                 attack ULTIMA
                 clr_monster_switch 0
@@ -7747,7 +7747,7 @@ ai_script ATMA
                 end_if
         if_monster_switch_clr 3
                 dlg $8b
-                long_glow MONSTER_1
+                glow_long MONSTER_1
                 set_monster_switch 3
                 end_if
         attack FIRAGA, BLIZZAGA, S_CROSS

@@ -52,8 +52,6 @@ if __name__ == '__main__':
 
     mml_path = sys.argv[1]
     asm_path = sys.argv[2]
-    # mml_root, mml_ext = os.path.splitext(mml_path)
-    # asm_path = mml_root + '.asm'
 
     mml = []
     # read mml file
