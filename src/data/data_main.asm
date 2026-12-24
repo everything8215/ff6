@@ -23,6 +23,7 @@
         .include "level_up.asm"
         .include "magic_prop.asm"
         .include "map_parallax.asm"
+        .include "map_prop.asm"
         .include "metamorph_prop.asm"
         .include "monster_prop.asm"
         .include "natural_magic.asm"

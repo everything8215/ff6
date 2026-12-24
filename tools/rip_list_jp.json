@@ -3153,10 +3153,6 @@
       "asset_range": "0xD8DD00-0xD8DFB7"
     },
     {
-      "asset_path": "assets/data/field/map_prop.bin",
-      "asset_range": "0xED8F00-0xEDC47E"
-    },
-    {
       "asset_path": "assets/data/field/map_pal_anim_prop.bin",
       "asset_range": "0xC0975A-0xC097D1"
     },

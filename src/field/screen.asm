@@ -44,10 +44,10 @@ UseDefault:
 
 ; window mask settings
 WindowSelectTbl:
-        .byte   $33,$03,$f3,$00         ; default
-        .byte   $b3,$03,$f3,$00
-        .byte   $ff,$0f,$ff,$00
-        .byte   $33,$0f,$f3,$00
+        .byte   $33,$03,$f3,$00         ; MAP_WINDOW_MASK::DEFAULT
+        .byte   $b3,$03,$f3,$00         ; MAP_WINDOW_MASK::IMP_CAMP_FLASHLIGHT
+        .byte   $ff,$0f,$ff,$00         ; MAP_WINDOW_MASK::EBOTS_ROCK_FLASHLIGHT
+        .byte   $33,$0f,$f3,$00         ; MAP_WINDOW_MASK::KEFKAS_TOWER_SPOTLIGHT
 .endproc  ; SetWindowSelect
 
 ; ------------------------------------------------------------------------------

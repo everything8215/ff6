@@ -1,8 +1,10 @@
+        .include "src/data/map_prop.inc"
+
 ; ------------------------------------------------------------------------------
 
-.a8
-.i16
-.segment "field_code"
+        .a8
+        .i16
+        .segment "field_code"
 
 ; ------------------------------------------------------------------------------
 
@@ -16,7 +18,7 @@ LoadMapCharGfx_ext:
 ; If the starting map is less than 3 the game will load a world map when reset
 
 StartingMapIndex:
-@0004:  .word   3
+@0004:  .word   MAP_PROP::EMPTY
 
 StartingMapX:
 @0006:  .byte   8

@@ -198,13 +198,13 @@ NPCProp:
 ; ------------------------------------------------------------------------------
 
 ; no npcs on world maps
-        array_label NPC_PROP, 0
-        array_label NPC_PROP, 1
-        array_label NPC_PROP, 2
+        array_label NPC_PROP, MAP_PROP::WORLD_OF_BALANCE
+        array_label NPC_PROP, MAP_PROP::WORLD_OF_RUIN
+        array_label NPC_PROP, MAP_PROP::SERPENT_TRENCH
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 3
+        array_label NPC_PROP, MAP_PROP::EMPTY
 
         special_npc_prop {4, 4}, $03a0, {0, 0}
                 npc_32x32
@@ -236,7 +236,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 4
+        array_label NPC_PROP, MAP_PROP::SHADOWS_DREAM
 
         npc_prop {8, 11}, $043f
                 npc_no_react
@@ -261,7 +261,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 5
+        array_label NPC_PROP, MAP_PROP::MOG_NARRATION
 
         npc_prop {0, 0}, $03ff
                 npc_dir DOWN
@@ -271,7 +271,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 6
+        array_label NPC_PROP, MAP_PROP::BLACKJACK_EXT
 
         npc_prop {14, 4}, $0459
                 npc_event _caf47b
@@ -290,7 +290,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 7
+        array_label NPC_PROP, MAP_PROP::BLACKJACK_INT
 
         npc_prop {12, 8}, $0456
                 npc_event _cb2007
@@ -458,7 +458,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 8
+        array_label NPC_PROP, MAP_PROP::BLACKJACK_PARLOR
 
         npc_prop {109, 40}, $0458
                 npc_event _cb1b0e
@@ -470,7 +470,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 9
+        array_label NPC_PROP, MAP_PROP::THREE_SCENARIOS
 
         npc_prop {5, 8}, $0329
                 npc_event _ca84ab
@@ -521,7 +521,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 10
+        array_label NPC_PROP, MAP_PROP::BLACKJACK_EXT_CUTSCENES
 
         special_npc_prop {0, 0}, $0300, {0, 0}
                 npc_speed FAST
@@ -634,7 +634,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 11
+        array_label NPC_PROP, MAP_PROP::FALCON_EXT
 
         npc_prop {15, 8}, $03f3
                 npc_dir LEFT
@@ -644,7 +644,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 12
+        array_label NPC_PROP, MAP_PROP::FALCON_INT
 
         npc_prop {21, 49}, $0388
                 npc_event _ca3f13
@@ -761,7 +761,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 13
+        array_label NPC_PROP, MAP_PROP::BLACKJACK_EXT_CRASHING
 
         npc_prop {15, 4}, $0300
                 npc_dir LEFT
@@ -849,11 +849,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 14
+        array_label NPC_PROP, MAP_PROP::CHOC_STABLE_EXT_WOB
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 15
+        array_label NPC_PROP, MAP_PROP::CHOC_STABLE_INT
 
         npc_prop {85, 42}, $0692
                 npc_no_react
@@ -883,11 +883,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 16
+        array_label NPC_PROP, MAP_PROP::CHOC_STABLE_EXT_WOR
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 17
+        array_label NPC_PROP, MAP_PROP::FALCON_EXT_CUTSCENES
 
         special_npc_prop {1, 9}, $03ff, {0, 0}
                 npc_anim TWO_FRAMES, SPECIAL
@@ -996,11 +996,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 18
+        array_label NPC_PROP, MAP_PROP::NARSHE_MOUNTAIN_INTRO
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 19
+        array_label NPC_PROP, MAP_PROP::NARSHE_SOUTH_EXT_INTRO
 
         npc_prop {0, 0}, $0604
                 npc_dir UP
@@ -1034,7 +1034,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 20
+        array_label NPC_PROP, MAP_PROP::NARSHE_SOUTH_EXT_WOB
 
         npc_prop {23, 30}, $0600
                 npc_event _ccd1ef
@@ -1215,7 +1215,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 21
+        array_label NPC_PROP, MAP_PROP::NARSHE_NORTH_EXT_WOB
 
         npc_prop {37, 25}, $063f
                 npc_dir LEFT
@@ -1231,7 +1231,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 22
+        array_label NPC_PROP, MAP_PROP::NARSHE_HILLS_MAZE_WOB
 
         npc_prop {19, 37}, $0612
                 npc_event _ccbca0
@@ -1411,7 +1411,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 23
+        array_label NPC_PROP, MAP_PROP::NARSHE_CLIFFS_WOB
 
         special_npc_prop {8, 11}, $0613, {0, 0}
                 npc_32x32
@@ -1506,7 +1506,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 24
+        array_label NPC_PROP, MAP_PROP::NARSHE_WEAPON_SHOP
 
         npc_prop {28, 10}, $0600
                 npc_event _ccd24d
@@ -1536,7 +1536,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 25
+        array_label NPC_PROP, MAP_PROP::NARSHE_ARMOR_SHOP
 
         npc_prop {6, 7}, $0600
                 npc_event _ccd262
@@ -1547,7 +1547,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 26
+        array_label NPC_PROP, MAP_PROP::NARSHE_ITEM_SHOP
 
         npc_prop {44, 8}, $0600
                 npc_event _ccd28c
@@ -1558,7 +1558,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 27
+        array_label NPC_PROP, MAP_PROP::NARSHE_RELIC_SHOP
 
         npc_prop {64, 7}, $0600
                 npc_event _ccd277
@@ -1569,7 +1569,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 28
+        array_label NPC_PROP, MAP_PROP::NARSHE_INN
 
         npc_prop {8, 38}, $0600
                 npc_event _ccd2a7
@@ -1580,11 +1580,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 29
+        array_label NPC_PROP, MAP_PROP::NARSHE_CAFE
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 30
+        array_label NPC_PROP, MAP_PROP::NARSHE_OTHER_ROOMS
 
         npc_prop {64, 29}, $0602
                 npc_event _ccd1e7
@@ -1782,11 +1782,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 31
+        array_label NPC_PROP, MAP_PROP::NARSHE_CHOCOBO_STABLE
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 32
+        array_label NPC_PROP, MAP_PROP::NARSHE_SOUTH_EXT_WOR
 
         npc_prop {39, 46}, $068a
                 npc_dir DOWN
@@ -1844,11 +1844,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 33
+        array_label NPC_PROP, MAP_PROP::NARSHE_NORTH_EXT_WOR
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 34
+        array_label NPC_PROP, MAP_PROP::NARSHE_HILLS_MAZE_WOR
 
         npc_prop {25, 5}, $0632
                 npc_no_react
@@ -1868,7 +1868,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 35
+        array_label NPC_PROP, MAP_PROP::NARSHE_CLIFFS_WOR
 
         special_npc_prop {8, 11}, $068c, {0, 0}
                 npc_32x32
@@ -1888,19 +1888,19 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 36
+        array_label NPC_PROP, MAP_PROP::NARSHE_NORTH_CAVES_WOR
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 37
+        array_label NPC_PROP, MAP_PROP::NARSHE_3_PARTY_CAVE_WOR
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 38
+        array_label NPC_PROP, MAP_PROP::NARSHE_SOUTH_CAVES_WOR
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 39
+        array_label NPC_PROP, MAP_PROP::NARSHE_NORTH_EXT_INTRO
 
         npc_prop {0, 0}, $0604
                 npc_dir UP
@@ -1928,11 +1928,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 40
+        array_label NPC_PROP, MAP_PROP::NARSHE_CAVES_UNUSED
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 41
+        array_label NPC_PROP, MAP_PROP::NARSHE_WHELK_CAVE_INTRO
 
         npc_prop {42, 4}, $0604
                 npc_dir UP
@@ -1950,7 +1950,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 42
+        array_label NPC_PROP, MAP_PROP::NARSHE_TRITOCHS_CAVE_INTRO
 
         special_npc_prop {86, 7}, $0605, {0, 0}
                 npc_32x32
@@ -1962,11 +1962,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 43
+        array_label NPC_PROP, MAP_PROP::NARSHE_TRITOCHS_CAVE_WOB
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 44
+        array_label NPC_PROP, MAP_PROP::NARSHE_MOOGLE_CAVE_WOR
 
         npc_prop {121, 46}, $068d
                 npc_event _cc396c
@@ -1977,15 +1977,15 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 45
+        array_label NPC_PROP, MAP_PROP::MAP_45
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 46
+        array_label NPC_PROP, MAP_PROP::MAP_46
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 47
+        array_label NPC_PROP, MAP_PROP::SOUTH_FIGARO_EXT_SNEAKING_OUT
 
         npc_prop {52, 42}, $0300
                 npc_event _ca77d7
@@ -2005,11 +2005,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 48
+        array_label NPC_PROP, MAP_PROP::NARSHE_CAVE_TO_CHECKPOINT_WOB
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 49
+        array_label NPC_PROP, MAP_PROP::NARSHE_CHECKPOINT_CAVE_WOB
 
         npc_prop {0, 0}, $0658
                 npc_event _cce486
@@ -2085,7 +2085,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 50
+        array_label NPC_PROP, MAP_PROP::NARSHE_SOUTH_CAVES_WOB
 
         npc_prop {58, 17}, $0609
                 npc_dir DOWN
@@ -2124,7 +2124,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 51
+        array_label NPC_PROP, MAP_PROP::NARSHE_3_PARTY_CAVE_WOB
 
         npc_prop {14, 7}, $0609
                 npc_dir DOWN
@@ -2223,7 +2223,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 52
+        array_label NPC_PROP, MAP_PROP::NARSHE_MOOGLE_CAVE_WOB
 
         npc_prop {121, 46}, $0643
                 npc_event _ccd6e7
@@ -2314,7 +2314,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 53
+        array_label NPC_PROP, MAP_PROP::CAVE_TO_SOUTH_FIGARO_SIEGFRIEDS_TUNNEL
 
         npc_prop {31, 42}, $0399
                 npc_dir UP
@@ -2324,7 +2324,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 54
+        array_label NPC_PROP, MAP_PROP::FIGARO_CASTLE_SUBMERGING
 
         npc_prop {40, 20}, $0300
                 npc_dir DOWN
@@ -2346,7 +2346,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 55
+        array_label NPC_PROP, MAP_PROP::FIGARO_CASTLE_EXT
 
         npc_prop {29, 40}, $0300
                 npc_event _ca71af
@@ -2507,7 +2507,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 56
+        array_label NPC_PROP, MAP_PROP::FIGARO_CASTLE_DESERT
 
         npc_prop {20, 41}, $0611
                 npc_dir RIGHT
@@ -2589,7 +2589,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 57
+        array_label NPC_PROP, MAP_PROP::FIGARO_CASTLE_WEST_TOWER
 
         npc_prop {64, 19}, $030f
                 npc_event _ca6c76
@@ -2620,7 +2620,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 58
+        array_label NPC_PROP, MAP_PROP::FIGARO_CASTLE_THRONE_ROOM
 
         npc_prop {101, 42}, $0308
                 npc_event _ca6623
@@ -2666,7 +2666,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 59
+        array_label NPC_PROP, MAP_PROP::FIGARO_CASTLE_OTHER_ROOMS
 
         npc_prop {25, 15}, $030e
                 npc_event _ca6786
@@ -2766,7 +2766,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 60
+        array_label NPC_PROP, MAP_PROP::FIGARO_CASTLE_LIBRARY
 
         npc_prop {100, 12}, $030f
                 npc_event _ca6c46
@@ -2797,7 +2797,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 61
+        array_label NPC_PROP, MAP_PROP::FIGARO_CASTLE_SWITCH_ROOM_AND_PRISON
 
         npc_prop {29, 40}, $0381
                 npc_event _ca6807
@@ -2862,7 +2862,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 62
+        array_label NPC_PROP, MAP_PROP::FIGARO_CASTLE_UPPER_BASEMENT
 
         npc_prop {12, 16}, $0382
                 npc_event _ca6a28
@@ -2874,7 +2874,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 63
+        array_label NPC_PROP, MAP_PROP::FIGARO_CASTLE_LOWER_BASEMENT
 
         npc_prop {53, 10}, $0382
                 npc_event _ca6a28
@@ -2886,7 +2886,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 64
+        array_label NPC_PROP, MAP_PROP::FIGARO_CASTLE_ENGINE_ROOM
 
         npc_prop {25, 9}, $03f0
                 npc_anim FOUR_FRAMES, SPECIAL
@@ -2996,15 +2996,15 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 65
+        array_label NPC_PROP, MAP_PROP::FIGARO_CASTLE_TREASURY
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 66
+        array_label NPC_PROP, MAP_PROP::FIGARO_CASTLE_BASEMENT_TREASURE_ROOM
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 67
+        array_label NPC_PROP, MAP_PROP::FIGARO_CASTLE_NIGHT
 
         npc_prop {0, 0}, $0300
                 npc_no_react
@@ -3016,7 +3016,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 68
+        array_label NPC_PROP, MAP_PROP::CAVE_TO_SOUTH_FIGARO_WOR
 
         npc_prop {14, 36}, $0398
                 npc_event _ca7775
@@ -3027,11 +3027,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 69
+        array_label NPC_PROP, MAP_PROP::CAVE_TO_SOUTH_FIGARO_WOB_2
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 70
+        array_label NPC_PROP, MAP_PROP::CAVE_TO_SOUTH_FIGARO_TURTLE_ROOM_WOB_2
 
         npc_prop {45, 27}, $0300
                 npc_no_react
@@ -3044,7 +3044,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 71
+        array_label NPC_PROP, MAP_PROP::CAVE_TO_SOUTH_FIGARO_OUTSIDE
 
         npc_prop {10, 49}, $031d
                 npc_no_react
@@ -3078,11 +3078,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 72
+        array_label NPC_PROP, MAP_PROP::CAVE_TO_SOUTH_FIGARO_WOB_1
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 73
+        array_label NPC_PROP, MAP_PROP::CAVE_TO_SOUTH_FIGARO_TURTLE_ROOM_WOB_1
 
         npc_prop {45, 27}, $0300
                 npc_no_react
@@ -3095,7 +3095,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 74
+        array_label NPC_PROP, MAP_PROP::SOUTH_FIGARO_EXT_WOR
 
         npc_prop {29, 21}, $0300
                 npc_no_react
@@ -3193,7 +3193,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 75
+        array_label NPC_PROP, MAP_PROP::SOUTH_FIGARO_EXT_WOB
 
         npc_prop {13, 34}, $0303
                 npc_event _ca77ad
@@ -3385,7 +3385,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 76
+        array_label NPC_PROP, MAP_PROP::SOUTH_FIGARO_INN_RELIC_SHOP
 
         npc_prop {87, 10}, $030c
                 npc_event _ca85e6
@@ -3443,7 +3443,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 77
+        array_label NPC_PROP, MAP_PROP::SOUTH_FIGARO_ARSENAL
 
         npc_prop {109, 11}, $030c
                 npc_event _ca7eef
@@ -3480,7 +3480,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 78
+        array_label NPC_PROP, MAP_PROP::SOUTH_FIGARO_CAFE
 
         npc_prop {36, 40}, $0305
                 npc_event _ca7c3a
@@ -3599,11 +3599,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 79
+        array_label NPC_PROP, MAP_PROP::SOUTH_FIGARO_UNUSED
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 80
+        array_label NPC_PROP, MAP_PROP::SOUTH_FIGARO_CHOCOBO_STABLE
 
         npc_prop {86, 38}, $0300
                 npc_event _ca7a8d
@@ -3625,7 +3625,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 81
+        array_label NPC_PROP, MAP_PROP::SOUTH_FIGARO_RICH_MANS_HOUSE
 
         npc_prop {38, 11}, $0304
                 npc_event _ca79d7
@@ -3690,11 +3690,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 82
+        array_label NPC_PROP, MAP_PROP::SOUTH_FIGARO_INT_UNUSED
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 83
+        array_label NPC_PROP, MAP_PROP::SOUTH_FIGARO_BASEMENT
 
         npc_prop {57, 6}, $03fe
                 npc_dir DOWN
@@ -3726,7 +3726,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 84
+        array_label NPC_PROP, MAP_PROP::SOUTH_FIGARO_CLOCK_ROOM
 
         npc_prop {53, 57}, $0632
                 npc_anim FOUR_FRAMES, SPECIAL
@@ -3737,7 +3737,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 85
+        array_label NPC_PROP, MAP_PROP::SOUTH_FIGARO_ITEM_SHOP
 
         npc_prop {103, 51}, $030c
                 npc_event _ca85e6
@@ -3764,7 +3764,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 86
+        array_label NPC_PROP, MAP_PROP::SOUTH_FIGARO_OTHER_ROOMS
 
         npc_prop {54, 51}, $0300
                 npc_event _ca7a90
@@ -3809,11 +3809,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 87
+        array_label NPC_PROP, MAP_PROP::SOUTH_FIGARO_ESCAPE_TUNNEL
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 88
+        array_label NPC_PROP, MAP_PROP::SOUTH_FIGARO_BASEMENT_SAVE_POINT
 
         npc_prop {11, 34}, $0632
                 npc_anim FOUR_FRAMES, SPECIAL
@@ -3824,11 +3824,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 89
+        array_label NPC_PROP, MAP_PROP::SOUTH_FIGARO_BASEMENT_TREASURE_ROOMS
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 90
+        array_label NPC_PROP, MAP_PROP::CAVE_TO_SOUTH_FIGARO_TURTLE_ROOM_WOR
 
         npc_prop {45, 27}, $0300
                 npc_no_react
@@ -3886,7 +3886,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 91
+        array_label NPC_PROP, MAP_PROP::SOUTH_FIGARO_DOCKS
 
         npc_prop {14, 9}, $0300
                 npc_event _ca77d7
@@ -3949,11 +3949,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 92
+        array_label NPC_PROP, MAP_PROP::CAVE_TO_SOUTH_FIGARO_BEHIND_TURTLE
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 93
+        array_label NPC_PROP, MAP_PROP::SABINS_HOUSE_EXT
 
         npc_prop {4, 11}, $0306
                 npc_event _ca8198
@@ -3965,11 +3965,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 94
+        array_label NPC_PROP, MAP_PROP::SABINS_HOUSE_INT
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 95
+        array_label NPC_PROP, MAP_PROP::MT_KOLTS_ENTRANCE
 
         npc_prop {11, 26}, $031d
                 npc_event _ca847e
@@ -3980,7 +3980,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 96
+        array_label NPC_PROP, MAP_PROP::MT_KOLTS_LOWER_EXT
 
         npc_prop {0, 0}, $0300
                 npc_dir DOWN
@@ -3990,7 +3990,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 97
+        array_label NPC_PROP, MAP_PROP::MT_KOLTS_UPPER_EXT
 
         npc_prop {40, 18}, $032e
                 npc_dir DOWN
@@ -4000,7 +4000,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 98
+        array_label NPC_PROP, MAP_PROP::MT_KOLTS_VARGAS_AREA
 
         npc_prop {23, 32}, $031c
                 npc_event _ca828f
@@ -4011,11 +4011,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 99
+        array_label NPC_PROP, MAP_PROP::MT_KOLTS_UNUSED
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 100
+        array_label NPC_PROP, MAP_PROP::MT_KOLTS_INT
 
         npc_prop {30, 53}, $0650
                 npc_dir DOWN
@@ -4026,7 +4026,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 101
+        array_label NPC_PROP, MAP_PROP::MT_KOLTS_EXIT
 
         npc_prop {10, 49}, $031d
                 npc_no_react
@@ -4045,11 +4045,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 102
+        array_label NPC_PROP, MAP_PROP::MT_KOLTS_BACK_SIDE_EXT
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 103
+        array_label NPC_PROP, MAP_PROP::MT_KOLTS_SAVE_POINT
 
         npc_prop {57, 8}, $0632
                 npc_anim FOUR_FRAMES, SPECIAL
@@ -4060,7 +4060,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 104
+        array_label NPC_PROP, MAP_PROP::NARSHE_BEGINNERS_HOUSE_MAIN
 
         npc_prop {104, 47}, $0690
                 npc_event _cc339c
@@ -4109,7 +4109,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 105
+        array_label NPC_PROP, MAP_PROP::NARSHE_BEGINNERS_HOUSE_LEFT
 
         npc_prop {56, 33}, $0690
                 npc_event _cc3677
@@ -4185,7 +4185,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 106
+        array_label NPC_PROP, MAP_PROP::NARSHE_BEGINNERS_HOUSE_MIDDLE
 
         npc_prop {57, 30}, $0690
                 npc_event _cc3407
@@ -4247,7 +4247,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 107
+        array_label NPC_PROP, MAP_PROP::NARSHE_BEGINNERS_HOUSE_RIGHT
 
         npc_prop {60, 32}, $0690
                 npc_no_react
@@ -4316,7 +4316,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 108
+        array_label NPC_PROP, MAP_PROP::RETURNERS_HIDEOUT_ENTRANCE
 
         npc_prop {14, 49}, $0421
                 npc_event _cafab8
@@ -4327,7 +4327,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 109
+        array_label NPC_PROP, MAP_PROP::RETURNERS_HIDEOUT_MAIN_ROOM
 
         npc_prop {9, 25}, $0413
                 npc_event _caf68a
@@ -4410,7 +4410,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 110
+        array_label NPC_PROP, MAP_PROP::RETURNERS_HIDEOUT_OTHER_ROOMS
 
         npc_prop {51, 50}, $041d
                 npc_event _caf79c
@@ -4475,7 +4475,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 111
+        array_label NPC_PROP, MAP_PROP::RETURNERS_HIDEOUT_INN
 
         npc_prop {43, 55}, $043b
                 npc_event _caf64e
@@ -4487,11 +4487,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 112
+        array_label NPC_PROP, MAP_PROP::RETURNERS_HIDEOUT_TUNNEL_TO_RIVER
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 113
+        array_label NPC_PROP, MAP_PROP::LETE_RIVER_EXT
 
         npc_prop {122, 24}, $0422
                 npc_event _cb059f
@@ -4511,7 +4511,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 114
+        array_label NPC_PROP, MAP_PROP::LETE_RIVER_INT
 
         npc_prop {20, 26}, $04fc
                 npc_no_react
@@ -4547,7 +4547,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 115
+        array_label NPC_PROP, MAP_PROP::CRAZY_OLD_MANS_HOUSE_EXT_WOB
 
         npc_prop {4, 12}, $0426
                 npc_event _cb0a5f
@@ -4574,7 +4574,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 116
+        array_label NPC_PROP, MAP_PROP::CRAZY_OLD_MANS_HOUSE_INT
 
         npc_prop {115, 9}, $0425
                 npc_event _cb6828
@@ -4585,7 +4585,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 117
+        array_label NPC_PROP, MAP_PROP::IMPERIAL_CAMP_ON_FOOT
 
         npc_prop {32, 11}, $0400
                 npc_event _cb0d9b
@@ -4686,11 +4686,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 118
+        array_label NPC_PROP, MAP_PROP::MAP_118
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 119
+        array_label NPC_PROP, MAP_PROP::IMPERIAL_CAMP_MAGITEK_ARMOR
 
         npc_prop {12, 8}, $0429
                 npc_no_react
@@ -4816,7 +4816,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 120
+        array_label NPC_PROP, MAP_PROP::DOMA_CASTLE_EXT_IMPERIAL_SIEGE
 
         npc_prop {33, 59}, $0501
                 npc_event _cb9eb5
@@ -4944,7 +4944,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 121
+        array_label NPC_PROP, MAP_PROP::DOMA_CASTLE_EXT_POISONING
 
         npc_prop {28, 19}, $050c
                 npc_event _cba382
@@ -5021,11 +5021,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 122
+        array_label NPC_PROP, MAP_PROP::MAP_122
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 123
+        array_label NPC_PROP, MAP_PROP::DOMA_CASTLE_INT
 
         npc_prop {40, 9}, $0511
                 npc_event _cba386
@@ -5115,7 +5115,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 124
+        array_label NPC_PROP, MAP_PROP::DOMA_CASTLE_CYANS_ROOM
 
         npc_prop {32, 29}, $0511
                 npc_no_react
@@ -5133,7 +5133,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 125
+        array_label NPC_PROP, MAP_PROP::DOMA_CASTLE_EXT_CYANS_DREAM
 
         npc_prop {47, 18}, $0546
                 npc_no_react
@@ -5183,7 +5183,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 126
+        array_label NPC_PROP, MAP_PROP::DOMA_CASTLE_INT_CYANS_DREAM
 
         npc_prop {8, 9}, $05f7
                 npc_no_react
@@ -5314,7 +5314,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 127
+        array_label NPC_PROP, MAP_PROP::DUNCANS_HOUSE_EXT
 
         npc_prop {7, 8}, $06ac
                 npc_dir DOWN
@@ -5324,7 +5324,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 128
+        array_label NPC_PROP, MAP_PROP::DUNCANS_HOUSE_INT
 
         npc_prop {80, 31}, $06b5
                 npc_event _cc0bd4
@@ -5344,7 +5344,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 129
+        array_label NPC_PROP, MAP_PROP::MOUNTAINTOP_ENDING
 
         npc_prop {16, 22}, $0300
                 npc_no_react
@@ -5438,7 +5438,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 130
+        array_label NPC_PROP, MAP_PROP::PHANTOM_FOREST_ENDING
 
         npc_prop {28, 4}, $0300
                 npc_no_react
@@ -5510,7 +5510,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 131
+        array_label NPC_PROP, MAP_PROP::CRAZY_OLD_MANS_HOUSE_EXT_WOR
 
         npc_prop {7, 12}, $048e
                 npc_no_react
@@ -5521,23 +5521,23 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 132
+        array_label NPC_PROP, MAP_PROP::PHANTOM_FOREST_MAIN_AREA
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 133
+        array_label NPC_PROP, MAP_PROP::PHANTOM_FOREST_RECOVERY_SPRING
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 134
+        array_label NPC_PROP, MAP_PROP::PHANTOM_FOREST_FORK
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 135
+        array_label NPC_PROP, MAP_PROP::PHANTOM_FOREST_PATH_TO_PHANTOM_TRAIN
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 136
+        array_label NPC_PROP, MAP_PROP::MOUNTAIN_WATERFALL_ENDING
 
         npc_prop {47, 4}, $0300
                 npc_no_react
@@ -5569,7 +5569,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 137
+        array_label NPC_PROP, MAP_PROP::PHANTOM_TRAIN_PLATFORM_AFTER_TRAIN_LEAVES
 
         npc_prop {4, 11}, $0501
                 npc_event _cbbe99
@@ -5590,11 +5590,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 138
+        array_label NPC_PROP, MAP_PROP::PHANTOM_TRAIN_PLATFORM_PARTY_GETS_OFF
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 139
+        array_label NPC_PROP, MAP_PROP::PHANTOM_TRAIN_PLATFORM_DEAD_PEOPLE_GET_ON
 
         npc_prop {49, 9}, $05f7
                 npc_no_react
@@ -5737,15 +5737,15 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 140
+        array_label NPC_PROP, MAP_PROP::PHANTOM_TRAIN_PLATFORM_PARTY_GETS_ON
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 141
+        array_label NPC_PROP, MAP_PROP::PHANTOM_TRAIN_EXT_FRONT_CARS
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 142
+        array_label NPC_PROP, MAP_PROP::PHANTOM_TRAIN_EXT_REAR_CARS
 
         npc_prop {66, 8}, $0509
                 npc_event _cbb3e2
@@ -5854,7 +5854,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 143
+        array_label NPC_PROP, MAP_PROP::PHANTOM_TRAIN_EXT_CYANS_DREAM
 
         npc_prop {96, 5}, $0543
                 npc_no_react
@@ -5902,7 +5902,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 144
+        array_label NPC_PROP, MAP_PROP::PHANTOM_TRAIN_2ND_TRAIN_CAR_CYANS_DREAM
 
         npc_prop {13, 7}, $054a
                 npc_no_react
@@ -5927,7 +5927,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 145
+        array_label NPC_PROP, MAP_PROP::PHANTOM_TRAIN_SEATING_CARS
 
         npc_prop {3, 6}, $0509
                 npc_event _cbb265
@@ -6042,7 +6042,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 146
+        array_label NPC_PROP, MAP_PROP::PHANTOM_TRAIN_CABOOSE_AND_ENGINE_ROOMS
 
         npc_prop {21, 9}, $0501
                 npc_event _cbaee3
@@ -6061,7 +6061,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 147
+        array_label NPC_PROP, MAP_PROP::PHANTOM_TRAIN_DINING_CAR
 
         npc_prop {6, 7}, $0501
                 npc_event _cbb010
@@ -6090,7 +6090,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 148
+        array_label NPC_PROP, MAP_PROP::MOBLIZ_EXT_LIGHT_OF_JUDGEMENT
 
         npc_prop {14, 35}, $066f
                 npc_dir RIGHT
@@ -6136,7 +6136,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 149
+        array_label NPC_PROP, MAP_PROP::PHANTOM_TRAIN_SEATING_CAR_WITH_SWITCH
 
         npc_prop {14, 10}, $0501
                 npc_event _cbab09
@@ -6172,7 +6172,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 150
+        array_label NPC_PROP, MAP_PROP::MOBLIZ_CAVE_2
 
         npc_prop {36, 55}, $0674
                 npc_event _cc4c0b
@@ -6211,7 +6211,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 151
+        array_label NPC_PROP, MAP_PROP::PHANTOM_TRAIN_HALLWAY
 
         npc_prop {14, 8}, $0507
                 npc_event _cbb90a
@@ -6263,7 +6263,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 152
+        array_label NPC_PROP, MAP_PROP::PHANTOM_TRAIN_CABOOSE
 
         npc_prop {11, 9}, $0501
                 npc_event _cbaafe
@@ -6275,7 +6275,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 153
+        array_label NPC_PROP, MAP_PROP::PHANTOM_TRAIN_SMALL_ROOMS
 
         npc_prop {8, 17}, $0502
                 npc_dir LEFT
@@ -6293,7 +6293,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 154
+        array_label NPC_PROP, MAP_PROP::MOBLIZ_CAVE_1
 
         npc_prop {51, 56}, $066f
                 npc_event _cc44fb
@@ -6445,11 +6445,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 155
+        array_label NPC_PROP, MAP_PROP::BAREN_FALLS_INT
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 156
+        array_label NPC_PROP, MAP_PROP::BAREN_FALLS_EXT
 
         npc_prop {16, 39}, $03fe
                 npc_no_react
@@ -6480,7 +6480,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 157
+        array_label NPC_PROP, MAP_PROP::MOBLIZ_EXT_WOB
 
         npc_prop {20, 40}, $0653
                 npc_event _cc669b
@@ -6612,7 +6612,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 158
+        array_label NPC_PROP, MAP_PROP::MOBLIZ_EXT_WOR
 
         npc_prop {21, 12}, $066f
                 npc_event _cc707f
@@ -6708,7 +6708,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 159
+        array_label NPC_PROP, MAP_PROP::BAREN_FALLS_RIVERBANK
 
         npc_prop {4, 15}, $050c
                 npc_dir LEFT
@@ -6718,7 +6718,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 160
+        array_label NPC_PROP, MAP_PROP::MOBLIZ_INN
 
         npc_prop {24, 15}, $0653
                 npc_event _cc6653
@@ -6729,7 +6729,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 161
+        array_label NPC_PROP, MAP_PROP::MOBLIZ_ARSENAL
 
         npc_prop {11, 37}, $0653
                 npc_event _cc6645
@@ -6747,7 +6747,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 162
+        array_label NPC_PROP, MAP_PROP::MOBLIZ_RELIC_SHOP
 
         npc_prop {29, 21}, $0653
                 npc_event _cc6694
@@ -6758,7 +6758,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 163
+        array_label NPC_PROP, MAP_PROP::MOBLIZ_MAIL_HOUSE
 
         npc_prop {50, 13}, $0653
                 npc_event _cc67cf
@@ -6769,7 +6769,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 164
+        array_label NPC_PROP, MAP_PROP::MOBLIZ_ITEM_SHOP
 
         npc_prop {29, 48}, $0653
                 npc_event _cc668d
@@ -6780,7 +6780,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 165
+        array_label NPC_PROP, MAP_PROP::MOBLIZ_OTHER_ROOMS
 
         npc_prop {15, 47}, $0653
                 npc_event _cc675d
@@ -6822,11 +6822,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 166
+        array_label NPC_PROP, MAP_PROP::BAREN_FALLS_ENTRANCE
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 167
+        array_label NPC_PROP, MAP_PROP::CRESCENT_MOUNTAIN_INT
 
         npc_prop {12, 21}, $05f7
                 npc_no_react
@@ -6861,11 +6861,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 168
+        array_label NPC_PROP, MAP_PROP::CRESCENT_MOUNTAIN_EXT
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 169
+        array_label NPC_PROP, MAP_PROP::NIKEAH_EXT
 
         npc_prop {24, 39}, $0300
                 npc_event _ca8f4a
@@ -6981,7 +6981,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 170
+        array_label NPC_PROP, MAP_PROP::BAREN_FALLS_RIVERBANK_SHADOWS_DREAM
 
         npc_prop {7, 12}, $0300
                 npc_no_react
@@ -6999,7 +6999,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 171
+        array_label NPC_PROP, MAP_PROP::NIKEAH_INN
 
         npc_prop {46, 48}, $0300
                 npc_event _ca8ee5
@@ -7011,7 +7011,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 172
+        array_label NPC_PROP, MAP_PROP::NIKEAH_CAFE
 
         npc_prop {29, 30}, $0300
                 npc_event _ca8ff7
@@ -7070,7 +7070,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 173
+        array_label NPC_PROP, MAP_PROP::NIKEAH_CHOCOBO_STABLE
 
         npc_prop {85, 45}, $0300
                 npc_event _ca8fb4
@@ -7093,7 +7093,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 174
+        array_label NPC_PROP, MAP_PROP::PHANTOM_FOREST_SHADOWS_DREAM
 
         npc_prop {23, 7}, $03ff
                 npc_no_react
@@ -7111,23 +7111,23 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 175
+        array_label NPC_PROP, MAP_PROP::SERPENT_TRENCH_CAVES
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 176
+        array_label NPC_PROP, MAP_PROP::MT_ZOZO_BRIDGE
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 177
+        array_label NPC_PROP, MAP_PROP::MT_ZOZO_TREASURE_CLIFF
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 178
+        array_label NPC_PROP, MAP_PROP::MT_ZOZO_CLIFF_TO_CYANS_CAVE
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 179
+        array_label NPC_PROP, MAP_PROP::MT_ZOZO_INT
 
         npc_prop {47, 6}, $0686
                 npc_event _cc43cd
@@ -7147,7 +7147,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 180
+        array_label NPC_PROP, MAP_PROP::MT_ZOZO_CYANS_CAVE
 
         npc_prop {39, 53}, $0681
                 npc_event _cc3e41
@@ -7238,7 +7238,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 181
+        array_label NPC_PROP, MAP_PROP::MT_ZOZO_CYANS_CLIFF
 
         npc_prop {13, 10}, $0682
                 npc_dir RIGHT
@@ -7273,7 +7273,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 182
+        array_label NPC_PROP, MAP_PROP::THAMASA_EXT_SHADOWS_DREAM
 
         special_npc_prop {33, 23}, $03a0, {0, 0}
                 npc_32x32
@@ -7326,7 +7326,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 183
+        array_label NPC_PROP, MAP_PROP::MOBLIZ_CAVE_1_ENDING
 
         npc_prop {50, 45}, $0300
                 npc_dir LEFT
@@ -7400,7 +7400,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 184
+        array_label NPC_PROP, MAP_PROP::MOBLIZ_EXT_ENDING
 
         npc_prop {16, 15}, $0300
                 npc_dir DOWN
@@ -7444,11 +7444,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 185
+        array_label NPC_PROP, MAP_PROP::COLOSSEUM_GUYS_HOUSE_EXT
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 186
+        array_label NPC_PROP, MAP_PROP::COLOSSEUM_GUYS_HOUSE_INT
 
         npc_prop {117, 30}, $0500
                 npc_event _cb7854
@@ -7460,7 +7460,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 187
+        array_label NPC_PROP, MAP_PROP::NIKEAH_DOCKS
 
         npc_prop {17, 15}, $0300
                 npc_event _ca8cbb
@@ -7507,7 +7507,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 188
+        array_label NPC_PROP, MAP_PROP::KOHLINGEN_EXT_WOB
 
         npc_prop {8, 20}, $064f
                 npc_event _cc69fe
@@ -7669,7 +7669,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 189
+        array_label NPC_PROP, MAP_PROP::KOHLINGEN_EXT_WOR
 
         npc_prop {22, 21}, $067e
                 npc_event _cc3b11
@@ -7743,7 +7743,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 190
+        array_label NPC_PROP, MAP_PROP::LETE_RIVER_EXT_ENDING
 
         npc_prop {49, 41}, $0300
                 npc_no_react
@@ -7755,7 +7755,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 191
+        array_label NPC_PROP, MAP_PROP::KOHLINGEN_INN
 
         npc_prop {25, 15}, $0651
                 npc_event _cc6f84
@@ -7804,15 +7804,15 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 192
+        array_label NPC_PROP, MAP_PROP::KOHLINGEN_UNUSED
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 193
+        array_label NPC_PROP, MAP_PROP::KOHLINGEN_UNUSED_ARSENAL
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 194
+        array_label NPC_PROP, MAP_PROP::KOHLINGEN_GENERAL_STORE
 
         npc_prop {9, 35}, $064f
                 npc_event _cc69a6
@@ -7837,7 +7837,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 195
+        array_label NPC_PROP, MAP_PROP::KOHLINGEN_CRAZY_MANS_HOUSE
 
         npc_prop {37, 11}, $0650
                 npc_dir LEFT
@@ -7959,7 +7959,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 196
+        array_label NPC_PROP, MAP_PROP::MARANDA_LOLAS_HOUSE
 
         npc_prop {54, 52}, $067a
                 npc_event _cc68e8
@@ -8085,7 +8085,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 197
+        array_label NPC_PROP, MAP_PROP::KOHLINGEN_RACHELS_HOUSE
 
         npc_prop {37, 11}, $0650
                 npc_dir LEFT
@@ -8119,7 +8119,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 198
+        array_label NPC_PROP, MAP_PROP::JIDOOR_EXT
 
         npc_prop {17, 57}, $0300
                 npc_event _cb450c
@@ -8201,11 +8201,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 199
+        array_label NPC_PROP, MAP_PROP::MAP_199
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 200
+        array_label NPC_PROP, MAP_PROP::JIDOOR_AUCTION_HOUSE
 
         npc_prop {15, 20}, $0300
                 npc_event _cb45c5
@@ -8334,7 +8334,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 201
+        array_label NPC_PROP, MAP_PROP::JIDOOR_ITEM_SHOP
 
         npc_prop {34, 15}, $0300
                 npc_event _cb4460
@@ -8414,7 +8414,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 202
+        array_label NPC_PROP, MAP_PROP::JIDOOR_RELIC_SHOP
 
         npc_prop {54, 16}, $0300
                 npc_event _cb4484
@@ -8425,7 +8425,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 203
+        array_label NPC_PROP, MAP_PROP::JIDOOR_ARMOR_SHOP
 
         npc_prop {58, 45}, $0300
                 npc_event _cb4478
@@ -8436,7 +8436,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 204
+        array_label NPC_PROP, MAP_PROP::JIDOOR_WEAPON_SHOP
 
         npc_prop {39, 43}, $0300
                 npc_event _cb446c
@@ -8447,7 +8447,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 205
+        array_label NPC_PROP, MAP_PROP::JIDOOR_CHOCOBO_STABLE
 
         npc_prop {86, 38}, $0300
                 npc_event _ca7a8d
@@ -8469,7 +8469,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 206
+        array_label NPC_PROP, MAP_PROP::JIDOOR_INN
 
         npc_prop {14, 53}, $0300
                 npc_event _cb4490
@@ -8542,7 +8542,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 207
+        array_label NPC_PROP, MAP_PROP::JIDOOR_OWZERS_BASEMENT
 
         npc_prop {81, 49}, $0492
                 npc_no_react
@@ -8637,7 +8637,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 208
+        array_label NPC_PROP, MAP_PROP::JIDOOR_CHADARNOOKS
 
         special_npc_prop {74, 8}, $048f, {0, 0}
                 npc_32x32
@@ -8689,7 +8689,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 209
+        array_label NPC_PROP, MAP_PROP::JIDOOR_OWZERS_HOUSE
 
         npc_prop {117, 19}, $032f
                 npc_event _ca9337
@@ -8732,7 +8732,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 210
+        array_label NPC_PROP, MAP_PROP::DOMA_CASTLE_EXT_ENDING
 
         special_npc_prop {13, 39}, $03a0, {0, 0}
                 npc_32x32
@@ -8764,7 +8764,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 211
+        array_label NPC_PROP, MAP_PROP::NARSHE_CLIFFS_ENDING
 
         special_npc_prop {7, 3}, $03a0, {0, 0}
                 npc_32x32
@@ -8796,7 +8796,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 212
+        array_label NPC_PROP, MAP_PROP::GOGOS_CAVE_BRIDGES_ENDING
 
         special_npc_prop {84, 26}, $03a0, {0, 0}
                 npc_32x32
@@ -8828,7 +8828,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 213
+        array_label NPC_PROP, MAP_PROP::CRESCENT_MOUNTAIN_INT_ENDING
 
         special_npc_prop {21, 16}, $03a0, {0, 0}
                 npc_32x32
@@ -8860,11 +8860,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 214
+        array_label NPC_PROP, MAP_PROP::MT_ZOZO_BRIDGE_DARILL_FLASHBACK
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 215
+        array_label NPC_PROP, MAP_PROP::BLANK_FALCON_FLYING_OFF
 
         special_npc_prop {4, 4}, $0300, {0, 1}
                 npc_32x32
@@ -8964,7 +8964,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 216
+        array_label NPC_PROP, MAP_PROP::ESPER_WORLD_DOORS_CLOSING
 
         npc_prop {41, 8}, $0300
                 npc_no_react
@@ -9000,7 +9000,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 217
+        array_label NPC_PROP, MAP_PROP::ESPER_WORLD_EXT
 
         npc_prop {32, 11}, $0337
                 npc_event _ca9d36
@@ -9076,7 +9076,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 218
+        array_label NPC_PROP, MAP_PROP::ESPER_WORLD_CAVE_TO_EXIT
 
         npc_prop {0, 0}, $0300
                 npc_no_react
@@ -9227,7 +9227,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 219
+        array_label NPC_PROP, MAP_PROP::ESPER_WORLD_INT
 
         npc_prop {46, 42}, $0339
                 npc_event _ca9f26
@@ -9299,11 +9299,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 220
+        array_label NPC_PROP, MAP_PROP::SOUTH_FIGARO_DOCKS_UNUSED
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 221
+        array_label NPC_PROP, MAP_PROP::ZOZO_EXT
 
         special_npc_prop {35, 42}, $0300, {1, 0}
                 npc_speed SLOW
@@ -9450,19 +9450,19 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 222
+        array_label NPC_PROP, MAP_PROP::MAP_222
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 223
+        array_label NPC_PROP, MAP_PROP::MAP_223
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 224
+        array_label NPC_PROP, MAP_PROP::MAP_224
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 225
+        array_label NPC_PROP, MAP_PROP::ZOZO_INT
 
         npc_prop {53, 51}, $0300
                 npc_event _ca9586
@@ -9553,7 +9553,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 226
+        array_label NPC_PROP, MAP_PROP::ZOZO_RAMUH
 
         npc_prop {81, 17}, $0314
                 npc_event _ca9749
@@ -9676,23 +9676,23 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 227
+        array_label NPC_PROP, MAP_PROP::MAP_227
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 228
+        array_label NPC_PROP, MAP_PROP::MAP_228
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 229
+        array_label NPC_PROP, MAP_PROP::MAP_229
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 230
+        array_label NPC_PROP, MAP_PROP::MAP_230
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 231
+        array_label NPC_PROP, MAP_PROP::OPERA_HOUSE_THEATER_WOR
 
         npc_prop {16, 17}, $03f4
                 npc_dir RIGHT
@@ -9873,7 +9873,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 232
+        array_label NPC_PROP, MAP_PROP::OPERA_HOUSE_BACKSTAGE_BEFORE_OPERA
 
         npc_prop {117, 4}, $0355
                 npc_no_react
@@ -9891,7 +9891,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 233
+        array_label NPC_PROP, MAP_PROP::OPERA_HOUSE_STAGE_FIGHT_SCENE
 
         npc_prop {16, 17}, $03f4
                 npc_dir RIGHT
@@ -10072,7 +10072,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 234
+        array_label NPC_PROP, MAP_PROP::OPERA_HOUSE_STAGE_INTRO
 
         npc_prop {15, 46}, $0300
                 npc_event _cab724
@@ -10162,7 +10162,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 235
+        array_label NPC_PROP, MAP_PROP::OPERA_HOUSE_STAGE_CATWALK
 
         npc_prop {16, 17}, $0349
                 npc_dir RIGHT
@@ -10303,7 +10303,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 236
+        array_label NPC_PROP, MAP_PROP::OPERA_HOUSE_CASTLE
 
         npc_prop {12, 19}, $03ff
                 npc_event _cabf27
@@ -10337,7 +10337,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 237
+        array_label NPC_PROP, MAP_PROP::OPERA_HOUSE_LOBBY
 
         npc_prop {117, 4}, $0355
                 npc_no_react
@@ -10422,7 +10422,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 238
+        array_label NPC_PROP, MAP_PROP::OPERA_HOUSE_BACKSTAGE_DURING_OPERA
 
         npc_prop {99, 20}, $0345
                 npc_event _cabf31
@@ -10449,7 +10449,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 239
+        array_label NPC_PROP, MAP_PROP::OPERA_HOUSE_STAGE_LIGHTS_OUT
 
         npc_prop {0, 0}, $0300
                 npc_no_react
@@ -10565,7 +10565,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 240
+        array_label NPC_PROP, MAP_PROP::VECTOR_TOWN_EXT_AFTER_TRAIN_RIDE
 
         npc_prop {53, 13}, $06a3
                 npc_dir RIGHT
@@ -10644,7 +10644,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 241
+        array_label NPC_PROP, MAP_PROP::VECTOR_UPPER_CASTLE_EXT_CRANES
 
         special_npc_prop {16, 5}, $0644, {2, 0}
                 npc_32x32
@@ -10765,7 +10765,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 242
+        array_label NPC_PROP, MAP_PROP::VECTOR_TOWN_EXT
 
         npc_prop {45, 39}, $063b
                 npc_event _cc9627
@@ -10968,7 +10968,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 243
+        array_label NPC_PROP, MAP_PROP::VECTOR_LOWER_CASTLE_EXT
 
         npc_prop {0, 21}, $062c
                 npc_dir RIGHT
@@ -11035,7 +11035,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 244
+        array_label NPC_PROP, MAP_PROP::VECTOR_UPPER_CASTLE_EXT
 
         npc_prop {18, 13}, $062a
                 npc_dir UP
@@ -11207,7 +11207,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 245
+        array_label NPC_PROP, MAP_PROP::VECTOR_INN
 
         npc_prop {16, 50}, $062b
                 npc_event _cc9455
@@ -11235,7 +11235,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 246
+        array_label NPC_PROP, MAP_PROP::VECTOR_WEAPON_SHOP
 
         npc_prop {29, 10}, $063c
                 npc_event _ccd2a1
@@ -11247,7 +11247,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 247
+        array_label NPC_PROP, MAP_PROP::VECTOR_CAFE
 
         npc_prop {51, 13}, $062b
                 npc_event _cc95f3
@@ -11297,7 +11297,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 248
+        array_label NPC_PROP, MAP_PROP::VECTOR_ARMOR_SHOP
 
         npc_prop {8, 10}, $063c
                 npc_event _ccd2a4
@@ -11309,7 +11309,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 249
+        array_label NPC_PROP, MAP_PROP::VECTOR_TINY_HOUSE
 
         npc_prop {20, 29}, $063c
                 npc_event _cc9371
@@ -11334,7 +11334,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 250
+        array_label NPC_PROP, MAP_PROP::VECTOR_CASTLE_INT
 
         npc_prop {21, 24}, $062f
                 npc_event _cc8637
@@ -11490,7 +11490,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 251
+        array_label NPC_PROP, MAP_PROP::VECTOR_CASTLE_DINING_ROOM
 
         npc_prop {80, 16}, $062c
                 npc_event _cc8a3f
@@ -11575,7 +11575,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 252
+        array_label NPC_PROP, MAP_PROP::VECTOR_CASTLE_BARRACKS
 
         npc_prop {40, 56}, $062f
                 npc_event _cc8687
@@ -11626,7 +11626,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 253
+        array_label NPC_PROP, MAP_PROP::VECTOR_TOWN_EXT_ON_FIRE
 
         npc_prop {22, 6}, $0636
                 npc_event _cc928d
@@ -11750,7 +11750,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 254
+        array_label NPC_PROP, MAP_PROP::MAP_254
 
         special_npc_prop {39, 9}, $0300, {3, 0}
                 npc_master 0, 2, DOWN
@@ -11871,7 +11871,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 255
+        array_label NPC_PROP, MAP_PROP::MAP_255
 
         npc_prop {12, 14}, $03ff
                 npc_no_react
@@ -11916,19 +11916,19 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 256
+        array_label NPC_PROP, MAP_PROP::MAP_256
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 257
+        array_label NPC_PROP, MAP_PROP::MAP_257
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 258
+        array_label NPC_PROP, MAP_PROP::MAP_258
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 259
+        array_label NPC_PROP, MAP_PROP::MAP_259
 
         special_npc_prop {12, 7}, $0300, {0, 1}
                 npc_32x32
@@ -11951,7 +11951,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 260
+        array_label NPC_PROP, MAP_PROP::MAP_260
 
         npc_prop {5, 8}, $03ff
                 npc_no_react
@@ -11971,7 +11971,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 261
+        array_label NPC_PROP, MAP_PROP::MAP_261
 
         special_npc_prop {16, 27}, $0300, {0, 2}
                 npc_master 10, 4, DOWN
@@ -12066,7 +12066,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 262
+        array_label NPC_PROP, MAP_PROP::MAGITEK_FACTORY_UPPER
 
         special_npc_prop {24, 25}, $0644, {0, 0}
                 npc_32x32
@@ -12156,7 +12156,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 263
+        array_label NPC_PROP, MAP_PROP::MAGITEK_FACTORY_LOWER
 
         special_npc_prop {25, 22}, $0644, {0, 0}
                 npc_32x32
@@ -12253,7 +12253,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 264
+        array_label NPC_PROP, MAP_PROP::MAGITEK_FACTORY_GARBAGE_ROOM
 
         special_npc_prop {6, 1}, $0644, {2, 0}
                 npc_speed SLOW
@@ -12324,11 +12324,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 265
+        array_label NPC_PROP, MAP_PROP::MAGITEK_FACTORY_UNUSED
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 266
+        array_label NPC_PROP, MAP_PROP::MAGITEK_RESEARCH_FACILITY_ELEVATOR
 
         npc_prop {8, 0}, $0644
                 npc_dir LEFT
@@ -12346,11 +12346,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 267
+        array_label NPC_PROP, MAP_PROP::KEFKAS_TOWER_STAIRWAY_UNUSED
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 268
+        array_label NPC_PROP, MAP_PROP::KEFKAS_TOWER_TUBE_ROOM_ENDING
 
         npc_prop {31, 27}, $0300
                 npc_no_react
@@ -12393,11 +12393,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 269
+        array_label NPC_PROP, MAP_PROP::MAGITEK_RESEARCH_FACILITY_STAIRWAY
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 270
+        array_label NPC_PROP, MAP_PROP::MAGITEK_FACTORY_SAVE_POINT
 
         npc_prop {25, 10}, $0632
                 npc_no_react
@@ -12409,11 +12409,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 271
+        array_label NPC_PROP, MAP_PROP::MAGITEK_RESEARCH_FACILITY_TUBE_ROOM
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 272
+        array_label NPC_PROP, MAP_PROP::MAGITEK_RESEARCH_FACILITY_TRAIN_ROOM
 
         npc_prop {9, 51}, $0644
                 npc_event _cc8022
@@ -12473,7 +12473,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 273
+        array_label NPC_PROP, MAP_PROP::MAGITEK_RESEARCH_FACILITY_NUMBER_024
 
         npc_prop {25, 51}, $0649
                 npc_event _cc79ed
@@ -12485,7 +12485,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 274
+        array_label NPC_PROP, MAP_PROP::MAGITEK_RESEARCH_FACILITY_ESPER_ROOM
 
         npc_prop {4, 7}, $064a
                 npc_no_react
@@ -12646,11 +12646,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 275
+        array_label NPC_PROP, MAP_PROP::MAP_275
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 276
+        array_label NPC_PROP, MAP_PROP::GOGOS_CAVE_FIRST_3_ROOMS
 
         npc_prop {38, 30}, $0500
                 npc_event _cb8251
@@ -12678,11 +12678,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 277
+        array_label NPC_PROP, MAP_PROP::GOGOS_CAVE_SHORT_TUNNEL
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 278
+        array_label NPC_PROP, MAP_PROP::GOGOS_CAVE_GOGOS_ROOM
 
         npc_prop {8, 5}, $054b
                 npc_event _cb81c6
@@ -12693,7 +12693,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 279
+        array_label NPC_PROP, MAP_PROP::GOGOS_CAVE_SAVE_POINT
 
         npc_prop {24, 4}, $0632
                 npc_no_react
@@ -12705,19 +12705,19 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 280
+        array_label NPC_PROP, MAP_PROP::GOGOS_CAVE_LAST_2_ROOMS
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 281
+        array_label NPC_PROP, MAP_PROP::UMAROS_CAVE_OTHER_CAVES
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 282
+        array_label NPC_PROP, MAP_PROP::UMAROS_CAVE_SECOND_CAVE
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 283
+        array_label NPC_PROP, MAP_PROP::UMAROS_CAVE_UMAROS_ROOM
 
         npc_prop {57, 15}, $0659
                 npc_event _ccd6eb
@@ -12744,7 +12744,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 284
+        array_label NPC_PROP, MAP_PROP::MARANDA_EXT
 
         npc_prop {26, 21}, $0656
                 npc_event _cc64ae
@@ -12904,7 +12904,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 285
+        array_label NPC_PROP, MAP_PROP::DOMA_CASTLE_EXT_WOB
 
         npc_prop {33, 48}, $0512
                 npc_event _cba3c0
@@ -12929,15 +12929,15 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 286
+        array_label NPC_PROP, MAP_PROP::MAP_286
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 287
+        array_label NPC_PROP, MAP_PROP::KEFKAS_TOWER_AFTER_GUARDIAN
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 288
+        array_label NPC_PROP, MAP_PROP::MARANDA_INN
 
         npc_prop {46, 48}, $0656
                 npc_event _cc6587
@@ -12956,7 +12956,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 289
+        array_label NPC_PROP, MAP_PROP::MARANDA_WEAPON_SHOP
 
         npc_prop {54, 16}, $0656
                 npc_event _cc656f
@@ -12967,7 +12967,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 290
+        array_label NPC_PROP, MAP_PROP::MARANDA_ARMOR_SHOP
 
         npc_prop {44, 8}, $0656
                 npc_event _cc657b
@@ -12978,7 +12978,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 291
+        array_label NPC_PROP, MAP_PROP::KEFKAS_TOWER_GUARDIAN
 
         special_npc_prop {11, 10}, $06bb, {0, 0}
                 npc_speed SLOWER
@@ -13051,7 +13051,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 292
+        array_label NPC_PROP, MAP_PROP::KEFKAS_TOWER_SMALL_SWITCH
 
         special_npc_prop {87, 12}, $06a4, {4, 0}
                 npc_master 0, 2, DOWN
@@ -13064,31 +13064,31 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 293
+        array_label NPC_PROP, MAP_PROP::KEFKAS_TOWER_AFTER_INFERNO
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 294
+        array_label NPC_PROP, MAP_PROP::KEFKAS_TOWER_BEFORE_GOLD_DRAGON
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 295
+        array_label NPC_PROP, MAP_PROP::KEFKAS_TOWER_BEFORE_TUBE_ROOM
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 296
+        array_label NPC_PROP, MAP_PROP::KEFKAS_TOWER_INFERNOS_ROOM_UPSTAIRS
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 297
+        array_label NPC_PROP, MAP_PROP::DARILLS_TOMB_ENTRANCE
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 298
+        array_label NPC_PROP, MAP_PROP::DARILLS_TOMB_FIRST_ROOM
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 299
+        array_label NPC_PROP, MAP_PROP::DARILLS_TOMB_UPSTAIRS
 
         npc_prop {100, 13}, $03ff
                 npc_no_react
@@ -13108,7 +13108,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 300
+        array_label NPC_PROP, MAP_PROP::DARILLS_TOMB_DOWNSTAIRS
 
         npc_prop {72, 12}, $0300
                 npc_no_react
@@ -13135,7 +13135,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 301
+        array_label NPC_PROP, MAP_PROP::DARILLS_TOMB_STAIRWAY
 
         npc_prop {20, 5}, $03ff
                 npc_dir LEFT
@@ -13170,7 +13170,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 302
+        array_label NPC_PROP, MAP_PROP::THAMASA_EXT_ENDING
 
         npc_prop {11, 30}, $0300
                 npc_dir RIGHT
@@ -13263,15 +13263,15 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 303
+        array_label NPC_PROP, MAP_PROP::KEFKAS_TOWER_2_CONVEYERS
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 304
+        array_label NPC_PROP, MAP_PROP::KEFKAS_TOWER_FIXED_DICE_ROOM
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 305
+        array_label NPC_PROP, MAP_PROP::TZEN_EXT_WOR
 
         npc_prop {29, 3}, $0666
                 npc_event _cc5ddd
@@ -13399,7 +13399,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 306
+        array_label NPC_PROP, MAP_PROP::TZEN_EXT_WOB
 
         npc_prop {17, 22}, $0662
                 npc_event _cc5d89
@@ -13494,7 +13494,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 307
+        array_label NPC_PROP, MAP_PROP::TZEN_ITEM_SHOP
 
         npc_prop {34, 15}, $0662
                 npc_event _cc5c81
@@ -13505,7 +13505,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 308
+        array_label NPC_PROP, MAP_PROP::TZEN_INN
 
         npc_prop {14, 53}, $0662
                 npc_event _cc5c8d
@@ -13516,7 +13516,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 309
+        array_label NPC_PROP, MAP_PROP::TZEN_WEAPON_SHOP
 
         npc_prop {38, 43}, $0662
                 npc_event _cc5ce2
@@ -13527,7 +13527,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 310
+        array_label NPC_PROP, MAP_PROP::TZEN_ARMOR_SHOP
 
         npc_prop {58, 45}, $0662
                 npc_event _cc5cee
@@ -13538,7 +13538,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 311
+        array_label NPC_PROP, MAP_PROP::TZEN_COLLAPSING_HOUSE
 
         npc_prop {124, 54}, $0667
                 npc_event _ccd3ca
@@ -13557,7 +13557,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 312
+        array_label NPC_PROP, MAP_PROP::TZEN_RELIC_SHOP
 
         npc_prop {80, 16}, $0662
                 npc_event _cc5cfa
@@ -13568,7 +13568,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 313
+        array_label NPC_PROP, MAP_PROP::PHOENIX_CAVE_DOWNSTAIRS
 
         npc_prop {6, 48}, $0698
                 npc_dir UP
@@ -13595,11 +13595,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 314
+        array_label NPC_PROP, MAP_PROP::PHOENIX_CAVE_DOWNSTAIRS_UNUSED
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 315
+        array_label NPC_PROP, MAP_PROP::PHOENIX_CAVE_UPSTAIRS
 
         npc_prop {20, 46}, $069c
                 npc_event _cc2048
@@ -13619,11 +13619,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 316
+        array_label NPC_PROP, MAP_PROP::PHOENIX_CAVE_UPSTAIRS_UNUSED
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 317
+        array_label NPC_PROP, MAP_PROP::CYANS_DREAM_3_STOOGES
 
         npc_prop {17, 46}, $0524
                 npc_event _cb866f
@@ -13866,7 +13866,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 318
+        array_label NPC_PROP, MAP_PROP::PHOENIX_CAVE_ENTRANCE
 
         special_npc_prop {4, 0}, $0693, {0, 0}
                 npc_speed SLOW
@@ -13909,7 +13909,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 319
+        array_label NPC_PROP, MAP_PROP::CYANS_DREAM_CLIFFS
 
         npc_prop {20, 25}, $0545
                 npc_no_react
@@ -13928,7 +13928,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 320
+        array_label NPC_PROP, MAP_PROP::CYANS_DREAM_CAVES
 
         npc_prop {6, 8}, $05f7
                 npc_no_react
@@ -13968,11 +13968,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 321
+        array_label NPC_PROP, MAP_PROP::PHANTOM_TRAIN_3RD_TRAIN_CAR_CYANS_DREAM
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 322
+        array_label NPC_PROP, MAP_PROP::PHANTOM_TRAIN_1ST_TRAIN_CAR_CYANS_DREAM
 
         npc_prop {28, 5}, $0632
                 npc_no_react
@@ -13984,7 +13984,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 323
+        array_label NPC_PROP, MAP_PROP::ALBROOK_EXT_WOB
 
         npc_prop {3, 18}, $065f
                 npc_event _cc601f
@@ -14085,7 +14085,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 324
+        array_label NPC_PROP, MAP_PROP::ALBROOK_EXT_WOR
 
         npc_prop {26, 20}, $0665
                 npc_event _cc5bca
@@ -14180,7 +14180,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 325
+        array_label NPC_PROP, MAP_PROP::ALBROOK_INN
 
         npc_prop {56, 51}, $065e
                 npc_event _cc614a
@@ -14191,7 +14191,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 326
+        array_label NPC_PROP, MAP_PROP::ALBROOK_WEAPON_SHOP
 
         npc_prop {3, 51}, $065e
                 npc_event _cc60a2
@@ -14210,7 +14210,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 327
+        array_label NPC_PROP, MAP_PROP::ALBROOK_ARMOR_SHOP
 
         npc_prop {102, 18}, $065e
                 npc_event _cc60c6
@@ -14229,7 +14229,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 328
+        array_label NPC_PROP, MAP_PROP::ALBROOK_ITEM_SHOP
 
         npc_prop {37, 47}, $065e
                 npc_event _cc60ba
@@ -14240,11 +14240,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 329
+        array_label NPC_PROP, MAP_PROP::KEFKAS_TOWER_FALL_AFTER_ATMA
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 330
+        array_label NPC_PROP, MAP_PROP::ALBROOK_CAFE_RELIC_SHOP
 
         npc_prop {37, 25}, $065e
                 npc_event _cc60ae
@@ -14358,7 +14358,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 331
+        array_label NPC_PROP, MAP_PROP::KEFKAS_TOWER_ATMAS_ROOM
 
         npc_prop {76, 51}, $06bd
                 npc_event _cc18b4
@@ -14379,7 +14379,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 332
+        array_label NPC_PROP, MAP_PROP::ALBROOK_DOCKS
 
         npc_prop {14, 12}, $0542
                 npc_event _cbcc50
@@ -14517,11 +14517,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 333
+        array_label NPC_PROP, MAP_PROP::MAP_333
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 334
+        array_label NPC_PROP, MAP_PROP::KEFKAS_TOWER_EXT
 
         special_npc_prop {29, 13}, $06b2, {4, 0}
                 npc_32x32
@@ -14620,7 +14620,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 335
+        array_label NPC_PROP, MAP_PROP::KEFKAS_TOWER_GOLD_DRAGONS_ROOM
 
         npc_prop {82, 33}, $06b3
                 npc_event _cc18d9
@@ -14632,7 +14632,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 336
+        array_label NPC_PROP, MAP_PROP::KEFKAS_TOWER_TOP_WITH_COINS
 
         npc_prop {15, 13}, $039a
                 npc_dir DOWN
@@ -14674,7 +14674,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 337
+        array_label NPC_PROP, MAP_PROP::KEFKAS_TOWER_LOWER_SWITCH_ROOM
 
         special_npc_prop {4, 12}, $06a4, {7, 0}
                 npc_master 0, 2, DOWN
@@ -14747,15 +14747,15 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 338
+        array_label NPC_PROP, MAP_PROP::KEFKAS_TOWER_MINERVA_ROOM
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 339
+        array_label NPC_PROP, MAP_PROP::KEFKAS_TOWER_339
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 340
+        array_label NPC_PROP, MAP_PROP::THAMASA_EXT_WOB
 
         npc_prop {22, 29}, $05f7
                 npc_no_react
@@ -14903,7 +14903,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 341
+        array_label NPC_PROP, MAP_PROP::THAMASA_EXT_KEFKA_ATTACK
 
         npc_prop {26, 28}, $051f
                 npc_no_react
@@ -15150,7 +15150,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 342
+        array_label NPC_PROP, MAP_PROP::THAMASA_EXT_BARAM_CLYDE
 
         npc_prop {8, 20}, $0474
                 npc_no_react
@@ -15168,7 +15168,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 343
+        array_label NPC_PROP, MAP_PROP::THAMASA_EXT_WOB_FIRST_TIME
 
         npc_prop {23, 28}, $0518
                 npc_event _cbd7e5
@@ -15356,7 +15356,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 344
+        array_label NPC_PROP, MAP_PROP::THAMASA_EXT_WOR
 
         special_npc_prop {54, 14}, $0500, {0, 0}
                 npc_h_flip
@@ -15440,7 +15440,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 345
+        array_label NPC_PROP, MAP_PROP::THAMASA_ARMORY
 
         npc_prop {11, 37}, $0500
                 npc_event _cbd712
@@ -15458,7 +15458,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 346
+        array_label NPC_PROP, MAP_PROP::THAMASA_INN
 
         npc_prop {24, 15}, $0500
                 npc_event _cbd73f
@@ -15483,7 +15483,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 347
+        array_label NPC_PROP, MAP_PROP::THAMASA_ITEM_SHOP
 
         npc_prop {36, 39}, $0500
                 npc_event _cbd730
@@ -15502,7 +15502,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 348
+        array_label NPC_PROP, MAP_PROP::THAMASA_ELDERS_HOUSE
 
         npc_prop {61, 34}, $051b
                 npc_event _cbd805
@@ -15522,7 +15522,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 349
+        array_label NPC_PROP, MAP_PROP::THAMASA_STRAGO_RELMS_HOUSE
 
         npc_prop {37, 18}, $0516
                 npc_event _cbd982
@@ -15687,7 +15687,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 350
+        array_label NPC_PROP, MAP_PROP::THAMASA_RELIC_SHOP
 
         npc_prop {43, 8}, $0500
                 npc_event _cbd79d
@@ -15698,7 +15698,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 351
+        array_label NPC_PROP, MAP_PROP::THAMASA_BURNING_BUILDING
 
         npc_prop {2, 29}, $0501
                 npc_event _cbe6cb
@@ -15847,11 +15847,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 352
+        array_label NPC_PROP, MAP_PROP::KEFKAS_TOWER_TUBE_ROOM
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 353
+        array_label NPC_PROP, MAP_PROP::CAVE_IN_THE_VELDT
 
         npc_prop {57, 44}, $0632
                 npc_no_react
@@ -15931,7 +15931,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 354
+        array_label NPC_PROP, MAP_PROP::KEFKAS_TOWER_GODDESS_SKULL_DRAGON
 
         special_npc_prop {11, 29}, $06b1, {0, 0}
                 npc_32x32
@@ -15979,7 +15979,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 355
+        array_label NPC_PROP, MAP_PROP::KEFKAS_TOWER_DOOM_UPPER_SWITCH
 
         special_npc_prop {35, 6}, $06a4, {4, 0}
                 npc_master 0, 2, DOWN
@@ -16048,7 +16048,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 356
+        array_label NPC_PROP, MAP_PROP::KEFKAS_TOWER_TOP_AFTER_BATTLE
 
         npc_prop {15, 14}, $039a
                 npc_event GameEnding
@@ -16118,7 +16118,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 357
+        array_label NPC_PROP, MAP_PROP::KEFKAS_TOWER_TOP_BEFORE_BATTLE
 
         npc_prop {15, 13}, $039a
                 npc_event GameEnding
@@ -16161,7 +16161,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 358
+        array_label NPC_PROP, MAP_PROP::FLOATING_ISLAND_SAVE_POINT
 
         npc_prop {8, 10}, $0632
                 npc_anim FOUR_FRAMES, SPECIAL
@@ -16172,19 +16172,19 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 359
+        array_label NPC_PROP, MAP_PROP::FANATICS_TOWER_2ND_LEVEL
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 360
+        array_label NPC_PROP, MAP_PROP::FANATICS_TOWER_3RD_LEVEL
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 361
+        array_label NPC_PROP, MAP_PROP::FANATICS_TOWER_4TH_LEVEL
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 362
+        array_label NPC_PROP, MAP_PROP::FANATICS_TOWER_BOTTOM
 
         npc_prop {5, 11}, $0678
                 npc_no_react
@@ -16272,11 +16272,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 363
+        array_label NPC_PROP, MAP_PROP::FANATICS_TOWER_1ST_LEVEL
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 364
+        array_label NPC_PROP, MAP_PROP::FANATICS_TOWER_TOP
 
         npc_prop {7, 15}, $0699
                 npc_no_react
@@ -16431,19 +16431,19 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 365
+        array_label NPC_PROP, MAP_PROP::FANATICS_TOWER_1ST_TREASURE
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 366
+        array_label NPC_PROP, MAP_PROP::FANATICS_TOWER_TOP_TREASURE
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 367
+        array_label NPC_PROP, MAP_PROP::FANATICS_TOWER_2ND_TREASURE
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 368
+        array_label NPC_PROP, MAP_PROP::FANATICS_TOWER_3RD_TREASURE
 
         npc_prop {5, 9}, $0694
                 npc_event _cc558b
@@ -16455,15 +16455,15 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 369
+        array_label NPC_PROP, MAP_PROP::FANATICS_TOWER_4TH_TREASURE
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 370
+        array_label NPC_PROP, MAP_PROP::FANATICS_TOWER_SECRET_TREASURE
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 371
+        array_label NPC_PROP, MAP_PROP::ESPER_MOUNTAIN_STATUE_CAVE
 
         npc_prop {15, 14}, $0521
                 npc_dir DOWN
@@ -16511,7 +16511,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 372
+        array_label NPC_PROP, MAP_PROP::ESPER_MOUNTAIN_EXT_1
 
         npc_prop {50, 19}, $0521
                 npc_dir DOWN
@@ -16527,7 +16527,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 373
+        array_label NPC_PROP, MAP_PROP::ESPER_MOUNTAIN_EXT_2
 
         npc_prop {16, 23}, $0521
                 npc_dir LEFT
@@ -16537,11 +16537,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 374
+        array_label NPC_PROP, MAP_PROP::ESPER_MOUNTAIN_EXT_3
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 375
+        array_label NPC_PROP, MAP_PROP::ESPER_MOUNTAIN_CAVES
 
         npc_prop {8, 44}, $0632
                 npc_no_react
@@ -16633,7 +16633,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 376
+        array_label NPC_PROP, MAP_PROP::FLOATING_ISLAND_EXT_START_OF_COLLAPSE
 
         special_npc_prop {60, 3}, $0300, {0, 0}
                 npc_32x32
@@ -16746,7 +16746,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 377
+        array_label NPC_PROP, MAP_PROP::IMPERIAL_BASE_EXT
 
         npc_prop {15, 9}, $045e
                 npc_event _cb2599
@@ -16829,7 +16829,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 378
+        array_label NPC_PROP, MAP_PROP::IMPERIAL_BASE_INT
 
         npc_prop {53, 40}, $045d
                 npc_event _cb2562
@@ -16841,15 +16841,15 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 379
+        array_label NPC_PROP, MAP_PROP::IMPERIAL_BASE_UNUSED
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 380
+        array_label NPC_PROP, MAP_PROP::FLOATING_ISLAND_PARALLAX_ONLY
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 381
+        array_label NPC_PROP, MAP_PROP::MAP_381
 
         npc_prop {38, 22}, $0300
                 npc_no_react
@@ -16894,15 +16894,15 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 382
+        array_label NPC_PROP, MAP_PROP::CAVE_TO_THE_SEALED_GATE_1ST_CAVE
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 383
+        array_label NPC_PROP, MAP_PROP::CAVE_TO_THE_SEALED_GATE_2ND_CAVE
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 384
+        array_label NPC_PROP, MAP_PROP::CAVE_TO_THE_SEALED_GATE_OTHER_CAVES
 
         npc_prop {10, 27}, $0471
                 npc_event _cb3dcb
@@ -16938,11 +16938,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 385
+        array_label NPC_PROP, MAP_PROP::CAVE_TO_THE_SEALED_GATE_LAVA_PUZZLE
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 386
+        array_label NPC_PROP, MAP_PROP::CAVE_TO_THE_SEALED_GATE_SAVE_POINT
 
         npc_prop {74, 53}, $0632
                 npc_no_react
@@ -16954,15 +16954,15 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 387
+        array_label NPC_PROP, MAP_PROP::CAVE_TO_THE_SEALED_GATE_UNUSED_1
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 388
+        array_label NPC_PROP, MAP_PROP::CAVE_TO_THE_SEALED_GATE_UNUSED_2
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 389
+        array_label NPC_PROP, MAP_PROP::MAP_389
 
         npc_prop {2, 8}, $0300
                 npc_dir RIGHT
@@ -17020,7 +17020,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 390
+        array_label NPC_PROP, MAP_PROP::MAP_390
 
         npc_prop {0, 0}, $0300
                 npc_anim FOUR_FRAMES, SPECIAL
@@ -17059,7 +17059,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 391
+        array_label NPC_PROP, MAP_PROP::CAVE_TO_THE_SEALED_GATE_GATE
 
         special_npc_prop {7, 5}, $0468, {0, 0}
                 npc_32x32
@@ -17259,7 +17259,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 392
+        array_label NPC_PROP, MAP_PROP::JIDOOR_EXT_FLOATING_ISLAND_SHADOW
 
         npc_prop {13, 35}, $0300
                 npc_dir RIGHT
@@ -17282,7 +17282,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 393
+        array_label NPC_PROP, MAP_PROP::FLOATING_ISLAND_EXT_COLLAPSING
 
         npc_prop {108, 15}, $0361
                 npc_event _cada48
@@ -17302,7 +17302,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 394
+        array_label NPC_PROP, MAP_PROP::FLOATING_ISLAND_EXT
 
         npc_prop {60, 15}, $035f
                 npc_event _cada30
@@ -17466,7 +17466,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 395
+        array_label NPC_PROP, MAP_PROP::MAP_395
 
         npc_prop {9, 6}, $0300
                 npc_dir DOWN
@@ -17507,11 +17507,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 396
+        array_label NPC_PROP, MAP_PROP::SOLITARY_ISLAND_HOUSE_EXT
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 397
+        array_label NPC_PROP, MAP_PROP::SOLITARY_ISLAND_HOUSE_INT
 
         npc_prop {100, 38}, $0367
                 npc_event _ca5370
@@ -17574,7 +17574,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 398
+        array_label NPC_PROP, MAP_PROP::SOLITARY_ISLAND_BEACH_FISH
 
         npc_prop {8, 8}, $0371
                 npc_event _ca536b
@@ -17631,7 +17631,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 399
+        array_label NPC_PROP, MAP_PROP::SOLITARY_ISLAND_CLIFF
 
         npc_prop {10, 9}, $0370
                 npc_event _ca54ba
@@ -17680,7 +17680,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 400
+        array_label NPC_PROP, MAP_PROP::SOLITARY_ISLAND_BEACH_RAFT
 
         npc_prop {7, 10}, $03ff
                 npc_dir DOWN
@@ -17730,11 +17730,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 401
+        array_label NPC_PROP, MAP_PROP::ANCIENT_CASTLE_CAVE
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 402
+        array_label NPC_PROP, MAP_PROP::ANCIENT_CASTLE_SAVE_POINT_CAVE
 
         npc_prop {22, 51}, $0632
                 npc_no_react
@@ -17746,11 +17746,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 403
+        array_label NPC_PROP, MAP_PROP::SOLITARY_ISLAND_BEACH
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 404
+        array_label NPC_PROP, MAP_PROP::EBOTS_ROCK_TELEPORT_CAVES
 
         npc_prop {15, 15}, $0500
                 npc_event _cb7446
@@ -17794,7 +17794,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 405
+        array_label NPC_PROP, MAP_PROP::EBOTS_ROCK_OTHER_CAVES
 
         npc_prop {23, 17}, $055d
                 npc_event _cb70c7
@@ -17836,7 +17836,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 406
+        array_label NPC_PROP, MAP_PROP::ANCIENT_CASTLE_INT
 
         npc_prop {52, 42}, $069b
                 npc_no_react
@@ -17982,7 +17982,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 407
+        array_label NPC_PROP, MAP_PROP::ANCIENT_CASTLE_EXT
 
         npc_prop {15, 10}, $069b
                 npc_no_react
@@ -18054,7 +18054,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 408
+        array_label NPC_PROP, MAP_PROP::ANCIENT_CASTLE_LIBRARY_BASEMENT
 
         npc_prop {52, 41}, $069b
                 npc_event _cc1ede
@@ -18093,11 +18093,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 409
+        array_label NPC_PROP, MAP_PROP::KEFKAS_TOWER_PIPE_ROOM
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 410
+        array_label NPC_PROP, MAP_PROP::KEFKAS_TOWER_INFERNO
 
         npc_prop {30, 11}, $06bc
                 npc_no_react
@@ -18117,7 +18117,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 411
+        array_label NPC_PROP, MAP_PROP::KEFKAS_TOWER_FINAL_SWITCHES
 
         special_npc_prop {103, 43}, $06a4, {7, 0}
                 npc_master 0, 2, DOWN
@@ -18148,7 +18148,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 412
+        array_label NPC_PROP, MAP_PROP::KEFKAS_TOWER_BEHIND_POLTERGEIST
 
         npc_prop {82, 47}, $0632
                 npc_no_react
@@ -18160,7 +18160,7 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 413
+        array_label NPC_PROP, MAP_PROP::COLOSSEUM
 
         npc_prop {19, 5}, $068b
                 npc_event _cc3af8
@@ -18270,11 +18270,11 @@ NPCProp:
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 414
+        array_label NPC_PROP, MAP_PROP::MAP_414
 
 ; ------------------------------------------------------------------------------
 
-        array_label NPC_PROP, 415
+        array_label NPC_PROP, MAP_PROP::COUNT
 
 ; ------------------------------------------------------------------------------
 

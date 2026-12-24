@@ -1,0 +1,327 @@
+.ifndef MAP_PROP_MAC
+MAP_PROP_MAC = 1
+
+.enum MAP_PROP_FLAGS
+        ENABLE_DEZONE                   = %00000001
+        ENABLE_WARP                     = %00000010
+        WAVY_BG3                        = %00000100
+        WAVY_BG2                        = %00001000
+        WAVY_BG1                        = %00010000
+        ENABLE_SPOTLIGHTS               = %00100000
+        SHOW_TIMER                      = %10000000
+.endenum
+
+.enum MAP_WINDOW_MASK
+        DEFAULT
+        IMP_CAMP_FLASHLIGHT
+        EBOTS_ROCK_FLASHLIGHT
+        KEFKAS_TOWER_SPOTLIGHT
+.endenum
+
+_map_prop_seq .set 0
+
+.mac map_prop map_id
+        .assert MAP_PROP::map_id = _map_prop_seq, error, "Map properties index mismatch"
+        _map_prop_title .set MAP_TITLE::BLANK
+        _map_prop_flags .set 0
+        _map_prop_battle_bg .set 0
+        _map_prop_bg3_priority .set 0
+        _map_prop_unknown_3 .set 0
+        _map_prop_tile_prop .set 0
+        _map_prop_enable_battles .set 0
+        _map_prop_window_mask .set 0
+        _map_prop_unknown_6_7 .set 0
+        _map_prop_bg_gfx_1 .set 0
+        _map_prop_bg_gfx_2 .set 0
+        _map_prop_bg_gfx_3 .set 0
+        _map_prop_bg_gfx_4 .set 0
+        _map_prop_bg3_gfx .set 0
+        _map_prop_bg1_tileset .set 0
+        _map_prop_bg2_tileset .set 0
+        _map_prop_bg1_tilemap .set 0
+        _map_prop_bg2_tilemap .set 0
+        _map_prop_bg3_tilemap .set 0
+        _map_prop_overlay .set 0
+        _map_prop_bg2_offset_x .set 0
+        _map_prop_bg2_offset_y .set 0
+        _map_prop_bg3_offset_x .set 0
+        _map_prop_bg3_offset_y .set 0
+        _map_prop_parallax .set 0
+        _map_prop_bg1_size_x .set 0
+        _map_prop_bg1_size_y .set 0
+        _map_prop_bg2_size_x .set 0
+        _map_prop_bg2_size_y .set 0
+        _map_prop_bg3_size_x .set 0
+        _map_prop_bg3_size_y .set 0
+        _map_prop_unknown_24 .set 0
+        _map_prop_pal .set 0
+        _map_prop_pal_anim .set 0
+        _map_prop_bg_anim .set 0
+        _map_prop_bg3_anim .set 0
+        _map_prop_song .set 0
+        _map_prop_width .set 0
+        _map_prop_height .set 0
+        _map_prop_color_math .set 0
+.endmac
+
+.mac title val
+        _map_prop_title .set MAP_TITLE::val
+.endmac
+
+.mac flags val
+        make_bitmask _map_prop_flags .set, 0, MAP_PROP_FLAGS, val
+.endmac
+
+.mac bg3_priority
+        _map_prop_bg3_priority .set $80
+.endmac
+
+.mac unknown_3 val
+        _map_prop_unknown_3 .set val
+.endmac
+
+.mac battle_bg val
+        _map_prop_battle_bg .set BATTLE_BG::val
+.endmac
+
+.mac tile_prop val
+        _map_prop_tile_prop .set MAP_TILE_PROP::val
+.endmac
+
+.mac window_mask val
+        _map_prop_window_mask .set MAP_WINDOW_MASK::val
+.endmac
+
+.mac unknown_6_7 val
+        _map_prop_unknown_6_7 .set $80
+.endmac
+
+.mac bg_gfx_1 val
+        _map_prop_bg_gfx_1 .set MAP_GFX::val
+.endmac
+
+.mac bg_gfx_2 val
+        _map_prop_bg_gfx_2 .set MAP_GFX::val
+.endmac
+
+.mac bg_gfx_3 val
+        _map_prop_bg_gfx_3 .set MAP_GFX::val
+.endmac
+
+.mac bg_gfx_4 val
+        _map_prop_bg_gfx_4 .set MAP_GFX::val
+.endmac
+
+.mac bg3_gfx val
+        _map_prop_bg3_gfx .set MAP_GFX_BG3::val
+.endmac
+
+.mac bg1_tileset val
+        _map_prop_bg1_tileset .set MAP_TILESET::val
+.endmac
+
+.mac bg2_tileset val
+        _map_prop_bg2_tileset .set MAP_TILESET::val
+.endmac
+
+.mac bg1_tilemap val
+        _map_prop_bg1_tilemap .set SUB_TILEMAP::val
+.endmac
+
+.mac bg2_tilemap val
+        _map_prop_bg2_tilemap .set SUB_TILEMAP::val
+.endmac
+
+.mac bg3_tilemap val
+        _map_prop_bg3_tilemap .set SUB_TILEMAP::val
+.endmac
+
+.mac overlay val
+        _map_prop_overlay .set OVERLAY_PROP::val
+.endmac
+
+.mac _bg2_offset xx, yy
+        _map_prop_bg2_offset_x .set xx
+        _map_prop_bg2_offset_y .set yy
+.endmac
+
+.mac bg2_offset xy_offset
+        _bg2_offset xy_offset
+.endmac
+
+.mac _bg3_offset xx, yy
+        _map_prop_bg3_offset_x .set xx
+        _map_prop_bg3_offset_y .set yy
+.endmac
+
+.mac bg3_offset xy_offset
+        _bg3_offset xy_offset
+.endmac
+
+.mac parallax val
+        _map_prop_parallax .set MAP_PARALLAX::val
+.endmac
+
+.mac _bg_size_x var, xx
+        .if xx = 16
+                var .set 0
+        .elseif xx = 32
+                var .set 1
+        .elseif xx = 64
+                var .set 2
+        .elseif xx = 128
+                var .set 3
+        .else
+                .error .sprintf("Invalid size: %d", xx)
+        .endif
+.endmac
+
+.mac _bg_size_y var, yy
+        .if yy = 16
+                var .set 0
+        .elseif yy = 32
+                var .set 1
+        .elseif yy = 64
+                var .set 2
+        .else
+                .error .sprintf("Invalid size: %d (must be 16, 32, or 64)", yy)
+        .endif
+.endmac
+
+.mac _bg_size var_x, var_y, xx, yy
+        _bg_size_x var_x, xx
+        _bg_size_y var_y, yy
+.endmac
+
+.mac bg1_size xy_size
+        _bg_size _map_prop_bg1_size_x, _map_prop_bg1_size_y, xy_size
+.endmac
+
+.mac bg2_size xy_size
+        _bg_size _map_prop_bg2_size_x, _map_prop_bg2_size_y, xy_size
+.endmac
+
+.mac bg3_size xy_size
+        _bg_size _map_prop_bg3_size_x, _map_prop_bg3_size_y, xy_size
+.endmac
+
+.mac pal val
+        _map_prop_pal .set MAP_PAL::val
+.endmac
+
+.mac pal_anim val
+        _map_prop_pal_anim .set val
+.endmac
+
+.mac bg_anim val
+        _map_prop_bg_anim .set val
+.endmac
+
+.mac bg3_anim val
+        _map_prop_bg3_anim .set val
+.endmac
+
+.mac enable_battles
+        _map_prop_enable_battles .set $80
+.endmac
+
+.mac _size xx, yy
+        _map_prop_width .set xx
+        _map_prop_height .set yy
+.endmac
+
+.mac size xy_size
+        _size xy_size
+.endmac
+
+.mac unknown_24 val
+        _map_prop_unknown_24 .set val
+.endmac
+
+.mac song val
+        _map_prop_song .set SONG::val
+.endmac
+
+.mac color_math val
+        _map_prop_color_math .set val
+.endmac
+
+.mac end_map_prop
+        .byte _map_prop_title
+        .byte _map_prop_flags
+        .byte _map_prop_battle_bg | _map_prop_bg3_priority
+        .byte _map_prop_unknown_3
+        .byte _map_prop_tile_prop
+        .byte _map_prop_enable_battles
+        .byte _map_prop_window_mask | _map_prop_unknown_6_7
+        .byte _map_prop_bg_gfx_1 | ((_map_prop_bg_gfx_2 & %1) << 7)
+        .byte (_map_prop_bg_gfx_2 >> 1) | ((_map_prop_bg_gfx_3 & %11) << 6)
+        .byte (_map_prop_bg_gfx_3 >> 2) | ((_map_prop_bg_gfx_4 & %111) << 5)
+        .byte (_map_prop_bg_gfx_4 >> 3) | ((_map_prop_bg3_gfx & %1111) << 4)
+        .byte (_map_prop_bg3_gfx >> 4) | ((_map_prop_bg1_tileset & %111111) << 2)
+        .byte (_map_prop_bg1_tileset >> 6) | (_map_prop_bg2_tileset << 1)
+        .word _map_prop_bg1_tilemap | ((_map_prop_bg2_tilemap & %111111) << 10)
+        .word (_map_prop_bg2_tilemap >> 6) | (_map_prop_bg3_tilemap  << 4)
+        .byte _map_prop_overlay
+        .byte <_map_prop_bg2_offset_x
+        .byte <_map_prop_bg2_offset_y
+        .byte <_map_prop_bg3_offset_x
+        .byte <_map_prop_bg3_offset_y
+        .byte _map_prop_parallax
+        .byte (_map_prop_bg1_size_x << 6) | (_map_prop_bg1_size_y << 4) | (_map_prop_bg2_size_x << 2) | _map_prop_bg2_size_y
+        .byte (_map_prop_bg3_size_x << 6) | (_map_prop_bg3_size_y << 4) | _map_prop_unknown_24
+        .byte _map_prop_pal
+        .byte _map_prop_pal_anim
+        .byte _map_prop_bg_anim | (_map_prop_bg3_anim << 5)
+        .byte _map_prop_song
+        .byte 0
+        .byte _map_prop_width
+        .byte _map_prop_height
+        .byte _map_prop_color_math
+
+        _map_prop_seq .set _map_prop_seq + 1
+.endmac
+
+.else
+
+.delmac map_prop
+.delmac title
+.delmac flags
+.delmac bg3_priority
+.delmac battle_bg
+.delmac tile_prop
+.delmac bg_gfx_1
+.delmac bg_gfx_2
+.delmac bg_gfx_3
+.delmac bg_gfx_4
+.delmac bg3_gfx
+.delmac bg1_tileset
+.delmac bg2_tileset
+.delmac bg1_tilemap
+.delmac bg2_tilemap
+.delmac bg3_tilemap
+.delmac overlay
+.delmac _bg2_offset
+.delmac bg2_offset
+.delmac _bg3_offset
+.delmac bg3_offset
+.delmac parallax
+.delmac _bg_size_x
+.delmac _bg_size_y
+.delmac _bg_size
+.delmac bg1_size
+.delmac bg2_size
+.delmac bg3_size
+.delmac pal
+.delmac pal_anim
+.delmac bg_anim
+.delmac bg3_anim
+.delmac enable_battles
+.delmac _size
+.delmac size
+.delmac unknown_24
+.delmac song
+.delmac color_math
+.delmac end_map_prop
+
+.endif

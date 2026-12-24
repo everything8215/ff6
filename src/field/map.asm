@@ -8,6 +8,7 @@
 .include "src/gfx/map_gfx.inc"
 .include "src/gfx/map_gfx_bg3.inc"
 .include "src/gfx/map_pal.inc"
+.include "src/data/map_prop.inc"
 
 .a8
 .i16
@@ -158,19 +159,6 @@ LoadMapProp:
         cpy     #33
         bne     @1cbf
         rts
-
-; ------------------------------------------------------------------------------
-
-.pushseg
-.segment "map_prop"
-
-; ed/8f00
-MapProp:
-        fixed_block $3580
-        .incbin "assets/data/field/map_prop.bin"
-        end_fixed_block
-
-.popseg
 
 ; ------------------------------------------------------------------------------
 

@@ -469,9 +469,9 @@ EVENT_CMD_MAC = 1
         .endif
 
         .ifblank flags
-                .word map | (EVENT_DIR::dd << 12)
+                .word MAP_PROP::map | (EVENT_DIR::dd << 12)
         .else
-                make_bitmask .word, map | (EVENT_DIR::dd << 12), LOAD_MAP_FLAGS_1, flags
+                make_bitmask .word, MAP_PROP::map | (EVENT_DIR::dd << 12), LOAD_MAP_FLAGS_1, flags
         .endif
         _2_bytes xy_pos
         .ifblank flags
@@ -491,14 +491,14 @@ EVENT_CMD_MAC = 1
 
 .mac load_map_vehicle map, xy_pos, dd, flags
         .if (is_script_mode WORLD) || (is_script_mode VEHICLE)
-                _load_map map, {xy_pos}, dd, {flags}
+                _load_map MAP_PROP::map, {xy_pos}, dd, {flags}
         .else
                 .error "Invalid script mode"
         .endif
 .endmac
 
 .mac set_parent_map map, xy_pos, dd
-        _cmd_word $6c, map, EVENT
+        _cmd_word $6c, MAP_PROP::map, EVENT
         _2_bytes xy_pos
         .byte EVENT_DIR::dd
 .endmac
@@ -531,7 +531,7 @@ EVENT_CMD_MAC = 1
 
 .mac set_party_map party, map
         _e_cmd_byte $79, party
-        .word map
+        .word MAP_PROP::map
 .endmac
 
 .mac obj_event obj, addr

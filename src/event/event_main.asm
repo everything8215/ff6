@@ -7,6 +7,7 @@
 .include "event_cmd.mac"
 .include "src/sound/song_script.inc"
 .include "src/sound/sfx.inc"
+.include "src/data/map_prop.inc"
 .include "src/gfx/map_sprite_gfx.inc"
 .include "src/gfx/map_sprite_pal.inc"
 .include "src/gfx/battle_bg.inc"
@@ -175,7 +176,7 @@ EventScript:
         set_script_mode WORLD
         fade_out
         wait 2
-        load_map 3, {8, 8}, UP, {Z_UPPER, SET_PARENT}
+        load_map EMPTY, {8, 8}, UP, {Z_UPPER, SET_PARENT}
         set_script_mode EVENT
         return
 .endproc
@@ -189,7 +190,7 @@ EventScript:
                 switch $009d=1
                 switch $009e=0
                 goto _ca5ad4
-        load_map 7, {8, 35}, UP, SET_PARENT
+        load_map BLACKJACK_INT, {8, 35}, UP, SET_PARENT
         set_script_mode EVENT
         return
 .endproc
@@ -203,13 +204,13 @@ EventScript:
 
 ; blackjack
         if_switch $00a4=1, :+
-        load_map 6, {16, 6}, DOWN, {SET_PARENT, STARTUP_EVENT}
+        load_map BLACKJACK_EXT, {16, 6}, DOWN, {SET_PARENT, STARTUP_EVENT}
         set_script_mode EVENT
         return
 
 ; falcon
 :       set_script_mode WORLD
-        load_map 11, {16, 8}, LEFT, {SET_PARENT, STARTUP_EVENT}
+        load_map FALCON_EXT, {16, 8}, LEFT, {SET_PARENT, STARTUP_EVENT}
         set_script_mode EVENT
         return
 .endproc  ; AirshipDeck
@@ -220,7 +221,7 @@ EventScript:
 .proc EnterKefkasTower_ext
         set_script_mode VEHICLE
         move_vehicle UP, 64
-        load_map 17, {15, 8}, LEFT, {Z_UPPER, SET_PARENT}
+        load_map FALCON_EXT_CUTSCENES, {15, 8}, LEFT, {Z_UPPER, SET_PARENT}
         set_script_mode EVENT
         return
 .endproc
@@ -230,7 +231,7 @@ EventScript:
 ; ca/0088
 .proc EnterPhoenixCave_ext
         set_script_mode WORLD
-        load_map 17, {16, 8}, LEFT, {Z_UPPER, SET_PARENT}
+        load_map FALCON_EXT_CUTSCENES, {16, 8}, LEFT, {Z_UPPER, SET_PARENT}
         set_script_mode EVENT
         return
 .endproc
@@ -240,7 +241,7 @@ EventScript:
 ; ca/008f
 .proc EnterGogosLair
         set_script_mode WORLD
-        load_map $0114, {10, 12}, UP, {Z_UPPER, SET_PARENT, STARTUP_EVENT}
+        load_map GOGOS_CAVE_FIRST_3_ROOMS, {10, 12}, UP, {Z_UPPER, SET_PARENT, STARTUP_EVENT}
         set_script_mode EVENT
         return
 .endproc
@@ -250,7 +251,7 @@ EventScript:
 ; ca/0096
 .proc DoomGazeDefeated
         set_script_mode WORLD
-        load_map 17, {17, 8}, LEFT, {Z_UPPER, SET_PARENT, AIRSHIP}
+        load_map FALCON_EXT_CUTSCENES, {17, 8}, LEFT, {Z_UPPER, SET_PARENT, AIRSHIP}
         set_script_mode EVENT
         return
 .endproc
@@ -306,7 +307,7 @@ EventScript:
                 ; Received the Magicite
                 ; ``Bahamut.''
         give_genju BAHAMUT
-        load_map $01ff, {0, 0}, DOWN, {Z_UPPER, AIRSHIP}
+        load_map PARENT_MAP, {0, 0}, DOWN, {Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         end
 .endproc  ; DoomGazeMagicite
@@ -381,7 +382,7 @@ EventScript:
         if_switch $02bf=1, PhoenixCaveWarp
         if_switch $02be=1, KefkasTowerWarp
         call ResetTurtles
-        load_map $01ff, {0, 0}, DOWN, {Z_UPPER, ASYNC}
+        load_map PARENT_MAP, {0, 0}, DOWN, {Z_UPPER, ASYNC}
         set_script_mode WORLD
         end
         set_script_mode EVENT
@@ -426,7 +427,7 @@ PhoenixCaveWarp:
         wait_1s
         call _cac7fe, 3
         wait_30f
-        load_map $01fe, {0, 0}, DOWN, Z_UPPER
+        load_map PREVIOUS_MAP, {0, 0}, DOWN, Z_UPPER
         set_script_mode WORLD
         end
 .endproc  ; WorldTent
@@ -468,12 +469,12 @@ SkipDlg:
         if_switch $0029=1, SkipDlg
         dlg DLG_2957
                 ; Right. We're going in!
-        load_map 1, {137, 198}, DOWN, {Z_UPPER, AIRSHIP}
+        load_map WORLD_OF_RUIN, {137, 198}, DOWN, {Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         altitude $7e00
         move_vehicle DOWN, 56
         airship_pos {137, 199}
-        load_map 17, {15, 8}, LEFT, {Z_UPPER, SET_PARENT, NO_FADE_IN}
+        load_map FALCON_EXT_CUTSCENES, {15, 8}, LEFT, {Z_UPPER, SET_PARENT, NO_FADE_IN}
         set_script_mode EVENT
         lock_camera
         call _cac90b
@@ -634,8 +635,8 @@ _ca02d5:
         wait_2s
         call _cacbaf
         party_menu 3
-        load_map 17, {15, 8}, LEFT, {ASYNC, Z_UPPER, NO_FADE_IN}
-        set_party_map 3, 17
+        load_map FALCON_EXT_CUTSCENES, {15, 8}, LEFT, {ASYNC, Z_UPPER, NO_FADE_IN}
+        set_party_map 3, FALCON_EXT_CUTSCENES
         call _ca0429
         activate_party 3
         sort_obj
@@ -654,12 +655,12 @@ _ca02d5:
         activate_party 1
         sort_obj
         switch $01cc=1
-        load_map $014e, {11, 7}, LEFT, {ASYNC, Z_UPPER, STARTUP_EVENT, NO_FADE_IN}
+        load_map KEFKAS_TOWER_EXT, {11, 7}, LEFT, {ASYNC, Z_UPPER, STARTUP_EVENT, NO_FADE_IN}
         switch $01cc=0
         lock_camera
         hide_obj SLOT_1
-        set_party_map 2, $014e
-        set_party_map 3, $014e
+        set_party_map 2, KEFKAS_TOWER_EXT
+        set_party_map 3, KEFKAS_TOWER_EXT
         activate_party 2
         sort_obj
         obj_script SLOT_1
@@ -744,7 +745,7 @@ _ca02d5:
         activate_party 1
         sort_obj
         update_party
-        load_map $014e, {9, 16}, LEFT, {Z_UPPER, STARTUP_EVENT}
+        load_map KEFKAS_TOWER_EXT, {9, 16}, LEFT, {Z_UPPER, STARTUP_EVENT}
         unlock_camera
         if_switch $0029=1, :+
         dlg DLG_2962
@@ -826,7 +827,7 @@ _ca03e7:
         party_menu 2
         call _ca0429
         call _ca0456
-        load_map $013e, {8, 7}, DOWN, {STARTUP_EVENT, NO_FADE_IN}
+        load_map PHOENIX_CAVE_ENTRANCE, {8, 7}, DOWN, {STARTUP_EVENT, NO_FADE_IN}
         call _cc2090
         switch $02bf=1
         return
@@ -837,8 +838,8 @@ _ca03e7:
 .proc _ca0429
         call _cacca4
         hide_obj SLOT_1
-        set_party_map 1, 17
-        set_party_map 2, 17
+        set_party_map 1, FALCON_EXT_CUTSCENES
+        set_party_map 2, FALCON_EXT_CUTSCENES
         sort_obj
         lock_camera
         activate_party 1
@@ -905,7 +906,7 @@ _ca03e7:
         call _cacb9f
         player_ctrl_off
         update_party
-        load_map 11, {16, 8}, LEFT, {ASYNC, STARTUP_EVENT}
+        load_map FALCON_EXT, {16, 8}, LEFT, {ASYNC, STARTUP_EVENT}
         return
 .endproc
 
@@ -957,16 +958,16 @@ _ca055d:
 
 ; ca/057d
 ::FinalBattle:
-        load_map $0150, {15, 20}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map KEFKAS_TOWER_TOP_WITH_COINS, {15, 20}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         lock_camera
         play_song SILENCE
         spc_cmd $11,$4d,$a0
         sfx SFX::SCREAMS
         spc_cmd $82,$20,$60
         mod_bg_pal SUB, {RED, GREEN, BLUE}, 0, {5, 7}
-        set_party_map 1, $0150
-        set_party_map 2, $0150
-        set_party_map 3, $0150
+        set_party_map 1, KEFKAS_TOWER_TOP_WITH_COINS
+        set_party_map 2, KEFKAS_TOWER_TOP_WITH_COINS
+        set_party_map 3, KEFKAS_TOWER_TOP_WITH_COINS
         hide_obj SLOT_1
         hide_obj SLOT_2
         hide_obj SLOT_3
@@ -1527,18 +1528,18 @@ Loop2:          move UP, 1
         switch $01cc=1
 
 ; show light of judgment
-        load_map 1, {26, 55}, UP, {Z_UPPER, AIRSHIP}
+        load_map WORLD_OF_RUIN, {26, 55}, UP, {Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         cutscene JUDGMENT_3
-        load_map $0165, {15, 17}, DOWN, {Z_UPPER, NO_FADE_IN}
+        load_map KEFKAS_TOWER_TOP_BEFORE_BATTLE, {15, 17}, DOWN, {Z_UPPER, NO_FADE_IN}
         set_script_mode EVENT
 
 ;
         shake ALL, 2, 2
         mod_bg_pal SUB, {RED, GREEN, BLUE}, 0, {5, 7}
-        set_party_map 1, $0165
-        set_party_map 2, $0165
-        set_party_map 3, $0165
+        set_party_map 1, KEFKAS_TOWER_TOP_BEFORE_BATTLE
+        set_party_map 2, KEFKAS_TOWER_TOP_BEFORE_BATTLE
+        set_party_map 3, KEFKAS_TOWER_TOP_BEFORE_BATTLE
         call _ca3d82
         call _caf290
         fade_in
@@ -1839,15 +1840,15 @@ Loop2:          move UP, 1
                 end_loop
         switch $039E=1
         switch $03F5=0
-        load_map 1, {63, 104}, UP, {Z_UPPER, AIRSHIP}
+        load_map WORLD_OF_RUIN, {63, 104}, UP, {Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         cutscene JUDGMENT_1
-        load_map 356, {15, 2}, DOWN, {Z_UPPER, NO_FADE_IN}
+        load_map KEFKAS_TOWER_TOP_AFTER_BATTLE, {15, 2}, DOWN, {Z_UPPER, NO_FADE_IN}
         set_script_mode EVENT
         call _cac9f3
-        set_party_map 1, 356
-        set_party_map 2, 356
-        set_party_map 3, 356
+        set_party_map 1, KEFKAS_TOWER_TOP_AFTER_BATTLE
+        set_party_map 2, KEFKAS_TOWER_TOP_AFTER_BATTLE
+        set_party_map 3, KEFKAS_TOWER_TOP_AFTER_BATTLE
         sort_obj
         sfx 6
         call _ca3d82
@@ -1886,7 +1887,7 @@ Loop2:          move UP, 1
         wait_fade
         pyramid_off
         fixed_clr_off
-        load_map 183, {50, 46}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map MOBLIZ_CAVE_1_ENDING, {50, 46}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         mod_bg_tiles BG1, {50, 51}, {1, 2}
                 .byte $04
                 .byte $14
@@ -1928,7 +1929,7 @@ Loop2:          move UP, 1
         wait_obj CAMERA
         dlg DLG_3027
                 ; TERRA!!!!
-        load_map 184, {11, 18}, UP, Z_UPPER
+        load_map MOBLIZ_EXT_ENDING, {11, 18}, UP, Z_UPPER
         mod_bg_tiles BG1, {16, 15}, {1, 2}
                 .byte $04
                 .byte $14
@@ -1978,7 +1979,7 @@ Loop2:          move UP, 1
                 move UP, 23
                 end
         wait_obj CAMERA
-        load_map 356, {15, 15}, UP, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map KEFKAS_TOWER_TOP_AFTER_BATTLE, {15, 15}, UP, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         call _cac90b
         call _cac9f3
         call _ca3d82
@@ -2595,7 +2596,7 @@ _ca12f3:
 
 ; cyan's ending scene
         ending BOOK_1
-        load_map 3, {8, 8}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map EMPTY, {8, 8}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         switch $02C0=1
         switch $03A0=1
         wait_song 1
@@ -2604,7 +2605,7 @@ _ca12f3:
 ; if cyan was recovered
         if_switch $02F2=0, _ca149a
         portrait CYAN
-        load_map 254, {37, 6}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map MAP_254, {37, 6}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         call _cc114e
         filter_pal {RED, GREEN, BLUE}, {$04, $ff}
         create_obj CYAN
@@ -2769,7 +2770,7 @@ _ca1487:
 _ca149a:
         portrait CYAN
         switch $01C6=1
-        load_map 210, {18, 43}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map DOMA_CASTLE_EXT_ENDING, {18, 43}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         obj_script NPC_1, ASYNC
 _ca14a6:        move RIGHT, 1
 _ca14a7:        branch _ca14a6
@@ -2807,7 +2808,7 @@ _ca14d6:
         call _cac97c
         wait_song 2
         ending SETZER_1
-        load_map 255, {12, 15}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map MAP_255, {12, 15}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         filter_pal {RED, GREEN, BLUE}, {$04, $ff}
         create_obj SETZER
         show_obj SETZER
@@ -3057,7 +3058,7 @@ _ca164a:        action WAGGING_FINGER_1
         call _cac97c
         wait_song 3
         ending EDGAR_SABIN_1
-        load_map 258, {4, 9}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map MAP_258, {4, 9}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         filter_pal {RED, GREEN, BLUE}, {$04, $FF}
         fade_in
         create_obj EDGAR
@@ -3358,7 +3359,7 @@ _ca1834:
         ending MOG_1
         if_switch $02FA=0, _ca193d
         portrait MOG
-        load_map 254, {64, 11}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map MAP_254, {64, 11}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         load_pal 14, MACHINERY_2
         filter_pal {RED, GREEN, BLUE}, {4, 255}
         create_obj MOG
@@ -3515,7 +3516,7 @@ _ca192a:
 _ca193d:
         portrait MOG
         switch $01C6=1
-        load_map 211, {12, 7}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map NARSHE_CLIFFS_ENDING, {12, 7}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         obj_script NPC_1, ASYNC
 _ca1949:
                 move DOWN, 1
@@ -3557,7 +3558,7 @@ _ca197a:
         ending UMARO_1
         if_switch $02FD=0, _ca1abd
         portrait UMARO
-        load_map 256, {36, 49}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map MAP_256, {36, 49}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         filter_pal {RED, GREEN, BLUE}, {4, 255}
         create_obj UMARO
         create_obj CELES
@@ -3745,7 +3746,7 @@ _ca1ab3:
 _ca1abd:
         portrait UMARO
         switch $01C6=1
-        load_map 211, {12, 7}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map NARSHE_CLIFFS_ENDING, {12, 7}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         obj_script NPC_1, ASYNC
 _ca1ac9:
                 move DOWN, 1
@@ -3790,7 +3791,7 @@ _ca1afa:
         ending GOGO_1
         if_switch $02FC=0, _ca1d12
         portrait GOGO
-        load_map 254, {85, 14}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map MAP_254, {85, 14}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         load_pal 14, GUARDIAN
         filter_pal {RED, GREEN, BLUE}, {4, 255}
         mod_bg_tiles BG1, {82, 13}, {4, 3}
@@ -4116,7 +4117,7 @@ _ca1cff:
 _ca1d12:
         portrait GOGO
         switch $01C6=1
-        load_map 212, {89, 30}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map GOGOS_CAVE_BRIDGES_ENDING, {89, 30}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         obj_script NPC_1, ASYNC
 _ca1d1e:
                 move RIGHT, 1
@@ -4161,7 +4162,7 @@ _ca1d4e:
         ending GAU_1
         if_switch $02FB=0, _ca1ed5
         portrait GAU
-        load_map 261, {12, 29}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map MAP_261, {12, 29}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         load_pal 14, ROCK
         filter_pal {RED, GREEN, BLUE}, {4, 255}
         create_obj GAU
@@ -4428,7 +4429,7 @@ _ca1eb3:
 _ca1ed5:
         portrait GAU
         switch $01C6=1
-        load_map 213, {26, 20}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map CRESCENT_MOUNTAIN_INT_ENDING, {26, 20}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         obj_script NPC_1, ASYNC
 _ca1ee1:
                 move LEFT, 1
@@ -4467,7 +4468,7 @@ _ca1f0b:
         call _cac97c
         wait_song 8
         ending LOCKE_CELES_1
-        load_map 260, {8, 10}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map MAP_260, {8, 10}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         load_pal 14, ESPER_TERRA
         filter_pal {RED, GREEN, BLUE}, {4, 255}
         create_obj CELES
@@ -4857,7 +4858,7 @@ _ca2154:
         wait_song 9
         ending TERRA_1
         portrait TERRA
-        load_map 268, {28, 32}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map KEFKAS_TOWER_TUBE_ROOM_ENDING, {28, 32}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         load_pal 14, ESPER_TERRA
         filter_pal {RED, GREEN, BLUE}, {4, 255}
         create_obj CELES
@@ -5046,7 +5047,7 @@ _ca226f:
         ending RELM_1
         if_switch $02F8=0, _ca240e
         portrait RELM
-        load_map 410, {36, 43}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map KEFKAS_TOWER_INFERNO, {36, 43}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         filter_pal {RED, GREEN, BLUE}, {4, 255}
         create_obj RELM
         show_obj RELM
@@ -5338,7 +5339,7 @@ _ca23ec:
 _ca240e:
         portrait RELM
         switch $01C6=1
-        load_map 182, {38, 27}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map THAMASA_EXT_SHADOWS_DREAM, {38, 27}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         delete_obj NPC_6
         obj_script NPC_1, ASYNC
 _ca241c:
@@ -5380,7 +5381,7 @@ _ca2446:
         ending SHADOW_1
         if_switch $02F3=0, _ca257a
         portrait SHADOW
-        load_map 261, {53, 42}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map MAP_261, {53, 42}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         filter_pal {RED, GREEN, BLUE}, {4, 255}
         create_obj SHADOW
         show_obj SHADOW
@@ -5587,7 +5588,7 @@ _ca24d7:
 _ca257a:
         portrait SHADOW
         switch $01C6=1
-        load_map 182, {38, 27}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map THAMASA_EXT_SHADOWS_DREAM, {38, 27}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         delete_obj NPC_6
         obj_script NPC_1, ASYNC
 _ca2588:
@@ -5633,7 +5634,7 @@ _ca25b8:
         ending STRAGO_1
         if_switch $02F7=0, _ca267f
         portrait STRAGO
-        load_map 261, {11, 19}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map MAP_261, {11, 19}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         load_pal 14, MACHINERY_2
         filter_pal {RED, GREEN, BLUE}, {4, 255}
         create_obj STRAGO
@@ -5764,7 +5765,7 @@ _ca25e2:
 _ca267f:
         portrait STRAGO
         switch $01C6=1
-        load_map 182, {38, 27}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map THAMASA_EXT_SHADOWS_DREAM, {38, 27}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         delete_obj NPC_6
         obj_script NPC_1, ASYNC
 _ca268d:
@@ -5802,7 +5803,7 @@ _ca26b6:
         wait_obj CAMERA
         switch $03A0=0
         ending AND_YOU_1
-        load_map 3, {8, 8}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map EMPTY, {8, 8}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         switch $02C0=0
         play_song ENDING_THEME_2
         switch $01CC=1
@@ -5812,7 +5813,7 @@ _ca26b6:
         activate_party 1
         sort_obj
         switch $02F3=0
-        load_map 17, {11, 8}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map FALCON_EXT_CUTSCENES, {11, 8}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         lock_camera
         load_pal 14, ESPER_TERRA
         load_pal 15, GREEN_MAGICITE_SMOKE
@@ -5976,7 +5977,7 @@ _ca2746:
         fade_out
         wait_fade
         call _cac97c
-        load_map 259, {7, 7}, UP, {ASYNC, Z_UPPER}
+        load_map MAP_259, {7, 7}, UP, {ASYNC, Z_UPPER}
         load_pal 15, FALCON
         pass_off NPC_1
         pass_off NPC_2
@@ -6054,7 +6055,7 @@ _ca2851:
         fade_out
         wait_fade
         ending CLOUDS_1
-        load_map 17, {8, 8}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map FALCON_EXT_CUTSCENES, {8, 8}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         load_pal 6, AIRSHIP_PARALLAX
         load_pal 14, ESPER_TERRA
         create_obj NPC_1
@@ -6169,12 +6170,12 @@ _ca2851:
         fade_out
         wait_fade
         wait_obj CAMERA
-        load_map 3, {8, 8}, UP, {ASYNC, Z_UPPER}
+        load_map EMPTY, {8, 8}, UP, {ASYNC, Z_UPPER}
         ending CLOUDS_2
         call _cac97c
         create_obj TERRA
         switch $03FE=1
-        load_map 156, {12, 7}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map BAREN_FALLS_EXT, {12, 7}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         switch $03FE=0
         fade_in
         obj_script NPC_1, ASYNC
@@ -6238,7 +6239,7 @@ _ca2851:
         wait_obj NPC_4
         wait_fade
         switch $03FE=1
-        load_map 184, {13, 20}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map MOBLIZ_EXT_ENDING, {13, 20}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         mod_bg_tiles BG1, {6, 19}, {1, 2}
                 .byte $04
                 .byte $14
@@ -6313,7 +6314,7 @@ _ca29db:
         wait_fade
         wait_obj CAMERA
         switch $039C=1
-        load_map 183, {49, 54}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map MOBLIZ_CAVE_1_ENDING, {49, 54}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         pass_off SLOT_1
         pass_off NPC_3
         pass_off NPC_4
@@ -6466,7 +6467,7 @@ _ca2a06:
         fade_out 8
         wait_obj CAMERA
         wait_fade
-        load_map 17, {19, 8}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map FALCON_EXT_CUTSCENES, {19, 8}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         load_pal 6, AIRSHIP_PARALLAX
         switch $02F0=1
         mod_bg_pal ADD, {RED, GREEN, BLUE}, 3
@@ -6738,7 +6739,7 @@ _ca2b8f:
         ending LAND_BIRDS_1
         ending LAND_1
         ending BIG_AIRSHIP_1
-        load_map 17, {19, 8}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map FALCON_EXT_CUTSCENES, {19, 8}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         load_pal 6, AIRSHIP_PARALLAX
         call _ca36fe
         fade_in
@@ -6765,7 +6766,7 @@ _ca2b8f:
         wait_fade
         wait_obj CAMERA
         call _cac97c
-        load_map 183, {52, 45}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map MOBLIZ_CAVE_1_ENDING, {52, 45}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         mod_bg_tiles BG1, {50, 51}, {1, 2}
                 .byte $04
                 .byte $14
@@ -6989,7 +6990,7 @@ _ca2daa:
         wait_fade
         wait_obj CAMERA
         switch $03FE=1
-        load_map 184, {9, 18}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map MOBLIZ_EXT_ENDING, {9, 18}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         mod_bg_tiles BG1, {6, 19}, {1, 2}
                 .byte $04
                 .byte $14
@@ -7107,7 +7108,7 @@ _ca2daa:
         fade_out 8
         wait_fade
         wait_obj CAMERA
-        load_map 17, {15, 8}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map FALCON_EXT_CUTSCENES, {15, 8}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         load_pal 6, AIRSHIP_PARALLAX
         call _ca36fe
         obj_script TERRA
@@ -7161,7 +7162,7 @@ _ca2edf:
         fade_out
         wait_fade
         call _cac97c
-        load_map 302, {20, 30}, UP, {ASYNC, Z_UPPER}
+        load_map THAMASA_EXT_ENDING, {20, 30}, UP, {ASYNC, Z_UPPER}
         obj_script CAMERA, ASYNC
                 speed NORMAL
                 move RIGHT_RIGHT_UP, 9
@@ -7323,7 +7324,7 @@ _ca2f51:
         wait_1s
         fade_out 8
         wait_fade
-        load_map 17, {15, 8}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map FALCON_EXT_CUTSCENES, {15, 8}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         load_pal 6, AIRSHIP_PARALLAX
         call _ca36fe
         obj_script TERRA
@@ -7433,7 +7434,7 @@ _ca30cc:
         wait_fade
         call _cac97c
         switch $039D=1
-        load_map 189, {4, 6}, UP, {ASYNC, Z_UPPER}
+        load_map KOHLINGEN_EXT_WOR, {4, 6}, UP, {ASYNC, Z_UPPER}
         obj_script CAMERA, ASYNC
                 speed SLOW
                 move RIGHT, 8
@@ -7470,7 +7471,7 @@ _ca30cc:
         fade_out 8
         wait_fade
         wait_obj CAMERA
-        load_map 17, {15, 8}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map FALCON_EXT_CUTSCENES, {15, 8}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         load_pal 6, AIRSHIP_PARALLAX
         call _ca36fe
         if_switch $02F1=0, _ca313b
@@ -7549,7 +7550,7 @@ _ca3196:
         fade_out
         wait_fade
         call _cac97c
-        load_map 55, {40, 46}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map FIGARO_CASTLE_EXT, {40, 46}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         pass_off SLOT_1
         pass_off NPC_18
         pass_off NPC_19
@@ -7668,7 +7669,7 @@ _ca3196:
         fade_out 8
         wait_fade
         wait_obj CAMERA
-        load_map 17, {15, 8}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map FALCON_EXT_CUTSCENES, {15, 8}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         load_pal 6, AIRSHIP_PARALLAX
         call _ca36fe
         if_switch $02F1=0, _ca3299
@@ -7826,7 +7827,7 @@ _ca336d:
         wait_3s
         fade_out 8
         wait_fade
-        load_map 129, {14, 14}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map MOUNTAINTOP_ENDING, {14, 14}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         call _cac97c
         fade_in
         lock_camera
@@ -8016,7 +8017,7 @@ _ca3484:
                 branch _ca3484
                 end
         wait_15f 22
-        load_map 136, {45, 7}, UP, {Z_UPPER, NO_FADE_IN}
+        load_map MOUNTAIN_WATERFALL_ENDING, {45, 7}, UP, {Z_UPPER, NO_FADE_IN}
         mod_bg_tiles BG1, {41, 10}, {5, 2}
                 .byte $D7,$D7,$D7,$D7,$D7
                 .byte $E7,$E7,$E7,$E7,$E7
@@ -8093,7 +8094,7 @@ _ca34ed:
         fade_out
         wait_fade
         wait_obj CAMERA
-        load_map 190, {52, 36}, UP, {ASYNC, Z_UPPER}
+        load_map LETE_RIVER_EXT_ENDING, {52, 36}, UP, {ASYNC, Z_UPPER}
         obj_script CAMERA, ASYNC
                 speed FAST
                 move LEFT_LEFT_UP, 21
@@ -8122,7 +8123,7 @@ _ca352e:
         fade_out
         wait_fade
         wait_obj CAMERA
-        load_map 130, {16, 7}, UP, {ASYNC, Z_UPPER}
+        load_map PHANTOM_FOREST_ENDING, {16, 7}, UP, {ASYNC, Z_UPPER}
         pass_off SLOT_1
         pass_off NPC_1
         pass_off NPC_2
@@ -8210,7 +8211,7 @@ _ca35a1:
                 end
         wait_15f 9
         wait_obj CAMERA
-        load_map 215, {8, 7}, UP, {Z_UPPER, NO_FADE_IN}
+        load_map BLANK_FALCON_FLYING_OFF, {8, 7}, UP, {Z_UPPER, NO_FADE_IN}
         load_pal 15, FALCON
         pass_off NPC_4
         pass_off NPC_5
@@ -8300,7 +8301,7 @@ _ca3638:
         fade_out
         wait_fade
         switch $039F=1
-        load_map 17, {12, 8}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map FALCON_EXT_CUTSCENES, {12, 8}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         load_pal 6, AIRSHIP_PARALLAX
         call _ca36fe
         create_obj NPC_5
@@ -10452,7 +10453,7 @@ _ca422e:
                 anim_on
                 end
         switch $02B4=1
-        load_map 300, {69, 8}, DOWN, {Z_UPPER, STARTUP_EVENT}
+        load_map DARILLS_TOMB_DOWNSTAIRS, {69, 8}, DOWN, {Z_UPPER, STARTUP_EVENT}
         pass_on SLOT_1
         return
 _ca4259:
@@ -10629,7 +10630,7 @@ _ca435d:
         play_song EPITAPH
         char_party SETZER, 0
         update_party
-        load_map 301, {23, 3}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map DARILLS_TOMB_STAIRWAY, {23, 3}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         mod_bg_pal SUB, {RED, GREEN, BLUE}, 0, 40
         switch $01C1=1
         switch $01C2=1
@@ -10793,7 +10794,7 @@ _ca4502:
         wait_obj SLOT_1
         wait_fade
         char_party SETZER, 1
-        load_map 0, {96, 119}, UP, {ASYNC, Z_UPPER, AIRSHIP}
+        load_map WORLD_OF_BALANCE, {96, 119}, UP, {ASYNC, Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         hide_minimap
         hide_obj
@@ -10820,7 +10821,7 @@ _ca4502:
         fade_out
         wait 2
         show_obj
-        load_map 10, {8, 6}, LEFT, {Z_UPPER, NO_FADE_IN}
+        load_map BLACKJACK_EXT_CUTSCENES, {8, 6}, LEFT, {Z_UPPER, NO_FADE_IN}
         set_script_mode EVENT
         load_pal 15, FALCON
         lock_camera
@@ -10861,7 +10862,7 @@ _ca4576:
         dlg DLG_2468, BOTTOM
                 ; SETZER: There's nothing like flying!
         wait_obj NPC_14
-        load_map 11, {15, 8}, LEFT, {Z_UPPER, NO_FADE_IN}
+        load_map FALCON_EXT, {15, 8}, LEFT, {Z_UPPER, NO_FADE_IN}
         load_pal 6, AIRSHIP_PARALLAX
         hide_obj SETZER
         fade_in
@@ -10869,7 +10870,7 @@ _ca4576:
         dlg DLG_2470
                 ; DARYL: Come on!
                 ; Stop lagging back there!
-        load_map 10, {14, 6}, LEFT, {Z_UPPER, NO_FADE_IN}
+        load_map BLACKJACK_EXT_CUTSCENES, {14, 6}, LEFT, {Z_UPPER, NO_FADE_IN}
         load_pal 15, FALCON
         show_obj SETZER
         obj_script NPC_14, ASYNC
@@ -10926,7 +10927,7 @@ _ca4576:
         fade_out
         wait_fade
         wait_obj CAMERA
-        load_map 0, {96, 119}, UP, {ASYNC, Z_UPPER, AIRSHIP}
+        load_map WORLD_OF_BALANCE, {96, 119}, UP, {ASYNC, Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         .byte $F4
         .byte $C6, $20, $03
@@ -10945,7 +10946,7 @@ _ca4576:
         move_vehicle DOWN, 32
         fade_out
         wait 2
-        load_map 10, {10, 6}, LEFT, {Z_UPPER, NO_FADE_IN}
+        load_map BLACKJACK_EXT_CUTSCENES, {10, 6}, LEFT, {Z_UPPER, NO_FADE_IN}
         set_script_mode EVENT
         load_pal 15, FALCON
         obj_script NPC_14, ASYNC
@@ -11025,7 +11026,7 @@ _ca4685:
         fade_out 8
         wait_fade
         wait_2s
-        load_map 214, {29, 2}, LEFT, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map MT_ZOZO_BRIDGE_DARILL_FLASHBACK, {29, 2}, LEFT, {ASYNC, Z_UPPER, NO_FADE_IN}
         obj_script SETZER
                 pos {31, 4}
                 dir UP
@@ -11063,7 +11064,7 @@ _ca4685:
         wait_fade
         wait_1s
         switch $03F3=0
-        load_map 11, {23, 8}, LEFT, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map FALCON_EXT, {23, 8}, LEFT, {ASYNC, Z_UPPER, NO_FADE_IN}
         load_pal 6, AIRSHIP_PARALLAX
         scroll_bg BG2, {0, 0}, ALT
         bg_anim_rate 0, 0
@@ -11173,12 +11174,12 @@ _ca46ff:
         wait_30f
         scroll_bg BG2, {-64, 0}, ALT
         wait_1s
-        load_map 1, {158, 51}, UP, {Z_UPPER, AIRSHIP}
+        load_map WORLD_OF_RUIN, {158, 51}, UP, {Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         .byte $C0, $20
         move_dir 100
         .byte $FA
-        load_map 17, {16, 8}, LEFT, {Z_UPPER, NO_FADE_IN}
+        load_map FALCON_EXT_CUTSCENES, {16, 8}, LEFT, {Z_UPPER, NO_FADE_IN}
         set_script_mode EVENT
         lock_camera
         obj_script SETZER
@@ -11246,7 +11247,7 @@ _ca46ff:
         dlg DLG_2481
                 ; CELES: Hey!
                 ; A bird!
-        load_map 1, {25, 160}, UP, {Z_UPPER, AIRSHIP}
+        load_map WORLD_OF_RUIN, {25, 160}, UP, {Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         .byte $F7
         altitude 32256
@@ -11268,7 +11269,7 @@ _ca46ff:
         fade_out
         wait 2
         show_minimap
-        load_map 11, {16, 8}, LEFT, {Z_UPPER, NO_FADE_IN}
+        load_map FALCON_EXT, {16, 8}, LEFT, {Z_UPPER, NO_FADE_IN}
         set_script_mode EVENT
         obj_script SETZER
                 pos {15, 8}
@@ -11335,7 +11336,7 @@ _ca46ff:
         norm_lvl GAU
         unlock_camera
         call ResetTurtles
-        load_map 1, {25, 160}, UP, {ASYNC, Z_UPPER, AIRSHIP}
+        load_map WORLD_OF_RUIN, {25, 160}, UP, {ASYNC, Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         altitude 32256
         camera_dir 180
@@ -11397,7 +11398,7 @@ _ca48d6:
         fade_out 8
         wait_fade
         wait_obj SLOT_1
-        load_map 10, {14, 6}, LEFT, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map BLACKJACK_EXT_CUTSCENES, {14, 6}, LEFT, {ASYNC, Z_UPPER, NO_FADE_IN}
         obj_script SLOT_1
                 pos {14, 0}
                 action HIT
@@ -11429,7 +11430,7 @@ _ca48d6:
         fade_out
         wait_fade
         hide_obj SLOT_1
-        load_map 376, {60, 6}, LEFT, {ASYNC, Z_UPPER}
+        load_map FLOATING_ISLAND_EXT_START_OF_COLLAPSE, {60, 6}, LEFT, {ASYNC, Z_UPPER}
         load_pal 15, STATUE_SMOKE
         create_obj NPC_10
         create_obj NPC_11
@@ -11487,7 +11488,7 @@ _ca48d6:
         fade_out
         wait_fade
         wait_obj CAMERA
-        load_map 390, {9, 15}, LEFT, {ASYNC, Z_UPPER}
+        load_map MAP_390, {9, 15}, LEFT, {ASYNC, Z_UPPER}
         obj_script CAMERA, ASYNC
                 speed SLOW
                 move RIGHT_UP_UP, 2
@@ -11810,7 +11811,7 @@ _ca4c0d:
         wait_fade
         scroll_bg BG2, {0, 0}, ALT
         wait_obj CAMERA
-        load_map 389, {8, 9}, LEFT, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map MAP_389, {8, 9}, LEFT, {ASYNC, Z_UPPER, NO_FADE_IN}
         mod_bg_pal SUB, {RED, GREEN, BLUE}, 0, {5, 7}
         loop 4
                 mod_bg_pal UNDEC, {RED, GREEN, BLUE}, 0, {5, 7}
@@ -11964,7 +11965,7 @@ _ca4e75:
         scroll_bg BG2, {-3, 0}, ALT
         wait_2s
         scroll_bg BG2, {0, 0}, ALT
-        load_map 381, {40, 26}, LEFT, {Z_UPPER, NO_FADE_IN}
+        load_map MAP_381, {40, 26}, LEFT, {Z_UPPER, NO_FADE_IN}
         sfx 165
         obj_script NPC_1, ASYNC
 _ca4eda:
@@ -12025,7 +12026,7 @@ _ca4f10:
         wait_4s
         fade_out
         wait_fade
-        load_map 13, {15, 7}, LEFT, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map BLACKJACK_EXT_CRASHING, {15, 7}, LEFT, {ASYNC, Z_UPPER, NO_FADE_IN}
         char_party CELES, 0
         create_obj TERRA
         show_obj TERRA
@@ -12258,15 +12259,15 @@ _ca5189:
                 hide_obj
                 end
         wait_15f
-        load_map 0, {96, 119}, UP, {Z_UPPER, AIRSHIP}
+        load_map WORLD_OF_BALANCE, {96, 119}, UP, {Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         cutscene RUIN_1
-        load_map 3, {8, 16}, DOWN, Z_UPPER
+        load_map EMPTY, {8, 16}, DOWN, Z_UPPER
         set_script_mode EVENT
         shake ALL, 0, 2
         fade_out_song $F0
         cutscene RUIN
-        load_map 3, {8, 16}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map EMPTY, {8, 16}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         dlg DLG_2167, {ASYNC, TEXT_ONLY}
                 ;
                 ; On that day, the world
@@ -12283,7 +12284,7 @@ _ca5189:
         char_party CELES, 1
         char_party TERRA, 0
         delete_obj TERRA
-        load_map 1, {74, 22}, UP, {ASYNC, Z_UPPER, AIRSHIP}
+        load_map WORLD_OF_RUIN, {74, 22}, UP, {ASYNC, Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         hide_obj
         hide_minimap
@@ -12292,7 +12293,7 @@ _ca5189:
         .byte $C6, $96, $00
         wait 255
         wait 48
-        load_map 398, {7, 7}, DOWN, {Z_UPPER, NO_FADE_IN}
+        load_map SOLITARY_ISLAND_BEACH_FISH, {7, 7}, DOWN, {Z_UPPER, NO_FADE_IN}
         set_script_mode EVENT
         fade_out_song $20
         fade_in 4
@@ -12300,9 +12301,9 @@ _ca5189:
         play_song WINDY_SHORES
         switch $01CC=0
         wait_6s
-        load_map 396, {7, 8}, DOWN, Z_UPPER
+        load_map SOLITARY_ISLAND_HOUSE_EXT, {7, 8}, DOWN, Z_UPPER
         wait_15f 32
-        load_map 397, {100, 38}, DOWN, {Z_UPPER, NO_FADE_IN}
+        load_map SOLITARY_ISLAND_HOUSE_INT, {100, 38}, DOWN, {Z_UPPER, NO_FADE_IN}
         call _cacb95
         obj_script CELES, ASYNC
                 pos {100, 38}
@@ -12479,7 +12480,7 @@ _ca5189:
                 dir DOWN
                 end
         switch $00A4=1
-        set_parent_map 1, {76, 240}, DOWN
+        set_parent_map WORLD_OF_RUIN, {76, 240}, DOWN
         set_var 7, 120
         call _ca534a
         norm_lvl CELES
@@ -12692,14 +12693,14 @@ _ca5461:
         switch $0370=1
         switch $0371=0
         switch $01CC=1
-        set_parent_map 1, {73, 231}, LEFT
-        load_map 1, {75, 240}, UP, Z_UPPER
+        set_parent_map WORLD_OF_RUIN, {73, 231}, LEFT
+        load_map WORLD_OF_RUIN, {75, 240}, UP, Z_UPPER
         set_script_mode WORLD
         speed SLOW
         move LEFT, 1
         move UP, 8
         move UP, 1
-        load_map 399, {12, 25}, UP, {Z_UPPER, STARTUP_EVENT}
+        load_map SOLITARY_ISLAND_CLIFF, {12, 25}, UP, {Z_UPPER, STARTUP_EVENT}
         set_script_mode EVENT
         return
 _ca54ba:
@@ -12814,7 +12815,7 @@ _ca54ba:
         switch $036B=0
         switch $036C=0
         unlock_camera
-        load_map 400, {10, 9}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map SOLITARY_ISLAND_BEACH_RAFT, {10, 9}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         obj_script SLOT_1, ASYNC
                 action DEAD_HORZ
                 anim_on
@@ -12896,7 +12897,7 @@ _ca54ba:
         switch $0368=0
         switch $0370=0
         call _cac8e1
-        set_parent_map 1, {76, 240}, DOWN
+        set_parent_map WORLD_OF_RUIN, {76, 240}, DOWN
         return
 _ca55e5:
         dlg DLG_2200, TEXT_ONLY
@@ -12977,7 +12978,7 @@ _ca5633:
                         end
                 wait_15f
                 end_loop
-        load_map 400, {6, 7}, UP, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map SOLITARY_ISLAND_BEACH_RAFT, {6, 7}, UP, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         create_obj NPC_1
         show_obj NPC_1
         pass_off SLOT_1
@@ -13049,7 +13050,7 @@ _ca5686:
                 end
         pass_on SLOT_1
         vehicle CELES, NONE
-        load_map 1, {75, 245}, RIGHT, {Z_UPPER, AIRSHIP}
+        load_map WORLD_OF_RUIN, {75, 245}, RIGHT, {Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         hide_obj
         hide_minimap
@@ -13062,7 +13063,7 @@ _ca5686:
         move_dir 300
         wait 192
         move_vehicle DOWN, 48
-        load_map 3, {8, 8}, UP, {Z_UPPER, NO_FADE_IN}
+        load_map EMPTY, {8, 8}, UP, {Z_UPPER, NO_FADE_IN}
         set_script_mode EVENT
         fade_out_song $40
         wait_song
@@ -13080,7 +13081,7 @@ _ca5686:
         switch $0397=1
         switch $0276=1
         switch $02B7=1
-        load_map 1, {146, 212}, UP, {ASYNC, Z_UPPER}
+        load_map WORLD_OF_RUIN, {146, 212}, UP, {ASYNC, Z_UPPER}
         set_script_mode WORLD
         show_obj
         show_minimap
@@ -13298,7 +13299,7 @@ _ca5817:
         call _cacb9f
         player_ctrl_off
         call _cb41a5
-        load_map 6, {15, 6}, LEFT, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map BLACKJACK_EXT, {15, 6}, LEFT, {ASYNC, Z_UPPER, NO_FADE_IN}
         update_party
         call _cac5c1
         if_switch $01A2=1, _ca583a
@@ -13318,10 +13319,10 @@ _ca583a:
         fade_out
         wait_fade
         unlock_camera
-        load_map 0, {180, 216}, UP, {ASYNC, Z_UPPER, AIRSHIP}
+        load_map WORLD_OF_BALANCE, {180, 216}, UP, {ASYNC, Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         move_vehicle {UP, FORWARD}, 96
-        load_map 10, {14, 6}, LEFT, Z_UPPER
+        load_map BLACKJACK_EXT_CUTSCENES, {14, 6}, LEFT, Z_UPPER
         set_script_mode EVENT
         pass_off SLOT_1
         pass_off NPC_1
@@ -13641,7 +13642,7 @@ _ca5a16:
         battle 89, CLOUDS
         call _ca5ea9
 _ca5a42:
-        load_map 394, {4, 8}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map FLOATING_ISLAND_EXT, {4, 8}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         show_obj SLOT_1
         lock_camera
         obj_script SLOT_1, ASYNC
@@ -13693,7 +13694,7 @@ _ca5a8a:
         if_case CHAR::SHADOW, _cad9fc
         call _ca5abe
         switch $0246=1
-        load_map 6, {16, 6}, UP, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map BLACKJACK_EXT, {16, 6}, UP, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         lock_camera
         obj_script SLOT_1
                 layer 2
@@ -13737,11 +13738,11 @@ _ca5abe:
 _ca5ad4:
         set_script_mode WORLD
         switch $02BD=1
-        load_map 3, {8, 9}, UP, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map EMPTY, {8, 9}, UP, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         set_script_mode EVENT
         return
 _ca5ade:
-        load_map 10, {16, 6}, LEFT, {Z_UPPER, NO_FADE_IN}
+        load_map BLACKJACK_EXT_CUTSCENES, {16, 6}, LEFT, {Z_UPPER, NO_FADE_IN}
         play_song TERRA
         switch $01CC=1
         if_switch $009E=1, EventReturn
@@ -13764,7 +13765,7 @@ _ca5ade:
         wait_30f
         fade_out_song $20
         switch $0468=0
-        load_map 391, {8, 10}, DOWN, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map CAVE_TO_THE_SEALED_GATE_GATE, {8, 10}, DOWN, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         play_song WIND
         hide_obj TERRA
         hide_obj CELES
@@ -13831,7 +13832,7 @@ _ca5b43:
         fade_out 8
         wait_fade
         call _cac8e1
-        load_map 6, {16, 8}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map BLACKJACK_EXT, {16, 8}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         call _ca5d94
         obj_script STRAGO, ASYNC
                 pos {15, 7}
@@ -13882,7 +13883,7 @@ _ca5b43:
         delete_obj RELM
         delete_obj SETZER
         spc_cmd $82, $30, $A0
-        load_map 0, {180, 216}, UP, {ASYNC, Z_UPPER, AIRSHIP}
+        load_map WORLD_OF_BALANCE, {180, 216}, UP, {ASYNC, Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         hide_obj
         hide_minimap
@@ -13891,7 +13892,7 @@ _ca5b43:
         camera_dir 20
         .byte $C6, $78, $00
         wait 112
-        load_map 395, {8, 7}, DOWN, {Z_UPPER, NO_FADE_IN}
+        load_map MAP_395, {8, 7}, DOWN, {Z_UPPER, NO_FADE_IN}
         set_script_mode EVENT
         spc_cmd $82, $30, $00
         fade_in
@@ -13983,7 +13984,7 @@ _ca5b43:
         scroll_bg BG2, {-1, 14}, ALT
         wait_3s
         shake ALL, 1, 2
-        load_map 392, {14, 40}, DOWN, {Z_UPPER, NO_FADE_IN}
+        load_map JIDOOR_EXT_FLOATING_ISLAND_SHADOW, {14, 40}, DOWN, {Z_UPPER, NO_FADE_IN}
         spc_cmd $82, $40, $70
         lock_camera
         mod_bg_pal SUB, {RED, GREEN, BLUE}, 0, {5, 7}
@@ -14046,7 +14047,7 @@ _ca5b43:
         wait_fade
         scroll_bg BG3, {0, 0}, ALT
         cutscene FLOATING_CONT
-        load_map 394, {52, 20}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map FLOATING_ISLAND_EXT, {52, 20}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         spc_cmd $82, $F0, $00
         shake ALL, 0, 2
         hide_obj SLOT_1
@@ -14082,7 +14083,7 @@ _ca5d0e:
                 ; now nothing can stop me!
         wait_1s
         spc_cmd $82, $80, $00
-        load_map 6, {16, 8}, DOWN, {Z_UPPER, NO_FADE_IN}
+        load_map BLACKJACK_EXT, {16, 8}, DOWN, {Z_UPPER, NO_FADE_IN}
         call _ca5d94
         show_obj TERRA
         obj_script TERRA, ASYNC
@@ -14121,7 +14122,7 @@ _ca5d0e:
         call _cacb95
         player_ctrl_off
         switch $0246=1
-        load_map 0, {249, 126}, UP, {ASYNC, Z_UPPER, AIRSHIP}
+        load_map WORLD_OF_BALANCE, {249, 126}, UP, {ASYNC, Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         move_vehicle {UP, LEFT}, 64
         move_vehicle UP, 16
@@ -14132,7 +14133,7 @@ _ca5d0e:
         wait 1
         move_vehicle FORWARD, 1
         wait 8
-        load_map 6, {16, 6}, DOWN, {Z_UPPER, SET_PARENT, STARTUP_EVENT}
+        load_map BLACKJACK_EXT, {16, 6}, DOWN, {Z_UPPER, SET_PARENT, STARTUP_EVENT}
         set_script_mode EVENT
         wait_30f
         obj_script SLOT_1
@@ -14240,7 +14241,7 @@ GameStart:
         set_status VICKS, MAGITEK
         switch $010B=1
         switch $01E3=1
-        set_parent_map 0, {84, 33}, UP
+        set_parent_map WORLD_OF_BALANCE, {84, 33}, UP
         if_switch $02FF=1, _ca5e23
 _ca5e8e:
         call _cc985b
@@ -14268,62 +14269,62 @@ WorldReturn:
 _ca5eb5:
         set_script_mode WORLD
         if_switch $010B=0, WorldReturn
-        load_map 55, {28, 42}, UP, {Z_UPPER, SHOW_TITLE, SET_PARENT, STARTUP_EVENT}
+        load_map FIGARO_CASTLE_EXT, {28, 42}, UP, {Z_UPPER, SHOW_TITLE, SET_PARENT, STARTUP_EVENT}
         set_script_mode EVENT
         return
 _ca5ec2:
         set_script_mode WORLD
         if_switch $010C=0, WorldReturn
-        load_map 55, {28, 42}, UP, {Z_UPPER, SHOW_TITLE, SET_PARENT, STARTUP_EVENT}
+        load_map FIGARO_CASTLE_EXT, {28, 42}, UP, {Z_UPPER, SHOW_TITLE, SET_PARENT, STARTUP_EVENT}
         set_script_mode EVENT
         return
 _ca5ecf:
         set_script_mode WORLD
         if_switch $0079=1, _ca5edc
-        load_map 242, {32, 61}, UP, {Z_UPPER, SHOW_TITLE, SET_PARENT, STARTUP_EVENT}
+        load_map VECTOR_TOWN_EXT, {32, 61}, UP, {Z_UPPER, SHOW_TITLE, SET_PARENT, STARTUP_EVENT}
         set_script_mode EVENT
         return
 _ca5edc:
         set_script_mode WORLD
-        load_map 253, {32, 61}, UP, {Z_UPPER, SHOW_TITLE, SET_PARENT, STARTUP_EVENT}
+        load_map VECTOR_TOWN_EXT_ON_FIRE, {32, 61}, UP, {Z_UPPER, SHOW_TITLE, SET_PARENT, STARTUP_EVENT}
         set_script_mode EVENT
         return
 _ca5ee3:
         set_script_mode WORLD
         if_switch $001A=1, _ca5ef0
-        load_map 72, {16, 42}, UP, {Z_UPPER, SET_PARENT, STARTUP_EVENT}
+        load_map CAVE_TO_SOUTH_FIGARO_WOB_1, {16, 42}, UP, {Z_UPPER, SET_PARENT, STARTUP_EVENT}
         set_script_mode EVENT
         return
 _ca5ef0:
         set_script_mode WORLD
-        load_map 69, {16, 42}, UP, {Z_UPPER, SET_PARENT, STARTUP_EVENT}
+        load_map CAVE_TO_SOUTH_FIGARO_WOB_2, {16, 42}, UP, {Z_UPPER, SET_PARENT, STARTUP_EVENT}
         set_script_mode EVENT
         return
 _ca5ef7:
         if_switch $001A=1, _ca5f04
-        load_map 73, {47, 39}, UP, {Z_UPPER, STARTUP_EVENT}
+        load_map CAVE_TO_SOUTH_FIGARO_TURTLE_ROOM_WOB_1, {47, 39}, UP, {Z_UPPER, STARTUP_EVENT}
         return
 _ca5f04:
-        load_map 70, {47, 39}, UP, {Z_UPPER, STARTUP_EVENT}
+        load_map CAVE_TO_SOUTH_FIGARO_TURTLE_ROOM_WOB_2, {47, 39}, UP, {Z_UPPER, STARTUP_EVENT}
         return
 _ca5f0b:
         set_script_mode WORLD
         if_switch $0106=0, WorldReturn
-        load_map 55, {28, 42}, UP, {Z_UPPER, SHOW_TITLE, SET_PARENT, STARTUP_EVENT}
+        load_map FIGARO_CASTLE_EXT, {28, 42}, UP, {Z_UPPER, SHOW_TITLE, SET_PARENT, STARTUP_EVENT}
         set_script_mode EVENT
         return
 _ca5f18:
         set_script_mode WORLD
         if_switch $00DC=0, WorldReturn
-        load_map 55, {28, 42}, UP, {Z_UPPER, SHOW_TITLE, SET_PARENT, STARTUP_EVENT}
+        load_map FIGARO_CASTLE_EXT, {28, 42}, UP, {Z_UPPER, SHOW_TITLE, SET_PARENT, STARTUP_EVENT}
         set_script_mode EVENT
         return
 _ca5f25:
         if_switch $00CD=1, _ca5f32
-        load_map 53, {21, 55}, UP, {Z_UPPER, STARTUP_EVENT}
+        load_map CAVE_TO_SOUTH_FIGARO_SIEGFRIEDS_TUNNEL, {21, 55}, UP, {Z_UPPER, STARTUP_EVENT}
         return
 _ca5f32:
-        load_map 401, {42, 5}, DOWN, {Z_UPPER, STARTUP_EVENT}
+        load_map ANCIENT_CASTLE_CAVE, {42, 5}, DOWN, {Z_UPPER, STARTUP_EVENT}
         return
 _ca5f39:
         set_script_mode WORLD
@@ -14331,30 +14332,30 @@ _ca5f39:
                 switch $00B4=0
                 switch $00B3=0
                 goto WorldReturn
-        load_map 399, {8, 29}, UP, {Z_UPPER, SET_PARENT, STARTUP_EVENT}
+        load_map SOLITARY_ISLAND_CLIFF, {8, 29}, UP, {Z_UPPER, SET_PARENT, STARTUP_EVENT}
         set_script_mode EVENT
         return
 _ca5f48:
         if_switch $0110=1, _ca5f62
         if_switch $0057=1, _ca5f5b
-        load_map 234, {25, 48}, UP, {Z_UPPER, STARTUP_EVENT}
+        load_map OPERA_HOUSE_STAGE_INTRO, {25, 48}, UP, {Z_UPPER, STARTUP_EVENT}
         return
 _ca5f5b:
-        load_map 233, {25, 48}, UP, {Z_UPPER, STARTUP_EVENT}
+        load_map OPERA_HOUSE_STAGE_FIGHT_SCENE, {25, 48}, UP, {Z_UPPER, STARTUP_EVENT}
         return
 _ca5f62:
-        load_map 231, {25, 48}, UP, {Z_UPPER, STARTUP_EVENT}
+        load_map OPERA_HOUSE_THEATER_WOR, {25, 48}, UP, {Z_UPPER, STARTUP_EVENT}
         return
 _ca5f69:
         if_switch $0110=1, _ca5f83
         if_switch $0057=1, _ca5f7c
-        load_map 234, {7, 48}, UP, {Z_UPPER, STARTUP_EVENT}
+        load_map OPERA_HOUSE_STAGE_INTRO, {7, 48}, UP, {Z_UPPER, STARTUP_EVENT}
         return
 _ca5f7c:
-        load_map 233, {7, 48}, UP, {Z_UPPER, STARTUP_EVENT}
+        load_map OPERA_HOUSE_STAGE_FIGHT_SCENE, {7, 48}, UP, {Z_UPPER, STARTUP_EVENT}
         return
 _ca5f83:
-        load_map 231, {7, 48}, UP, {Z_UPPER, STARTUP_EVENT}
+        load_map OPERA_HOUSE_THEATER_WOR, {7, 48}, UP, {Z_UPPER, STARTUP_EVENT}
         return
 _ca5f8a:
         if_switch $00B1=1, EventReturn
@@ -14714,7 +14715,7 @@ _ca5fba:
         shake ALL, 3, 1
         wait_90f
         spc_cmd $82, $40, $70
-        load_map 54, {13, 24}, UP, {Z_UPPER, NO_FADE_IN}
+        load_map FIGARO_CASTLE_SUBMERGING, {13, 24}, UP, {Z_UPPER, NO_FADE_IN}
         call _cad4be
         hide_obj SLOT_1
         fade_in
@@ -14812,13 +14813,13 @@ _ca5fba:
         wait_fade
         scroll_bg BG1, {0, 0}, ALT
         switch $010B=0
-        load_map 0, {64, 76}, UP, {ASYNC, Z_UPPER}
+        load_map WORLD_OF_BALANCE, {64, 76}, UP, {ASYNC, Z_UPPER}
         set_script_mode WORLD
         hide_minimap
         hide_obj
         .byte $FD
         wait 16
-        load_map 55, {32, 51}, DOWN, {Z_UPPER, NO_FADE_IN}
+        load_map FIGARO_CASTLE_EXT, {32, 51}, DOWN, {Z_UPPER, NO_FADE_IN}
         set_script_mode EVENT
         show_obj SLOT_1
         hide_obj NPC_6
@@ -14938,7 +14939,7 @@ _ca632f:
         battle 65, DESERT_WOB
         call _ca5ea9
         switch $03FE=0
-        load_map 55, {35, 50}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map FIGARO_CASTLE_EXT, {35, 50}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         create_obj NPC_5
         show_obj NPC_5
         sort_obj
@@ -15051,7 +15052,7 @@ _ca63bf:
                 ; They'll pay for this_
         wait_1s
         wait_obj CAMERA
-        load_map 56, {17, 7}, DOWN, {Z_UPPER, NO_FADE_IN}
+        load_map FIGARO_CASTLE_DESERT, {17, 7}, DOWN, {Z_UPPER, NO_FADE_IN}
         spc_cmd $10, $3F, $38
         obj_script EDGAR, ASYNC
                 pos {9, 8}
@@ -15249,7 +15250,7 @@ _ca648b:
         switch $0108=1
         switch $00DE=0
         call _cacb95
-        load_map 0, {65, 77}, DOWN, {ASYNC, Z_UPPER, CHOCOBO}
+        load_map WORLD_OF_BALANCE, {65, 77}, DOWN, {ASYNC, Z_UPPER, CHOCOBO}
         set_script_mode VEHICLE
         show_minimap
         end
@@ -15680,7 +15681,7 @@ _ca685a:
                 ; Urgggh!
         switch $010B=0
         switch $01CC=1
-        load_map 0, {64, 76}, UP, Z_UPPER
+        load_map WORLD_OF_BALANCE, {64, 76}, UP, Z_UPPER
         set_script_mode WORLD
         speed SLOW
         hide_obj
@@ -15688,7 +15689,7 @@ _ca685a:
         move UP_LEFT, 22
         move LEFT_LEFT_UP, 6
         .byte $FE
-        load_map 61, {6, 34}, UP, {Z_UPPER, SET_PARENT}
+        load_map FIGARO_CASTLE_SWITCH_ROOM_AND_PRISON, {6, 34}, UP, {Z_UPPER, SET_PARENT}
         set_script_mode EVENT
         switch $01CC=0
         dlg DLG_984
@@ -15704,7 +15705,7 @@ _ca6899:
                 ; Urgggh!
         switch $010C=0
         switch $01CC=1
-        load_map 0, {31, 48}, UP, Z_UPPER
+        load_map WORLD_OF_BALANCE, {31, 48}, UP, Z_UPPER
         set_script_mode WORLD
         speed SLOW
         hide_obj
@@ -15712,7 +15713,7 @@ _ca6899:
         move DOWN_RIGHT, 22
         move RIGHT_RIGHT_DOWN, 6
         .byte $FE
-        load_map 61, {6, 34}, UP, {Z_UPPER, SET_PARENT}
+        load_map FIGARO_CASTLE_SWITCH_ROOM_AND_PRISON, {6, 34}, UP, {Z_UPPER, SET_PARENT}
         set_script_mode EVENT
         switch $01CC=0
         dlg DLG_985
@@ -15752,7 +15753,7 @@ _ca6908:
                 ; Urgggh!
         switch $0106=0
         switch $01CC=1
-        load_map 1, {81, 85}, UP, Z_UPPER
+        load_map WORLD_OF_RUIN, {81, 85}, UP, Z_UPPER
         set_script_mode WORLD
         speed SLOW
         hide_obj
@@ -15763,7 +15764,7 @@ _ca6908:
 _ca6931:
         move UP_LEFT, 13
         .byte $FE
-        load_map 61, {6, 34}, UP, {Z_UPPER, SET_PARENT}
+        load_map FIGARO_CASTLE_SWITCH_ROOM_AND_PRISON, {6, 34}, UP, {Z_UPPER, SET_PARENT}
         set_script_mode EVENT
         switch $01CC=0
         dlg DLG_984
@@ -15774,7 +15775,7 @@ _ca6931:
         return
 _ca694f:
         set_script_mode WORLD
-        load_map 61, {6, 34}, UP, Z_UPPER
+        load_map FIGARO_CASTLE_SWITCH_ROOM_AND_PRISON, {6, 34}, UP, Z_UPPER
         set_script_mode EVENT
         switch $01CC=0
         switch $02B7=1
@@ -15794,7 +15795,7 @@ _ca6969:
         switch $026F=0
         switch $0397=0
         switch $01CC=1
-        load_map 1, {67, 71}, UP, Z_UPPER
+        load_map WORLD_OF_RUIN, {67, 71}, UP, Z_UPPER
         set_script_mode WORLD
         speed SLOW
         hide_obj
@@ -15811,7 +15812,7 @@ _ca6986:
                 ; Urgggh!
         switch $00DC=0
         switch $01CC=1
-        load_map 1, {53, 58}, UP, Z_UPPER
+        load_map WORLD_OF_RUIN, {53, 58}, UP, Z_UPPER
         set_script_mode WORLD
         speed SLOW
         hide_obj
@@ -15822,7 +15823,7 @@ _ca6986:
 _ca69ad:
         move DOWN_RIGHT, 15
         .byte $FE
-        load_map 61, {6, 34}, UP, {Z_UPPER, SET_PARENT}
+        load_map FIGARO_CASTLE_SWITCH_ROOM_AND_PRISON, {6, 34}, UP, {Z_UPPER, SET_PARENT}
         set_script_mode EVENT
         switch $01CC=0
         dlg DLG_985
@@ -15875,14 +15876,14 @@ _ca69fd:
                 speed FAST
                 move UP, 5
                 end
-        load_map 1, {81, 84}, UP, Z_UPPER
+        load_map WORLD_OF_RUIN, {81, 84}, UP, Z_UPPER
         set_script_mode WORLD
         speed SLOW
         hide_obj
         .byte $FE
-        load_map 61, {6, 34}, UP, Z_UPPER
+        load_map FIGARO_CASTLE_SWITCH_ROOM_AND_PRISON, {6, 34}, UP, Z_UPPER
         set_script_mode EVENT
-        set_parent_map 1, {81, 85}, UP
+        set_parent_map WORLD_OF_RUIN, {81, 85}, UP
         switch $0106=1
         switch $00C7=1
         switch $02B7=0
@@ -16316,7 +16317,7 @@ _ca6c85:
                 ; MATRON: EDGAR has a twin brother. He was such a nice boy_
         wait_15f 10
         switch $03FE=1
-        load_map 60, {100, 20}, DOWN, {Z_UPPER, NO_FADE_IN}
+        load_map FIGARO_CASTLE_LIBRARY, {100, 20}, DOWN, {Z_UPPER, NO_FADE_IN}
         fade_in_song COIN_SONG, 255, PAUSE_CURRENT
         obj_gfx TERRA, EDGAR
         obj_pal TERRA, EDGAR_SABIN_CELES
@@ -16419,7 +16420,7 @@ _ca6c85:
         call _cad015
         wait_1s
         switch $03FE=0
-        load_map 57, {59, 21}, LEFT, {Z_UPPER, NO_FADE_IN}
+        load_map FIGARO_CASTLE_WEST_TOWER, {59, 21}, LEFT, {Z_UPPER, NO_FADE_IN}
         unlock_camera
         obj_script SLOT_1
                 layer 0
@@ -16477,7 +16478,7 @@ _ca6d63:
         switch $03FE=1
         switch $0315=0
         switch $01CC=1
-        load_map 55, {28, 51}, DOWN, {Z_UPPER, NO_FADE_IN}
+        load_map FIGARO_CASTLE_EXT, {28, 51}, DOWN, {Z_UPPER, NO_FADE_IN}
         char_prop EDGAR, EDGAR
         and_status EDGAR, {MAGITEK, INTERCEPTOR}
         max_hp EDGAR
@@ -17034,7 +17035,7 @@ _ca700e:
         wait_15f 10
         play_song GESTAHL
         wait_6s
-        load_map 57, {58, 14}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map FIGARO_CASTLE_WEST_TOWER, {58, 14}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         hide_obj NPC_1
         hide_obj NPC_2
         show_obj EDGAR
@@ -17067,7 +17068,7 @@ _ca700e:
         switch $03FE=1
         switch $030B=0
         switch $00DE=1
-        load_map 55, {28, 9}, DOWN, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map FIGARO_CASTLE_EXT, {28, 9}, DOWN, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         call _caea1a
         lock_camera
         obj_script NPC_10, ASYNC
@@ -17262,7 +17263,7 @@ _ca71d9:
         party_chars SABIN
         lock_camera
         switch $01CC=1
-        load_map 58, {102, 54}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map FIGARO_CASTLE_THRONE_ROOM, {102, 54}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         hide_obj NPC_2
         hide_obj NPC_3
         show_obj SABIN
@@ -17347,7 +17348,7 @@ _ca71d9:
         wait_fade
         wait_obj CAMERA
         switch $03FE=1
-        load_map 57, {74, 27}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map FIGARO_CASTLE_WEST_TOWER, {74, 27}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         hide_obj SABIN
         hide_obj NPC_1
         obj_script CAMERA, ASYNC
@@ -17393,7 +17394,7 @@ _ca71d9:
         wait_fade
         wait_obj CAMERA
         switch $0302=0
-        load_map 59, {66, 40}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map FIGARO_CASTLE_OTHER_ROOMS, {66, 40}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         obj_script CAMERA, ASYNC
                 move DOWN, 8
                 move DOWN, 2
@@ -17441,7 +17442,7 @@ _ca71d9:
         wait_obj CAMERA
         switch $030E=0
         switch $0315=0
-        load_map 55, {28, 32}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map FIGARO_CASTLE_EXT, {28, 32}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         loop 8
                 mod_bg_pal DEC, {RED, GREEN}, 3
                 mod_sprite_pal DEC, {RED, GREEN}, 3
@@ -17627,7 +17628,7 @@ _ca71d9:
         fade_out 8
         wait_fade
         wait_obj CAMERA
-        load_map 67, {28, 6}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map FIGARO_CASTLE_NIGHT, {28, 6}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         loop 8
                 mod_bg_pal DEC, {RED, GREEN}, 3
                 mod_sprite_pal DEC, {RED, GREEN}, 3, {0, 15}
@@ -17736,7 +17737,7 @@ _ca71d9:
                 speed NORMAL
                 end
         fixed_clr_off
-        load_map 58, {102, 42}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map FIGARO_CASTLE_THRONE_ROOM, {102, 42}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         hide_obj NPC_2
         hide_obj NPC_3
         obj_script SABIN, ASYNC
@@ -17859,7 +17860,7 @@ _ca71d9:
         switch $004A=1
         switch $0302=0
         switch $03FE=0
-        load_map 59, {47, 49}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map FIGARO_CASTLE_OTHER_ROOMS, {47, 49}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         call _cac6ac
         obj_script SLOT_2, ASYNC
                 pos {45, 47}
@@ -18322,7 +18323,7 @@ _ca77ec:
         wait_fade
         hide_obj SLOT_1
         switch $01CC=1
-        load_map 47, {50, 34}, UP, {ASYNC, Z_UPPER, STARTUP_EVENT}
+        load_map SOUTH_FIGARO_EXT_SNEAKING_OUT, {50, 34}, UP, {ASYNC, Z_UPPER, STARTUP_EVENT}
         switch $01CC=0
         obj_script NPC_2, ASYNC
                 move UP, 8
@@ -18361,7 +18362,7 @@ _ca77ec:
         obj_script SLOT_1
                 move RIGHT, 4
                 end
-        load_map 0, {85, 111}, UP, Z_UPPER
+        load_map WORLD_OF_BALANCE, {85, 111}, UP, Z_UPPER
         set_script_mode WORLD
         end
         set_script_mode EVENT
@@ -18424,7 +18425,7 @@ _ca789f:
                 move RIGHT, 4
                 end
         call _cacd3c
-        load_map 76, {81, 9}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map SOUTH_FIGARO_INN_RELIC_SHOP, {81, 9}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         obj_script SLOT_1
                 pos {83, 7}
                 dir DOWN
@@ -18509,15 +18510,15 @@ _ca793e:
         return
 _ca794a:
         if_switch $00A4=1, _ca7965
-        load_map 75, {33, 37}, DOWN, {Z_UPPER, NO_FADE_IN}
+        load_map SOUTH_FIGARO_EXT_WOB, {33, 37}, DOWN, {Z_UPPER, NO_FADE_IN}
         call _ca797a
-        load_map 86, {6, 36}, UP, {Z_UPPER, NO_FADE_IN}
+        load_map SOUTH_FIGARO_OTHER_ROOMS, {6, 36}, UP, {Z_UPPER, NO_FADE_IN}
         call _ca79d2
         return
 _ca7965:
-        load_map 74, {33, 37}, DOWN, {Z_UPPER, NO_FADE_IN}
+        load_map SOUTH_FIGARO_EXT_WOR, {33, 37}, DOWN, {Z_UPPER, NO_FADE_IN}
         call _ca797a
-        load_map 86, {6, 36}, UP, {Z_UPPER, NO_FADE_IN}
+        load_map SOUTH_FIGARO_OTHER_ROOMS, {6, 36}, UP, {Z_UPPER, NO_FADE_IN}
         call _ca79d2
         return
 _ca797a:
@@ -18530,15 +18531,15 @@ _ca797a:
         return
 _ca798e:
         if_switch $00A4=1, _ca79a9
-        load_map 75, {22, 13}, DOWN, {Z_UPPER, NO_FADE_IN}
+        load_map SOUTH_FIGARO_EXT_WOB, {22, 13}, DOWN, {Z_UPPER, NO_FADE_IN}
         call _ca79be
-        load_map 86, {4, 52}, RIGHT, {Z_UPPER, NO_FADE_IN}
+        load_map SOUTH_FIGARO_OTHER_ROOMS, {4, 52}, RIGHT, {Z_UPPER, NO_FADE_IN}
         call _ca79d2
         return
 _ca79a9:
-        load_map 74, {22, 13}, DOWN, {Z_UPPER, NO_FADE_IN}
+        load_map SOUTH_FIGARO_EXT_WOR, {22, 13}, DOWN, {Z_UPPER, NO_FADE_IN}
         call _ca79be
-        load_map 86, {4, 52}, RIGHT, {Z_UPPER, NO_FADE_IN}
+        load_map SOUTH_FIGARO_OTHER_ROOMS, {4, 52}, RIGHT, {Z_UPPER, NO_FADE_IN}
         call _ca79d2
         return
 _ca79be:
@@ -18640,10 +18641,10 @@ _ca7a4b:
                 move DOWN, 1
                 end
         if_switch $00A4=1, _ca7a6b
-        load_map 75, {9, 32}, DOWN, {Z_UPPER, NO_FADE_IN}
+        load_map SOUTH_FIGARO_EXT_WOB, {9, 32}, DOWN, {Z_UPPER, NO_FADE_IN}
         if_switch $0127=0, _ca7a71
 _ca7a6b:
-        load_map 74, {9, 32}, DOWN, {Z_UPPER, NO_FADE_IN}
+        load_map SOUTH_FIGARO_EXT_WOR, {9, 32}, DOWN, {Z_UPPER, NO_FADE_IN}
 _ca7a71:
         vehicle SLOT_1, {CHOCOBO, SHOW_RIDER}
         fade_in
@@ -18660,7 +18661,7 @@ _ca7a71:
         wait_fade
         vehicle SLOT_1, NONE
         player_ctrl_on
-        load_map 511, {0, 0}, DOWN, {ASYNC, Z_UPPER, CHOCOBO}
+        load_map PARENT_MAP, {0, 0}, DOWN, {ASYNC, Z_UPPER, CHOCOBO}
         set_script_mode VEHICLE
         end
         set_script_mode EVENT
@@ -19438,59 +19439,59 @@ _ca7f74:
         return
 _ca7f78:
         if_switch $00A4=0, EventReturn
-        load_map 74, {22, 44}, DOWN, {Z_UPPER, STARTUP_EVENT}
+        load_map SOUTH_FIGARO_EXT_WOR, {22, 44}, DOWN, {Z_UPPER, STARTUP_EVENT}
         return
 _ca7f85:
         if_switch $00A4=0, EventReturn
-        load_map 74, {19, 54}, UP, {Z_UPPER, STARTUP_EVENT}
+        load_map SOUTH_FIGARO_EXT_WOR, {19, 54}, UP, {Z_UPPER, STARTUP_EVENT}
         return
 _ca7f92:
         if_switch $00A4=0, EventReturn
-        load_map 74, {15, 39}, DOWN, {Z_UPPER, STARTUP_EVENT}
+        load_map SOUTH_FIGARO_EXT_WOR, {15, 39}, DOWN, {Z_UPPER, STARTUP_EVENT}
         return
 _ca7f9f:
         if_switch $00A4=0, EventReturn
-        load_map 74, {15, 20}, DOWN, {Z_UPPER, STARTUP_EVENT}
+        load_map SOUTH_FIGARO_EXT_WOR, {15, 20}, DOWN, {Z_UPPER, STARTUP_EVENT}
         return
 _ca7fac:
         if_switch $00A4=0, EventReturn
-        load_map 74, {23, 17}, DOWN, {Z_UPPER, STARTUP_EVENT}
+        load_map SOUTH_FIGARO_EXT_WOR, {23, 17}, DOWN, {Z_UPPER, STARTUP_EVENT}
         return
 _ca7fb9:
         if_switch $00A4=0, EventReturn
-        load_map 74, {22, 13}, UP, {Z_UPPER, STARTUP_EVENT}
+        load_map SOUTH_FIGARO_EXT_WOR, {22, 13}, UP, {Z_UPPER, STARTUP_EVENT}
         return
 _ca7fc6:
         if_switch $00A4=0, EventReturn
-        load_map 74, {29, 19}, DOWN, {Z_UPPER, STARTUP_EVENT}
+        load_map SOUTH_FIGARO_EXT_WOR, {29, 19}, DOWN, {Z_UPPER, STARTUP_EVENT}
         return
 _ca7fd3:
         if_switch $00A4=0, EventReturn
-        load_map 74, {35, 19}, DOWN, {Z_UPPER, STARTUP_EVENT}
+        load_map SOUTH_FIGARO_EXT_WOR, {35, 19}, DOWN, {Z_UPPER, STARTUP_EVENT}
         return
 _ca7fe0:
         if_switch $00A4=0, EventReturn
-        load_map 74, {34, 34}, DOWN, {Z_UPPER, STARTUP_EVENT}
+        load_map SOUTH_FIGARO_EXT_WOR, {34, 34}, DOWN, {Z_UPPER, STARTUP_EVENT}
         return
 _ca7fed:
         if_switch $00A4=0, EventReturn
-        load_map 74, {37, 42}, DOWN, {Z_UPPER, STARTUP_EVENT}
+        load_map SOUTH_FIGARO_EXT_WOR, {37, 42}, DOWN, {Z_UPPER, STARTUP_EVENT}
         return
 _ca7ffa:
         if_switch $00A4=0, EventReturn
-        load_map 74, {46, 41}, DOWN, {Z_UPPER, STARTUP_EVENT}
+        load_map SOUTH_FIGARO_EXT_WOR, {46, 41}, DOWN, {Z_UPPER, STARTUP_EVENT}
         return
 _ca8007:
         if_switch $00A4=0, EventReturn
-        load_map 74, {44, 32}, DOWN, {Z_UPPER, STARTUP_EVENT}
+        load_map SOUTH_FIGARO_EXT_WOR, {44, 32}, DOWN, {Z_UPPER, STARTUP_EVENT}
         return
 _ca8014:
         if_switch $00A4=0, EventReturn
-        load_map 74, {48, 36}, DOWN, {Z_UPPER, STARTUP_EVENT}
+        load_map SOUTH_FIGARO_EXT_WOR, {48, 36}, DOWN, {Z_UPPER, STARTUP_EVENT}
         return
 _ca8021:
         if_switch $00A4=0, EventReturn
-        load_map 74, {9, 33}, DOWN, {Z_UPPER, STARTUP_EVENT}
+        load_map SOUTH_FIGARO_EXT_WOR, {9, 33}, DOWN, {Z_UPPER, STARTUP_EVENT}
         return
 _ca802e:
         dlg DLG_2360
@@ -19738,7 +19739,7 @@ _ca814e:
         pass_on SLOT_1
         pass_on SLOT_2
         pass_on SLOT_3
-        load_map 93, {7, 11}, DOWN, Z_UPPER
+        load_map SABINS_HOUSE_EXT, {7, 11}, DOWN, Z_UPPER
         switch $01F0=1
         switch $0100=1
         switch $01F0=0
@@ -20235,14 +20236,14 @@ _ca828f:
         return
 _ca8468:
         call _ca8482
-        load_map 0, {73, 93}, DOWN, Z_UPPER
+        load_map WORLD_OF_BALANCE, {73, 93}, DOWN, Z_UPPER
         set_script_mode WORLD
         end
         set_script_mode EVENT
 
 _ca8473:
         call _ca8482
-        load_map 0, {98, 93}, DOWN, Z_UPPER
+        load_map WORLD_OF_BALANCE, {98, 93}, DOWN, Z_UPPER
         set_script_mode WORLD
         end
         set_script_mode EVENT
@@ -20284,7 +20285,7 @@ _ca8482:
         player_ctrl_on
         return
 _ca84ab:
-        set_parent_map 0, {85, 112}, RIGHT
+        set_parent_map WORLD_OF_BALANCE, {85, 112}, RIGHT
         switch $0303=0
         switch $0379=0
         switch $030C=1
@@ -20322,7 +20323,7 @@ _ca84ab:
         party_chars LOCKE
         call _cacb95
         player_ctrl_off
-        load_map 75, {48, 43}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map SOUTH_FIGARO_EXT_WOB, {48, 43}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         show_obj LOCKE
         obj_script LOCKE, ASYNC
                 pos {52, 36}
@@ -20429,7 +20430,7 @@ _ca85b3:
         return
 _ca85ba:
         clr_overlay
-        load_map 75, {47, 43}, UP, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map SOUTH_FIGARO_EXT_WOB, {47, 43}, UP, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         obj_gfx LOCKE, LOCKE
         obj_pal LOCKE, LOCKE
         obj_script SLOT_1
@@ -20589,7 +20590,7 @@ _ca86a4:
         hide_obj LOCKE
         switch $03FE=1
         wait_obj CAMERA
-        load_map 83, {57, 12}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map SOUTH_FIGARO_BASEMENT, {57, 12}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         obj_script CAMERA, ASYNC
                 move UP, 4
                 end
@@ -20711,7 +20712,7 @@ _ca86a4:
                 end
         wait_30f
         switch $0317=1
-        load_map 83, {35, 14}, DOWN, {Z_UPPER, NO_FADE_IN}
+        load_map SOUTH_FIGARO_BASEMENT, {35, 14}, DOWN, {Z_UPPER, NO_FADE_IN}
         switch $03FE=0
         show_obj LOCKE
         if_switch $0103=0, _ca87a7
@@ -21245,7 +21246,7 @@ _ca8ac4:
         scroll_bg BG3, {0, 0}, ALT
         return
 _ca8ae3:
-        load_map 2, {117, 120}, DOWN, {Z_UPPER, AIRSHIP}
+        load_map SERPENT_TRENCH, {117, 120}, DOWN, {Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         hide_minimap
         camera_dir 180
@@ -21371,17 +21372,17 @@ _ca8b8e:
         wait 2
 _ca8be3:
         switch $01CC=1
-        load_map 0, {128, 73}, DOWN, Z_UPPER
+        load_map WORLD_OF_BALANCE, {128, 73}, DOWN, Z_UPPER
         set_script_mode WORLD
         hide_obj
         show_minimap
         speed SLOW
         move UP_LEFT, 11
         switch $01CC=0
-        load_map 187, {24, 11}, DOWN, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map NIKEAH_DOCKS, {24, 11}, DOWN, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         set_script_mode EVENT
         wait_15f 10
-        set_parent_map 0, {117, 61}, RIGHT
+        set_parent_map WORLD_OF_BALANCE, {117, 61}, RIGHT
         obj_script SLOT_1
                 action DEAD_HORZ
                 layer 0
@@ -21410,11 +21411,11 @@ _ca8c15:
         move_vehicle UP, 22
         move_vehicle {DOWN, FORWARD}, 26
         wait 6
-        load_map 175, {44, 16}, UP, Z_UPPER
+        load_map SERPENT_TRENCH_CAVES, {44, 16}, UP, Z_UPPER
         set_script_mode EVENT
         return
 _ca8c41:
-        load_map 2, {83, 67}, DOWN, {Z_UPPER, AIRSHIP}
+        load_map SERPENT_TRENCH, {83, 67}, DOWN, {Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         move_vehicle {UP, FORWARD}, 14
         wait 3
@@ -21451,11 +21452,11 @@ _ca8c58:
         move_vehicle {DOWN, BACK}, 13
         wait 1
         move_vehicle FORWARD, 30
-        load_map 175, {25, 16}, UP, Z_UPPER
+        load_map SERPENT_TRENCH_CAVES, {25, 16}, UP, Z_UPPER
         set_script_mode EVENT
         return
 _ca8c94:
-        load_map 2, {31, 33}, DOWN, {Z_UPPER, AIRSHIP}
+        load_map SERPENT_TRENCH, {31, 33}, DOWN, {Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         move_vehicle FORWARD, 4
         wait 2
@@ -21469,7 +21470,7 @@ _ca8c94:
 
 _ca8cae:
         if_switch $01F0=0, EventReturn
-        load_map 175, {11, 19}, DOWN, Z_UPPER
+        load_map SERPENT_TRENCH_CAVES, {11, 19}, DOWN, Z_UPPER
         return
 _ca8cbb:
         if_switch $00A4=1, _ca8cda
@@ -21503,7 +21504,7 @@ _ca8cef:
         return
 _ca8cf7:
         call _ca8cef
-        load_map 0, {121, 61}, UP, Z_UPPER
+        load_map WORLD_OF_BALANCE, {121, 61}, UP, Z_UPPER
         set_script_mode WORLD
         speed NORMAL
         ship_gfx
@@ -21523,19 +21524,19 @@ _ca8cf7:
         move LEFT, 3
         move UP, 8
         move UP, 4
-        load_map 91, {12, 11}, LEFT, {Z_UPPER, STARTUP_EVENT}
+        load_map SOUTH_FIGARO_DOCKS, {12, 11}, LEFT, {Z_UPPER, STARTUP_EVENT}
         set_script_mode EVENT
         switch $01CC=0
-        set_parent_map 0, {84, 112}, UP
+        set_parent_map WORLD_OF_BALANCE, {84, 112}, UP
         return
 _ca8d22:
         call _ca8cef
-        load_map 0, {121, 61}, UP, Z_UPPER
+        load_map WORLD_OF_BALANCE, {121, 61}, UP, Z_UPPER
         set_script_mode WORLD
         speed SLOW
         ship_gfx
         move RIGHT, 8
-        load_map 187, {14, 16}, LEFT, {Z_UPPER, NO_FADE_IN}
+        load_map NIKEAH_DOCKS, {14, 16}, LEFT, {Z_UPPER, NO_FADE_IN}
         set_script_mode EVENT
         call _cac6ac
         party_chars CYAN, SABIN
@@ -21667,7 +21668,7 @@ _ca8ef0:
                 move RIGHT, 4
                 end
         call _cacd3c
-        load_map 171, {45, 40}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map NIKEAH_INN, {45, 40}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         obj_script SLOT_1
                 pos {47, 38}
                 dir DOWN
@@ -21785,7 +21786,7 @@ _ca8fc9:
                 move DOWN_RIGHT
                 move DOWN, 1
                 end
-        load_map 169, {24, 21}, DOWN, {Z_UPPER, NO_FADE_IN}
+        load_map NIKEAH_EXT, {24, 21}, DOWN, {Z_UPPER, NO_FADE_IN}
         vehicle SLOT_1, {CHOCOBO, SHOW_RIDER}
         fade_in
         obj_script SLOT_1
@@ -21799,7 +21800,7 @@ _ca8fc9:
         wait_fade
         vehicle SLOT_1, NONE
         player_ctrl_on
-        load_map 511, {0, 0}, DOWN, {ASYNC, Z_UPPER, CHOCOBO}
+        load_map PARENT_MAP, {0, 0}, DOWN, {ASYNC, Z_UPPER, CHOCOBO}
         set_script_mode VEHICLE
         end
         set_script_mode EVENT
@@ -22320,7 +22321,7 @@ _ca9282:
         wait_2s
         switch $03FE=1
 _ca92ca:
-        load_map 1, {142, 76}, UP, Z_UPPER
+        load_map WORLD_OF_RUIN, {142, 76}, UP, Z_UPPER
         set_script_mode WORLD
         speed SLOW
         ship_gfx
@@ -22330,9 +22331,9 @@ _ca92ca:
         move LEFT, 6
         move DOWN, 8
         move DOWN, 8
-        load_map 91, {14, 12}, LEFT, Z_UPPER
+        load_map SOUTH_FIGARO_DOCKS, {14, 12}, LEFT, Z_UPPER
         set_script_mode EVENT
-        set_parent_map 1, {113, 95}, UP
+        set_parent_map WORLD_OF_RUIN, {113, 95}, UP
         if_switch $00AC=1, EventReturn
         obj_script SLOT_1
                 action NEAR_FATAL
@@ -22373,7 +22374,7 @@ _ca9305:
         switch $037E=1
         return
 _ca931c:
-        load_map 1, {113, 91}, UP, Z_UPPER
+        load_map WORLD_OF_RUIN, {113, 91}, UP, Z_UPPER
         set_script_mode WORLD
         speed SLOW
         ship_gfx
@@ -22383,9 +22384,9 @@ _ca931c:
         move RIGHT, 8
         move RIGHT, 8
         move RIGHT, 5
-        load_map 187, {16, 16}, LEFT, Z_UPPER
+        load_map NIKEAH_DOCKS, {16, 16}, LEFT, Z_UPPER
         set_script_mode EVENT
-        set_parent_map 1, {147, 76}, UP
+        set_parent_map WORLD_OF_RUIN, {147, 76}, UP
         return
 _ca9337:
         dlg DLG_1157
@@ -22588,7 +22589,7 @@ _ca943d:
         obj_pal SETZER, SETZER
         and_status SETZER, {MAGITEK, INTERCEPTOR}
         max_hp SETZER
-        load_map 10, {18, 6}, DOWN, {Z_UPPER, NO_FADE_IN}
+        load_map BLACKJACK_EXT_CUTSCENES, {18, 6}, DOWN, {Z_UPPER, NO_FADE_IN}
         lock_camera
         hide_obj SLOT_1
         hide_obj SLOT_2
@@ -22618,7 +22619,7 @@ _ca943d:
         call _cad015
         wait_1s
         switch $0331=0
-        load_map 209, {118, 24}, UP, {Z_UPPER, NO_FADE_IN}
+        load_map JIDOOR_OWZERS_HOUSE, {118, 24}, UP, {Z_UPPER, NO_FADE_IN}
         switch $01CC=0
         unlock_camera
         delete_obj SETZER
@@ -23494,7 +23495,7 @@ _ca9749:
         hide_obj SLOT_4
         switch $01CC=1
         wait_1s
-        load_map 217, {29, 46}, DOWN, Z_UPPER
+        load_map ESPER_WORLD_EXT, {29, 46}, DOWN, Z_UPPER
         obj_script CAMERA, ASYNC
                 speed SLOWER
                 move UP, 8
@@ -23507,7 +23508,7 @@ _ca9749:
                 ; Thus began a hunt for Espers. Only in this way could Emperor Gestahl create his invincible army.
         wait_30f
         wait_obj CAMERA
-        load_map 391, {8, 7}, DOWN, {Z_UPPER, NO_FADE_IN}
+        load_map CAVE_TO_THE_SEALED_GATE_GATE, {8, 7}, DOWN, {Z_UPPER, NO_FADE_IN}
         load_pal 15, SEALED_GATE
         loop 2
                 mod_bg_pal DEC, {RED, GREEN, BLUE}, 3
@@ -23520,7 +23521,7 @@ _ca9749:
         flash WHITE
         wait_30f
         switch $031E=1
-        load_map 226, {81, 17}, DOWN, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map ZOZO_RAMUH, {81, 17}, DOWN, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         switch $01CC=0
         obj_script NPC_2, ASYNC
                 action RAMUH_EYES_CLOSED
@@ -24339,7 +24340,7 @@ _ca9ebd:
         shake ALL, 0, 2
         switch $0339=1
         switch $033A=1
-        load_map 219, {46, 44}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map ESPER_WORLD_INT, {46, 44}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         lock_camera
         obj_script NPC_4, ASYNC
                 pos {41, 51}
@@ -24470,7 +24471,7 @@ _ca9f26:
         switch $033B=0
         switch $033E=1
         wait_fade
-        load_map 219, {31, 10}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map ESPER_WORLD_INT, {31, 10}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         unlock_camera
         fade_in 4
         wait_fade
@@ -25107,7 +25108,7 @@ _caa2a2:
         wait_1s
         switch $006F=1
         switch $01CC=1
-        load_map 217, {33, 8}, DOWN, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map ESPER_WORLD_EXT, {33, 8}, DOWN, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         shake ALL, 1, 3
         play_song GESTAHL
         hide_obj SLOT_1
@@ -25315,7 +25316,7 @@ _caa460:
         shake ALL, 0, 2
         show_obj SLOT_1
         unlock_camera
-        load_map 219, {46, 44}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map ESPER_WORLD_INT, {46, 44}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         obj_script NPC_3
                 pos {41, 56}
                 dir UP
@@ -25387,7 +25388,7 @@ _caa4e0:
                 end
         wait_45f
         wait_obj SLOT_1
-        load_map 216, {8, 7}, UP, {Z_UPPER, NO_FADE_IN}
+        load_map ESPER_WORLD_DOORS_CLOSING, {8, 7}, UP, {Z_UPPER, NO_FADE_IN}
         unlock_camera
         shake ALL, 1, 3
         pass_off NPC_2
@@ -25511,7 +25512,7 @@ _caa5ee:
         char_party GAU, 1
 _caa5fb:
         delete_obj WEDGE
-        load_map 226, {82, 17}, LEFT, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map ZOZO_RAMUH, {82, 17}, LEFT, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         wait_4s
         play_song AWAKENING
         wait_3s
@@ -25627,13 +25628,13 @@ _caa5fb:
         switch $0070=1
         set_b_switch $42
         call _cc6928
-        load_map 0, {22, 94}, UP, {ASYNC, Z_UPPER, AIRSHIP}
+        load_map WORLD_OF_BALANCE, {22, 94}, UP, {ASYNC, Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         move_vehicle UP, 64
         fade_out
         wait 2
 _caa6c0:
-        load_map 6, {16, 6}, LEFT, NO_FADE_IN
+        load_map BLACKJACK_EXT, {16, 6}, LEFT, NO_FADE_IN
         set_script_mode EVENT
         lock_camera
         call _cac5c1
@@ -25931,7 +25932,7 @@ _caa890:
         spc_cmd $F1, $00, $00
         play_song DREAM_OF_A_TRAIN
         switch $01CC=1
-        load_map 221, {33, 6}, DOWN, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map ZOZO_EXT, {33, 6}, DOWN, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         switch $01CC=0
         lock_camera
         create_obj EDGAR
@@ -26533,7 +26534,7 @@ _caac3d:
         switch $0054=1
         call _cacfe6
         call _cacb95
-        load_map 221, {57, 45}, RIGHT, {ASYNC, Z_UPPER, STARTUP_EVENT}
+        load_map ZOZO_EXT, {57, 45}, RIGHT, {ASYNC, Z_UPPER, STARTUP_EVENT}
         return
 _caac91:
         sfx SFX::MAGICITE_PICKUP
@@ -26734,7 +26735,7 @@ _caad4c:
         delete_obj SABIN
         delete_obj CYAN
         delete_obj GAU
-        load_map 9, {8, 6}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map THREE_SCENARIOS, {8, 6}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         if_all
                 switch $0021=1
                 switch $001E=1
@@ -27357,7 +27358,7 @@ _caaf9c:
         remove_equip CELES
         delete_obj CELES
         char_party CELES, 7
-        load_map 234, {16, 28}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map OPERA_HOUSE_STAGE_INTRO, {16, 28}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         play_song OVERTURE_1
         lock_camera
         party_chars LOCKE
@@ -27777,7 +27778,7 @@ _cab392:
         create_obj CELES
         obj_gfx CELES, CELES_DRESS
         obj_pal CELES, CELES
-        set_party_map 7, 238
+        set_party_map 7, OPERA_HOUSE_BACKSTAGE_DURING_OPERA
         call _cacfbd
         return
 _cab3a3:
@@ -27878,10 +27879,10 @@ _cab3e2:
         switch $0340=0
         switch $0341=1
         if_switch $0111=1, _cab44c
-        load_map 234, {16, 45}, UP, {ASYNC, Z_UPPER, STARTUP_EVENT}
+        load_map OPERA_HOUSE_STAGE_INTRO, {16, 45}, UP, {ASYNC, Z_UPPER, STARTUP_EVENT}
         return
 _cab44c:
-        load_map 233, {16, 45}, UP, {ASYNC, Z_UPPER, STARTUP_EVENT}
+        load_map OPERA_HOUSE_STAGE_FIGHT_SCENE, {16, 45}, UP, {ASYNC, Z_UPPER, STARTUP_EVENT}
         switch $0366=1
         return
 _cab455:
@@ -27966,7 +27967,7 @@ _cab497:
         wait_obj CAMERA
         wait_obj SLOT_1
         wait_fade
-        load_map 231, {22, 22}, UP, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map OPERA_HOUSE_THEATER_WOR, {22, 22}, UP, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         unlock_camera
         show_obj SLOT_1
         obj_script SLOT_1
@@ -28023,7 +28024,7 @@ _cab497:
         fade_out
         wait_obj SLOT_1
         wait_fade
-        load_map 237, {66, 39}, UP, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map OPERA_HOUSE_LOBBY, {66, 39}, UP, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         hide_obj SLOT_1
         obj_script SLOT_1
                 anim_off
@@ -28067,7 +28068,7 @@ _cab570:
         sfx SFX::DOOR_OPEN
         mod_bg_tiles BG1, {117, 25}, {1, 1}
                 .byte $86
-        load_map 239, {16, 37}, UP, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map OPERA_HOUSE_STAGE_LIGHTS_OUT, {16, 37}, UP, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         hide_obj SLOT_1
         fade_in
         obj_script NPC_1, ASYNC
@@ -28271,7 +28272,7 @@ _cab6b9:
                 branch _cab6b9
                 end
         wait_2s
-        load_map 232, {117, 27}, UP, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map OPERA_HOUSE_BACKSTAGE_BEFORE_OPERA, {117, 27}, UP, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         obj_script NPC_2
                 pos {119, 29}
                 dir LEFT
@@ -28293,7 +28294,7 @@ _cab6d6:
         switch $0387=0
         switch $036F=0
         switch $0332=1
-        load_map 237, {60, 44}, LEFT, {ASYNC, Z_UPPER, STARTUP_EVENT}
+        load_map OPERA_HOUSE_LOBBY, {60, 44}, LEFT, {ASYNC, Z_UPPER, STARTUP_EVENT}
         wait_30f
         call _cc1f9f
         dlg DLG_478
@@ -28730,7 +28731,7 @@ _cab961:
         fade_out
         wait_fade
         wait_obj CAMERA
-        load_map 235, {16, 18}, UP, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map OPERA_HOUSE_STAGE_CATWALK, {16, 18}, UP, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         hide_obj SLOT_1
         obj_script CAMERA, ASYNC
                 move UP, 8
@@ -28769,7 +28770,7 @@ _cab99b:
         switch $0346=0
         switch $0348=0
         switch $0347=1
-        load_map 231, {15, 37}, UP, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map OPERA_HOUSE_THEATER_WOR, {15, 37}, UP, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         call _cabe38
         party_chars LOCKE
         show_obj SLOT_1
@@ -28824,7 +28825,7 @@ _caba09:
         wait_fade
 _caba0b:
         stop_timer 0
-        load_map 235, {15, 9}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map OPERA_HOUSE_STAGE_CATWALK, {15, 9}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         hide_obj SLOT_1
         fade_in
         wait_30f
@@ -28939,7 +28940,7 @@ _cabaa8:
         sort_obj
         char_party LOCKE, 6
         sort_obj
-        set_party_map 6, 238
+        set_party_map 6, OPERA_HOUSE_BACKSTAGE_DURING_OPERA
         obj_event LOCKE, _cabaca
         unlock_camera
         switch $0056=1
@@ -29002,7 +29003,7 @@ _cabafd:
         fade_out
         wait_4s
         play_song ARIA_DI_MEZZO_CARATERRE
-        load_map 236, {13, 26}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map OPERA_HOUSE_CASTLE, {13, 26}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         loop 10
                 mod_bg_pal DEC, {RED, GREEN}, 3
                 end_loop
@@ -29494,7 +29495,7 @@ _cabdba:
         switch $02BC=0
         call _cac8e1
         if_switch $0115=0, _cabe11
-        load_map 3, {8, 16}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map EMPTY, {8, 16}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         hide_obj SLOT_1
         fade_in
         dlg DLG_1259, TEXT_ONLY
@@ -29514,7 +29515,7 @@ _cabe21:
         call _cacb95
         unlock_camera
         switch $0119=0
-        load_map 0, {45, 155}, UP, {ASYNC, Z_UPPER}
+        load_map WORLD_OF_BALANCE, {45, 155}, UP, {ASYNC, Z_UPPER}
         set_script_mode WORLD
         end
         set_script_mode EVENT
@@ -29636,7 +29637,7 @@ _cabe6d:
         hide_obj CELES
         play_song WEDDING_WALTZ_1
         wait_4s
-        load_map 233, {16, 30}, DOWN, {ASYNC, Z_UPPER, STARTUP_EVENT}
+        load_map OPERA_HOUSE_STAGE_FIGHT_SCENE, {16, 30}, DOWN, {ASYNC, Z_UPPER, STARTUP_EVENT}
         hide_obj SLOT_1
         obj_script CAMERA
                 move UP, 8
@@ -29651,7 +29652,7 @@ _cabe6d:
         wait_fade
         wait_obj CAMERA
         switch $0345=1
-        load_map 238, {98, 7}, LEFT, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map OPERA_HOUSE_BACKSTAGE_DURING_OPERA, {98, 7}, LEFT, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         show_obj SLOT_1
         fade_in
         unlock_camera
@@ -29776,7 +29777,7 @@ _cabf4b:
         wait_15f
         fade_out
         wait_fade
-        load_map 233, {16, 19}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map OPERA_HOUSE_STAGE_FIGHT_SCENE, {16, 19}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         create_obj NPC_20
         show_obj NPC_20
         obj_script SLOT_1
@@ -30334,7 +30335,7 @@ _cac3c1:
 _cac3c7:
         switch $01CC=1
         play_song BLACKJACK
-        load_map 0, {121, 188}, UP, {ASYNC, Z_UPPER, AIRSHIP}
+        load_map WORLD_OF_BALANCE, {121, 188}, UP, {ASYNC, Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         move_vehicle {UP, RIGHT, SHARP_TURNS}, 72
         move_vehicle {UP, FORWARD}, 32
@@ -30342,7 +30343,7 @@ _cac3c7:
         move_vehicle {DOWN, LEFT}, 32
         move_vehicle {UP, LEFT}, 32
         wait 16
-        load_map 6, {15, 6}, LEFT, {Z_UPPER, NO_FADE_IN}
+        load_map BLACKJACK_EXT, {15, 6}, LEFT, {Z_UPPER, NO_FADE_IN}
         set_script_mode EVENT
         call _cac6ac
         show_obj SETZER
@@ -30392,7 +30393,7 @@ _cac3c7:
         fade_out
         wait_fade
         call _cacb95
-        load_map 0, {96, 162}, UP, {ASYNC, Z_UPPER, AIRSHIP}
+        load_map WORLD_OF_BALANCE, {96, 162}, UP, {ASYNC, Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         move_vehicle {UP, LEFT, FORWARD}, 24
         wait 8
@@ -30410,7 +30411,7 @@ _cac3c7:
         move_vehicle {DOWN, LEFT, BACK, SHARP_TURNS}, 32
         wait 8
         airship_pos {22, 90}
-        load_map 226, {82, 37}, UP, {Z_UPPER, SET_PARENT, NO_FADE_IN}
+        load_map ZOZO_RAMUH, {82, 37}, UP, {Z_UPPER, SET_PARENT, NO_FADE_IN}
         set_script_mode EVENT
         set_case AVAIL_CHARS
         if_switch $01AB=0, _cac474
@@ -30443,7 +30444,7 @@ _cac49c:
         and_status SABIN, NONE
         switch $0335=1
 _cac4b0:
-        load_map 226, {82, 26}, UP, {ASYNC, Z_UPPER, STARTUP_EVENT}
+        load_map ZOZO_RAMUH, {82, 26}, UP, {ASYNC, Z_UPPER, STARTUP_EVENT}
         switch $006B=1
         switch $0615=0
         switch $0616=0
@@ -30562,7 +30563,7 @@ _cac4b0:
         delete_obj SABIN
         delete_obj GAU
         delete_obj SETZER
-        load_map 217, {32, 12}, DOWN, {ASYNC, Z_UPPER, STARTUP_EVENT}
+        load_map ESPER_WORLD_EXT, {32, 12}, DOWN, {ASYNC, Z_UPPER, STARTUP_EVENT}
         shake ALL, 1, 3
         lock_camera
         obj_script CAMERA, ASYNC
@@ -30588,7 +30589,7 @@ _cac4b0:
         wait_obj CAMERA
         update_party
         unlock_camera
-        load_map 219, {34, 10}, DOWN, {ASYNC, Z_UPPER}
+        load_map ESPER_WORLD_INT, {34, 10}, DOWN, {ASYNC, Z_UPPER}
         shake ALL, 0, 2
         player_ctrl_on
         switch $01CC=0
@@ -31545,7 +31546,7 @@ _cacd5b:
         hide_obj SLOT_3
         hide_obj SLOT_4
         if_switch $0024=1, _cacdd9
-        load_map 4, {8, 7}, UP, {ASYNC, NO_FADE_IN}
+        load_map SHADOWS_DREAM, {8, 7}, UP, {ASYNC, NO_FADE_IN}
         create_obj NPC_1
         show_obj NPC_1
         fade_in 8
@@ -31611,7 +31612,7 @@ _cacdd4:
         return
 _cacdd9:
         if_switch $0026=1, _cace51
-        load_map 174, {23, 9}, UP, {ASYNC, NO_FADE_IN}
+        load_map PHANTOM_FOREST_SHADOWS_DREAM, {23, 9}, UP, {ASYNC, NO_FADE_IN}
         mod_bg_pal SUB, {RED, GREEN, BLUE}, 0
         loop 31
                 mod_bg_pal UNDEC, {RED, GREEN, BLUE}, 3, 55
@@ -31694,7 +31695,7 @@ _cacdd9:
         return
 _cace51:
         if_switch $0027=1, _cacefe
-        load_map 170, {8, 16}, UP, {ASYNC, NO_FADE_IN}
+        load_map BAREN_FALLS_RIVERBANK_SHADOWS_DREAM, {8, 16}, UP, {ASYNC, NO_FADE_IN}
         mod_bg_pal SUB, {RED, GREEN, BLUE}, 0
         mod_sprite_pal SUB, {RED, GREEN, BLUE}, 0
         obj_script NPC_2
@@ -31815,7 +31816,7 @@ _cace51:
         return
 _cacefe:
         if_switch $0028=1, EventReturn
-        load_map 182, {24, 26}, UP, {ASYNC, NO_FADE_IN}
+        load_map THAMASA_EXT_SHADOWS_DREAM, {24, 26}, UP, {ASYNC, NO_FADE_IN}
         filter_pal {RED, GREEN, BLUE}, {4, 255}
         mosaic 1
         fade_in
@@ -32597,7 +32598,7 @@ _cad916:
         call _cad566
         call _cad995
         wait_1s
-        load_map 358, {8, 7}, DOWN, {Z_UPPER, NO_FADE_IN}
+        load_map FLOATING_ISLAND_SAVE_POINT, {8, 7}, DOWN, {Z_UPPER, NO_FADE_IN}
         show_obj SLOT_1
         lock_camera
         obj_script SLOT_1
@@ -32626,7 +32627,7 @@ _cad940:
                 move UP, 8
                 hide_obj
                 end
-        load_map 394, {90, 42}, DOWN, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map FLOATING_ISLAND_EXT, {90, 42}, DOWN, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         obj_script SLOT_1
                 pos {90, 45}
                 end
@@ -34207,7 +34208,7 @@ _cae37f:
         wait_obj CAMERA
         fade_out
         wait_fade
-        load_map 393, {67, 16}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map FLOATING_ISLAND_EXT_COLLAPSING, {67, 16}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         unlock_camera
         obj_script SLOT_1, ASYNC
                 action DEAD_HORZ
@@ -36142,7 +36143,7 @@ _caf4b1:
                 switch $0070=1
                 goto _caf4cd
         switch $0246=0
-        load_map 511, {0, 0}, DOWN
+        load_map PARENT_MAP, {0, 0}, DOWN
         set_script_mode WORLD
         if_switch $0176=0, WorldReturn
         set_script_mode EVENT
@@ -36153,7 +36154,7 @@ _caf4cd:
                 switch $009D=1
                 goto _caf4e3
         switch $0246=0
-        load_map 511, {0, 0}, DOWN
+        load_map PARENT_MAP, {0, 0}, DOWN
         set_script_mode WORLD
         if_switch $0176=0, WorldReturn
         set_script_mode EVENT
@@ -36166,7 +36167,7 @@ _caf4e3:
         spc_cmd $81, $00, $FF
         switch $01CC=0
         switch $0246=0
-        load_map 511, {0, 0}, DOWN
+        load_map PARENT_MAP, {0, 0}, DOWN
         set_script_mode WORLD
         end
         set_script_mode EVENT
@@ -36220,7 +36221,7 @@ _caf548:
         switch $0170=1
         switch $0246=0
         switch $01CC=0
-        load_map 511, {0, 0}, DOWN, AIRSHIP
+        load_map PARENT_MAP, {0, 0}, DOWN, AIRSHIP
         set_script_mode VEHICLE
         end
         set_script_mode EVENT
@@ -36246,7 +36247,7 @@ _caf58d:
                 dir LEFT
                 end
         switch $0246=0
-        load_map 511, {0, 0}, DOWN, {Z_UPPER, AIRSHIP}
+        load_map PARENT_MAP, {0, 0}, DOWN, {Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         end
         set_script_mode EVENT
@@ -36283,10 +36284,10 @@ _caf5c6:
         switch $0483=0
         switch $0484=0
         if_switch $0246=1, _caf5ef
-        load_map 7, {10, 30}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map BLACKJACK_INT, {10, 30}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
 _caf5ef:
         if_switch $0246=0, _caf5fb
-        load_map 7, {40, 16}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map BLACKJACK_INT, {40, 16}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
 _caf5fb:
         sfx SFX::DOOR_OPEN
         fade_in 4
@@ -36348,7 +36349,7 @@ _caf667:
                 end
 _caf674:
         call _cacd3c
-        load_map 111, {38, 54}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map RETURNERS_HIDEOUT_INN, {38, 54}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         obj_script SLOT_1
                 pos {40, 52}
                 dir DOWN
@@ -36768,7 +36769,7 @@ _caf7dc:
         hide_obj SABIN
         hide_obj LOCKE
         sort_obj
-        load_map 110, {21, 48}, LEFT, {ASYNC, Z_UPPER}
+        load_map RETURNERS_HIDEOUT_OTHER_ROOMS, {21, 48}, LEFT, {ASYNC, Z_UPPER}
         play_song AWAKENING
         hide_obj NPC_1
         switch $0420=1
@@ -37407,7 +37408,7 @@ _cafcd8:
                 ; BANON: I see_
         switch $0014=1
         switch $0413=0
-        load_map 109, {9, 29}, UP, Z_UPPER
+        load_map RETURNERS_HIDEOUT_MAIN_ROOM, {9, 29}, UP, Z_UPPER
         obj_script TERRA
                 move UP, 1
                 end
@@ -37457,7 +37458,7 @@ _cafd30:
         dlg DLG_309
                 ; BANON: I thought as much_
         switch $0015=1
-        load_map 109, {9, 29}, UP, Z_UPPER
+        load_map RETURNERS_HIDEOUT_MAIN_ROOM, {9, 29}, UP, Z_UPPER
         obj_script TERRA
                 move UP, 1
                 end
@@ -37510,7 +37511,7 @@ _cafd86:
         dlg DLG_310
                 ; BANON: You're sure about this?
         switch $0016=1
-        load_map 109, {9, 29}, UP, Z_UPPER
+        load_map RETURNERS_HIDEOUT_MAIN_ROOM, {9, 29}, UP, Z_UPPER
         obj_script TERRA
                 move UP, 1
                 end
@@ -37947,7 +37948,7 @@ _cafff0:
         fade_out_song $80
         wait_song
         wait_1s
-        load_map 112, {7, 42}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map RETURNERS_HIDEOUT_TUNNEL_TO_RIVER, {7, 42}, DOWN, {ASYNC, NO_FADE_IN}
         fade_out_song $FF
         spc_cmd $10, $1E, $80
         switch $01CC=0
@@ -38016,7 +38017,7 @@ _cb0072:
         return
 _cb0080:
         switch $0497=0
-        load_map 109, {24, 28}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map RETURNERS_HIDEOUT_MAIN_ROOM, {24, 28}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         play_song RETURNERS
         call _cb0072
         obj_script SABIN, ASYNC
@@ -38853,7 +38854,7 @@ _cb051c:
                 move RIGHT, 2
                 end
         wait_obj SLOT_1
-        load_map 113, {68, 56}, RIGHT, STARTUP_EVENT
+        load_map LETE_RIVER_EXT, {68, 56}, RIGHT, STARTUP_EVENT
         if_switch $0176=0, _cb07cc
         return
 _cb055c:
@@ -38887,7 +38888,7 @@ _cb055c:
                 speed FAST
                 end
         wait_obj SLOT_1
-        load_map 113, {73, 24}, UP, STARTUP_EVENT
+        load_map LETE_RIVER_EXT, {73, 24}, UP, STARTUP_EVENT
         if_switch $0176=0, _cb0869
         return
 _cb059f:
@@ -38942,7 +38943,7 @@ _cb0603:
         hide_obj NPC_2
         show_obj SLOT_1
         if_switch $0019=1, _cb063d
-        load_map 5, {20, 21}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map MOG_NARRATION, {20, 21}, DOWN, {ASYNC, NO_FADE_IN}
         hide_obj SLOT_1
         obj_script SLOT_1
                 pos {32, 32}
@@ -38952,7 +38953,7 @@ _cb0603:
         dlg DLG_361
                 ; Head toward Narshe, but protect Banon at all costs.
                 ; If Banon is put out of commission, your journey's over.
-        load_map 113, {31, 56}, RIGHT, {NO_FADE_IN, STARTUP_EVENT}
+        load_map LETE_RIVER_EXT, {31, 56}, RIGHT, {NO_FADE_IN, STARTUP_EVENT}
         delete_obj NPC_2
         sort_obj
         hide_obj NPC_2
@@ -39070,7 +39071,7 @@ _cb0686:
                 move UP, 8
                 end
         wait_obj SLOT_1
-        load_map 114, {13, 36}, UP, STARTUP_EVENT
+        load_map LETE_RIVER_INT, {13, 36}, UP, STARTUP_EVENT
         if_switch $0176=0, _cb04b7
 _cb06f7:
         obj_script SLOT_1, ASYNC
@@ -39132,7 +39133,7 @@ _cb06f7:
                 move UP, 4
                 end
         wait_obj SLOT_1
-        load_map 114, {13, 36}, UP, STARTUP_EVENT
+        load_map LETE_RIVER_INT, {13, 36}, UP, STARTUP_EVENT
         if_switch $0176=0, _cb04b7
 _cb075c:
         obj_script SLOT_1, ASYNC
@@ -39204,7 +39205,7 @@ _cb075c:
                 move UP, 7
                 end
         wait_obj SLOT_1
-        load_map 114, {13, 36}, UP, STARTUP_EVENT
+        load_map LETE_RIVER_INT, {13, 36}, UP, STARTUP_EVENT
         if_switch $0176=0, _cb04b7
 _cb07cc:
         obj_script SLOT_1, ASYNC
@@ -39295,7 +39296,7 @@ _cb0840:
                 move UP_RIGHT, 5
                 end
         wait_obj SLOT_1
-        load_map 114, {6, 23}, UP, STARTUP_EVENT
+        load_map LETE_RIVER_INT, {6, 23}, UP, STARTUP_EVENT
         if_switch $0176=0, _cb04e6
         return
 _cb0869:
@@ -39369,7 +39370,7 @@ _cb08c2:
         call _cb04aa
         call _cacb95
         player_ctrl_off
-        load_map 0, {161, 36}, RIGHT
+        load_map WORLD_OF_BALANCE, {161, 36}, RIGHT
         set_script_mode WORLD
         end
         set_script_mode EVENT
@@ -39471,7 +39472,7 @@ _cb094e:
         fade_out
         wait_fade
         call _cacb95
-        load_map 113, {104, 61}, UP, {ASYNC, STARTUP_EVENT}
+        load_map LETE_RIVER_EXT, {104, 61}, UP, {ASYNC, STARTUP_EVENT}
         vehicle TERRA, {RAFT, SHOW_RIDER}
         vehicle EDGAR, {RAFT, SHOW_RIDER}
         vehicle WEDGE, {RAFT, SHOW_RIDER}
@@ -39538,7 +39539,7 @@ _cb094e:
         vehicle EDGAR, NONE
         vehicle WEDGE, NONE
         player_ctrl_on
-        load_map 0, {93, 41}, LEFT
+        load_map WORLD_OF_BALANCE, {93, 41}, LEFT
         set_script_mode WORLD
         end
         set_script_mode EVENT
@@ -39571,7 +39572,7 @@ _cb0a1c:
         party_chars SABIN
         call _cacb95
         switch $01CC=0
-        load_map 0, {161, 36}, DOWN, ASYNC
+        load_map WORLD_OF_BALANCE, {161, 36}, DOWN, ASYNC
         set_script_mode WORLD
         end
         set_script_mode EVENT
@@ -39798,7 +39799,7 @@ _cb0bb4:
 _cb0bb7:
         set_script_mode WORLD
         if_switch $0037=1, WorldReturn
-        load_map 117, {36, 2}, DOWN, {Z_UPPER, SHOW_TITLE, STARTUP_EVENT}
+        load_map IMPERIAL_CAMP_ON_FOOT, {36, 2}, DOWN, {Z_UPPER, SHOW_TITLE, STARTUP_EVENT}
         set_script_mode EVENT
         no_event                        ; bug ???
 _cb0bc4:
@@ -39814,7 +39815,7 @@ _cb0bcf:
         update_party
         wait_fade
         wait_15f
-        load_map 117, {36, 2}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map IMPERIAL_CAMP_ON_FOOT, {36, 2}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         fade_in 8
         obj_script SLOT_1
                 move DOWN, 1
@@ -41081,7 +41082,7 @@ _cb1337:
         sort_obj
         switch $042C=1
         switch $042D=1
-        load_map 119, {8, 25}, RIGHT, {ASYNC, NO_FADE_IN}
+        load_map IMPERIAL_CAMP_MAGITEK_ARMOR, {8, 25}, RIGHT, {ASYNC, NO_FADE_IN}
         fade_in 8
         lock_camera
         obj_script SABIN
@@ -42334,13 +42335,13 @@ _cb1af4:
         clr_b_switch $4B
         update_party
         player_ctrl_on
-        load_map 0, {179, 71}, LEFT, {Z_UPPER, SHOW_TITLE}
+        load_map WORLD_OF_BALANCE, {179, 71}, LEFT, {Z_UPPER, SHOW_TITLE}
         set_script_mode WORLD
         end
         set_script_mode EVENT
 
 _cb1b0e:
-        load_map 8, {109, 44}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map BLACKJACK_PARLOR, {109, 44}, DOWN, {ASYNC, NO_FADE_IN}
         spc_cmd $81, $0A, $82
         lock_camera
         call _cb39ac
@@ -42834,7 +42835,7 @@ _cb1deb:
         delete_obj NPC_1
         wait_1s
         unlock_camera
-        load_map 7, {12, 10}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map BLACKJACK_INT, {12, 10}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         switch $0246=1
         play_song SETZER
         wait_90f
@@ -43539,7 +43540,7 @@ _cb21ca:
         call _cacb95
         player_ctrl_off
         switch $0459=1
-        load_map 6, {23, 6}, LEFT, {ASYNC, NO_FADE_IN}
+        load_map BLACKJACK_EXT, {23, 6}, LEFT, {ASYNC, NO_FADE_IN}
         call _cb22bb
         return
 _cb223d:
@@ -43705,13 +43706,13 @@ _cb22bb:
         switch $01BA=1
         switch $0246=0
         switch $01CC=1
-        set_parent_map 0, {137, 203}, DOWN
-        load_map 0, {140, 203}, DOWN, {ASYNC, Z_UPPER, AIRSHIP}
+        set_parent_map WORLD_OF_BALANCE, {137, 203}, DOWN
+        load_map WORLD_OF_BALANCE, {140, 203}, DOWN, {ASYNC, Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         airship_pos {137, 202}
         .byte $FE
         switch $01CC=0
-        load_map 0, {137, 203}, DOWN, ASYNC
+        load_map WORLD_OF_BALANCE, {137, 203}, DOWN, ASYNC
         end
         set_script_mode EVENT
 
@@ -44016,7 +44017,7 @@ _cb23d8:
         switch $0082=1
         switch $0081=1
         switch $0246=0
-        load_map 7, {43, 57}, RIGHT, ASYNC
+        load_map BLACKJACK_INT, {43, 57}, RIGHT, ASYNC
         return
 _cb2562:
         dlg DLG_1304
@@ -44031,7 +44032,7 @@ _cb2569:
         battle 39
         call _ca5ea9
         update_party
-        load_map 377, {6, 17}, LEFT, ASYNC
+        load_map IMPERIAL_BASE_EXT, {6, 17}, LEFT, ASYNC
         obj_script SLOT_1, ASYNC
                 action DEAD_HORZ
                 end
@@ -44041,14 +44042,14 @@ _cb2569:
         return
 _cb2583:
         call _cb2569
-        load_map 0, {164, 194}, LEFT
+        load_map WORLD_OF_BALANCE, {164, 194}, LEFT
         set_script_mode WORLD
         end
         set_script_mode EVENT
 
 _cb258e:
         call _cb2569
-        load_map 0, {164, 194}, LEFT
+        load_map WORLD_OF_BALANCE, {164, 194}, LEFT
         set_script_mode WORLD
         end
         set_script_mode EVENT
@@ -44058,14 +44059,14 @@ _cb2599:
         battle 40
         call _ca5ea9
         update_party
-        load_map 377, {6, 17}, LEFT, ASYNC
+        load_map IMPERIAL_BASE_EXT, {6, 17}, LEFT, ASYNC
         obj_script SLOT_1, ASYNC
                 action DEAD_HORZ
                 end
         dlg DLG_1634
                 ;
                 ; Chucked out_!
-        load_map 0, {164, 194}, LEFT
+        load_map WORLD_OF_BALANCE, {164, 194}, LEFT
         set_script_mode WORLD
         end
         set_script_mode EVENT
@@ -44098,7 +44099,7 @@ _cb25d6:
         wait_30f
         fade_out
         wait_fade
-        load_map 0, {164, 194}, LEFT, ASYNC
+        load_map WORLD_OF_BALANCE, {164, 194}, LEFT, ASYNC
         set_script_mode WORLD
         end
         set_script_mode EVENT
@@ -44111,7 +44112,7 @@ _cb2606:
         wait_30f
         fade_out
         wait_fade
-        load_map 0, {164, 194}, LEFT, ASYNC
+        load_map WORLD_OF_BALANCE, {164, 194}, LEFT, ASYNC
         set_script_mode WORLD
         end
         set_script_mode EVENT
@@ -44123,7 +44124,7 @@ _cb261a:
         wait_30f
         fade_out
         wait_fade
-        load_map 0, {164, 194}, LEFT, ASYNC
+        load_map WORLD_OF_BALANCE, {164, 194}, LEFT, ASYNC
         set_script_mode WORLD
         end
         set_script_mode EVENT
@@ -44432,7 +44433,7 @@ _cb280f:
         call _cb2e2b
         wait_30f
         switch $0242=1
-        load_map 6, {15, 6}, LEFT, {ASYNC, NO_FADE_IN}
+        load_map BLACKJACK_EXT, {15, 6}, LEFT, {ASYNC, NO_FADE_IN}
         play_song SILENCE
         switch $01CC=1
         set_case PARTY_CHARS
@@ -44535,7 +44536,7 @@ _cb2948:
         switch $01BA=1
         switch $007B=1
         switch $0246=0
-        load_map 0, {160, 188}, LEFT, {ASYNC, Z_UPPER, AIRSHIP}
+        load_map WORLD_OF_BALANCE, {160, 188}, LEFT, {ASYNC, Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         hide_minimap
         .byte $FB
@@ -44572,11 +44573,11 @@ _cb2948:
         hide_obj
         wait 8
         .byte $FC
-        load_map 0, {83, 239}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map WORLD_OF_BALANCE, {83, 239}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         set_script_mode WORLD
         airship_pos {83, 238}
         show_minimap
-        load_map 6, {16, 6}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map BLACKJACK_EXT, {16, 6}, DOWN, {ASYNC, NO_FADE_IN}
         set_script_mode EVENT
         play_song FIRE_EXPLOSION
         spc_cmd $82, $00, $FF
@@ -44599,8 +44600,8 @@ _cb2948:
         switch $01CC=0
         fade_out_song $60
         wait_song
-        set_parent_map 0, {83, 239}, DOWN
-        load_map 6, {16, 6}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        set_parent_map WORLD_OF_BALANCE, {83, 239}, DOWN
+        load_map BLACKJACK_EXT, {16, 6}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         play_song SILENCE
         wait_6s
         update_party
@@ -44699,7 +44700,7 @@ _cb2a5b:
         return
         return
 _cb2a9f:
-        load_map 382, {31, 41}, UP
+        load_map CAVE_TO_THE_SEALED_GATE_1ST_CAVE, {31, 41}, UP
         return
 _cb2aa6:
         mod_bg_tiles BG1, {4, 41}, {3, 4}, ASYNC
@@ -46397,7 +46398,7 @@ _cb39ca:
         switch $064D=1
         switch $064C=0
         switch $0079=1
-        load_map 384, {10, 28}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map CAVE_TO_THE_SEALED_GATE_OTHER_CAVES, {10, 28}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         call _cb3995
         fade_in
         player_ctrl_on
@@ -46871,7 +46872,7 @@ _cb3f08:
         fade_out_song $40
         switch $04FE=1
         switch $04FB=1
-        load_map 391, {8, 14}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map CAVE_TO_THE_SEALED_GATE_GATE, {8, 14}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         spc_cmd $10, $39, $00
         spc_cmd $81, $28, $78
         call _cb3dcf
@@ -46988,7 +46989,7 @@ _cb3fdf:
 _cb3ff0:
         return
 _cb3ff1:
-        load_map 6, {20, 6}, LEFT, {ASYNC, NO_FADE_IN}
+        load_map BLACKJACK_EXT, {20, 6}, LEFT, {ASYNC, NO_FADE_IN}
         switch $0246=1
         unlock_camera
         obj_script SLOT_1, ASYNC
@@ -47636,7 +47637,7 @@ _cb449b:
                 move UP, 4
                 end
         call _cacd3c
-        load_map 206, {13, 43}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map JIDOOR_INN, {13, 43}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         obj_script SLOT_1
                 pos {15, 41}
                 dir DOWN
@@ -47661,7 +47662,7 @@ _cb44e2:
                 move DOWN_RIGHT
                 move DOWN, 1
                 end
-        load_map 198, {24, 56}, DOWN, {Z_UPPER, NO_FADE_IN}
+        load_map JIDOOR_EXT, {24, 56}, DOWN, {Z_UPPER, NO_FADE_IN}
         vehicle SLOT_1, {CHOCOBO, SHOW_RIDER}
         fade_in
         obj_script SLOT_1
@@ -47672,7 +47673,7 @@ _cb44e2:
         wait_fade
         vehicle SLOT_1, NONE
         player_ctrl_on
-        load_map 511, {0, 0}, DOWN, {ASYNC, Z_UPPER, CHOCOBO}
+        load_map PARENT_MAP, {0, 0}, DOWN, {ASYNC, Z_UPPER, CHOCOBO}
         set_script_mode VEHICLE
         end
         set_script_mode EVENT
@@ -48579,7 +48580,7 @@ _cb4b82:
                 ;   Emperor Gestahl's portrait.
         return
 _cb4b86:
-        load_map 207, {113, 54}, DOWN, {NO_FADE_IN, STARTUP_EVENT}
+        load_map JIDOOR_OWZERS_BASEMENT, {113, 54}, DOWN, {NO_FADE_IN, STARTUP_EVENT}
         hide_obj SLOT_1
         fade_in
         mod_bg_tiles BG1, {113, 52}, {1, 2}
@@ -48607,7 +48608,7 @@ _cb4b86:
         return
 _cb4bb5:
         switch $024C=1
-        load_map 207, {71, 49}, DOWN, {NO_FADE_IN, STARTUP_EVENT}
+        load_map JIDOOR_OWZERS_BASEMENT, {71, 49}, DOWN, {NO_FADE_IN, STARTUP_EVENT}
         hide_obj SLOT_1
         obj_script NPC_1
                 dir RIGHT
@@ -48637,7 +48638,7 @@ _cb4bb5:
         player_ctrl_on
         return
 _cb4bea:
-        load_map 207, {90, 56}, DOWN, {NO_FADE_IN, STARTUP_EVENT}
+        load_map JIDOOR_OWZERS_BASEMENT, {90, 56}, DOWN, {NO_FADE_IN, STARTUP_EVENT}
         hide_obj SLOT_1
         obj_script NPC_1
                 dir LEFT
@@ -48714,7 +48715,7 @@ _cb4c47:
         switch $0254=1
         return
 _cb4c94:
-        load_map 207, {85, 46}, UP, {NO_FADE_IN, STARTUP_EVENT}
+        load_map JIDOOR_OWZERS_BASEMENT, {85, 46}, UP, {NO_FADE_IN, STARTUP_EVENT}
         obj_script NPC_1
                 dir DOWN
                 end
@@ -48982,7 +48983,7 @@ _cb4e0e:
         switch $02F8=1
         update_party
         switch $00D9=1
-        load_map 198, {16, 14}, DOWN, {ASYNC, STARTUP_EVENT}
+        load_map JIDOOR_EXT, {16, 14}, DOWN, {ASYNC, STARTUP_EVENT}
         call _cacb95
         return
 _cb4e2a:
@@ -52174,7 +52175,7 @@ _cb5f7b:
         obj_script SLOT_1
                 dir DOWN
                 end
-        load_map 131, {7, 7}, DOWN, STARTUP_EVENT
+        load_map CRAZY_OLD_MANS_HOUSE_EXT_WOR, {7, 7}, DOWN, STARTUP_EVENT
         return
 _cb5f92:
         loop 5
@@ -52197,7 +52198,7 @@ _cb5f92:
         wait_obj SLOT_1
         return
 _cb5faf:
-        load_map 206, {19, 40}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map JIDOOR_INN, {19, 40}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         play_song JOHNNY_C_BAD
         call _cac6ac
         party_chars GAU, SABIN
@@ -52313,7 +52314,7 @@ _cb5faf:
         call _cb6288
         return
 _cb606b:
-        load_map 201, {34, 16}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map JIDOOR_ITEM_SHOP, {34, 16}, DOWN, {ASYNC, NO_FADE_IN}
         obj_script NPC_1
                 pos {36, 17}
                 dir UP
@@ -52984,7 +52985,7 @@ _cb648a:
                 move RIGHT, 1
                 move DOWN, 3
                 end
-        load_map 131, {7, 7}, DOWN
+        load_map CRAZY_OLD_MANS_HOUSE_EXT_WOR, {7, 7}, DOWN
         obj_script SLOT_1
                 move DOWN, 3
                 end
@@ -53082,7 +53083,7 @@ _cb6527:
                 move RIGHT, 1
                 move DOWN, 3
                 end
-        load_map 131, {7, 7}, DOWN
+        load_map CRAZY_OLD_MANS_HOUSE_EXT_WOR, {7, 7}, DOWN
         obj_script SLOT_1
                 move DOWN, 3
                 end
@@ -53171,7 +53172,7 @@ _cb65cc:
         call _cb5faf
         call _cb606b
         switch $01CC=0
-        load_map 131, {7, 12}, UP, {ASYNC, NO_FADE_IN}
+        load_map CRAZY_OLD_MANS_HOUSE_EXT_WOR, {7, 12}, UP, {ASYNC, NO_FADE_IN}
         obj_gfx GAU, SPIFFY_GAU
         call _cac6ac
         party_chars GAU, SABIN
@@ -53224,7 +53225,7 @@ _cb65cc:
                 .byte $14
                 .byte $23
         wait_15f
-        load_map 116, {116, 14}, UP, NO_FADE_IN
+        load_map CRAZY_OLD_MANS_HOUSE_INT, {116, 14}, UP, NO_FADE_IN
         play_song GAU
         wait_30f
         fade_in
@@ -53458,7 +53459,7 @@ _cb66a4:
                 end
         switch $01CC=1
         switch $048E=1
-        load_map 131, {7, 7}, DOWN
+        load_map CRAZY_OLD_MANS_HOUSE_EXT_WOR, {7, 7}, DOWN
         call _cb2e2b
         player_ctrl_on
         switch $0247=1
@@ -53533,7 +53534,7 @@ _cb67d3:
         switch $01CC=0
         fade_out_song $A0
         wait_song
-        load_map 511, {0, 0}, DOWN, ASYNC
+        load_map PARENT_MAP, {0, 0}, DOWN, ASYNC
         set_script_mode WORLD
         end
         set_script_mode EVENT
@@ -53746,7 +53747,7 @@ _cb6912:
                 ; ???
                 ; I'd rather take a stick in the eye than deal with that guy again_
         switch $0022=1
-        load_map 115, {7, 7}, DOWN, STARTUP_EVENT
+        load_map CRAZY_OLD_MANS_HOUSE_EXT_WOB, {7, 7}, DOWN, STARTUP_EVENT
         return
 _cb6954:
         if_switch $01B5=1, EventReturn
@@ -54217,7 +54218,7 @@ _cb6e4b:
         fade_out
         wait 24
         wait_fade
-        load_map 1, {249, 224}, DOWN, {ASYNC, Z_UPPER}
+        load_map WORLD_OF_RUIN, {249, 224}, DOWN, {ASYNC, Z_UPPER}
         set_script_mode WORLD
         end
         set_script_mode EVENT
@@ -54291,7 +54292,7 @@ _cb6ee4:
         wait 24
         wait_fade
         switch $0181=1
-        load_map 405, {23, 20}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map EBOTS_ROCK_OTHER_CAVES, {23, 20}, DOWN, {ASYNC, NO_FADE_IN}
         flashlight 20
         fade_in
         wait_fade
@@ -54338,42 +54339,42 @@ _cb6f59:
         if_switch $0127=0, _cb6f80
         return
 _cb6f64:
-        load_map 404, {7, 7}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map EBOTS_ROCK_TELEPORT_CAVES, {7, 7}, DOWN, {ASYNC, NO_FADE_IN}
         return
 _cb6f6b:
-        load_map 404, {15, 6}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map EBOTS_ROCK_TELEPORT_CAVES, {15, 6}, DOWN, {ASYNC, NO_FADE_IN}
         return
 _cb6f72:
-        load_map 404, {24, 7}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map EBOTS_ROCK_TELEPORT_CAVES, {24, 7}, DOWN, {ASYNC, NO_FADE_IN}
         return
 _cb6f79:
-        load_map 404, {5, 18}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map EBOTS_ROCK_TELEPORT_CAVES, {5, 18}, DOWN, {ASYNC, NO_FADE_IN}
         return
 _cb6f80:
-        load_map 404, {17, 16}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map EBOTS_ROCK_TELEPORT_CAVES, {17, 16}, DOWN, {ASYNC, NO_FADE_IN}
         return
 _cb6f87:
-        load_map 404, {25, 18}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map EBOTS_ROCK_TELEPORT_CAVES, {25, 18}, DOWN, {ASYNC, NO_FADE_IN}
         return
 _cb6f8e:
-        load_map 404, {6, 28}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map EBOTS_ROCK_TELEPORT_CAVES, {6, 28}, DOWN, {ASYNC, NO_FADE_IN}
         return
 _cb6f95:
-        load_map 404, {14, 26}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map EBOTS_ROCK_TELEPORT_CAVES, {14, 26}, DOWN, {ASYNC, NO_FADE_IN}
         return
 _cb6f9c:
-        load_map 404, {25, 27}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map EBOTS_ROCK_TELEPORT_CAVES, {25, 27}, DOWN, {ASYNC, NO_FADE_IN}
         return
 _cb6fa3:
-        load_map 405, {7, 8}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map EBOTS_ROCK_OTHER_CAVES, {7, 8}, DOWN, {ASYNC, NO_FADE_IN}
         switch $01FF=1
         return
 _cb6fac:
-        load_map 405, {7, 21}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map EBOTS_ROCK_OTHER_CAVES, {7, 21}, DOWN, {ASYNC, NO_FADE_IN}
         switch $01FF=1
         return
 _cb6fb5:
-        load_map 405, {23, 21}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map EBOTS_ROCK_OTHER_CAVES, {23, 21}, DOWN, {ASYNC, NO_FADE_IN}
         switch $01FF=1
         return
 _cb6fbe:
@@ -54708,10 +54709,10 @@ _cb71f7:
         pass_on SLOT_1
         pass_on NPC_5
         unlock_camera
-        load_map 1, {251, 231}, UP, {ASYNC, Z_UPPER, AIRSHIP, NO_FADE_IN}
+        load_map WORLD_OF_RUIN, {251, 231}, UP, {ASYNC, Z_UPPER, AIRSHIP, NO_FADE_IN}
         set_script_mode VEHICLE
         airship_pos {250, 231}
-        load_map 349, {63, 12}, UP, {Z_UPPER, SET_PARENT, NO_FADE_IN}
+        load_map THAMASA_STRAGO_RELMS_HOUSE, {63, 12}, UP, {Z_UPPER, SET_PARENT, NO_FADE_IN}
         set_script_mode EVENT
         switch $01CC=0
         play_song KIDS_RUN_THROUGH_THE_CITY
@@ -54855,7 +54856,7 @@ _cb72ae:
         wait_45f
         fade_out 4
         wait_fade
-        load_map 343, {30, 13}, UP, {ASYNC, NO_FADE_IN}
+        load_map THAMASA_EXT_WOB_FIRST_TIME, {30, 13}, UP, {ASYNC, NO_FADE_IN}
         call _cb6a03
         fade_in 4
         wait_fade
@@ -54867,7 +54868,7 @@ _cb72ae:
         wait_45f
         fade_out 4
         wait_fade
-        load_map 349, {44, 22}, UP, {ASYNC, NO_FADE_IN}
+        load_map THAMASA_STRAGO_RELMS_HOUSE, {44, 22}, UP, {ASYNC, NO_FADE_IN}
         obj_script NPC_20, ASYNC
 _cb7318:
                 action JUMPING
@@ -54926,7 +54927,7 @@ _cb7341:
         switch $0560=1
         switch $0559=0
         wait_15f 5
-        load_map 340, {26, 17}, UP, {ASYNC, NO_FADE_IN}
+        load_map THAMASA_EXT_WOB, {26, 17}, UP, {ASYNC, NO_FADE_IN}
         call _cb6a03
         mod_bg_tiles BG1, {29, 12}, {1, 2}
                 .byte $04
@@ -55037,7 +55038,7 @@ _cb73d4:
         show_obj SLOT_1
         switch $01CC=0
         wait_1s
-        load_map 349, {37, 20}, DOWN, {ASYNC, STARTUP_EVENT}
+        load_map THAMASA_STRAGO_RELMS_HOUSE, {37, 20}, DOWN, {ASYNC, STARTUP_EVENT}
         player_ctrl_on
         return
 _cb73fa:
@@ -55237,7 +55238,7 @@ _cb7587:
         switch $01CC=1
         fade_out 4
         wait_fade
-        load_map 1, {203, 96}, DOWN, {ASYNC, Z_UPPER, AIRSHIP}
+        load_map WORLD_OF_RUIN, {203, 96}, DOWN, {ASYNC, Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         hide_obj
         show_minimap
@@ -55250,7 +55251,7 @@ _cb7587:
         move_vehicle BACK, 32
         move_vehicle RIGHT, 48
         wait 32
-        load_map 344, {10, 22}, UP, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map THAMASA_EXT_WOR, {10, 22}, UP, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         set_script_mode EVENT
         fade_in 4
         wait_fade
@@ -55370,7 +55371,7 @@ _cb762c:
         wait_obj NPC_8
         switch $055C=1
         wait_1s
-        load_map 349, {63, 12}, UP, ASYNC
+        load_map THAMASA_STRAGO_RELMS_HOUSE, {63, 12}, UP, ASYNC
         wait_90f
         dlg DLG_2861
                 ; STRAGO: Gungho, wake up!
@@ -55488,7 +55489,7 @@ _cb767e:
                 end
         fade_out 4
         wait_obj NPC_13
-        load_map 349, {39, 10}, UP, ASYNC
+        load_map THAMASA_STRAGO_RELMS_HOUSE, {39, 10}, UP, ASYNC
         switch $05F6=1
         create_obj NPC_16
         lock_camera
@@ -55631,7 +55632,7 @@ _cb7770:
         unlock_camera
         set_var 7, 0
         switch $055E=1
-        load_map 344, {29, 15}, DOWN, ASYNC
+        load_map THAMASA_EXT_WOR, {29, 15}, DOWN, ASYNC
         return
 _cb77c8:
         if_switch $0178=1, _cb7850
@@ -55774,7 +55775,7 @@ _cb786f:
                 dir DOWN
                 end
         call _cacd3c
-        load_map 413, {52, 7}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map COLOSSEUM, {52, 7}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         obj_script SLOT_1
                 pos {54, 5}
                 dir DOWN
@@ -56103,7 +56104,7 @@ _cb7a18:
         switch $0554=0
         switch $01CC=1
         call _cb7a0c
-        load_map 1, {207, 92}, RIGHT, {ASYNC, Z_UPPER, AIRSHIP}
+        load_map WORLD_OF_RUIN, {207, 92}, RIGHT, {ASYNC, Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         hide_minimap
         camera_dir 40
@@ -56126,10 +56127,10 @@ _cb7a18:
         wait 11
         fade_out
         wait 4
-        load_map 1, {251, 231}, UP, {ASYNC, Z_UPPER, AIRSHIP, NO_FADE_IN}
+        load_map WORLD_OF_RUIN, {251, 231}, UP, {ASYNC, Z_UPPER, AIRSHIP, NO_FADE_IN}
         airship_pos {250, 231}
         show_minimap
-        load_map 349, {63, 13}, DOWN, {Z_UPPER, SET_PARENT, NO_FADE_IN}
+        load_map THAMASA_STRAGO_RELMS_HOUSE, {63, 13}, DOWN, {Z_UPPER, SET_PARENT, NO_FADE_IN}
         set_script_mode EVENT
         fade_out_song $40
         wait_song
@@ -56174,7 +56175,7 @@ _cb7a18:
         if_switch $00A3=1, _cb7be3
         switch $0556=1
         switch $0569=1
-        load_map 343, {28, 18}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map THAMASA_EXT_WOB_FIRST_TIME, {28, 18}, DOWN, {ASYNC, NO_FADE_IN}
         play_song SILENCE
         call _cb6a6e
         hide_obj SLOT_1
@@ -56289,7 +56290,7 @@ _cb7a18:
         return
 _cb7be3:
         switch $0557=1
-        load_map 349, {41, 21}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map THAMASA_STRAGO_RELMS_HOUSE, {41, 21}, DOWN, {ASYNC, NO_FADE_IN}
         play_song SILENCE
         call _cb6a6e
         hide_obj SLOT_1
@@ -56446,7 +56447,7 @@ _cb7c6a:
 _cb7ccf:
         wait_2s
         switch $01CC=0
-        load_map 349, {63, 13}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map THAMASA_STRAGO_RELMS_HOUSE, {63, 13}, DOWN, {ASYNC, NO_FADE_IN}
         show_obj SLOT_1
         obj_script SLOT_1
                 dir LEFT
@@ -56594,7 +56595,7 @@ _cb7d9d:
         wait_fade
         wait_45f
         shake ALL, 0, 3
-        load_map 1, {237, 50}, DOWN, {ASYNC, Z_UPPER}
+        load_map WORLD_OF_RUIN, {237, 50}, DOWN, {ASYNC, Z_UPPER}
         set_script_mode WORLD
         end
         set_script_mode EVENT
@@ -57046,13 +57047,13 @@ _cb809a:
         stop_timer 0
         switch $01C2=0
         call _cb6a37
-        load_map 277, {5, 28}, DOWN
+        load_map GOGOS_CAVE_SHORT_TUNNEL, {5, 28}, DOWN
         return
 _cb80a9:
         stop_timer 0
         switch $01C2=0
         call _cb6a37
-        load_map 279, {22, 4}, DOWN
+        load_map GOGOS_CAVE_SAVE_POINT, {22, 4}, DOWN
         return
 _cb80b8:
         if_switch $01F0=1, EventReturn
@@ -57250,7 +57251,7 @@ _cb8251:
         fade_out 8
         wait_dlg
         wait_fade
-        load_map 276, {37, 17}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map GOGOS_CAVE_FIRST_3_ROOMS, {37, 17}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         lock_camera
         obj_script SLOT_1
                 pos {37, 9}
@@ -57282,7 +57283,7 @@ _cb8294:
                 dir DOWN
                 end
         call _cacd3c
-        load_map 123, {8, 8}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map DOMA_CASTLE_INT, {8, 8}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         obj_script SLOT_1
                 pos {10, 6}
                 dir DOWN
@@ -57610,7 +57611,7 @@ _cb83b9:
         call _cb84ff
         call _cb854f
         update_party
-        load_map 317, {20, 54}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map CYANS_DREAM_3_STOOGES, {20, 54}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         obj_script SLOT_1
                 action DEAD_HORZ
                 end
@@ -58837,7 +58838,7 @@ _cb8c59:
         wait_fade
         switch $0517=1
         switch $0191=1
-        load_map 143, {107, 8}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map PHANTOM_TRAIN_EXT_CYANS_DREAM, {107, 8}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         obj_script SLOT_1
                 action DEAD_HORZ
                 end
@@ -59670,10 +59671,10 @@ _cb9335:
         return
 _cb93ab:
         if_switch $00A4=0, EventReturn
-        load_map 143, {48, 9}, DOWN, STARTUP_EVENT
+        load_map PHANTOM_TRAIN_EXT_CYANS_DREAM, {48, 9}, DOWN, STARTUP_EVENT
         return
 _cb93b8:
-        load_map 146, {8, 12}, UP, STARTUP_EVENT
+        load_map PHANTOM_TRAIN_CABOOSE_AND_ENGINE_ROOMS, {8, 12}, UP, STARTUP_EVENT
         return
 _cb93bf:
         switch $0184=0
@@ -59682,7 +59683,7 @@ _cb93bf:
         mosaic 5
         fade_out 5
         wait_fade
-        load_map 320, {6, 10}, DOWN, {NO_FADE_IN, STARTUP_EVENT}
+        load_map CYANS_DREAM_CAVES, {6, 10}, DOWN, {NO_FADE_IN, STARTUP_EVENT}
         lock_camera
         obj_script SLOT_1
                 pos {6, 4}
@@ -59871,7 +59872,7 @@ _cb94e7:
         wait_2s
         vehicle SLOT_1, NONE
         unlock_camera
-        load_map 126, {8, 8}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map DOMA_CASTLE_INT_CYANS_DREAM, {8, 8}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         obj_script SLOT_1
                 action DEAD_HORZ
                 end
@@ -60383,7 +60384,7 @@ _cb97d6:
         call _ca5ea9
         switch $01CC=1
         switch $0548=0
-        load_map 126, {25, 13}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map DOMA_CASTLE_INT_CYANS_DREAM, {25, 13}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         create_obj CYAN
         char_party CYAN, 1
         call _cacfbd
@@ -60728,7 +60729,7 @@ _cb98bb:
         switch $0546=0
         switch $0523=0
         wait_15f 5
-        load_map 123, {8, 8}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map DOMA_CASTLE_INT, {8, 8}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         switch $00DA=1
         switch $0191=0
         call _cb2e2b
@@ -60886,7 +60887,7 @@ _cb9aae:
         switch $02E2=1
         char_party SABIN, 0
         delete_obj SABIN
-        load_map 120, {33, 42}, UP, {ASYNC, STARTUP_EVENT}
+        load_map DOMA_CASTLE_EXT_IMPERIAL_SIEGE, {33, 42}, UP, {ASYNC, STARTUP_EVENT}
         hide_obj SLOT_1
         lock_camera
         wait_2s
@@ -61200,7 +61201,7 @@ _cb9c58:
         switch $056A=1
         fade_out 6
         wait_fade
-        load_map 123, {10, 44}, UP, {ASYNC, NO_FADE_IN}
+        load_map DOMA_CASTLE_INT, {10, 44}, UP, {ASYNC, NO_FADE_IN}
         fade_in 6
         wait_fade
         wait_45f
@@ -61325,7 +61326,7 @@ _cb9c58:
         wait_obj NPC_11
         wait_obj NPC_10
         switch $056A=0
-        load_map 120, {33, 49}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map DOMA_CASTLE_EXT_IMPERIAL_SIEGE, {33, 49}, DOWN, {ASYNC, NO_FADE_IN}
         obj_script SLOT_1
                 pos {33, 44}
                 end
@@ -61928,15 +61929,15 @@ _cba0c0:
         return
 _cba0c5:
         if_switch $0032=0, EventReturn
-        load_map 285, {28, 14}, DOWN, STARTUP_EVENT
+        load_map DOMA_CASTLE_EXT_WOB, {28, 14}, DOWN, STARTUP_EVENT
         return
 _cba0d2:
         if_switch $0032=0, EventReturn
-        load_map 285, {37, 13}, DOWN, STARTUP_EVENT
+        load_map DOMA_CASTLE_EXT_WOB, {37, 13}, DOWN, STARTUP_EVENT
         return
 _cba0df:
         if_switch $0032=0, EventReturn
-        load_map 285, {28, 33}, DOWN, STARTUP_EVENT
+        load_map DOMA_CASTLE_EXT_WOB, {28, 33}, DOWN, STARTUP_EVENT
         return
 _cba0ec:
         set_case PARTY_CHARS
@@ -61950,7 +61951,7 @@ _cba0ec:
         switch $0501=0
         switch $050B=0
         switch $050C=1
-        load_map 121, {23, 12}, LEFT, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map DOMA_CASTLE_EXT_POISONING, {23, 12}, LEFT, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         obj_script CYAN
                 pos {23, 13}
                 dir LEFT
@@ -62237,7 +62238,7 @@ _cba29f:
                 speed FAST
                 move UP, 2
                 end
-        load_map 123, {25, 17}, LEFT
+        load_map DOMA_CASTLE_INT, {25, 17}, LEFT
         obj_script CYAN
                 speed FAST
                 move UP, 3
@@ -62422,7 +62423,7 @@ _cba3c0:
         return
 _cba3c4:
         if_switch $003A=1, EventReturn
-        load_map 135, {3, 12}, UP
+        load_map PHANTOM_FOREST_PATH_TO_PHANTOM_TRAIN, {3, 12}, UP
         return
 _cba3d1:
         if_switch $0192=1, EventReturn
@@ -62594,7 +62595,7 @@ _cba5f9:
         switch $0507=0
         switch $0508=0
         switch $0509=0
-        load_map 145, {26, 10}, UP
+        load_map PHANTOM_TRAIN_SEATING_CARS, {26, 10}, UP
         return
 _cba60e:
         if_switch $01B3=0, EventReturn
@@ -62602,7 +62603,7 @@ _cba60e:
         switch $0507=0
         switch $0508=0
         switch $0509=0
-        load_map 145, {29, 7}, LEFT
+        load_map PHANTOM_TRAIN_SEATING_CARS, {29, 7}, LEFT
         return
 _cba623:
         if_switch $01B1=0, EventReturn
@@ -62610,31 +62611,31 @@ _cba623:
         switch $0507=0
         switch $0508=0
         switch $0509=0
-        load_map 145, {2, 7}, RIGHT
+        load_map PHANTOM_TRAIN_SEATING_CARS, {2, 7}, RIGHT
         return
 _cba638:
-        load_map 149, {30, 7}, LEFT, STARTUP_EVENT
+        load_map PHANTOM_TRAIN_SEATING_CAR_WITH_SWITCH, {30, 7}, LEFT, STARTUP_EVENT
         return
 _cba63f:
         switch $0506=0
         switch $0507=1
         switch $0508=0
         switch $0509=0
-        load_map 149, {30, 7}, LEFT, STARTUP_EVENT
+        load_map PHANTOM_TRAIN_SEATING_CAR_WITH_SWITCH, {30, 7}, LEFT, STARTUP_EVENT
         return
 _cba64e:
         switch $0506=1
         switch $0507=0
         switch $0508=0
         switch $0509=0
-        load_map 151, {25, 8}, LEFT
+        load_map PHANTOM_TRAIN_HALLWAY, {25, 8}, LEFT
         return
 _cba65d:
         switch $0506=1
         switch $0507=0
         switch $0508=0
         switch $0509=0
-        load_map 151, {2, 8}, RIGHT
+        load_map PHANTOM_TRAIN_HALLWAY, {2, 8}, RIGHT
         return
 _cba66c:
         switch $017E=1
@@ -62642,7 +62643,7 @@ _cba66c:
         switch $0507=1
         switch $0508=0
         switch $0509=0
-        load_map 151, {25, 8}, LEFT
+        load_map PHANTOM_TRAIN_HALLWAY, {25, 8}, LEFT
         return
 _cba67d:
         if_switch $01B0=0, EventReturn
@@ -62651,7 +62652,7 @@ _cba67d:
         switch $0507=0
         switch $0508=0
         switch $0509=1
-        load_map 145, {26, 10}, UP, STARTUP_EVENT
+        load_map PHANTOM_TRAIN_SEATING_CARS, {26, 10}, UP, STARTUP_EVENT
         return
 _cba694:
         switch $017E=1
@@ -62659,11 +62660,11 @@ _cba694:
         switch $0507=1
         switch $0508=0
         switch $0509=0
-        load_map 151, {2, 8}, RIGHT
+        load_map PHANTOM_TRAIN_HALLWAY, {2, 8}, RIGHT
         return
 _cba6a5:
         if_switch $01B0=0, EventReturn
-        load_map 146, {8, 12}, UP, STARTUP_EVENT
+        load_map PHANTOM_TRAIN_CABOOSE_AND_ENGINE_ROOMS, {8, 12}, UP, STARTUP_EVENT
         if_switch $0179=1, EventReturn
         switch $0179=1
         dlg DLG_705
@@ -62672,17 +62673,17 @@ _cba6a5:
         return
 _cba6bd:
         if_switch $017E=1, _cba6d7
-        load_map 153, {8, 28}, UP, STARTUP_EVENT
+        load_map PHANTOM_TRAIN_SMALL_ROOMS, {8, 28}, UP, STARTUP_EVENT
         return
 _cba6ca:
         if_switch $017E=1, _cba6de
-        load_map 153, {23, 11}, UP, STARTUP_EVENT
+        load_map PHANTOM_TRAIN_SMALL_ROOMS, {23, 11}, UP, STARTUP_EVENT
         return
 _cba6d7:
-        load_map 153, {23, 11}, UP, STARTUP_EVENT
+        load_map PHANTOM_TRAIN_SMALL_ROOMS, {23, 11}, UP, STARTUP_EVENT
         return
 _cba6de:
-        load_map 153, {23, 28}, UP, STARTUP_EVENT
+        load_map PHANTOM_TRAIN_SMALL_ROOMS, {23, 28}, UP, STARTUP_EVENT
         return
 _cba6e5:
         switch $017E=1
@@ -62690,7 +62691,7 @@ _cba6e5:
         switch $0507=1
         switch $0508=0
         switch $0509=0
-        load_map 145, {29, 7}, LEFT, {NO_FADE_IN, STARTUP_EVENT}
+        load_map PHANTOM_TRAIN_SEATING_CARS, {29, 7}, LEFT, {NO_FADE_IN, STARTUP_EVENT}
         fade_in
         return
 _cba6f7:
@@ -62699,7 +62700,7 @@ _cba6f7:
         switch $0507=1
         switch $0508=0
         switch $0509=0
-        load_map 145, {2, 7}, RIGHT, {NO_FADE_IN, STARTUP_EVENT}
+        load_map PHANTOM_TRAIN_SEATING_CARS, {2, 7}, RIGHT, {NO_FADE_IN, STARTUP_EVENT}
         fade_in
         return
 _cba709:
@@ -62722,7 +62723,7 @@ _cba709:
         switch $0508=0
         switch $0509=0
         wait_fade
-        load_map 145, {17, 0}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map PHANTOM_TRAIN_SEATING_CARS, {17, 0}, DOWN, {ASYNC, NO_FADE_IN}
         mod_bg_tiles BG1, {25, 9}, {3, 2}, ASYNC
                 .byte $85,$8B,$84
                 .byte $01,$01,$01
@@ -62753,12 +62754,12 @@ _cba75c:
 _cba76c:
         if_switch $0180=1, _cba7eb
         if_switch $017E=1, _cba840
-        load_map 142, {75, 8}, RIGHT
+        load_map PHANTOM_TRAIN_EXT_REAR_CARS, {75, 8}, RIGHT
         return
 _cba77f:
         if_switch $0180=1, _cba7f4
         if_switch $017E=1, _cba849
-        load_map 142, {66, 8}, LEFT
+        load_map PHANTOM_TRAIN_EXT_REAR_CARS, {66, 8}, LEFT
         return
 _cba792:
         if_switch $0183=1, _cba7a1
@@ -62770,72 +62771,72 @@ _cba792:
                 end
         return
 _cba7a1:
-        load_map 141, {117, 8}, RIGHT
+        load_map PHANTOM_TRAIN_EXT_FRONT_CARS, {117, 8}, RIGHT
         return
 _cba7a8:
         switch $0180=0
-        load_map 141, {27, 8}, LEFT
+        load_map PHANTOM_TRAIN_EXT_FRONT_CARS, {27, 8}, LEFT
         return
 _cba7b1:
         if_switch $017E=1, _cba7d9
         if_switch $0180=1, _cba815
         switch $0506=0
-        load_map 141, {83, 8}, RIGHT
+        load_map PHANTOM_TRAIN_EXT_FRONT_CARS, {83, 8}, RIGHT
         return
 _cba7c6:
         if_switch $017E=1, _cba7fd
         if_switch $0180=1, _cba7a8
-        load_map 141, {74, 8}, LEFT
+        load_map PHANTOM_TRAIN_EXT_FRONT_CARS, {74, 8}, LEFT
         return
 _cba7d9:
         switch $017E=0
-        load_map 141, {67, 8}, RIGHT
+        load_map PHANTOM_TRAIN_EXT_FRONT_CARS, {67, 8}, RIGHT
         return
 _cba7e2:
         switch $0180=0
-        load_map 142, {41, 9}, DOWN
+        load_map PHANTOM_TRAIN_EXT_REAR_CARS, {41, 9}, DOWN
         return
 _cba7eb:
         switch $0180=0
-        load_map 142, {43, 8}, RIGHT
+        load_map PHANTOM_TRAIN_EXT_REAR_CARS, {43, 8}, RIGHT
         return
 _cba7f4:
         switch $0180=0
-        load_map 142, {34, 8}, LEFT
+        load_map PHANTOM_TRAIN_EXT_REAR_CARS, {34, 8}, LEFT
         return
 _cba7fd:
         switch $017E=0
         switch $0507=0
-        load_map 141, {58, 8}, LEFT
+        load_map PHANTOM_TRAIN_EXT_FRONT_CARS, {58, 8}, LEFT
         return
 _cba808:
         if_switch $00A4=1, _cb93bf
-        load_map 141, {38, 9}, DOWN
+        load_map PHANTOM_TRAIN_EXT_FRONT_CARS, {38, 9}, DOWN
         return
 _cba815:
         switch $0180=0
-        load_map 141, {38, 8}, RIGHT
+        load_map PHANTOM_TRAIN_EXT_FRONT_CARS, {38, 8}, RIGHT
         return
 _cba81e:
-        load_map 151, {19, 9}, DOWN
+        load_map PHANTOM_TRAIN_HALLWAY, {19, 9}, DOWN
         return
 _cba825:
         if_switch $017E=1, _cba832
-        load_map 151, {9, 9}, DOWN
+        load_map PHANTOM_TRAIN_HALLWAY, {9, 9}, DOWN
         return
 _cba832:
-        load_map 151, {19, 9}, DOWN
+        load_map PHANTOM_TRAIN_HALLWAY, {19, 9}, DOWN
         return
 _cba839:
-        load_map 151, {9, 9}, DOWN
+        load_map PHANTOM_TRAIN_HALLWAY, {9, 9}, DOWN
         return
 _cba840:
         switch $017E=0
-        load_map 142, {59, 8}, LEFT
+        load_map PHANTOM_TRAIN_EXT_REAR_CARS, {59, 8}, LEFT
         return
 _cba849:
         switch $017E=0
-        load_map 142, {50, 8}, LEFT
+        load_map PHANTOM_TRAIN_EXT_REAR_CARS, {50, 8}, LEFT
         return
 _cba852:
         if_switch $01F0=1, EventReturn
@@ -63041,7 +63042,7 @@ _cba8f1:
         switch $0426=0
         switch $0427=0
         wait_fade
-        load_map 145, {26, 11}, UP, ASYNC
+        load_map PHANTOM_TRAIN_SEATING_CARS, {26, 11}, UP, ASYNC
         unlock_camera
         obj_script SABIN, ASYNC
                 scroll_obj
@@ -64408,7 +64409,7 @@ _cbb265:
         battle 47
         call _ca5ea9
         update_party
-        load_map 142, {41, 9}, DOWN, ASYNC
+        load_map PHANTOM_TRAIN_EXT_REAR_CARS, {41, 9}, DOWN, ASYNC
         dlg DLG_684
                 ; Ha, ha ha_
                 ; What ever did you think you were doing?
@@ -65104,7 +65105,7 @@ _cbb645:
                 wait 1
                 move RIGHT, 3
                 end
-        load_map 141, {117, 8}, RIGHT
+        load_map PHANTOM_TRAIN_EXT_FRONT_CARS, {117, 8}, RIGHT
         mod_bg_tiles BG1, {120, 5}, {8, 7}
                 .byte $00,$00,$00,$00,$99,$9A,$90,$90
                 .byte $00,$00,$A5,$A6,$A7,$A9,$A0,$A7
@@ -65535,7 +65536,7 @@ _cbb9d4:
         play_song SILENCE
         hide_obj SLOT_1
         sort_obj
-        load_map 138, {19, 9}, UP, {ASYNC, NO_FADE_IN}
+        load_map PHANTOM_TRAIN_PLATFORM_PARTY_GETS_OFF, {19, 9}, UP, {ASYNC, NO_FADE_IN}
         bg_anim_rate 0, 8
         bg_anim_rate 1, 8
         bg_anim_rate 2, 8
@@ -65588,7 +65589,7 @@ _cbb9d4:
         sfx 146
         wait_15f 7
         play_song SILENCE
-        load_map 153, {8, 9}, UP, NO_FADE_IN
+        load_map PHANTOM_TRAIN_SMALL_ROOMS, {8, 9}, UP, NO_FADE_IN
         call _cac6ac
         call _cb2e34
         lock_camera
@@ -65644,7 +65645,7 @@ _cbb9d4:
         call _cb2e2b
         call _cacb95
         player_ctrl_off
-        load_map 139, {49, 8}, UP, {ASYNC, NO_FADE_IN}
+        load_map PHANTOM_TRAIN_PLATFORM_DEAD_PEOPLE_GET_ON, {49, 8}, UP, {ASYNC, NO_FADE_IN}
         mod_bg_tiles BG1, {46, 7}, {1, 2}, ASYNC
                 .byte $B8
                 .byte $C8
@@ -66245,7 +66246,7 @@ _cbbd4e:
         char_party CYAN, 0
         if_case CHAR::SHADOW, _cbbedd
         update_party
-        load_map 137, {12, 10}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map PHANTOM_TRAIN_PLATFORM_AFTER_TRAIN_LEAVES, {12, 10}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         obj_script SLOT_1
                 layer 2
                 end
@@ -66279,7 +66280,7 @@ _cbbeb0:
         obj_script SLOT_1
                 dir DOWN
                 end
-        load_map 0, {178, 93}, DOWN, {ASYNC, Z_UPPER}
+        load_map WORLD_OF_BALANCE, {178, 93}, DOWN, {ASYNC, Z_UPPER}
         set_script_mode WORLD
         end
         set_script_mode EVENT
@@ -66562,7 +66563,7 @@ _cbc058:
         battle 18
         call _ca5ea9
         switch $050C=1
-        load_map 159, {15, 0}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map BAREN_FALLS_RIVERBANK, {15, 0}, DOWN, {ASYNC, NO_FADE_IN}
         switch $01CC=0
         call _cb6a37
         wait_15f 10
@@ -66770,7 +66771,7 @@ _cbc1fb:
                 anim_on
                 end
         call _cb6a37
-        load_map 0, {192, 106}, DOWN, {ASYNC, Z_UPPER}
+        load_map WORLD_OF_BALANCE, {192, 106}, DOWN, {ASYNC, Z_UPPER}
         set_script_mode WORLD
         end
         set_script_mode EVENT
@@ -67636,7 +67637,7 @@ _cbc6c0:
                 speed NORMAL
                 move DOWN, 8
                 end
-        load_map 168, {9, 10}, DOWN, ASYNC
+        load_map CRESCENT_MOUNTAIN_EXT, {9, 10}, DOWN, ASYNC
         call _cbc21e
         wait_30f
         call _cac6ac
@@ -67856,10 +67857,10 @@ _cbc866:
         return
 _cbc87a:
         if_switch $00A4=1, _cbc887
-        load_map 323, {44, 28}, UP, STARTUP_EVENT
+        load_map ALBROOK_EXT_WOB, {44, 28}, UP, STARTUP_EVENT
         return
 _cbc887:
-        load_map 324, {44, 28}, UP, STARTUP_EVENT
+        load_map ALBROOK_EXT_WOR, {44, 28}, UP, STARTUP_EVENT
         return
 _cbc88e:
         if_switch $00A4=1, EventReturn
@@ -68470,7 +68471,7 @@ _cbce36:
         play_song WINDY_SHORES
         switch $01CC=1
         wait_30f
-        load_map 0, {138, 206}, DOWN, {ASYNC, Z_UPPER}
+        load_map WORLD_OF_BALANCE, {138, 206}, DOWN, {ASYNC, Z_UPPER}
         set_script_mode WORLD
         speed NORMAL
         ship_gfx
@@ -68483,7 +68484,7 @@ _cbce36:
         move DOWN, 2
         move RIGHT, 8
         move RIGHT, 7
-        load_map 332, {10, 14}, UP, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map ALBROOK_DOCKS, {10, 14}, UP, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         set_script_mode EVENT
         hide_obj SLOT_1
         sort_obj
@@ -68571,7 +68572,7 @@ _cbce36:
         party_chars TERRA
         sort_obj
         update_party
-        load_map 332, {12, 16}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map ALBROOK_DOCKS, {12, 16}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         wait_2s
         fade_in 8
         wait_fade
@@ -69043,7 +69044,7 @@ _cbcfce:
         wait_1s
         play_song WINDY_SHORES
         wait_30f
-        load_map 0, {193, 157}, DOWN, {ASYNC, Z_UPPER}
+        load_map WORLD_OF_BALANCE, {193, 157}, DOWN, {ASYNC, Z_UPPER}
         set_script_mode WORLD
         speed NORMAL
         ship_gfx
@@ -69052,7 +69053,7 @@ _cbcfce:
         move DOWN, 4
         move RIGHT, 8
         move RIGHT, 8
-        load_map 332, {14, 16}, DOWN, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map ALBROOK_DOCKS, {14, 16}, DOWN, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         set_script_mode EVENT
         hide_obj NPC_4
         hide_obj NPC_18
@@ -69260,7 +69261,7 @@ _cbd209:
         set_b_switch $4B
         call _cacb95
         player_ctrl_off
-        load_map 0, {225, 161}, DOWN, {ASYNC, Z_UPPER}
+        load_map WORLD_OF_BALANCE, {225, 161}, DOWN, {ASYNC, Z_UPPER}
         set_script_mode WORLD
         speed NORMAL
         ship_gfx
@@ -69268,106 +69269,106 @@ _cbd209:
         move UP, 8
         move UP, 2
         switch $01CC=0
-        load_map 0, {232, 150}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map WORLD_OF_BALANCE, {232, 150}, UP, {ASYNC, Z_UPPER, NO_FADE_IN}
         end
 _cbd2ee:
         if_switch $009C=1, _cbd308
         if_switch $0099=1, _cbd301
-        load_map 343, {23, 46}, UP, {Z_UPPER, SHOW_TITLE, SET_PARENT, STARTUP_EVENT}
+        load_map THAMASA_EXT_WOB_FIRST_TIME, {23, 46}, UP, {Z_UPPER, SHOW_TITLE, SET_PARENT, STARTUP_EVENT}
         set_script_mode EVENT
         return
 _cbd301:
         set_script_mode WORLD
-        load_map 341, {23, 46}, UP, {Z_UPPER, SHOW_TITLE, SET_PARENT, STARTUP_EVENT}
+        load_map THAMASA_EXT_KEFKA_ATTACK, {23, 46}, UP, {Z_UPPER, SHOW_TITLE, SET_PARENT, STARTUP_EVENT}
         set_script_mode EVENT
         return
 _cbd308:
         set_script_mode WORLD
-        load_map 340, {23, 46}, UP, {Z_UPPER, SHOW_TITLE, SET_PARENT, STARTUP_EVENT}
+        load_map THAMASA_EXT_WOB, {23, 46}, UP, {Z_UPPER, SHOW_TITLE, SET_PARENT, STARTUP_EVENT}
         set_script_mode EVENT
         return
 _cbd30f:
         if_switch $00A4=1, _cbd328
         if_switch $009C=1, _cbd32f
         if_switch $0099=0, EventReturn
-        load_map 341, {14, 39}, DOWN, STARTUP_EVENT
+        load_map THAMASA_EXT_KEFKA_ATTACK, {14, 39}, DOWN, STARTUP_EVENT
         return
 _cbd328:
-        load_map 344, {14, 39}, DOWN, STARTUP_EVENT
+        load_map THAMASA_EXT_WOR, {14, 39}, DOWN, STARTUP_EVENT
         return
 _cbd32f:
-        load_map 340, {14, 39}, DOWN, STARTUP_EVENT
+        load_map THAMASA_EXT_WOB, {14, 39}, DOWN, STARTUP_EVENT
         return
 _cbd336:
         if_switch $00A4=1, _cbd34f
         if_switch $009C=1, _cbd356
         if_switch $0099=0, EventReturn
-        load_map 341, {20, 39}, DOWN, STARTUP_EVENT
+        load_map THAMASA_EXT_KEFKA_ATTACK, {20, 39}, DOWN, STARTUP_EVENT
         return
 _cbd34f:
-        load_map 344, {20, 39}, DOWN, STARTUP_EVENT
+        load_map THAMASA_EXT_WOR, {20, 39}, DOWN, STARTUP_EVENT
         return
 _cbd356:
-        load_map 340, {20, 39}, DOWN, STARTUP_EVENT
+        load_map THAMASA_EXT_WOB, {20, 39}, DOWN, STARTUP_EVENT
         return
 _cbd35d:
         if_switch $00A4=1, _cbd376
         if_switch $009C=1, _cbd37d
         if_switch $0099=0, EventReturn
-        load_map 341, {12, 21}, DOWN, STARTUP_EVENT
+        load_map THAMASA_EXT_KEFKA_ATTACK, {12, 21}, DOWN, STARTUP_EVENT
         return
 _cbd376:
-        load_map 344, {12, 21}, DOWN, STARTUP_EVENT
+        load_map THAMASA_EXT_WOR, {12, 21}, DOWN, STARTUP_EVENT
         return
 _cbd37d:
-        load_map 340, {12, 21}, DOWN, STARTUP_EVENT
+        load_map THAMASA_EXT_WOB, {12, 21}, DOWN, STARTUP_EVENT
         return
 _cbd384:
         if_switch $00A4=1, _cbd39d
         if_switch $009C=1, _cbd3a4
         if_switch $0099=0, EventReturn
-        load_map 341, {26, 39}, DOWN, STARTUP_EVENT
+        load_map THAMASA_EXT_KEFKA_ATTACK, {26, 39}, DOWN, STARTUP_EVENT
         return
 _cbd39d:
-        load_map 344, {26, 39}, DOWN, STARTUP_EVENT
+        load_map THAMASA_EXT_WOR, {26, 39}, DOWN, STARTUP_EVENT
         return
 _cbd3a4:
-        load_map 340, {26, 39}, DOWN, STARTUP_EVENT
+        load_map THAMASA_EXT_WOB, {26, 39}, DOWN, STARTUP_EVENT
         return
 _cbd3ab:
         if_switch $00A4=1, _cbd3c4
         if_switch $009C=1, _cbd3cb
         if_switch $0099=0, EventReturn
-        load_map 341, {16, 9}, DOWN, STARTUP_EVENT
+        load_map THAMASA_EXT_KEFKA_ATTACK, {16, 9}, DOWN, STARTUP_EVENT
         return
 _cbd3c4:
-        load_map 344, {16, 9}, DOWN, STARTUP_EVENT
+        load_map THAMASA_EXT_WOR, {16, 9}, DOWN, STARTUP_EVENT
         return
 _cbd3cb:
-        load_map 340, {16, 9}, DOWN, STARTUP_EVENT
+        load_map THAMASA_EXT_WOB, {16, 9}, DOWN, STARTUP_EVENT
         return
 _cbd3d2:
         if_switch $00A4=1, _cbd3e5
         if_switch $009C=1, _cbd3ec
-        load_map 341, {29, 15}, DOWN, STARTUP_EVENT
+        load_map THAMASA_EXT_KEFKA_ATTACK, {29, 15}, DOWN, STARTUP_EVENT
         return
 _cbd3e5:
-        load_map 344, {29, 15}, DOWN, STARTUP_EVENT
+        load_map THAMASA_EXT_WOR, {29, 15}, DOWN, STARTUP_EVENT
         return
 _cbd3ec:
-        load_map 340, {29, 15}, DOWN, STARTUP_EVENT
+        load_map THAMASA_EXT_WOB, {29, 15}, DOWN, STARTUP_EVENT
         return
 _cbd3f3:
         if_switch $00A4=1, _cbd40c
         if_switch $009C=1, _cbd413
         if_switch $0099=0, EventReturn
-        load_map 341, {40, 32}, DOWN, STARTUP_EVENT
+        load_map THAMASA_EXT_KEFKA_ATTACK, {40, 32}, DOWN, STARTUP_EVENT
         return
 _cbd40c:
-        load_map 344, {40, 32}, DOWN, STARTUP_EVENT
+        load_map THAMASA_EXT_WOR, {40, 32}, DOWN, STARTUP_EVENT
         return
 _cbd413:
-        load_map 340, {40, 32}, DOWN, STARTUP_EVENT
+        load_map THAMASA_EXT_WOB, {40, 32}, DOWN, STARTUP_EVENT
         return
 _cbd41a:
         call _cbd65f
@@ -69610,7 +69611,7 @@ _cbd774:
                 dir DOWN
                 end
         call _cacd3c
-        load_map 346, {13, 16}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map THAMASA_INN, {13, 16}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         obj_script SLOT_1
                 pos {15, 14}
                 dir DOWN
@@ -69637,7 +69638,7 @@ _cbd7ac:
         if_switch $0090=1, _cacd31
         if_switch $008D=1, _cbdcc7
         call _cacd3c
-        load_map 346, {13, 16}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map THAMASA_INN, {13, 16}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         obj_script SLOT_1
                 pos {15, 14}
                 dir DOWN
@@ -70477,7 +70478,7 @@ _cbdb1f:
                 speed NORMAL
                 move DOWN, 4
                 end
-        load_map 343, {29, 15}, DOWN, {NO_FADE_IN, STARTUP_EVENT}
+        load_map THAMASA_EXT_WOB_FIRST_TIME, {29, 15}, DOWN, {NO_FADE_IN, STARTUP_EVENT}
         fade_in
         return
 _cbdcb3:
@@ -70742,7 +70743,7 @@ _cbdd9a:
         switch $0508=1
         switch $0563=0
         switch $0509=1
-        load_map 343, {12, 21}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map THAMASA_EXT_WOB_FIRST_TIME, {12, 21}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         hide_obj NPC_2
         sort_obj
         fade_in 8
@@ -71932,7 +71933,7 @@ _cbe538:
         switch $0509=0
         switch $0506=0
         switch $0518=1
-        load_map 351, {4, 11}, UP, ASYNC
+        load_map THAMASA_BURNING_BUILDING, {4, 11}, UP, ASYNC
         play_song BURNING_HOUSE
         player_ctrl_on
         return
@@ -72693,7 +72694,7 @@ _cbe88a:
         call _cacb95
         player_ctrl_off
         wait_30f
-        load_map 349, {64, 16}, UP, {ASYNC, NO_FADE_IN}
+        load_map THAMASA_STRAGO_RELMS_HOUSE, {64, 16}, UP, {ASYNC, NO_FADE_IN}
         play_song SILENCE
         call _cac6ac
         party_chars TERRA, LOCKE, STRAGO
@@ -73096,7 +73097,7 @@ _cbec92:
         if_switch $0091=0, EventReturn
         fade_out
         wait_fade
-        load_map 343, {29, 15}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map THAMASA_EXT_WOB_FIRST_TIME, {29, 15}, DOWN, {ASYNC, NO_FADE_IN}
         play_song SHADOW
         remove_equip SHADOW
         obj_script NPC_25
@@ -73451,7 +73452,7 @@ _cbee8f:
                 .byte $32
         wait_bg
         call _cb6a83
-        load_map 375, {39, 51}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map ESPER_MOUNTAIN_CAVES, {39, 51}, DOWN, {ASYNC, NO_FADE_IN}
         lock_camera
         obj_script SLOT_1
                 pos {39, 43}
@@ -73471,7 +73472,7 @@ _cbeebe:
                 .byte $32
         wait_bg
         call _cb6a83
-        load_map 375, {39, 46}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map ESPER_MOUNTAIN_CAVES, {39, 46}, DOWN, {ASYNC, NO_FADE_IN}
         obj_script SLOT_1
                 pos {39, 38}
                 end
@@ -73490,7 +73491,7 @@ _cbeeec:
                 .byte $32
         wait_bg
         call _cb6a83
-        load_map 375, {44, 49}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map ESPER_MOUNTAIN_CAVES, {44, 49}, DOWN, {ASYNC, NO_FADE_IN}
         lock_camera
         obj_script SLOT_1
                 pos {44, 41}
@@ -73785,7 +73786,7 @@ _cbefee:
         battle 125
         call _ca5ea9
         switch $0521=0
-        load_map 371, {16, 22}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map ESPER_MOUNTAIN_STATUE_CAVE, {16, 22}, DOWN, {ASYNC, NO_FADE_IN}
         unlock_camera
         switch $01CC=0
         call _cac6ac
@@ -75267,7 +75268,7 @@ _cbf848:
         switch $051B=0
         switch $05F7=0
         unlock_camera
-        load_map 341, {24, 27}, UP, {ASYNC, NO_FADE_IN}
+        load_map THAMASA_EXT_KEFKA_ATTACK, {24, 27}, UP, {ASYNC, NO_FADE_IN}
         play_song KIDS_RUN_THROUGH_THE_CITY
         call _cac6ac
         party_chars TERRA, LOCKE, STRAGO, RELM
@@ -76447,7 +76448,7 @@ _cbfdb2:
         sort_obj
         call _cacfbd
         update_party
-        load_map 341, {22, 22}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map THAMASA_EXT_KEFKA_ATTACK, {22, 22}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         unlock_camera
         obj_script SLOT_1
                 pos {22, 22}
@@ -76682,7 +76683,7 @@ _cc00c5:
         wait_90f
         call _cb3f08
         battle 105, DEFAULT, {NO_SFX, NO_BLUR}
-        load_map 0, {181, 197}, DOWN, {ASYNC, Z_UPPER, AIRSHIP}
+        load_map WORLD_OF_BALANCE, {181, 197}, DOWN, {ASYNC, Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         hide_obj
         hide_minimap
@@ -76708,7 +76709,7 @@ _cc00c5:
         move_vehicle RIGHT, 16
         move_vehicle FORWARD, 2
         move_vehicle DOWN, 48
-        load_map 341, {24, 19}, DOWN, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map THAMASA_EXT_KEFKA_ATTACK, {24, 19}, DOWN, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         set_script_mode EVENT
         hide_obj NPC_14
         hide_obj NPC_15
@@ -77339,7 +77340,7 @@ _cc0163:
         fade_out_song $18
         wait_song
         wait_2s
-        load_map 340, {54, 19}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map THAMASA_EXT_WOB, {54, 19}, DOWN, {ASYNC, NO_FADE_IN}
         mod_bg_tiles BG1, {50, 18}, {2, 7}, ASYNC
                 .byte $02,$02
                 .byte $02,$02
@@ -77580,7 +77581,7 @@ _cc0163:
         wait_1s
         play_song UNDER_MARTIAL_LAW
         switch $01CC=1
-        load_map 0, {211, 170}, RIGHT, {ASYNC, Z_UPPER, AIRSHIP}
+        load_map WORLD_OF_BALANCE, {211, 170}, RIGHT, {ASYNC, Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         move_vehicle FORWARD, 15
         wait 5
@@ -77590,7 +77591,7 @@ _cc0163:
         wait 2
         fade_out
         wait 2
-        load_map 340, {22, 28}, DOWN, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map THAMASA_EXT_WOB, {22, 28}, DOWN, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         set_script_mode EVENT
         lock_camera
         switch $01CC=0
@@ -78087,7 +78088,7 @@ _cc0804:
         pass_on NPC_5
         pass_on NPC_6
         pass_on NPC_2
-        load_map 0, {249, 128}, UP, {ASYNC, Z_UPPER}
+        load_map WORLD_OF_BALANCE, {249, 128}, UP, {ASYNC, Z_UPPER}
         set_script_mode WORLD
         airship_pos {249, 127}
         ; .byte $C7, $F9, $7F
@@ -78176,14 +78177,14 @@ _cc09ab:
 _cc09bc:
         wait_30f
         switch $01CC=1
-        load_map 1, {115, 36}, UP, {Z_UPPER, AIRSHIP}
+        load_map WORLD_OF_RUIN, {115, 36}, UP, {Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         hide_obj
         move_vehicle UP, 64
         wait 64
         fade_out
         wait 2
-        load_map 284, {14, 10}, UP, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map MARANDA_EXT, {14, 10}, UP, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         set_script_mode EVENT
         update_party
         obj_script SLOT_1
@@ -78197,14 +78198,14 @@ _cc09bc:
 _cc09de:
         wait_30f
         switch $01CC=1
-        load_map 1, {207, 92}, UP, {Z_UPPER, AIRSHIP}
+        load_map WORLD_OF_RUIN, {207, 92}, UP, {Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         hide_obj
         move_vehicle UP, 64
         wait 64
         fade_out
         wait 2
-        load_map 284, {14, 10}, UP, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map MARANDA_EXT, {14, 10}, UP, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         set_script_mode EVENT
         update_party
         obj_script SLOT_1
@@ -78218,14 +78219,14 @@ _cc09de:
 _cc0a00:
         wait_30f
         switch $01CC=1
-        load_map 1, {171, 78}, UP, {Z_UPPER, AIRSHIP}
+        load_map WORLD_OF_RUIN, {171, 78}, UP, {Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         hide_obj
         move_vehicle UP, 64
         wait 64
         fade_out
         wait 2
-        load_map 284, {14, 10}, UP, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map MARANDA_EXT, {14, 10}, UP, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         set_script_mode EVENT
         update_party
         obj_script SLOT_1
@@ -79615,7 +79616,7 @@ _cc1326:
                 speed FAST
                 move DOWN, 2
                 end
-        load_map 411, {109, 42}, DOWN, {NO_FADE_IN, STARTUP_EVENT}
+        load_map KEFKAS_TOWER_FINAL_SWITCHES, {109, 42}, DOWN, {NO_FADE_IN, STARTUP_EVENT}
         lock_camera
         obj_script SLOT_1
                 speed FASTER
@@ -79639,7 +79640,7 @@ _cc1326:
         player_ctrl_on
         return
 _cc135c:
-        load_map 329, {112, 7}, DOWN, STARTUP_EVENT
+        load_map KEFKAS_TOWER_FALL_AFTER_ATMA, {112, 7}, DOWN, STARTUP_EVENT
         mod_bg_tiles BG1, {112, 5}, {1, 2}
                 .byte $04
                 .byte $14
@@ -79688,12 +79689,12 @@ _cc1398:
                 layer 3
                 move UP, 3
                 end
-        load_map 410, {36, 46}, UP, STARTUP_EVENT
+        load_map KEFKAS_TOWER_INFERNO, {36, 46}, UP, STARTUP_EVENT
         obj_script SLOT_1
                 move UP, 8
                 move UP, 2
                 end
-        load_map 410, {48, 27}, UP, STARTUP_EVENT
+        load_map KEFKAS_TOWER_INFERNO, {48, 27}, UP, STARTUP_EVENT
         obj_script SLOT_1
                 move UP, 2
                 anim_on
@@ -79724,13 +79725,13 @@ _cc13c6:
                 anim_off
                 move DOWN, 2
                 end
-        load_map 410, {30, 37}, DOWN
+        load_map KEFKAS_TOWER_INFERNO, {30, 37}, DOWN
         obj_script SLOT_1
                 speed FAST
                 move DOWN, 8
                 move DOWN, 1
                 end
-        load_map 410, {3, 15}, DOWN, NO_FADE_IN
+        load_map KEFKAS_TOWER_INFERNO, {3, 15}, DOWN, NO_FADE_IN
         obj_script SLOT_1
                 layer 2
                 speed FASTER
@@ -80089,10 +80090,10 @@ _cc1636:
         return
 _cc1698:
         if_switch $0071=1, _cc16a5
-        load_map 337, {8, 12}, DOWN, STARTUP_EVENT
+        load_map KEFKAS_TOWER_LOWER_SWITCH_ROOM, {8, 12}, DOWN, STARTUP_EVENT
         return
 _cc16a5:
-        load_map 337, {8, 5}, DOWN, STARTUP_EVENT
+        load_map KEFKAS_TOWER_LOWER_SWITCH_ROOM, {8, 5}, DOWN, STARTUP_EVENT
         return
 _cc16ac:
         if_switch $00D0=1, EventReturn
@@ -80868,7 +80869,7 @@ _cc1a60:
         fade_out 8
         wait_fade
         switch $069B=1
-        load_map 406, {52, 43}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map ANCIENT_CASTLE_INT, {52, 43}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         fade_in_song FIRE_EXPLOSION, 128
         hide_obj SLOT_1
         loop 6
@@ -80919,7 +80920,7 @@ _cc1a60:
         loop 6
                 mod_bg_pal DEC, {RED, GREEN, BLUE}, 3
                 end_loop
-        load_map 407, {16, 32}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map ANCIENT_CASTLE_EXT, {16, 32}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         play_song SILENCE
         show_obj SLOT_1
         obj_script SLOT_2, ASYNC
@@ -80955,7 +80956,7 @@ _cc1a60:
         fade_out 4
         wait_fade
         switch $069B=1
-        load_map 406, {34, 14}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map ANCIENT_CASTLE_INT, {34, 14}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         fade_in_song FIRE_EXPLOSION, 128
         hide_obj SLOT_1
         loop 6
@@ -81234,7 +81235,7 @@ _cc1a60:
         fade_out 4
         wait_fade
         switch $069B=0
-        load_map 407, {16, 30}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map ANCIENT_CASTLE_EXT, {16, 30}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         shake ALL, 0, 1
         show_obj SLOT_1
         unlock_camera
@@ -81570,8 +81571,8 @@ _cc208a:
         return
 _cc2090:
         lock_camera
-        set_party_map 1, 318
-        set_party_map 2, 318
+        set_party_map 1, PHOENIX_CAVE_ENTRANCE
+        set_party_map 2, PHOENIX_CAVE_ENTRANCE
         activate_party 2
         sort_obj
         update_party
@@ -81680,7 +81681,7 @@ _cc2109:
         sort_obj
         update_party
         call _cacca4
-        load_map 11, {16, 8}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map FALCON_EXT, {16, 8}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         update_party
         call RestoreParty
         switch $01CE=0
@@ -82581,7 +82582,7 @@ _cc280e:
                 .byte $10
         wait_bg
         call _ccd994
-        load_map 313, {25, 44}, DOWN, {NO_FADE_IN, STARTUP_EVENT}
+        load_map PHOENIX_CAVE_DOWNSTAIRS, {25, 44}, DOWN, {NO_FADE_IN, STARTUP_EVENT}
         lock_camera
         show_obj SLOT_1
         obj_script SLOT_1
@@ -82868,7 +82869,7 @@ _cc2a1f:
                 .byte $5F,$AF,$AF,$5F
         wait_bg
         unlock_camera
-        load_map 313, {10, 16}, UP, {NO_FADE_IN, STARTUP_EVENT}
+        load_map PHOENIX_CAVE_DOWNSTAIRS, {10, 16}, UP, {NO_FADE_IN, STARTUP_EVENT}
         hide_obj SLOT_1
         fade_in
         wait_fade
@@ -82896,7 +82897,7 @@ _cc2a1f:
         wait_2s
         switch $02D0=1
         switch $069C=1
-        load_map 315, {19, 10}, DOWN, {NO_FADE_IN, STARTUP_EVENT}
+        load_map PHOENIX_CAVE_UPSTAIRS, {19, 10}, DOWN, {NO_FADE_IN, STARTUP_EVENT}
         show_obj SLOT_1
         obj_script SLOT_1
                 dir DOWN
@@ -83085,7 +83086,7 @@ _cc2baf:
         switch $01CC=1
         wait_2s
         play_song SILENCE
-        load_map 5, {8, 7}, LEFT, {ASYNC, NO_FADE_IN}
+        load_map MOG_NARRATION, {8, 7}, LEFT, {ASYNC, NO_FADE_IN}
         hide_obj NPC_1
         sort_obj
         activate_party 2
@@ -83136,7 +83137,7 @@ _cc2baf:
         switch $01CC=1
         play_song SILENCE
         switch $0687=1
-        load_map 195, {10, 57}, LEFT, {ASYNC, NO_FADE_IN}
+        load_map KOHLINGEN_CRAZY_MANS_HOUSE, {10, 57}, LEFT, {ASYNC, NO_FADE_IN}
         hide_obj SLOT_1
         create_obj LOCKE
         sort_obj
@@ -83891,7 +83892,7 @@ _cc2baf:
         wait_4s
         switch $0687=0
         unlock_camera
-        load_map 195, {37, 57}, LEFT, {ASYNC, NO_FADE_IN}
+        load_map KOHLINGEN_CRAZY_MANS_HOUSE, {37, 57}, LEFT, {ASYNC, NO_FADE_IN}
         play_song SILENCE
         hide_obj SLOT_1
         create_obj LOCKE
@@ -83989,10 +83990,10 @@ _cc3188:
         hide_obj LOCKE
         hide_obj CELES
         sort_obj
-        load_map 1, {38, 46}, UP, {ASYNC, Z_UPPER, AIRSHIP, NO_FADE_IN}
+        load_map WORLD_OF_RUIN, {38, 46}, UP, {ASYNC, Z_UPPER, AIRSHIP, NO_FADE_IN}
         set_script_mode VEHICLE
         airship_pos {38, 48}
-        load_map 189, {26, 6}, DOWN, {Z_UPPER, SET_PARENT, NO_FADE_IN}
+        load_map KOHLINGEN_EXT_WOR, {26, 6}, DOWN, {Z_UPPER, SET_PARENT, NO_FADE_IN}
         set_script_mode EVENT
         mod_bg_tiles BG1, {26, 6}, {1, 2}
                 .byte $04
@@ -84263,11 +84264,11 @@ _cc333d:
                 move DOWN, 3
                 end
         if_switch $00A4=0, _cc335f
-        load_map 16, {8, 8}, DOWN
+        load_map CHOC_STABLE_EXT_WOR, {8, 8}, DOWN
         if_switch $022F=0, _cc3365
         return
 _cc335f:
-        load_map 14, {8, 8}, DOWN, ASYNC
+        load_map CHOC_STABLE_EXT_WOB, {8, 8}, DOWN, ASYNC
 _cc3365:
         vehicle SLOT_1, {CHOCOBO, SHOW_RIDER}
         fade_in
@@ -84293,7 +84294,7 @@ _cc3365:
         wait_fade
         vehicle SLOT_1, NONE
         player_ctrl_on
-        load_map 511, {0, 0}, DOWN, {ASYNC, Z_UPPER, CHOCOBO}
+        load_map PARENT_MAP, {0, 0}, DOWN, {ASYNC, Z_UPPER, CHOCOBO}
         set_script_mode VEHICLE
         end
         set_script_mode EVENT
@@ -84304,7 +84305,7 @@ _cc338b:
         return
 _cc338f:
         if_switch $00A4=0, EventReturn
-        load_map 16, {8, 9}, DOWN
+        load_map CHOC_STABLE_EXT_WOR, {8, 9}, DOWN
         return
 _cc339c:
         if_switch $00A4=1, _cc33a6
@@ -84981,14 +84982,14 @@ _cc37fe:
         fade_out 8
         wait_fade
         wait_4s
-        load_map 281, {14, 55}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map UMAROS_CAVE_OTHER_CAVES, {14, 55}, DOWN, {ASYNC, NO_FADE_IN}
         sfx SFX::FALLING
         call _ccd9a6
         wait_30f
         play_song UMARO
         return
 _cc3839:
-        load_map 33, {35, 17}, DOWN, {NO_FADE_IN, STARTUP_EVENT}
+        load_map NARSHE_NORTH_EXT_WOR, {35, 17}, DOWN, {NO_FADE_IN, STARTUP_EVENT}
         obj_script SLOT_1
                 layer 2
                 end
@@ -85067,51 +85068,51 @@ _cc388f:
         return
 _cc38be:
         if_switch $00A4=0, EventReturn
-        load_map 32, {32, 32}, DOWN, STARTUP_EVENT
+        load_map NARSHE_SOUTH_EXT_WOR, {32, 32}, DOWN, STARTUP_EVENT
         return
 _cc38cb:
         if_switch $00A4=0, EventReturn
-        load_map 32, {46, 12}, DOWN, STARTUP_EVENT
+        load_map NARSHE_SOUTH_EXT_WOR, {46, 12}, DOWN, STARTUP_EVENT
         return
 _cc38d8:
         if_switch $00A4=0, EventReturn
-        load_map 32, {43, 13}, DOWN, STARTUP_EVENT
+        load_map NARSHE_SOUTH_EXT_WOR, {43, 13}, DOWN, STARTUP_EVENT
         return
 _cc38e5:
         if_switch $00A4=0, EventReturn
-        load_map 32, {41, 24}, DOWN, STARTUP_EVENT
+        load_map NARSHE_SOUTH_EXT_WOR, {41, 24}, DOWN, STARTUP_EVENT
         return
 _cc38f2:
         if_switch $00A4=0, EventReturn
-        load_map 32, {29, 27}, DOWN, STARTUP_EVENT
+        load_map NARSHE_SOUTH_EXT_WOR, {29, 27}, DOWN, STARTUP_EVENT
         return
 _cc38ff:
         if_switch $00A4=0, EventReturn
-        load_map 32, {41, 38}, DOWN, STARTUP_EVENT
+        load_map NARSHE_SOUTH_EXT_WOR, {41, 38}, DOWN, STARTUP_EVENT
         return
 _cc390c:
         if_switch $00A4=0, EventReturn
-        load_map 32, {18, 24}, DOWN, STARTUP_EVENT
+        load_map NARSHE_SOUTH_EXT_WOR, {18, 24}, DOWN, STARTUP_EVENT
         return
 _cc3919:
         if_switch $00A4=0, EventReturn
-        load_map 32, {49, 14}, DOWN, STARTUP_EVENT
+        load_map NARSHE_SOUTH_EXT_WOR, {49, 14}, DOWN, STARTUP_EVENT
         return
 _cc3926:
         if_switch $00A4=0, EventReturn
-        load_map 32, {53, 8}, DOWN, STARTUP_EVENT
+        load_map NARSHE_SOUTH_EXT_WOR, {53, 8}, DOWN, STARTUP_EVENT
         return
 _cc3933:
         if_switch $00A4=0, EventReturn
-        load_map 32, {52, 39}, DOWN, STARTUP_EVENT
+        load_map NARSHE_SOUTH_EXT_WOR, {52, 39}, DOWN, STARTUP_EVENT
         return
 _cc3940:
         if_switch $00A4=0, EventReturn
-        load_map 32, {33, 56}, DOWN, STARTUP_EVENT
+        load_map NARSHE_SOUTH_EXT_WOR, {33, 56}, DOWN, STARTUP_EVENT
         return
 _cc394d:
         if_switch $00A4=0, EventReturn
-        load_map 32, {32, 18}, DOWN, STARTUP_EVENT
+        load_map NARSHE_SOUTH_EXT_WOR, {32, 18}, DOWN, STARTUP_EVENT
         return
 _cc395a:
         if_switch $01CC=1, EventReturn
@@ -85422,7 +85423,7 @@ _cc3b11:
         fade_out 4
         wait_fade
         switch $0680=1
-        load_map 188, {22, 22}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map KOHLINGEN_EXT_WOB, {22, 22}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         play_song SILENCE
         hide_obj SLOT_1
         pass_off NPC_15
@@ -85505,7 +85506,7 @@ _cc3b71:
         wait_fade
         switch $0680=0
         wait_2s
-        load_map 189, {22, 22}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map KOHLINGEN_EXT_WOR, {22, 22}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         show_obj SLOT_1
         mosaic 8
         fade_in 4
@@ -85796,7 +85797,7 @@ _cc3bf8:
                 dir DOWN
                 end
         switch $01CC=1
-        load_map 1, {38, 48}, UP, {ASYNC, Z_UPPER, AIRSHIP}
+        load_map WORLD_OF_RUIN, {38, 48}, UP, {ASYNC, Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         hide_obj
         altitude 32256
@@ -85818,7 +85819,7 @@ _cc3bf8:
         wait 20
         fade_out
         wait 6
-        load_map 189, {16, 25}, DOWN, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map KOHLINGEN_EXT_WOR, {16, 25}, DOWN, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         set_script_mode EVENT
         play_song DAY_AFTER
         switch $01CC=0
@@ -86167,7 +86168,7 @@ _cc3f12:
         wait_fade
         switch $01CC=1
         play_song WIND
-        load_map 1, {69, 184}, UP, {ASYNC, Z_UPPER, AIRSHIP}
+        load_map WORLD_OF_RUIN, {69, 184}, UP, {ASYNC, Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         .byte $F7
         move_vehicle {UP, LEFT}, 238
@@ -86188,7 +86189,7 @@ _cc3f12:
         wait 8
         fade_out
         wait 6
-        load_map 284, {23, 10}, LEFT, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map MARANDA_EXT, {23, 10}, LEFT, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         set_script_mode EVENT
         switch $01CC=0
         play_song DAY_AFTER
@@ -86207,7 +86208,7 @@ _cc3fa7:
         if_switch $00D2=1, EventReturn
         switch $01CC=1
         switch $0682=1
-        load_map 181, {14, 20}, UP, {NO_FADE_IN, STARTUP_EVENT}
+        load_map MT_ZOZO_CYANS_CLIFF, {14, 20}, UP, {NO_FADE_IN, STARTUP_EVENT}
         play_song SILENCE
         fade_in 8
         wait_fade
@@ -86375,7 +86376,7 @@ _cc3fe8:
                 end
         switch $0682=0
         switch $0683=0
-        load_map 180, {40, 56}, LEFT, {NO_FADE_IN, STARTUP_EVENT}
+        load_map MT_ZOZO_CYANS_CAVE, {40, 56}, LEFT, {NO_FADE_IN, STARTUP_EVENT}
         pass_off NPC_9
         pass_off NPC_1
         pass_off NPC_2
@@ -86760,7 +86761,7 @@ _cc42a1:
         max_mp CYAN
         and_status CYAN, NONE
         switch $02F2=1
-        load_map 180, {42, 56}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map MT_ZOZO_CYANS_CAVE, {42, 56}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         update_party
         fade_in 8
         wait_fade
@@ -87226,7 +87227,7 @@ _cc4565:
         fade_out 4
         wait_fade
         wait_2s
-        load_map 148, {22, 40}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map MOBLIZ_EXT_LIGHT_OF_JUDGEMENT, {22, 40}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         filter_pal {RED, GREEN}, {4, 119}
         filter_pal {RED, GREEN}, {120, 127}
         filter_pal {RED, GREEN}, {128, 255}
@@ -87531,7 +87532,7 @@ _cc4565:
         scroll_bg BG2, {0, 0}, ALT
         shake ALL, 0, 0
         unlock_camera
-        load_map 154, {50, 45}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map MOBLIZ_CAVE_1, {50, 45}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         show_obj SLOT_1
         obj_script SLOT_1
                 dir UP
@@ -87728,7 +87729,7 @@ _cc4990:
                 inc_hp TERRA, HP_1
                 end_loop
         and_status TERRA, NONE
-        load_map 158, {16, 20}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map MOBLIZ_EXT_WOR, {16, 20}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         update_party
         lock_camera
         hide_obj SLOT_1
@@ -87773,7 +87774,7 @@ _cc4990:
         char_party TERRA, 0
         sort_obj
         activate_party 1
-        load_map 158, {16, 20}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map MOBLIZ_EXT_WOR, {16, 20}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         update_party
         create_obj TERRA
         sort_obj
@@ -87825,7 +87826,7 @@ _cc4990:
         delete_obj TERRA
         sort_obj
         wait_15f
-        load_map 154, {54, 43}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map MOBLIZ_CAVE_1, {54, 43}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         update_party
         obj_script SLOT_1
                 dir RIGHT
@@ -87954,7 +87955,7 @@ _cc4b0c:
         return
 _cc4b29:
         if_switch $00BE=0, EventReturn
-        load_map 150, {40, 50}, DOWN, STARTUP_EVENT
+        load_map MOBLIZ_CAVE_2, {40, 50}, DOWN, STARTUP_EVENT
         player_ctrl_on
         return
 _cc4b37:
@@ -88149,7 +88150,7 @@ _cc4c1b:
                 switch $0292=0
                 goto EventReturn
         unlock_camera
-        load_map 158, {6, 20}, DOWN, NO_FADE_IN
+        load_map MOBLIZ_EXT_WOR, {6, 20}, DOWN, NO_FADE_IN
         hide_obj SLOT_1
         fade_in
         wait_fade
@@ -88274,7 +88275,7 @@ _cc4c1b:
         switch $02F0=0
         update_party
         clr_b_switch $3A
-        load_map 158, {11, 21}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map MOBLIZ_EXT_WOR, {11, 21}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         update_party
         play_song WIND
         lock_camera
@@ -88891,7 +88892,7 @@ _cc4fd3:
         switch $0674=0
         switch $00BF=1
         switch $01CC=0
-        load_map 158, {11, 21}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map MOBLIZ_EXT_WOR, {11, 21}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         create_obj TERRA
         char_party TERRA, 1
         sort_obj
@@ -88955,26 +88956,26 @@ _cc507e:
         return
 _cc5082:
         if_switch $00A4=1, _cc508f
-        load_map 157, {13, 12}, DOWN, STARTUP_EVENT
+        load_map MOBLIZ_EXT_WOB, {13, 12}, DOWN, STARTUP_EVENT
         return
 _cc508f:
-        load_map 158, {13, 12}, DOWN, STARTUP_EVENT
+        load_map MOBLIZ_EXT_WOR, {13, 12}, DOWN, STARTUP_EVENT
         spc_cmd $81, $01, $FF
         return
 _cc509a:
         if_switch $00A4=1, _cc50a7
-        load_map 157, {16, 18}, DOWN, STARTUP_EVENT
+        load_map MOBLIZ_EXT_WOB, {16, 18}, DOWN, STARTUP_EVENT
         return
 _cc50a7:
-        load_map 158, {16, 18}, DOWN, STARTUP_EVENT
+        load_map MOBLIZ_EXT_WOR, {16, 18}, DOWN, STARTUP_EVENT
         spc_cmd $81, $01, $FF
         return
 _cc50b2:
         if_switch $00A4=1, _cc50bf
-        load_map 157, {6, 22}, DOWN, STARTUP_EVENT
+        load_map MOBLIZ_EXT_WOB, {6, 22}, DOWN, STARTUP_EVENT
         return
 _cc50bf:
-        load_map 158, {6, 22}, DOWN, STARTUP_EVENT
+        load_map MOBLIZ_EXT_WOR, {6, 22}, DOWN, STARTUP_EVENT
         spc_cmd $81, $01, $FF
         return
 _cc50ca:
@@ -89524,7 +89525,7 @@ _cc541d:
         call _cb2e2b
         switch $00BA=1
         switch $0679=0
-        load_map 362, {8, 13}, UP, {ASYNC, STARTUP_EVENT}
+        load_map FANATICS_TOWER_BOTTOM, {8, 13}, UP, {ASYNC, STARTUP_EVENT}
         player_ctrl_on
         return
 _cc5440:
@@ -89744,7 +89745,7 @@ _cc544b:
         call _ca5ea9
         switch $02DB=1
         switch $0699=0
-        load_map 364, {8, 8}, DOWN, {ASYNC, STARTUP_EVENT}
+        load_map FANATICS_TOWER_TOP, {8, 8}, DOWN, {ASYNC, STARTUP_EVENT}
         player_ctrl_on
         return
 _cc558b:
@@ -90088,7 +90089,7 @@ _cc591f:
         return
 _cc592e:
         switch $066A=0
-        load_map 305, {15, 9}, UP, {NO_FADE_IN, STARTUP_EVENT}
+        load_map TZEN_EXT_WOR, {15, 9}, UP, {NO_FADE_IN, STARTUP_EVENT}
         hide_obj SLOT_1
         sort_obj
         fade_in 4
@@ -90355,7 +90356,7 @@ _cc5aad:
         max_mp SABIN
         and_status SABIN, NONE
         switch $02F5=1
-        load_map 305, {15, 14}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map TZEN_EXT_WOR, {15, 14}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         update_party
         fade_in 4
         wait_fade
@@ -90478,7 +90479,7 @@ _cc5b79:
         fade_out 4
         wait_fade
         switch $0661=1
-        load_map 330, {12, 20}, UP, {ASYNC, NO_FADE_IN}
+        load_map ALBROOK_CAFE_RELIC_SHOP, {12, 20}, UP, {ASYNC, NO_FADE_IN}
         fade_in_song JOHNNY_C_BAD, 160
         call _cc5e72
         hide_obj SLOT_1
@@ -90499,7 +90500,7 @@ _cc5b79:
         wait_fade
         wait_1s
         switch $0661=0
-        load_map 330, {12, 20}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map ALBROOK_CAFE_RELIC_SHOP, {12, 20}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         show_obj SLOT_1
         sort_obj
         obj_script SLOT_1
@@ -90587,45 +90588,45 @@ _cc5c05:
         return
 _cc5c09:
         if_switch $00A4=1, _cc5c16
-        load_map 306, {21, 23}, DOWN, STARTUP_EVENT
+        load_map TZEN_EXT_WOB, {21, 23}, DOWN, STARTUP_EVENT
         return
 _cc5c16:
-        load_map 305, {21, 23}, DOWN, STARTUP_EVENT
+        load_map TZEN_EXT_WOR, {21, 23}, DOWN, STARTUP_EVENT
         return
 _cc5c1d:
         if_switch $00A4=1, _cc5c2a
-        load_map 306, {28, 20}, DOWN, STARTUP_EVENT
+        load_map TZEN_EXT_WOB, {28, 20}, DOWN, STARTUP_EVENT
         return
 _cc5c2a:
-        load_map 305, {28, 20}, DOWN, STARTUP_EVENT
+        load_map TZEN_EXT_WOR, {28, 20}, DOWN, STARTUP_EVENT
         return
 _cc5c31:
         if_switch $00A4=1, _cc5c3e
-        load_map 306, {6, 24}, DOWN, STARTUP_EVENT
+        load_map TZEN_EXT_WOB, {6, 24}, DOWN, STARTUP_EVENT
         return
 _cc5c3e:
-        load_map 305, {6, 24}, DOWN, STARTUP_EVENT
+        load_map TZEN_EXT_WOR, {6, 24}, DOWN, STARTUP_EVENT
         return
 _cc5c45:
         if_switch $00A4=1, _cc5c52
-        load_map 306, {8, 19}, DOWN, STARTUP_EVENT
+        load_map TZEN_EXT_WOB, {8, 19}, DOWN, STARTUP_EVENT
         return
 _cc5c52:
-        load_map 305, {8, 19}, DOWN, STARTUP_EVENT
+        load_map TZEN_EXT_WOR, {8, 19}, DOWN, STARTUP_EVENT
         return
 _cc5c59:
         if_switch $00A4=1, _cc5c66
-        load_map 306, {16, 9}, DOWN, STARTUP_EVENT
+        load_map TZEN_EXT_WOB, {16, 9}, DOWN, STARTUP_EVENT
         return
 _cc5c66:
-        load_map 305, {16, 9}, DOWN, STARTUP_EVENT
+        load_map TZEN_EXT_WOR, {16, 9}, DOWN, STARTUP_EVENT
         return
 _cc5c6d:
         if_switch $00A4=1, _cc5c7a
-        load_map 306, {25, 9}, DOWN, STARTUP_EVENT
+        load_map TZEN_EXT_WOB, {25, 9}, DOWN, STARTUP_EVENT
         return
 _cc5c7a:
-        load_map 305, {25, 9}, DOWN, STARTUP_EVENT
+        load_map TZEN_EXT_WOR, {25, 9}, DOWN, STARTUP_EVENT
         return
 _cc5c81:
         if_switch $00A4=1, _cc5c8a
@@ -90674,7 +90675,7 @@ _cc5cae:
                 end
         wait_30f
         call _cacd3c
-        load_map 308, {13, 43}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map TZEN_INN, {13, 43}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         obj_script SLOT_1
                 pos {15, 41}
                 dir DOWN
@@ -91310,45 +91311,45 @@ _cc60cf:
         return
 _cc60d2:
         if_switch $00A4=1, _cc60df
-        load_map 323, {54, 14}, DOWN, STARTUP_EVENT
+        load_map ALBROOK_EXT_WOB, {54, 14}, DOWN, STARTUP_EVENT
         return
 _cc60df:
-        load_map 324, {54, 14}, DOWN, STARTUP_EVENT
+        load_map ALBROOK_EXT_WOR, {54, 14}, DOWN, STARTUP_EVENT
         return
 _cc60e6:
         if_switch $00A4=1, _cc60f3
-        load_map 323, {23, 21}, DOWN, STARTUP_EVENT
+        load_map ALBROOK_EXT_WOB, {23, 21}, DOWN, STARTUP_EVENT
         return
 _cc60f3:
-        load_map 324, {23, 21}, DOWN, STARTUP_EVENT
+        load_map ALBROOK_EXT_WOR, {23, 21}, DOWN, STARTUP_EVENT
         return
 _cc60fa:
         if_switch $00A4=1, _cc6107
-        load_map 323, {39, 21}, DOWN, STARTUP_EVENT
+        load_map ALBROOK_EXT_WOB, {39, 21}, DOWN, STARTUP_EVENT
         return
 _cc6107:
-        load_map 324, {39, 21}, DOWN, STARTUP_EVENT
+        load_map ALBROOK_EXT_WOR, {39, 21}, DOWN, STARTUP_EVENT
         return
 _cc610e:
         if_switch $00A4=1, _cc611b
-        load_map 323, {7, 15}, DOWN, STARTUP_EVENT
+        load_map ALBROOK_EXT_WOB, {7, 15}, DOWN, STARTUP_EVENT
         return
 _cc611b:
-        load_map 324, {7, 15}, DOWN, STARTUP_EVENT
+        load_map ALBROOK_EXT_WOR, {7, 15}, DOWN, STARTUP_EVENT
         return
 _cc6122:
         if_switch $00A4=1, _cc612f
-        load_map 323, {18, 13}, DOWN, STARTUP_EVENT
+        load_map ALBROOK_EXT_WOB, {18, 13}, DOWN, STARTUP_EVENT
         return
 _cc612f:
-        load_map 324, {18, 13}, DOWN, STARTUP_EVENT
+        load_map ALBROOK_EXT_WOR, {18, 13}, DOWN, STARTUP_EVENT
         return
 _cc6136:
         if_switch $00A4=1, _cc6143
-        load_map 323, {44, 14}, DOWN, STARTUP_EVENT
+        load_map ALBROOK_EXT_WOB, {44, 14}, DOWN, STARTUP_EVENT
         return
 _cc6143:
-        load_map 324, {44, 14}, DOWN, STARTUP_EVENT
+        load_map ALBROOK_EXT_WOR, {44, 14}, DOWN, STARTUP_EVENT
         return
 _cc614a:
         if_switch $0085=0, _cc62a6
@@ -91434,7 +91435,7 @@ _cc6166:
                 end
         fade_out
         wait_fade
-        load_map 323, {54, 14}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map ALBROOK_EXT_WOB, {54, 14}, DOWN, {ASYNC, NO_FADE_IN}
         hide_obj TERRA
         show_obj LOCKE
         sort_obj
@@ -91533,7 +91534,7 @@ _cc6166:
         switch $065E=1
         switch $065F=1
         switch $0660=0
-        load_map 325, {55, 39}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map ALBROOK_INN, {55, 39}, DOWN, {ASYNC, NO_FADE_IN}
         update_party
         lock_camera
         show_obj TERRA
@@ -91609,7 +91610,7 @@ _cc62c6:
                 end
         wait_30f
         call _cacd3c
-        load_map 325, {55, 39}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map ALBROOK_INN, {55, 39}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         obj_script SLOT_1
                 pos {57, 37}
                 dir DOWN
@@ -92107,7 +92108,7 @@ _cc6592:
                 end
         wait_30f
         call _cacd3c
-        load_map 288, {45, 40}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map MARANDA_INN, {45, 40}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         obj_script SLOT_1
                 pos {47, 38}
                 dir DOWN
@@ -92244,7 +92245,7 @@ _cc665e:
                 end
         wait_30f
         call _cacd3c
-        load_map 160, {13, 16}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map MOBLIZ_INN, {13, 16}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         obj_script SLOT_1
                 pos {15, 14}
                 dir DOWN
@@ -92342,7 +92343,7 @@ _cc66f1:
                 ; If you had a helmet you could make it to Nikeah.
         return
 _cc66f5:
-        load_map 0, {213, 149}, UP, {Z_UPPER, AIRSHIP}
+        load_map WORLD_OF_BALANCE, {213, 149}, UP, {Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         hide_obj
         altitude 32256
@@ -92378,7 +92379,7 @@ _cc66f5:
         wait 20
         fade_out
         wait 6
-        load_map 157, {22, 18}, UP, {Z_UPPER, STARTUP_EVENT}
+        load_map MOBLIZ_EXT_WOB, {22, 18}, UP, {Z_UPPER, STARTUP_EVENT}
         set_script_mode EVENT
         return
 _cc6755:
@@ -92723,27 +92724,27 @@ _cc693d:
         return
 _cc6958:
         if_switch $00A4=0, EventReturn
-        load_map 189, {4, 9}, DOWN, STARTUP_EVENT
+        load_map KOHLINGEN_EXT_WOR, {4, 9}, DOWN, STARTUP_EVENT
         return
 _cc6965:
         if_switch $00A4=0, EventReturn
-        load_map 189, {26, 9}, DOWN, STARTUP_EVENT
+        load_map KOHLINGEN_EXT_WOR, {26, 9}, DOWN, STARTUP_EVENT
         return
 _cc6972:
         if_switch $00A4=0, EventReturn
-        load_map 189, {26, 3}, DOWN, STARTUP_EVENT
+        load_map KOHLINGEN_EXT_WOR, {26, 3}, DOWN, STARTUP_EVENT
         return
 _cc697f:
         if_switch $00A4=0, EventReturn
-        load_map 189, {14, 15}, DOWN, STARTUP_EVENT
+        load_map KOHLINGEN_EXT_WOR, {14, 15}, DOWN, STARTUP_EVENT
         return
 _cc698c:
         if_switch $00A4=0, EventReturn
-        load_map 189, {11, 13}, DOWN, STARTUP_EVENT
+        load_map KOHLINGEN_EXT_WOR, {11, 13}, DOWN, STARTUP_EVENT
         return
 _cc6999:
         if_switch $00A4=0, EventReturn
-        load_map 189, {16, 24}, DOWN, STARTUP_EVENT
+        load_map KOHLINGEN_EXT_WOR, {16, 24}, DOWN, STARTUP_EVENT
         return
 _cc69a6:
         if_switch $00A4=1, _cc69af
@@ -92783,7 +92784,7 @@ _cc69d5:
                 dir DOWN
                 end
         call _cacd3c
-        load_map 191, {11, 13}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map KOHLINGEN_INN, {11, 13}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         obj_script SLOT_1
                 pos {13, 11}
                 dir DOWN
@@ -92894,7 +92895,7 @@ _cc6a2e:
         wait_2s
         fade_out
         wait_fade
-        load_map 100, {30, 54}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map MT_KOLTS_INT, {30, 54}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         hide_obj SLOT_2
         hide_obj SLOT_3
         hide_obj SLOT_4
@@ -93033,7 +93034,7 @@ _cc6a2e:
         wait_1s
         fade_out 8
         wait_fade
-        load_map 197, {38, 11}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map KOHLINGEN_RACHELS_HOUSE, {38, 11}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         hide_obj SLOT_2
         hide_obj SLOT_3
         hide_obj SLOT_4
@@ -93103,7 +93104,7 @@ _cc6a2e:
         fade_out 4
         wait_fade
         switch $064F=0
-        load_map 188, {4, 7}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map KOHLINGEN_EXT_WOB, {4, 7}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         call _cc6ce4
         lock_camera
         hide_obj SLOT_2
@@ -93169,7 +93170,7 @@ _cc6a2e:
         wait_90f
         fade_out 8
         wait_fade
-        load_map 188, {4, 11}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map KOHLINGEN_EXT_WOB, {4, 11}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         call _cc6ce4
         hide_obj SLOT_2
         hide_obj SLOT_3
@@ -93227,7 +93228,7 @@ _cc6a2e:
         hide_obj LOCKE
         update_party
         switch $064F=1
-        load_map 197, {39, 17}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map KOHLINGEN_RACHELS_HOUSE, {39, 17}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         unlock_camera
         call _cac6ac
         call _cb2e34
@@ -93448,7 +93449,7 @@ _cc6d91:
         wait_fade
         play_song SILENCE
         switch $01CC=1
-        load_map 195, {9, 57}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map KOHLINGEN_CRAZY_MANS_HOUSE, {9, 57}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         update_party
         hide_obj SLOT_1
         party_chars LOCKE
@@ -93542,7 +93543,7 @@ _cc6d91:
         switch $004F=1
         fade_out 8
         wait_fade
-        load_map 195, {9, 57}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map KOHLINGEN_CRAZY_MANS_HOUSE, {9, 57}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         update_party
         call _cac6ac
         set_case PARTY_CHARS
@@ -93660,7 +93661,7 @@ _cc6e5c:
 _cc6eee:
         fade_out 4
         wait_fade
-        load_map 195, {34, 57}, RIGHT, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map KOHLINGEN_CRAZY_MANS_HOUSE, {34, 57}, RIGHT, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         call _cacb95
         unlock_camera
         fade_in
@@ -93938,7 +93939,7 @@ _cc70ab:
         wait_fade
         switch $064E=1
         switch $0602=0
-        load_map 30, {110, 26}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map NARSHE_OTHER_ROOMS, {110, 26}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         fade_in
         wait_fade
         obj_script SLOT_1
@@ -94278,7 +94279,7 @@ _cc72c6:
         return
 _cc72c9:
         if_switch $0069=0, EventReturn
-        load_map 240, {58, 3}, DOWN, STARTUP_EVENT
+        load_map VECTOR_TOWN_EXT_AFTER_TRAIN_RIDE, {58, 3}, DOWN, STARTUP_EVENT
         return
 _cc72d6:
         load_pal 14, MACHINERY_2
@@ -94739,7 +94740,7 @@ _cc7588:
         hide_obj SLOT_1
         sort_obj
         wait_90f
-        load_map 264, {14, 0}, DOWN, {NO_FADE_IN, STARTUP_EVENT}
+        load_map MAGITEK_FACTORY_GARBAGE_ROOM, {14, 0}, DOWN, {NO_FADE_IN, STARTUP_EVENT}
         show_obj SLOT_1
         sort_obj
         fade_in
@@ -94827,7 +94828,7 @@ _cc75f6:
                 move UP, 5
                 end
         spc_cmd $F2, $00, $00
-        load_map 263, {17, 30}, DOWN, {NO_FADE_IN, STARTUP_EVENT}
+        load_map MAGITEK_FACTORY_LOWER, {17, 30}, DOWN, {NO_FADE_IN, STARTUP_EVENT}
         obj_script NPC_11
                 speed FAST
                 move DOWN, 2
@@ -94885,7 +94886,7 @@ _cc7666:
                 move LEFT, 3
                 move DOWN, 4
                 end
-        load_map 263, {16, 9}, DOWN, STARTUP_EVENT
+        load_map MAGITEK_FACTORY_LOWER, {16, 9}, DOWN, STARTUP_EVENT
         obj_script SLOT_1
                 anim_off
                 action NEAR_FATAL_FLIP
@@ -95305,7 +95306,7 @@ _cc7905:
                 speed FASTER
                 move DOWN, 4
                 end
-        load_map 263, {22, 16}, DOWN, {NO_FADE_IN, STARTUP_EVENT}
+        load_map MAGITEK_FACTORY_LOWER, {22, 16}, DOWN, {NO_FADE_IN, STARTUP_EVENT}
         hide_obj SLOT_1
         sort_obj
         fade_in
@@ -96415,7 +96416,7 @@ _cc7f43:
                 end
         switch $01CC=1
         play_song SILENCE
-        load_map 266, {7, 0}, RIGHT, NO_FADE_IN
+        load_map MAGITEK_RESEARCH_FACILITY_ELEVATOR, {7, 0}, RIGHT, NO_FADE_IN
         spc_cmd $82, $10, $A0
         sfx 165
         shake ALL, 0, 2
@@ -96480,7 +96481,7 @@ _cc7fbe:
                 end
         wait_2s
         switch $01CC=0
-        load_map 272, {8, 46}, RIGHT, NO_FADE_IN
+        load_map MAGITEK_RESEARCH_FACILITY_TRAIN_ROOM, {8, 46}, RIGHT, NO_FADE_IN
         play_song SILENCE
         spc_cmd $82, $01, $FF
         spc_cmd $F2, $00, $00
@@ -96660,7 +96661,7 @@ _cc8022:
         switch $02BC=0
         switch $06A3=1
         switch $06AE=0
-        load_map 240, {64, 13}, LEFT, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map VECTOR_TOWN_EXT_AFTER_TRAIN_RIDE, {64, 13}, LEFT, {ASYNC, Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         load_pal 14, MACHINERY_2
         pass_off SLOT_1
         pass_off NPC_2
@@ -96920,7 +96921,7 @@ _cc818c:
         sort_obj
         switch $006A=1
         unlock_camera
-        load_map 244, {18, 16}, UP, {ASYNC, NO_FADE_IN}
+        load_map VECTOR_UPPER_CASTLE_EXT, {18, 16}, UP, {ASYNC, NO_FADE_IN}
         update_party
         hide_obj SLOT_1
         sort_obj
@@ -96962,7 +96963,7 @@ _cc818c:
         obj_script NPC_1
                 move UP, 2
                 end
-        load_map 250, {112, 49}, UP, NO_FADE_IN
+        load_map VECTOR_CASTLE_INT, {112, 49}, UP, NO_FADE_IN
         hide_obj SLOT_1
         sort_obj
         create_obj NPC_11
@@ -97009,7 +97010,7 @@ _cc818c:
         sfx 165
         shake ALL, 2, 2
         wait_1s
-        load_map 241, {18, 7}, UP, NO_FADE_IN
+        load_map VECTOR_UPPER_CASTLE_EXT_CRANES, {18, 7}, UP, NO_FADE_IN
         spc_cmd $82, $01, $FF
         play_song SILENCE
         shake ALL, 2, 2
@@ -98129,7 +98130,7 @@ _cc8a96:
         obj_event CYAN, EventReturn
         obj_event GAU, EventReturn
         obj_event SETZER, EventReturn
-        load_map 5, {8, 7}, LEFT, NO_FADE_IN
+        load_map MOG_NARRATION, {8, 7}, LEFT, NO_FADE_IN
         hide_obj SLOT_1
         sort_obj
         fade_in
@@ -98143,7 +98144,7 @@ _cc8a96:
         switch $01CC=1
         switch $02BC=1
         play_song RETURNERS
-        load_map 251, {80, 25}, UP, {NO_FADE_IN, STARTUP_EVENT}
+        load_map VECTOR_CASTLE_DINING_ROOM, {80, 25}, UP, {NO_FADE_IN, STARTUP_EVENT}
         update_party
         fade_in 4
         wait_fade
@@ -99216,7 +99217,7 @@ _cc91a5:
         switch $065D=1
         switch $0661=0
         switch $0663=0
-        load_map 251, {80, 25}, DOWN, {ASYNC, STARTUP_EVENT}
+        load_map VECTOR_CASTLE_DINING_ROOM, {80, 25}, DOWN, {ASYNC, STARTUP_EVENT}
         unlock_camera
         player_ctrl_on
         return
@@ -99430,45 +99431,45 @@ _cc92ed:
         return
 _cc92f5:
         if_switch $007B=1, _cc9302
-        load_map 242, {30, 52}, DOWN, STARTUP_EVENT
+        load_map VECTOR_TOWN_EXT, {30, 52}, DOWN, STARTUP_EVENT
         return
 _cc9302:
-        load_map 253, {30, 52}, DOWN, STARTUP_EVENT
+        load_map VECTOR_TOWN_EXT_ON_FIRE, {30, 52}, DOWN, STARTUP_EVENT
         return
 _cc9309:
         if_switch $007B=1, _cc9316
-        load_map 242, {17, 56}, DOWN, STARTUP_EVENT
+        load_map VECTOR_TOWN_EXT, {17, 56}, DOWN, STARTUP_EVENT
         return
 _cc9316:
-        load_map 253, {17, 56}, DOWN, STARTUP_EVENT
+        load_map VECTOR_TOWN_EXT_ON_FIRE, {17, 56}, DOWN, STARTUP_EVENT
         return
 _cc931d:
         if_switch $007B=1, _cc932a
-        load_map 242, {11, 54}, DOWN, STARTUP_EVENT
+        load_map VECTOR_TOWN_EXT, {11, 54}, DOWN, STARTUP_EVENT
         return
 _cc932a:
-        load_map 253, {11, 54}, DOWN, STARTUP_EVENT
+        load_map VECTOR_TOWN_EXT_ON_FIRE, {11, 54}, DOWN, STARTUP_EVENT
         return
 _cc9331:
         if_switch $007B=1, _cc933e
-        load_map 242, {11, 43}, DOWN, STARTUP_EVENT
+        load_map VECTOR_TOWN_EXT, {11, 43}, DOWN, STARTUP_EVENT
         return
 _cc933e:
-        load_map 253, {11, 43}, DOWN, STARTUP_EVENT
+        load_map VECTOR_TOWN_EXT_ON_FIRE, {11, 43}, DOWN, STARTUP_EVENT
         return
 _cc9345:
         if_switch $007B=1, _cc9352
-        load_map 242, {10, 26}, DOWN, STARTUP_EVENT
+        load_map VECTOR_TOWN_EXT, {10, 26}, DOWN, STARTUP_EVENT
         return
 _cc9352:
-        load_map 253, {10, 26}, DOWN, STARTUP_EVENT
+        load_map VECTOR_TOWN_EXT_ON_FIRE, {10, 26}, DOWN, STARTUP_EVENT
         return
 _cc9359:
         if_switch $007B=1, _cc9366
-        load_map 242, {29, 2}, DOWN, STARTUP_EVENT
+        load_map VECTOR_TOWN_EXT, {29, 2}, DOWN, STARTUP_EVENT
         return
 _cc9366:
-        load_map 253, {29, 2}, DOWN, STARTUP_EVENT
+        load_map VECTOR_TOWN_EXT_ON_FIRE, {29, 2}, DOWN, STARTUP_EVENT
         return
 _cc936d:
         dlg DLG_1329
@@ -99566,7 +99567,7 @@ _cc93f1:
         battle 29
 _cc93f4:
         call _ca5ea9
-        load_map 242, {34, 58}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map VECTOR_TOWN_EXT, {34, 58}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         update_party
         lock_camera
         obj_script SLOT_1
@@ -100363,7 +100364,7 @@ _cc9798:
                 end
         battle 75
         call _ca5ea9
-        load_map 242, {29, 0}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map VECTOR_TOWN_EXT, {29, 0}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         unlock_camera
         fade_in 8
         wait_fade
@@ -100387,7 +100388,7 @@ _cc984a:
 _cc985b:
         switch $01CC=1
         play_song SILENCE
-        load_map 23, {18, 25}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map NARSHE_CLIFFS_WOB, {18, 25}, DOWN, {ASYNC, NO_FADE_IN}
         lock_camera
         obj_script CAMERA
                 speed FASTER
@@ -100418,7 +100419,7 @@ _cc985b:
         fade_out 8
         wait_obj CAMERA
         switch $062A=1
-        load_map 20, {38, 54}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map NARSHE_SOUTH_EXT_WOB, {38, 54}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         hide_obj SLOT_1
         sort_obj
         lock_camera
@@ -100450,7 +100451,7 @@ _cc985b:
         wait_15f 49
         fade_out 8
         wait_obj CAMERA
-        load_map 244, {7, 27}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map VECTOR_UPPER_CASTLE_EXT, {7, 27}, DOWN, {ASYNC, NO_FADE_IN}
         hide_obj SLOT_1
         sort_obj
         lock_camera
@@ -100482,7 +100483,7 @@ _cc985b:
         fade_out 8
         wait_obj CAMERA
         switch $062A=0
-        load_map 18, {11, 7}, UP, {ASYNC, NO_FADE_IN}
+        load_map NARSHE_MOUNTAIN_INTRO, {11, 7}, UP, {ASYNC, NO_FADE_IN}
         hide_obj SLOT_1
         sort_obj
         lock_camera
@@ -100720,7 +100721,7 @@ _cc985b:
         spc_cmd $82, $00, $FF
         return
 _cc9a4f:
-        load_map 19, {38, 58}, UP, {ASYNC, NO_FADE_IN}
+        load_map NARSHE_SOUTH_EXT_INTRO, {38, 58}, UP, {ASYNC, NO_FADE_IN}
         wait_30f
         fade_in_song WIND, 160
         switch $01CC=0
@@ -101473,7 +101474,7 @@ _cc9e23:
         switch $012C=1
         return
         if_switch $012C=1, EventReturn
-        load_map 41, {38, 33}, UP, STARTUP_EVENT
+        load_map NARSHE_WHELK_CAVE_INTRO, {38, 33}, UP, STARTUP_EVENT
         return
 _cc9ef2:
         if_switch $012C=1, _cc9f1a
@@ -101495,7 +101496,7 @@ _cc9f1a:
         return
 _cc9f2a:
         if_switch $0001=1, EventReturn
-        load_map 39, {31, 22}, DOWN
+        load_map NARSHE_NORTH_EXT_INTRO, {31, 22}, DOWN
         return
 _cc9f37:
         if_switch $0135=1, EventReturn
@@ -101639,7 +101640,7 @@ _cc9f6d:
         call _cacb95
         player_ctrl_off
         unlock_camera
-        load_map 30, {61, 29}, LEFT, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map NARSHE_OTHER_ROOMS, {61, 29}, LEFT, {ASYNC, Z_UPPER, NO_FADE_IN}
         obj_script TERRA
                 dir LEFT
                 speed NORMAL
@@ -101816,7 +101817,7 @@ _cca06f:
         wait_1s
         fade_out 8
         wait_fade
-        load_map 19, {50, 15}, LEFT, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map NARSHE_SOUTH_EXT_INTRO, {50, 15}, LEFT, {ASYNC, Z_UPPER, NO_FADE_IN}
         hide_obj TERRA
         fade_in 8
         wait_fade
@@ -101918,7 +101919,7 @@ _cca06f:
                 ; Give us back the girl and the Empire's Magitek Armor!!
         pass_on NPC_1
         pass_on NPC_2
-        load_map 30, {63, 29}, LEFT, {Z_UPPER, NO_FADE_IN}
+        load_map NARSHE_OTHER_ROOMS, {63, 29}, LEFT, {Z_UPPER, NO_FADE_IN}
         call _cacb95
         player_ctrl_off
         obj_script TERRA
@@ -102290,7 +102291,7 @@ _cca2e5:
         hide_obj NPC_4
         sort_obj
         wait_30f
-        load_map 51, {14, 11}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map NARSHE_3_PARTY_CAVE_WOB, {14, 11}, DOWN, {ASYNC, NO_FADE_IN}
         lock_camera
         obj_script TERRA
                 speed FAST
@@ -102337,7 +102338,7 @@ _cca2e5:
         wait_fade
         switch $01CC=1
         play_song SILENCE
-        load_map 250, {112, 49}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map VECTOR_CASTLE_INT, {112, 49}, DOWN, {ASYNC, NO_FADE_IN}
         hide_obj SLOT_1
         sort_obj
         lock_camera
@@ -102418,7 +102419,7 @@ _cca4a6:
         wait_3s
         fade_out 4
         wait_fade
-        load_map 5, {8, 7}, LEFT, {ASYNC, NO_FADE_IN}
+        load_map MOG_NARRATION, {8, 7}, LEFT, {ASYNC, NO_FADE_IN}
         hide_obj SLOT_1
         sort_obj
         fade_in
@@ -102441,7 +102442,7 @@ _cca4a6:
         fade_out
         wait_fade
         switch $062C=1
-        load_map 244, {18, 7}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map VECTOR_UPPER_CASTLE_EXT, {18, 7}, DOWN, {ASYNC, NO_FADE_IN}
         hide_obj SLOT_1
         sort_obj
         lock_camera
@@ -102641,7 +102642,7 @@ _cca5ed:
         wait_fade
         unlock_camera
         switch $062C=0
-        load_map 51, {14, 12}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map NARSHE_3_PARTY_CAVE_WOB, {14, 12}, DOWN, {ASYNC, NO_FADE_IN}
         show_obj TERRA
         sort_obj
         obj_script TERRA
@@ -102655,7 +102656,7 @@ _cca5ed:
         wait_fade
         play_song SILENCE
         wait_2s
-        load_map 30, {64, 33}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map NARSHE_OTHER_ROOMS, {64, 33}, DOWN, {ASYNC, NO_FADE_IN}
         char_prop LOCKE, LOCKE
         create_obj LOCKE
         obj_gfx LOCKE, LOCKE
@@ -102867,7 +102868,7 @@ _cca5ed:
         fade_out 4
         wait_fade
         wait_90f
-        load_map 51, {14, 11}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map NARSHE_3_PARTY_CAVE_WOB, {14, 11}, DOWN, {ASYNC, NO_FADE_IN}
         create_obj TERRA
         obj_script TERRA
                 pos {14, 12}
@@ -103179,7 +103180,7 @@ _cca5ed:
         pass_on NPC_1
         pass_on NPC_2
         wait_dlg
-        load_map 5, {8, 7}, LEFT, NO_FADE_IN
+        load_map MOG_NARRATION, {8, 7}, LEFT, NO_FADE_IN
         hide_obj SLOT_1
         hide_obj TERRA
         sort_obj
@@ -103299,10 +103300,10 @@ _cca93d:
         switch $060F=1
         switch $0610=1
         switch $012F=1
-        load_map 51, {14, 13}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
-        set_party_map 1, 51
-        set_party_map 2, 51
-        set_party_map 3, 51
+        load_map NARSHE_3_PARTY_CAVE_WOB, {14, 13}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        set_party_map 1, NARSHE_3_PARTY_CAVE_WOB
+        set_party_map 2, NARSHE_3_PARTY_CAVE_WOB
+        set_party_map 3, NARSHE_3_PARTY_CAVE_WOB
         sort_obj
         activate_party 1
         sort_obj
@@ -103877,7 +103878,7 @@ _ccadbf:
                 move UP, 6
                 end
         wait_fade
-        load_map 51, {14, 11}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map NARSHE_3_PARTY_CAVE_WOB, {14, 11}, DOWN, {ASYNC, NO_FADE_IN}
         activate_party 2
         sort_obj
         hide_obj SLOT_1
@@ -103985,7 +103986,7 @@ _ccadbf:
         switch $01CE=0
         switch $01CA=0
         switch $01C1=0
-        load_map 41, {21, 9}, LEFT, {ASYNC, NO_FADE_IN}
+        load_map NARSHE_WHELK_CAVE_INTRO, {21, 9}, LEFT, {ASYNC, NO_FADE_IN}
         hide_obj TERRA
         sort_obj
         create_obj LOCKE
@@ -104058,7 +104059,7 @@ _ccadbf:
                 end
         wait_30f
         sfx 150
-        load_map 20, {15, 55}, DOWN, {NO_FADE_IN, STARTUP_EVENT}
+        load_map NARSHE_SOUTH_EXT_WOB, {15, 55}, DOWN, {NO_FADE_IN, STARTUP_EVENT}
         hide_obj SLOT_1
         sort_obj
         fade_in
@@ -104068,7 +104069,7 @@ _ccadbf:
         sfx SFX::FLOOR_SWITCH
         shake ALL, 3, 0
         wait_1s
-        load_map 41, {5, 29}, DOWN, NO_FADE_IN
+        load_map NARSHE_WHELK_CAVE_INTRO, {5, 29}, DOWN, NO_FADE_IN
         lock_camera
         create_obj LOCKE
         create_obj TERRA
@@ -104223,7 +104224,7 @@ _ccadbf:
         fade_out
         hide_obj LOCKE
         sort_obj
-        load_map 20, {15, 56}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map NARSHE_SOUTH_EXT_WOB, {15, 56}, DOWN, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         update_party
         hide_obj SLOT_1
         sort_obj
@@ -105042,7 +105043,7 @@ _ccb3fa:
         call _caad4c
         return
 _ccb4da:
-        load_map 30, {108, 17}, DOWN, NO_FADE_IN
+        load_map NARSHE_OTHER_ROOMS, {108, 17}, DOWN, NO_FADE_IN
         spc_cmd $80, $01, $FF
         play_song NARSHE
         switch $01CC=1
@@ -105653,7 +105654,7 @@ _ccb4da:
         wait_fade
         wait_90f
         switch $0611=1
-        load_map 56, {16, 39}, UP, {ASYNC, NO_FADE_IN}
+        load_map FIGARO_CASTLE_DESERT, {16, 39}, UP, {ASYNC, NO_FADE_IN}
         fade_in_song TROOPS_MARCH_ON, 64
         wait_90f
         hide_obj SLOT_1
@@ -105830,7 +105831,7 @@ _ccb8c0:
         obj_script CAMERA
                 move RIGHT, 1
                 end
-        load_map 30, {108, 17}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map NARSHE_OTHER_ROOMS, {108, 17}, DOWN, {ASYNC, NO_FADE_IN}
         switch $0611=0
         obj_script TERRA
                 scroll_obj
@@ -106055,7 +106056,7 @@ _ccb8c0:
                 dir DOWN
                 end
         unlock_camera
-        load_map 19, {23, 20}, DOWN, NO_FADE_IN
+        load_map NARSHE_SOUTH_EXT_INTRO, {23, 20}, DOWN, NO_FADE_IN
         obj_script TERRA
                 scroll_obj
                 speed NORMAL
@@ -106180,7 +106181,7 @@ _ccb8c0:
                 ; CELES: I'm a soldier, not some love-starved twit!
                 ; EDGAR: Cold as ice__
         wait_obj LOCKE
-        load_map 21, {21, 19}, UP, NO_FADE_IN
+        load_map NARSHE_NORTH_EXT_WOB, {21, 19}, UP, NO_FADE_IN
         obj_script TERRA
                 scroll_obj
                 speed NORMAL
@@ -106287,7 +106288,7 @@ _ccb8c0:
         obj_script TERRA
                 move UP, 2
                 end
-        load_map 21, {34, 9}, UP, NO_FADE_IN
+        load_map NARSHE_NORTH_EXT_WOB, {34, 9}, UP, NO_FADE_IN
         obj_script TERRA
                 scroll_obj
                 speed NORMAL
@@ -106400,7 +106401,7 @@ _ccb8c0:
         hide_obj WEDGE
         delete_obj WEDGE
         sort_obj
-        load_map 22, {20, 9}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map NARSHE_HILLS_MAZE_WOB, {20, 9}, DOWN, {ASYNC, NO_FADE_IN}
         create_obj TERRA
         char_party TERRA, 1
         sort_obj
@@ -106515,7 +106516,7 @@ _ccbcb1:
         switch $01CE=0
         switch $01CA=0
         switch $01C1=0
-        load_map 23, {25, 25}, UP, {ASYNC, NO_FADE_IN}
+        load_map NARSHE_CLIFFS_WOB, {25, 25}, UP, {ASYNC, NO_FADE_IN}
         show_obj SLOT_1
         lock_camera
         obj_script TERRA
@@ -106902,7 +106903,7 @@ _ccbcb1:
         switch $0688=0
         switch $01CC=1
         play_song WIND
-        load_map 0, {84, 34}, UP, {ASYNC, Z_UPPER, AIRSHIP}
+        load_map WORLD_OF_BALANCE, {84, 34}, UP, {ASYNC, Z_UPPER, AIRSHIP}
         set_script_mode VEHICLE
         .byte $FD
         move_vehicle {UP, RIGHT, SHARP_TURNS}, 88
@@ -106921,7 +106922,7 @@ _ccbcb1:
         move_vehicle DOWN, 128
         fade_out
         wait 6
-        load_map 30, {61, 29}, LEFT, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
+        load_map NARSHE_OTHER_ROOMS, {61, 29}, LEFT, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
         set_script_mode EVENT
         fade_out_song $08
         switch $01CC=0
@@ -107280,7 +107281,7 @@ _ccbcb1:
         switch $031D=0
         switch $0048=1
         switch $01CC=0
-        set_parent_map 0, {84, 33}, UP
+        set_parent_map WORLD_OF_BALANCE, {84, 33}, UP
         player_ctrl_on
         return
 _ccc1b3:
@@ -107346,7 +107347,7 @@ _ccc21e:
         sort_obj
         switch $0619=1
 _ccc232:
-        load_map 30, {60, 37}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map NARSHE_OTHER_ROOMS, {60, 37}, DOWN, {ASYNC, NO_FADE_IN}
         update_party
         obj_script SLOT_1
                 dir DOWN
@@ -107494,7 +107495,7 @@ _ccc337:
         sort_obj
         switch $0619=1
 _ccc34b:
-        load_map 30, {60, 37}, DOWN, {ASYNC, NO_FADE_IN}
+        load_map NARSHE_OTHER_ROOMS, {60, 37}, DOWN, {ASYNC, NO_FADE_IN}
         update_party
         obj_script SLOT_1
                 dir DOWN
@@ -107851,7 +107852,7 @@ _ccc605:
         player_ctrl_on
         return
 _ccc611:
-        load_map 5, {8, 7}, LEFT, NO_FADE_IN
+        load_map MOG_NARRATION, {8, 7}, LEFT, NO_FADE_IN
         hide_obj SLOT_1
         sort_obj
         create_obj NPC_1
@@ -107908,7 +107909,7 @@ _ccc645:
         call _cacca4
         switch $061B=0
         switch $0628=1
-        load_map 22, {20, 10}, LEFT, {ASYNC, NO_FADE_IN}
+        load_map NARSHE_HILLS_MAZE_WOB, {20, 10}, LEFT, {ASYNC, NO_FADE_IN}
         create_obj TERRA
         create_obj LOCKE
         create_obj CELES
@@ -107917,9 +107918,9 @@ _ccc645:
         create_obj CYAN
         create_obj GAU
         sort_obj
-        set_party_map 1, 22
-        set_party_map 2, 22
-        set_party_map 3, 22
+        set_party_map 1, NARSHE_HILLS_MAZE_WOB
+        set_party_map 2, NARSHE_HILLS_MAZE_WOB
+        set_party_map 3, NARSHE_HILLS_MAZE_WOB
         sort_obj
         activate_party 1
         sort_obj
@@ -108204,7 +108205,7 @@ _ccc645:
         switch $0626=1
         switch $0627=1
         switch $061C=1
-        load_map 22, {20, 10}, LEFT, {NO_FADE_IN, STARTUP_EVENT}
+        load_map NARSHE_HILLS_MAZE_WOB, {20, 10}, LEFT, {NO_FADE_IN, STARTUP_EVENT}
         unlock_camera
         activate_party 1
         sort_obj
@@ -109946,7 +109947,7 @@ _ccd2b2:
                 end
         wait_30f
         call _cacd3c
-        load_map 28, {8, 30}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
+        load_map NARSHE_INN, {8, 30}, DOWN, {ASYNC, Z_UPPER, NO_FADE_IN}
         obj_script SLOT_1
                 pos {10, 28}
                 dir DOWN
@@ -109975,7 +109976,7 @@ _ccd2ee:
         return
 _ccd2f6:
         switch $01CC=1
-        load_map 5, {8, 7}, LEFT, NO_FADE_IN
+        load_map MOG_NARRATION, {8, 7}, LEFT, NO_FADE_IN
         hide_obj SLOT_1
         sort_obj
         create_obj NPC_1
@@ -110007,7 +110008,7 @@ _ccd2f6:
                 ; ``Gauntlet'' allows you to hold a sword with both hands.
                 ; Use the Main Menu to equip up to 2 relics per person.
         wait_30f
-        load_map 76, {51, 12}, DOWN, NO_FADE_IN
+        load_map SOUTH_FIGARO_INN_RELIC_SHOP, {51, 12}, DOWN, NO_FADE_IN
         update_party
         obj_script SLOT_1
                 dir DOWN
@@ -110977,7 +110978,7 @@ _ccd8b2:
                 .byte $10
         wait_bg
         call _ccd994
-        load_map 281, {48, 50}, DOWN, NO_FADE_IN
+        load_map UMAROS_CAVE_OTHER_CAVES, {48, 50}, DOWN, NO_FADE_IN
         call _ccd9a6
         return
 _ccd8d4:
@@ -110991,7 +110992,7 @@ _ccd8d4:
                 .byte $10
         wait_bg
         call _ccd994
-        load_map 281, {49, 49}, DOWN, NO_FADE_IN
+        load_map UMAROS_CAVE_OTHER_CAVES, {49, 49}, DOWN, NO_FADE_IN
         call _ccd9a6
         return
 _ccd8f6:
@@ -111005,7 +111006,7 @@ _ccd8f6:
                 .byte $10
         wait_bg
         call _ccd994
-        load_map 281, {42, 53}, DOWN, NO_FADE_IN
+        load_map UMAROS_CAVE_OTHER_CAVES, {42, 53}, DOWN, NO_FADE_IN
         call _ccd9a6
         return
 _ccd918:
@@ -111019,7 +111020,7 @@ _ccd918:
                 .byte $10
         wait_bg
         call _ccd994
-        load_map 281, {60, 50}, DOWN, NO_FADE_IN
+        load_map UMAROS_CAVE_OTHER_CAVES, {60, 50}, DOWN, NO_FADE_IN
         call _ccd9a6
         return
 _ccd93a:
@@ -111039,7 +111040,7 @@ _ccd93a:
                 .byte $10
         wait_bg
         call _ccd994
-        load_map 281, {59, 38}, DOWN, NO_FADE_IN
+        load_map UMAROS_CAVE_OTHER_CAVES, {59, 38}, DOWN, NO_FADE_IN
         call _ccd9a6
         return
 _ccd967:
@@ -111059,7 +111060,7 @@ _ccd967:
                 .byte $10
         wait_bg
         call _ccd994
-        load_map 283, {58, 21}, DOWN, NO_FADE_IN
+        load_map UMAROS_CAVE_UMAROS_ROOM, {58, 21}, DOWN, NO_FADE_IN
         call _ccd9a6
         return
 _ccd994:
@@ -113005,7 +113006,7 @@ _cce486:
         battle 38
         call _ca5ea9
         switch $01B5=0
-        load_map 49, {111, 27}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
+        load_map NARSHE_CHECKPOINT_CAVE_WOB, {111, 27}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
         fade_in
         wait_fade
         player_ctrl_off
@@ -113121,7 +113122,7 @@ _cce486:
 
 ; cc/e566
 .proc GameOver
-        load_map 5, {8, 7}, LEFT, {ASYNC, NO_FADE_IN}
+        load_map MOG_NARRATION, {8, 7}, LEFT, {ASYNC, NO_FADE_IN}
         fade_out_song 160
         vehicle SLOT_1, NONE
         vehicle SLOT_2, NONE
@@ -113284,7 +113285,7 @@ DebugEvent:
         ; cutscene FALCON_ENDING
         ; ending AND_YOU_1
 
-        set_parent_map 0, {85, 110}, UP
+        set_parent_map WORLD_OF_BALANCE, {85, 110}, UP
         load_map $4b, {2, 28}, RIGHT, NO_FADE_IN
         fade_in
         unlock_camera

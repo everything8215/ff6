@@ -358,7 +358,7 @@ Done:   rts
         inx
         stx     $078c
         lda     a:$0082                 ; map index
-        and     #$03
+        and     #%11
         tay
         longa
         lda     a:$0082

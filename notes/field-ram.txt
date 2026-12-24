@@ -327,9 +327,10 @@ $0520-$0540 Location Properties
             b: BG1 Map Height Index
             c: BG2 Map Width Index
             d: BG2 Map Height Index
-      $0538 aabb-def
+      $0538 aabbcdef
             a: BG3 Map Width Index
             b: BG3 Map Height Index
+            c: <unused>
             d: <unused>
             e: <unused> (copied to $0592 and $0593)
             f: <unused> (copied to $0591)

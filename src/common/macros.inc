@@ -344,20 +344,13 @@ PSW_C = %00000001
 
 ; [ calculate the size of assembled bytecode ]
 
-; place this macro at the end of a block to define a symbol "sizeof_<labal>"
+; place this macro at the end of a block to define a symbol "sizeof_<label>"
 ; equal to the size of the block (i.e. the distance from the label to the
 ; current program counter).
 
 .mac calc_size label
         .ident(.concat("sizeof_", .string(label))) = * - label
 .endmac
-
-; ------------------------------------------------------------------------------
-
-; ; [ include with language suffix ]
-
-; .define inc_lang(_path) .include .sprintf(_path, LANG_SUFFIX)
-; .define incbin_lang(_path) .incbin .sprintf(_path, LANG_SUFFIX)
 
 ; ------------------------------------------------------------------------------
 
@@ -370,6 +363,7 @@ PSW_C = %00000001
 ; ------------------------------------------------------------------------------
 
 .endif
-.list on
 
 ; ------------------------------------------------------------------------------
+
+.list on

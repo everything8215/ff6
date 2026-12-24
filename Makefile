@@ -317,7 +317,7 @@ setup:
 	git submodule update --init --recursive --remote --force
 
 # rip data from ROMs
-rip: #setup
+rip: setup
 	$(PYTHON) tools/extract_assets.py
 	$(PYTHON) tools/remove_anim_frame_terminators.py
 
