@@ -1,0 +1,67 @@
+.ifndef ARRAY_MAC
+ARRAY_MAC = 1
+
+; ------------------------------------------------------------------------------
+
+; [ array / pointer table macros ]
+
+.define array_item(array, index) ::array::.ident(.sprintf("_%d", index))
+.define array_member(array, index, member) array_item array, {index}::member
+.define array_offset(array, index) (array_item array, {index} - array)
+.define array_member_offset(array, index, member) (array_member array, index, {member} - array)
+
+.mac array_label array, index
+        array_item array, {index} := *
+.endmac
+
+; PTR_OFFSET gets added to every pointer
+; BASE_PTR gets subtracted from every pointer
+.mac _ptr_tbl op, label, count
+        .local offset
+        .ifdef ::label::PTR_OFFSET
+                offset = ::label::PTR_OFFSET
+        .elseif .defined(::label::BASE_PTR)
+                offset = -::label::BASE_PTR
+        .else
+                offset = 0
+        .endif
+        .ifnblank count
+                .repeat count, i
+                        op offset + array_item label, i
+                .endrep
+        .else
+                .repeat ::label::COUNT, i
+                        op offset + array_item label, i
+                .endrep
+        .endif
+.endmac
+
+.mac _end_ptr op, label
+        .ifdef ::label::PTR_OFFSET
+                op ::label::END + ::label::PTR_OFFSET
+        .elseif .defined(::label::BASE_PTR)
+                op ::label::END - ::label::BASE_PTR
+        .else
+                op ::label::END
+        .endif
+.endmac
+
+.mac ptr_tbl label, count
+        _ptr_tbl .addr, label, count
+.endmacro
+
+.mac end_ptr label
+        _end_ptr .addr, label
+.endmac
+
+.mac ptr_tbl_far label, count
+        _ptr_tbl .faraddr, label, count
+.endmacro
+
+.mac end_ptr_far label
+        _end_ptr .faraddr, label
+.endmac
+
+; ------------------------------------------------------------------------------
+
+.endif

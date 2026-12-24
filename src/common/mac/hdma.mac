@@ -1,3 +1,6 @@
+.ifndef HDMA_MAC
+HDMA_MAC = 1
+
 ; [ hdma macros ]
 
 .mac hdma_byte lines, value
@@ -40,3 +43,5 @@
 .mac hdma_end
         .byte 0
 .endmac
+
+.endif

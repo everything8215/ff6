@@ -1,3 +1,6 @@
+.ifndef BITLIST_MAC
+BITLIST_MAC = 1
+
 _bitlist_size .set 0
 
 .mac bitlist size
@@ -49,3 +52,5 @@ _bitlist_size .set 0
         .endif
         ::_bitlist_size .set 0
 .endmac
+
+.endif

@@ -1,3 +1,8 @@
+.ifndef FIXED_BLOCK_MAC
+FIXED_BLOCK_MAC = 1
+
+; ------------------------------------------------------------------------------
+
 ; [ begin/end fixed length block ]
 
 ::_fixed_block_size .set 0
@@ -41,3 +46,19 @@
         ::_fixed_block_size .set 0
         ::_fixed_block_seq .set ::_fixed_block_seq + 1
 .endmac
+
+; ------------------------------------------------------------------------------
+
+; [ calculate the size of assembled bytecode ]
+
+; place this macro at the end of a block to define a symbol "sizeof_<label>"
+; equal to the size of the block (i.e. the distance from the label to the
+; current program counter).
+
+.mac calc_size label
+        .ident(.concat("sizeof_", .string(label))) = * - label
+.endmac
+
+; ------------------------------------------------------------------------------
+
+.endif

@@ -1,3 +1,6 @@
+.ifndef LONGBRANCH_MAC
+LONGBRANCH_MAC = 1
+
 ; [ long branch instructions ]
 
 .mac  jeq     addr
@@ -39,3 +42,5 @@
         bvs     *+5
         jmp     addr
 .endmacro
+
+.endif

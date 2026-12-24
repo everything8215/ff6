@@ -1,6 +1,6 @@
 ; Super Nintendo SPC-700 program assembly using ca65
 
-;.ifndef SPC_CA65_INC ; ca65 still barfs on file second time through with this, ugh
+.ifndef SPC_CA65_INC ; ca65 still barfs on file second time through with this, ugh
 SPC_CA65_INC = 1
 
 .setcpu "none"
@@ -22,7 +22,7 @@ SPC_CA65_INC = 1
 ;**** OP a, src
 ;**** OP dest, a
 
-; d, !a, (X), [d+X], 
+; d, !a, (X), [d+X],
 .macro _op_a op, val
 	.if .xmatch (.left (1, {val}), !)
 		.if .xmatch (.right (2, {val}), +x)
@@ -484,15 +484,15 @@ SPC_CA65_INC = 1
 	.define adc adc_
 	.define sbc sbc_
 	.define cmp cmp_
-	
+
 	.define dec dec_
 	.define inc inc_
 	.define lsr lsr_
 	.define asl asl_
 	.define rol rol_
 	.define ror ror_
-	
+
 	.define jmp jmp_
 .endif
 
-;.endif
+.endif
