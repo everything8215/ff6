@@ -2,7 +2,7 @@
 
 .import MapParallax
 
-.include "treasure_prop.inc"
+.include "src/event/treasure_prop.inc"
 
 .a8
 .i16

@@ -11,7 +11,7 @@
 ; | created: 9/23/2022                                                         |
 ; +----------------------------------------------------------------------------+
 
-.include "treasure_prop.inc"
+.include "src/event/treasure_prop.inc"
 .include "src/sound/sfx.inc"
 
 .a8
@@ -778,7 +778,7 @@ CheckTreasure:
         sta     $1a
         lda     f:TreasureProp::Switch,x   ; treasure event bit and type
         sta     $1e
-        and     #$0007
+        and     #%111
         tax
         lda     $1e
         and     #$01ff
@@ -792,7 +792,7 @@ CheckTreasure:
         ora     f:BitOrTbl,x
         sta     $1e40,y     ; set treasure event bit
         lda     $1f
-        bpl     @4c80       ; branch if not gil
+        bpl     @4c80       ; branch if not gil (TREASURE_TYPE::GIL)
 
 ; gil
         lda     $1a
@@ -825,7 +825,7 @@ CheckTreasure:
 
 ; item
 @4c80:  lda     $1f
-        and     #$40
+        and     #TREASURE_TYPE::ITEM
         beq     @4c93       ; branch if not an item
         lda     $1a
         sta     $0583
@@ -835,20 +835,29 @@ CheckTreasure:
 
 ; monster
 @4c93:  lda     $1f
-        and     #$20
+        and     #TREASURE_TYPE::BATTLE
         beq     @4ca3       ; branch if not a monster
         lda     $1a
         sta     $0789       ; set monster-in-a-box formation
         ldx     #near EventScript::TreasureMonster
         bra     @4cac
 
-; empty
+; code for treasures containing a spell was likely commented out here.
 @4ca3:  lda     $1f
-        and     #$10
+        and     #TREASURE_TYPE::MAGIC
         beq     @4ca9       ; <- this has no effect
+
+; something like this...
+        ; lda     $1a
+        ; sta     $0584
+        ; jsr     GiveSpell  ; this subroutine doesn't exist
+        ; ldx     #near EventScript::TreasureMagic
+        ; bra     @4cac
+
+; empty
 @4ca9:  ldx     #near EventScript::TreasureEmpty
 
-@4cac:  stx     $e5         ; set event pc
+@4cac:  stx     $e5                     ; set event pc
         stx     $05f4
         lda     #^EventScript::TreasureItem
         sta     $e7
@@ -859,18 +868,18 @@ CheckTreasure:
         sta     $0596
         lda     #$01
         sta     $05c7
-        ldx     #$0003      ; event stack pointer
+        ldx     #3                      ; event stack pointer
         stx     $e8
         ldy     $0803
-        lda     $087c,y     ;
+        lda     $087c,y
         sta     $087d,y
         lda     #$04
         sta     $087c,y
         jsr     CloseMapTitleWindow
         ldx     $2a
-        lda     $7f0000,x   ; bg1 tile
+        lda     $7f0000,x               ; bg1 tile
         cmp     #$13
-        bne     @4d06       ; branch if not a closed treasure chest
+        bne     @4d06                   ; branch if not a closed treasure chest
         stx     $8f
         ldx     #near TreasureTiles
         stx     $8c
@@ -900,21 +909,6 @@ TreasureOffsetX:
 
 TreasureOffsetY:
         .lobytes -1,0,+1,0
-
-.pushseg
-.segment "treasure_prop"
-
-; ed/82f4
-TreasurePropPtrs:
-        ptr_tbl TREASURE_PROP
-        end_ptr TREASURE_PROP
-
-; ed/8634
-TreasureProp:
-        .incbin "assets/data/field/treasure_prop.bin"
-        TREASURE_PROP::END := * - TreasureProp
-
-.popseg
 
 ; ------------------------------------------------------------------------------
 

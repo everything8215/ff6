@@ -7162,24 +7162,5 @@
       ]
     }
   ],
-  "array": [
-    {
-      "asset_path": "assets/data/field/long_entrance.bin",
-      "asset_range": "0xEDF882-0xEDFCA9",
-      "ptr_range": "0xEDF480-0xEDF87F",
-      "ptr_offset": "0xEDF480"
-    },
-    {
-      "asset_path": "assets/data/field/short_entrance.bin",
-      "asset_range": "0xDFBF02-0xDFD977",
-      "ptr_range": "0xDFBB00-0xDFBEFF",
-      "ptr_offset": "0xDFBB00"
-    },
-    {
-      "asset_path": "assets/data/field/treasure_prop.bin",
-      "asset_range": "0xED8634-0xED8BC9",
-      "ptr_range": "0xED82F4-0xED8631",
-      "ptr_offset": "0xED8634"
-    }
-  ]
+  "array": []
 }

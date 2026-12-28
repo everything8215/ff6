@@ -1,7 +1,7 @@
 ; ------------------------------------------------------------------------------
 
-.include "long_entrance.inc"
-.include "short_entrance.inc"
+.include "src/event/long_entrance.inc"
+.include "src/event/short_entrance.inc"
 
 .a8
 .i16
@@ -201,23 +201,6 @@ Done:   shorta0
 
 ; ------------------------------------------------------------------------------
 
-.pushseg
-.segment "long_entrance"
-
-; ed/f480
-LongEntrancePtrs:
-        ptr_tbl LONG_ENTRANCE
-        end_ptr LONG_ENTRANCE
-
-; ed/f882
-LongEntrance:
-        .incbin "assets/data/field/long_entrance.bin"
-        LONG_ENTRANCE::END := * - LongEntrance
-
-.popseg
-
-; ------------------------------------------------------------------------------
-
 ; [ set parent map ]
 
 .proc SetParentMap
@@ -375,24 +358,5 @@ LoadParentMap:
 Done:   shorta0
         rts
 .endproc  ; CheckShortEntrance
-
-; ------------------------------------------------------------------------------
-
-.pushseg
-.segment "short_entrance"
-
-; df/bb00
-ShortEntrancePtrs:
-        fixed_block $1f00
-        ptr_tbl SHORT_ENTRANCE
-        end_ptr SHORT_ENTRANCE
-
-; df/bf02
-ShortEntrance:
-        .incbin "assets/data/field/short_entrance.bin"
-        SHORT_ENTRANCE::END := * - ShortEntrance
-        end_fixed_block
-
-.popseg
 
 ; ------------------------------------------------------------------------------

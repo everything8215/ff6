@@ -20,8 +20,10 @@ SHORT_ENTRANCE_INC = 1
 .scope SHORT_ENTRANCE
 
         TRIGGER_SIZE = 6
-        PTR_OFFSET = ShortEntrance - ShortEntrancePtrs
-        .include "assets/data/field/short_entrance.ptr"
+        COUNT = 512
+        BASE_PTR = ShortEntrancePtrs
+        ; PTR_OFFSET = ShortEntrance - ShortEntrancePtrs
+        ; .include "assets/data/field/short_entrance.ptr"
 
 .endscope
 

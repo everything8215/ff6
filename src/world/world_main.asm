@@ -20,7 +20,7 @@
 
 ; ------------------------------------------------------------------------------
 
-.include "src/field/short_entrance.inc"
+.include "src/event/short_entrance.inc"
 .include "src/gfx/world_gfx.inc"
 
 .scope EventScript

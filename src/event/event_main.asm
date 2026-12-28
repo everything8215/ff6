@@ -16,6 +16,9 @@
 
 .include "event_trigger.asm"
 .include "npc_prop.asm"
+.include "long_entrance.asm"
+.include "short_entrance.asm"
+.include "treasure_prop.asm"
 .include "map_init_event.asm"
 
 ; ------------------------------------------------------------------------------
