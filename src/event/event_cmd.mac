@@ -959,9 +959,9 @@ _multi_switch_index .set 0
 
 .mac sfx sfx_id, pan, dur
         .if .blank(pan) || .blank(dur)
-                _e_cmd_byte $f4, sfx_id
+                _e_cmd_byte $f4, SFX::sfx_id
         .else
-                _cmd_3byte $f5, sfx_id, pan, dur, EVENT
+                _cmd_3byte $f5, SFX::sfx_id, pan, dur, EVENT
         .endif
 .endmac
 

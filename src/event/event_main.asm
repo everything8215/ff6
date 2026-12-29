@@ -300,7 +300,7 @@ EventScript:
                 move UP, 1
                 hide_obj
                 end
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         flash WHITE
         obj_script SLOT_1
                 action CASTING_1
@@ -348,7 +348,7 @@ EventScript:
 
 ; ca/0108
 .proc Warp
-        sfx SFX::WARP
+        sfx WARP
         loop 2
                 obj_script SLOT_1
                         dir RIGHT
@@ -965,7 +965,7 @@ _ca055d:
         lock_camera
         play_song SILENCE
         spc_cmd $11,$4d,$a0
-        sfx SFX::SCREAMS
+        sfx SCREAMS
         spc_cmd $82,$20,$60
         mod_bg_pal SUB, {RED, GREEN, BLUE}, 0, {5, 7}
         set_party_map 1, KEFKAS_TOWER_TOP_WITH_COINS
@@ -1047,7 +1047,7 @@ _ca055d:
         end
         wait_1s
         spc_cmd $82,$00,$ff
-        sfx SFX::KEFKA_LAUGH
+        sfx KEFKA_LAUGH
         dlg DLG_2985, TEXT_ONLY
                 ; {n}
                 ; {n}
@@ -1058,7 +1058,7 @@ _ca055d:
                 end
 
 ; fade in pyramid
-        sfx 212
+        sfx BLUE_MAN
         pyramid_on NPC_1
         fixed_clr BLUE, 0, 2
         wait_15f
@@ -1080,7 +1080,7 @@ _ca055d:
                 mod_sprite_pal UNDEC, {RED, GREEN, BLUE}, 0, {48, 63}
                 wait 2
                 end_loop
-        sfx SFX::SCREAMS
+        sfx SCREAMS
         spc_cmd $82, $20, $60
         wait_30f
         dlg DLG_2986, TEXT_ONLY
@@ -1456,7 +1456,7 @@ Loop2:          move UP, 1
         dlg DLG_3010, {TEXT_ONLY, BOTTOM}
                 ; Kefka, you don't know what you're doing! Stop!{0}
         spc_cmd $82, $00, $ff
-        sfx 196
+        sfx SFX_196
         obj_script CAMERA, ASYNC
                 speed FAST
                 move UP, 7
@@ -1546,7 +1546,7 @@ Loop2:          move UP, 1
         call _ca3d82
         call _caf290
         fade_in
-        sfx 6
+        sfx QUAKE
         wait_90f
         shake ALL, 1, 2
         wait_15f 4
@@ -1592,7 +1592,7 @@ Loop2:          move UP, 1
                 .byte $2E,$B3,$97,$2F
                 .byte $3E,$BF,$A7,$3D
         wait_bg
-        sfx 6
+        sfx QUAKE
         call _ca048a
         scroll_bg BG2, {0, 2}, ALT
         wait_30f
@@ -1689,7 +1689,7 @@ Loop2:          move UP, 1
         hide_obj GOGO
         hide_obj UMARO
         sort_obj
-        sfx 6
+        sfx QUAKE
         mod_bg_pal SUB, {RED, GREEN, BLUE}, 0, {5, 7}
         scroll_bg BG2, {0, -8}, ALT
         scroll_bg BG1, {0, 32}, ALT
@@ -1751,7 +1751,7 @@ Loop2:          move UP, 1
                 case CHAR::CELES, _ca3916
                 case CHAR::LOCKE, _ca38ec
                 end_case
-        sfx 6
+        sfx QUAKE
         scroll_bg BG2, {0, 32}, ALT
         wait_90f
         scroll_bg BG2, {0, 16}, ALT
@@ -1812,7 +1812,7 @@ Loop2:          move UP, 1
                 case CHAR::TERRA, _ca38a4
                 end_case
         wait_15f
-        sfx 6
+        sfx QUAKE
         scroll_bg BG2, {0, 32}, ALT
         wait_30f
         scroll_bg BG2, {0, 4}, ALT
@@ -1836,7 +1836,7 @@ Loop2:          move UP, 1
                 wait 4
                 action ARMS_UP_DOWN
                 end
-        sfx 196
+        sfx SFX_196
         loop 31
                 mod_bg_pal INC, {RED, GREEN, BLUE}, 3
                 wait 1
@@ -1853,7 +1853,7 @@ Loop2:          move UP, 1
         set_party_map 2, KEFKAS_TOWER_TOP_AFTER_BATTLE
         set_party_map 3, KEFKAS_TOWER_TOP_AFTER_BATTLE
         sort_obj
-        sfx 6
+        sfx QUAKE
         call _ca3d82
         load_pal 5, KEFKAS_TOWER_PARALLAX_3
         mod_bg_pal SUB, {GREEN, BLUE}, 0, {16, 127}
@@ -1872,7 +1872,7 @@ Loop2:          move UP, 1
         end_loop
         wait_15f 8
         shake ALL, 0, 2
-        sfx 212
+        sfx BLUE_MAN
         pyramid_on NPC_1
         fixed_clr BLUE, 0, 2
         loop 31
@@ -1969,7 +1969,7 @@ Loop2:          move UP, 1
                 mod_sprite_pal UNINC, {GREEN, BLUE}, 3
                 end_loop
         wait_1s
-        sfx 24
+        sfx DRAIN
         obj_script CAMERA, ASYNC
                 speed FASTER
                 move UP, 16
@@ -2005,7 +2005,7 @@ skip_terra_scene:
                 action NEAR_FATAL
                 end
         wait_1s
-        sfx 196
+        sfx SFX_196
         obj_script NPC_1
                 action ARMS_UP_DOWN
                 end
@@ -2026,7 +2026,7 @@ skip_terra_scene:
         play_song SILENCE
         load_pal 14, ESPER_TERRA
         load_pal 15, GREEN_MAGICITE_SMOKE
-        sfx 165
+        sfx RUMBLE
         spc_cmd $82, $00, $00
         spc_cmd $82, $60, $90
         shake ALL, 1, 2
@@ -2343,7 +2343,7 @@ skip_terra_scene:
         if_switch $02F0=1, :+
         wait_45f
         show_obj NPC_2
-        sfx 24
+        sfx DRAIN
         obj_script NPC_2
                 anim_off
                 speed FASTER
@@ -2352,13 +2352,13 @@ skip_terra_scene:
                 action NEAR_FATAL
                 anim_on
                 end
-        sfx 181
+        sfx JUMP_LAND
         obj_script CELES
                 action SURPRISED
                 wait 4
                 dir LEFT
                 end
-        sfx 165
+        sfx RUMBLE
         spc_cmd $82, $00, $00
         spc_cmd $82, $60, $90
         wait_30f
@@ -2414,7 +2414,7 @@ _ca1230:
                 mod_bg_pal DEC, {RED, GREEN, BLUE}, 3, {80, 95}
                 mod_bg_pal DEC, {RED, GREEN, BLUE}, 3, {5, 7}
                 end_loop
-        sfx 24
+        sfx DRAIN
         obj_script NPC_3, ASYNC
                 speed FASTER
                 move UP, 19
@@ -2435,14 +2435,14 @@ _ca1230:
         show_obj NPC_4
         create_obj NPC_5
         show_obj NPC_5
-        sfx 24
+        sfx DRAIN
         obj_script NPC_4, ASYNC
                 move UP, 6
                 speed SLOW
                 move UP, 1
                 end
         wait_15f
-        sfx 24
+        sfx DRAIN
         obj_script NPC_5
                 move UP, 5
                 speed SLOW
@@ -2451,7 +2451,7 @@ _ca1230:
         obj_script NPC_6
                 pos {15, 1}
                 end
-        sfx 28
+        sfx AIR_ANCHOR
         delete_obj NPC_3
         sort_obj
         obj_script NPC_6, ASYNC
@@ -2473,7 +2473,7 @@ _ca12a7:
         obj_script NPC_6
                 pos {12, 5}
                 end
-        sfx 28
+        sfx AIR_ANCHOR
         delete_obj NPC_4
         sort_obj
         obj_script NPC_6, ASYNC
@@ -2495,7 +2495,7 @@ _ca12cd:
         obj_script NPC_6
                 pos {18, 6}
                 end
-        sfx 28
+        sfx AIR_ANCHOR
         delete_obj NPC_5
         sort_obj
         obj_script NPC_6, ASYNC
@@ -2514,7 +2514,7 @@ _ca12f3:
                 pos {20, 6}
                 branch _ca12f3
                 end
-        sfx 165
+        sfx RUMBLE
         spc_cmd $82, $00, $00
         spc_cmd $82, $80, $90
         obj_script CAMERA, ASYNC
@@ -2573,7 +2573,7 @@ _ca12f3:
                 wait 2
                 end_loop
         wait_90f
-        sfx 196
+        sfx SFX_196
         fade_out
         wait_4s
         shake ALL, 0, 2
@@ -9999,7 +9999,7 @@ _ca3f83:
                 action WAVING_2_UP
                 end
         switch $00CB=1
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         shake ALL, 3, 0
         call _caf1a2
         wait_90f
@@ -10364,7 +10364,7 @@ _ca41a3:
                 switch $01B4=0
                 goto EventReturn
         switch $02B1=1
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         shake ALL, 1, 0
 _ca41b3:
         mod_bg_tiles BG1, {28, 38}, {1, 2}, ASYNC
@@ -10382,10 +10382,10 @@ _ca41c3:
                 switch $01B4=0
                 goto EventReturn
         switch $02B3=1
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         call _caf286
         wait_30f
-        sfx 235
+        sfx FILLING_WATER
         scroll_bg BG3, {0, 9}, ALT
         wait_1s
         scroll_bg BG3, {0, 0}, ALT
@@ -10395,7 +10395,7 @@ _ca41e0:
                 switch $01B0=0
                 switch $01B4=0
                 goto EventReturn
-        sfx 235
+        sfx FILLING_WATER
         if_switch $02B5=1, _ca4203
         obj_script NPC_1, ASYNC
                 move UP, 2
@@ -10424,7 +10424,7 @@ _ca4216:
                 switch $01B4=0
                 switch $02B8=1
                 goto EventReturn
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         shake ALL, 1, 0
         switch $02B8=1
 _ca4226:
@@ -10607,7 +10607,7 @@ _ca42f1:
                 wait 4
                 action WAVING_2_UP
                 end
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         shake ALL, 2, 0
         switch $02B2=1
         call _caf1ed
@@ -11440,7 +11440,7 @@ _ca48d6:
         show_obj NPC_10
         show_obj NPC_11
         call _cae46f
-        sfx 24
+        sfx DRAIN
         obj_script NPC_10, ASYNC
                 move UP_RIGHT
                 wait 4
@@ -11452,7 +11452,7 @@ _ca48d6:
                 move UP_LEFT
                 end
         wait_30f
-        sfx 24
+        sfx DRAIN
         obj_script NPC_11, ASYNC
                 speed FASTEST
                 move LEFT_LEFT_DOWN, 5
@@ -11544,7 +11544,7 @@ _ca49c0:
                 end
         wait_15f
         wait_obj CAMERA
-        sfx 18
+        sfx ALEXANDR_B
         flash RED
         shake ALL, 1, 2
         mod_bg_tiles BG1, {9, 15}, {2, 2}, ASYNC
@@ -11561,7 +11561,7 @@ _ca49c0:
         wait_30f
         scroll_bg BG2, {0, 10}, ALT
         wait_15f
-        sfx 18
+        sfx ALEXANDR_B
         flash WHITE
         obj_script NPC_1, ASYNC
                 pos {11, 10}
@@ -11632,12 +11632,12 @@ _ca49c0:
                 move UP, 1
                 end
         wait_30f
-        sfx 6
+        sfx QUAKE
         scroll_bg BG2, {0, 2}, ALT
         wait_30f
         call _cad033, 2
         wait_obj CAMERA
-        sfx 18
+        sfx ALEXANDR_B
         mod_bg_tiles BG1, {10, 2}, {7, 13}, ASYNC
                 .byte $09,$09,$09,$19,$09,$19,$09
                 .byte $67,$88,$88,$88,$09,$09,$19
@@ -11717,14 +11717,14 @@ _ca4c0d:
                 end
         scroll_bg BG2, {0, -16}, ALT
         wait_30f
-        sfx 6
+        sfx QUAKE
         scroll_bg BG2, {0, -27}, ALT
         wait_1s
         scroll_bg BG2, {0, 0}, ALT
         wait_15f
         wait_obj CAMERA
         wait_15f
-        sfx 18
+        sfx ALEXANDR_B
         mod_bg_tiles BG1, {10, 8}, {10, 15}, ASYNC
                 .byte $05,$00,$00,$00,$00,$00,$00,$00,$00,$00
                 .byte $78,$00,$00,$00,$00,$00,$00,$00,$00,$00
@@ -11800,14 +11800,14 @@ _ca4c0d:
                 move RIGHT_UP_UP
                 pos {0, 0}
                 end
-        sfx 6
+        sfx QUAKE
         obj_script CAMERA, ASYNC
                 speed SLOWER
                 move DOWN, 1
                 end
         scroll_bg BG2, {-12, 0}, ALT
         wait_15f
-        sfx 6
+        sfx QUAKE
         scroll_bg BG2, {-4, 0}, ALT
         wait_15f 8
         fade_out
@@ -11921,12 +11921,12 @@ _ca4e75:
                 wait 1
                 branch _ca4e75
                 end
-        sfx 18
+        sfx ALEXANDR_B
         call _ca5dcc
         call _ca5de7
         call _ca5e01
         scroll_bg BG2, {-8, 0}, ALT
-        sfx 6
+        sfx QUAKE
         wait_1s
         scroll_bg BG2, {-4, 0}, ALT
         obj_script NPC_7, ASYNC
@@ -11964,12 +11964,12 @@ _ca4e75:
                 speed FASTER
                 move LEFT_LEFT_DOWN, 3
                 end
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         scroll_bg BG2, {-3, 0}, ALT
         wait_2s
         scroll_bg BG2, {0, 0}, ALT
         load_map MAP_381, {40, 26}, LEFT, {Z_UPPER, NO_FADE_IN}
-        sfx 165
+        sfx RUMBLE
         obj_script NPC_1, ASYNC
 _ca4eda:
                 move RIGHT, 1
@@ -12100,7 +12100,7 @@ _ca4f10:
                 action NEAR_FATAL
                 end
 _ca4fd7:
-        sfx 18
+        sfx ALEXANDR_B
         shake ALL, 3, 2
         mod_bg_tiles BG1, {15, 3}, {13, 10}, ASYNC
                 .byte $6E,$6E,$D1,$00,$00,$00,$00,$00,$00,$B3,$00,$00,$27
@@ -12193,7 +12193,7 @@ _ca50fb:
                 end
         wait_30f
         lock_camera
-        sfx 18
+        sfx ALEXANDR_B
         call _cad033, 2
         obj_script NPC_8, ASYNC
                 anim_off
@@ -12229,7 +12229,7 @@ _ca50fb:
                 action DEAD_HORZ
                 end
         wait_15f
-        sfx 18
+        sfx ALEXANDR_B
         call _cad033
         if_switch $037D=0, _ca5189
         delete_obj NPC_5
@@ -12245,7 +12245,7 @@ _ca5189:
                 end
         wait_30f
         scroll_bg BG2, {0, 0}, ALT
-        sfx 18
+        sfx ALEXANDR_B
         call _cad033, 3
         obj_script SLOT_1, ASYNC
                 move DOWN, 8
@@ -12319,7 +12319,7 @@ _ca5189:
         unlock_camera
         fade_in 4
         wait_15f 48
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         wait_1s
         obj_script NPC_1, ASYNC
                 move UP, 5
@@ -12532,7 +12532,7 @@ _ca5364:
 _ca536a:
         return
 _ca536b:
-        sfx SFX::BIRD_CHIRP
+        sfx BIRD_CHIRP
         wait_sfx
         wait_1s
         return
@@ -12912,7 +12912,7 @@ _ca55e9:
         obj_script SLOT_1
                 action CASTING_1
                 end
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         give_genju PALIDOR
         delete_obj NPC_6
         dlg DLG_2330
@@ -13117,7 +13117,7 @@ _ca5713:
         dlg DLG_2187
                 ; CELES: What's up?
                 ; CID: CELES_the project that kept me going over the past year is down below. Go have a look at it!
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         hide_obj NPC_3
         obj_script NPC_1
                 move RIGHT, 4
@@ -13253,7 +13253,7 @@ _ca57b3:
                 wait 3
                 dir LEFT
                 end
-        sfx 24
+        sfx DRAIN
         dlg DLG_2164, BOTTOM
                 ; ``SHADOW!!''
                 ; SHADOW: I'll be blown to bits before I can even collect my pay_
@@ -13799,7 +13799,7 @@ _ca5ade:
                 ; GESTAHL: Oh, those silly Espers! To think they opened the gate themselves! The Statues should be just ahead.
                 ; If we can just get our hands on them, we'll have everything we ever dreamed of!
         wait_obj CAMERA
-        sfx SFX::KEFKA_LAUGH
+        sfx KEFKA_LAUGH
         obj_script NPC_7, ASYNC
                 speed NORMAL
 _ca5b43:
@@ -13872,7 +13872,7 @@ _ca5b43:
                 action HEAD_DOWN_DOWN
                 end
         wait_30f
-        sfx 165
+        sfx RUMBLE
         spc_cmd $82, $00, $00
         spc_cmd $82, $C0, $70
         wait_15f 10
@@ -13909,7 +13909,7 @@ _ca5b43:
         play_song CATASTROPHE
         shake ALL, 3, 0
         flash WHITE
-        sfx 18
+        sfx ALEXANDR_B
         obj_script NPC_1, ASYNC
                 action NPC_SPECIAL_2
                 end
@@ -13921,11 +13921,11 @@ _ca5b43:
                 action DEAD_HORZ
                 end
         shake ALL, 3, 0
-        sfx 18
+        sfx ALEXANDR_B
         call _ca5de7
         wait_1s
         shake ALL, 3, 0
-        sfx 18
+        sfx ALEXANDR_B
         flash WHITE
         call _ca5e01
         obj_script NPC_2, ASYNC
@@ -13965,7 +13965,7 @@ _ca5b43:
                 move UP, 1
                 end
         spc_cmd $82, $01, $A0
-        sfx 165
+        sfx RUMBLE
         shake ALL, 2, 2
         scroll_bg BG2, {-5, 8}, ALT
         wait_2s
@@ -14458,9 +14458,9 @@ _ca5fba:
                 action NEAR_FATAL
                 end
         wait_15f
-        sfx 184
+        sfx WHISTLE
         wait 2
-        sfx 184
+        sfx WHISTLE
         wait_15f
         show_obj NPC_12
         show_obj NPC_14
@@ -14486,7 +14486,7 @@ _ca5fba:
                 speed FAST
                 end
         wait_15f
-        sfx 40
+        sfx EVENT_JUMP
         wait_obj EDGAR
         hide_obj NPC_15
         sort_obj
@@ -14707,7 +14707,7 @@ _ca5fba:
                 end_loop
         pass_on LOCKE
         pass_on TERRA
-        sfx 165
+        sfx RUMBLE
         spc_cmd $82, $00, $C0
         obj_script NPC_5, ASYNC
                 anim_off
@@ -16082,7 +16082,7 @@ _ca6a48:
         mod_bg_tiles BG1, {29, 5}, {1, 2}
                 .byte $06
                 .byte $16
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         create_obj NPC_12
         show_obj NPC_12
         create_obj NPC_13
@@ -16583,7 +16583,7 @@ _ca6d63:
                 obj_script NPC_6
                         action WAVING_2_UP_FLIP
                         end
-                sfx 13
+                sfx MISS
                 end_loop
         obj_script NPC_6
                 move UP_LEFT
@@ -16605,7 +16605,7 @@ _ca6d63:
                 obj_script NPC_7
                         action WAVING_2_UP
                         end
-                sfx 13
+                sfx MISS
                 end_loop
         obj_script NPC_7
                 move UP_RIGHT
@@ -16625,7 +16625,7 @@ _ca6d63:
                 dir DOWN
                 end
         wait_45f
-        sfx SFX::KEFKA_LAUGH
+        sfx KEFKA_LAUGH
         loop 8
                 obj_script NPC_5
                         action LAUGHING_1
@@ -17710,7 +17710,7 @@ _ca71d9:
                 speed NORMAL
                 move UP, 1
                 end
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         obj_script NPC_1, ASYNC
                 pos {28, 4}
                 move UP, 6
@@ -18034,7 +18034,7 @@ _ca7674:
         if_switch $00AE=1, EventReturn
         switch $00AE=1
         spc_cmd $82, $00, $40
-        sfx 6
+        sfx QUAKE
         wait_sfx
         spc_cmd $82, $00, $FF
         return
@@ -18042,7 +18042,7 @@ _ca7688:
         if_switch $00AF=1, EventReturn
         switch $00AF=1
         spc_cmd $82, $00, $80
-        sfx 6
+        sfx QUAKE
         wait_sfx
         spc_cmd $82, $00, $FF
         return
@@ -18050,7 +18050,7 @@ _ca769c:
         if_switch $00B0=1, EventReturn
         switch $00B0=1
         spc_cmd $82, $00, $C0
-        sfx 6
+        sfx QUAKE
         dlg DLG_406
                 ; LOCKE: What IS that noise?
         wait_sfx
@@ -18419,7 +18419,7 @@ _ca789f:
                 move LEFT, 4
                 move UP, 2
                 end
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         mod_bg_tiles BG1, {77, 15}, {1, 2}
                 .byte $04
                 .byte $14
@@ -18460,7 +18460,7 @@ _ca78dc:
                 speed FAST
                 move RIGHT, 7
                 end
-        sfx 96
+        sfx EVENT_HIT
         shake ALL, 3, 0
         obj_script NPC_5
                 action SURPRISED
@@ -18498,7 +18498,7 @@ _ca7913:
         choice _ca7935, EventReturn
         return
 _ca7935:
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         call _caecf8
         switch $010D=1
         return
@@ -18670,7 +18670,7 @@ _ca7a71:
         set_script_mode EVENT
 
 _ca7a8d:
-        sfx 217
+        sfx CHOCOBO
         return
 _ca7a90:
         if_switch $00A4=1, _ca7b2c
@@ -18908,7 +18908,7 @@ _ca7c11:
                 dir DOWN
                 end
         wait_30f
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         call _caed21
         obj_script NPC_5
                 move UP_RIGHT
@@ -18921,7 +18921,7 @@ _ca7c28:
                 ; Can't fool me!
         fade_out
         wait_fade
-        sfx 61
+        sfx THUNDARA
         wait_4s
         call _ca85ba
         return
@@ -20683,7 +20683,7 @@ _ca86a4:
                 wait 6
                 action DEAD_HORZ
                 end
-        sfx 199
+        sfx SFX_199
         wait_45f
         dlg DLG_383, BOTTOM
                 ; GUARD: I'd hate to be in your shoes tomorrow!
@@ -20780,7 +20780,7 @@ _ca87e7:
                 end
         wait_1s
         wait_obj CAMERA
-        sfx 40
+        sfx EVENT_JUMP
         obj_script LOCKE
                 speed FAST
                 action ARMS_UP_DOWN
@@ -20815,7 +20815,7 @@ _ca880f:
         obj_script NPC_3, ASYNC
                 dir LEFT
                 end
-        sfx 51
+        sfx PUNCH
         obj_script NPC_1
                 action HIT
                 wait 8
@@ -20861,7 +20861,7 @@ _ca8842:
         obj_script LOCKE, ASYNC
                 dir UP
                 end
-        sfx 199
+        sfx SFX_199
         obj_script NPC_1
                 action DEAD_HORZ
                 wait 10
@@ -21081,7 +21081,7 @@ _ca89af:
                 dir UP
                 end
         shake ALL, 3, 1
-        sfx 165
+        sfx RUMBLE
         wait_15f 10
         dlg DLG_404
                 ; LOCKE: Huh?
@@ -21240,7 +21240,7 @@ _ca8ac4:
         switch $01F0=1
         player_ctrl_on
         call _caee5a
-        sfx 234
+        sfx DRAINING_WATER
         scroll_bg BG3, {0, -8}, ALT
         loop 31
                 mod_bg_pal DEC, {RED, GREEN, BLUE}, 3, {5, 7}
@@ -21662,7 +21662,7 @@ _ca8ef0:
                 move LEFT, 5
                 move UP, 2
                 end
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         mod_bg_tiles BG1, {41, 46}, {1, 2}
                 .byte $04
                 .byte $14
@@ -21927,7 +21927,7 @@ _ca9009:
                 action HIT_FLIP
                 move LEFT, 4
                 end
-        sfx 219
+        sfx SFX_219
         obj_script CYAN
                 speed SLOW
                 jump_high
@@ -22715,7 +22715,7 @@ _ca951d:
 _ca9531:
         take_gil 1000
         if_switch $01BE=1, _cb69ff
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         dlg DLG_1064
                 ; Purchased Rust-Rid!
         switch $01DB=1
@@ -23035,16 +23035,16 @@ _ca971a:
 _ca9725:
         shake ALL, 1, 1
         wait_30f
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         call _cad067
         wait_15f
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         call _cad079
         wait_15f
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         call _cad08b
         wait_15f
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         call _cad09d
         wait_15f
         shake ALL, 0, 2
@@ -23148,7 +23148,7 @@ _ca9749:
                 end
         wait_90f
         create_obj NPC_2
-        sfx 70
+        sfx PRE_GENJU_B
         loop 6
                 hide_obj NPC_2
                 sort_obj
@@ -23212,7 +23212,7 @@ _ca9749:
                 ; RAMUH: You call her TERRA_
                 ; _TERRA?? How odd_
         call _caacbe, 2
-        sfx 5
+        sfx ULTIMA
         wait_45f
         loop 5
                 obj_script NPC_1
@@ -23256,7 +23256,7 @@ _ca9749:
                 wait 3
                 dir UP
                 end
-        sfx 195
+        sfx ESPER_TERRA_ZOZO
         obj_script NPC_1
                 layer 0
                 jump_low
@@ -23303,16 +23303,16 @@ _ca9749:
                 wait 8
                 action DEAD_HORZ
                 end
-        sfx 195
+        sfx ESPER_TERRA_ZOZO
         wait_30f
-        sfx 195
+        sfx ESPER_TERRA_ZOZO
         wait_30f
-        sfx 195
+        sfx ESPER_TERRA_ZOZO
         obj_script SLOT_1
                 jump_high
                 dir DOWN
                 end
-        sfx 195
+        sfx ESPER_TERRA_ZOZO
         obj_script SLOT_1, ASYNC
                 action SURPRISED
                 anim_off
@@ -23321,7 +23321,7 @@ _ca9749:
                 anim_on
                 end
         wait 6
-        sfx 195
+        sfx ESPER_TERRA_ZOZO
         obj_script SLOT_2, ASYNC
                 dir UP
                 end
@@ -23754,7 +23754,7 @@ _ca9749:
         obj_script SLOT_4, ASYNC
                 dir UP
                 end
-        sfx 98
+        sfx MAGITEK_BEAM
         call _cad033, 4
         wait_obj CAMERA
         wait_15f
@@ -23763,7 +23763,7 @@ _ca9749:
         create_obj NPC_5
         create_obj NPC_6
         sort_obj
-        sfx 109
+        sfx MAGICITE
         obj_script NPC_4, ASYNC
                 pos {82, 6}
                 end
@@ -23825,12 +23825,12 @@ _ca9749:
                 wait 6
                 action RAMUH_STAFF_RAISED
                 end
-        sfx 196
+        sfx SFX_196
         call _cad01b
         wait_15f 10
         call _cad021
         wait_2s
-        sfx 80
+        sfx SHOCK_B
         obj_script CAMERA, ASYNC
                 speed FAST
                 move LEFT, 2
@@ -24029,7 +24029,7 @@ _ca9d14:
         sort_obj
         wait_45f
         loop 4
-                sfx 0
+                sfx DEFAULT
                 loop 18
                         mod_sprite_pal INC, {RED, GREEN, BLUE}, 3, {32, 47}
                         end_loop
@@ -25459,7 +25459,7 @@ _caa4e0:
                 wait 2
                 action NPC_HEAD_DOWN_DOWN
                 end
-        sfx 51
+        sfx PUNCH
         obj_script NPC_1
                 action NPC_SPECIAL_2
                 end
@@ -25480,7 +25480,7 @@ _caa4e0:
         wait_15f 15
         scroll_bg BG3, {0, 0}, ALT
         scroll_bg BG1, {0, 0}, ALT
-        sfx 237
+        sfx SFX_237
         shake ALL, 3, 0
         shake ALL, 0, 2
         wait_2s
@@ -25865,7 +25865,7 @@ _caa7f5:
                 hide_obj
                 end
         sort_obj
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         obj_script SLOT_1
                 action CASTING_1_FLIP
                 end
@@ -26540,7 +26540,7 @@ _caac3d:
         load_map ZOZO_EXT, {57, 45}, RIGHT, {ASYNC, Z_UPPER, STARTUP_EVENT}
         return
 _caac91:
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         hide_obj NPC_4
         sort_obj
         dlg DLG_1134
@@ -26552,7 +26552,7 @@ _caac91:
         set_b_switch $43
         return
 _caaca0:
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         hide_obj NPC_5
         sort_obj
         dlg DLG_1135
@@ -26564,7 +26564,7 @@ _caaca0:
         set_b_switch $43
         return
 _caacaf:
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         hide_obj NPC_6
         sort_obj
         dlg DLG_1136
@@ -27179,7 +27179,7 @@ _caaf9c:
                 action DEAD_HORZ
                 end
         wait_30f
-        sfx 219
+        sfx SFX_219
         shake ALL, 3, 0
         wait_90f
         obj_script CELES
@@ -27204,7 +27204,7 @@ _caaf9c:
                 move UP, 1
                 action WAVING_1_UP
                 end
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         mod_bg_tiles BG1, {82, 32}, {1, 2}
                 .byte $06
                 .byte $16
@@ -27920,7 +27920,7 @@ _cab484:
                 switch $01B0=0
                 switch $01B4=0
                 goto EventReturn
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         mod_bg_tiles BG1, {120, 25}, {1, 1}
                 .byte $87
         switch $0355=0
@@ -27930,11 +27930,11 @@ _cab497:
                 switch $01B0=0
                 switch $01B4=0
                 goto EventReturn
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         mod_bg_tiles BG1, {118, 25}, {1, 1}
                 .byte $87
         wait_15f
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         mod_bg_tiles BG1, {118, 27}, {1, 1}, ASYNC
                 .byte $01
         mod_bg_tiles BG2, {118, 28}, {1, 2}, ASYNC
@@ -27950,7 +27950,7 @@ _cab497:
                         end
                 end_loop
         wait_15f
-        sfx SFX::FALLING
+        sfx FALLING
         lock_camera
         obj_script SLOT_1, ASYNC
                 layer 3
@@ -28036,7 +28036,7 @@ _cab497:
                 end
         fade_in
         wait_1s
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         mod_bg_tiles BG1, {65, 38}, {3, 2}
                 .byte $08,$09,$0A
                 .byte $18,$19,$1A
@@ -28068,7 +28068,7 @@ _cab570:
                 switch $01B0=0
                 switch $01B4=0
                 goto EventReturn
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         mod_bg_tiles BG1, {117, 25}, {1, 1}
                 .byte $86
         load_map OPERA_HOUSE_STAGE_LIGHTS_OUT, {16, 37}, UP, {Z_UPPER, NO_FADE_IN, STARTUP_EVENT}
@@ -28121,7 +28121,7 @@ _cab570:
                 mod_bg_pal DEC, {RED, GREEN}, 3
                 end_loop
         wait_30f
-        sfx 200
+        sfx SFX_200
         obj_script NPC_1, ASYNC
                 pos {14, 34}
 _cab5cf:
@@ -28132,7 +28132,7 @@ _cab5cf:
                 branch _cab5cf
                 end
         wait 40
-        sfx 200
+        sfx SFX_200
         obj_script NPC_12, ASYNC
                 pos {18, 38}
 _cab5e1:
@@ -28143,7 +28143,7 @@ _cab5e1:
                 branch _cab5e1
                 end
         wait 24
-        sfx 200
+        sfx SFX_200
         obj_script NPC_5, ASYNC
                 pos {16, 35}
 _cab5f3:
@@ -28154,7 +28154,7 @@ _cab5f3:
                 branch _cab5f3
                 end
         wait 8
-        sfx 200
+        sfx SFX_200
         obj_script NPC_10, ASYNC
                 pos {18, 37}
 _cab605:
@@ -28165,7 +28165,7 @@ _cab605:
                 branch _cab605
                 end
         wait 3
-        sfx 200
+        sfx SFX_200
         obj_script NPC_3, ASYNC
                 pos {18, 34}
 _cab617:
@@ -28176,7 +28176,7 @@ _cab617:
                 branch _cab617
                 end
         wait 1
-        sfx 200
+        sfx SFX_200
         obj_script NPC_4, ASYNC
                 pos {15, 35}
 _cab629:
@@ -28187,7 +28187,7 @@ _cab629:
                 branch _cab629
                 end
         wait 10
-        sfx 200
+        sfx SFX_200
         obj_script NPC_9, ASYNC
                 pos {17, 37}
 _cab63b:
@@ -28198,7 +28198,7 @@ _cab63b:
                 branch _cab63b
                 end
         wait 11
-        sfx 200
+        sfx SFX_200
         obj_script NPC_7, ASYNC
                 pos {14, 37}
 _cab64d:
@@ -28209,7 +28209,7 @@ _cab64d:
                 branch _cab64d
                 end
         wait 8
-        sfx 200
+        sfx SFX_200
         obj_script NPC_8, ASYNC
                 pos {15, 37}
 _cab65f:
@@ -28220,7 +28220,7 @@ _cab65f:
                 branch _cab65f
                 end
         wait 4
-        sfx 200
+        sfx SFX_200
         obj_script NPC_14, ASYNC
                 pos {16, 39}
 _cab671:
@@ -28231,7 +28231,7 @@ _cab671:
                 branch _cab671
                 end
         wait 8
-        sfx 200
+        sfx SFX_200
         obj_script NPC_2, ASYNC
                 pos {15, 34}
 _cab683:
@@ -28242,7 +28242,7 @@ _cab683:
                 branch _cab683
                 end
         wait 1
-        sfx 200
+        sfx SFX_200
         obj_script NPC_6, ASYNC
                 pos {18, 35}
 _cab695:
@@ -28253,7 +28253,7 @@ _cab695:
                 branch _cab695
                 end
         wait 2
-        sfx 200
+        sfx SFX_200
         obj_script NPC_11, ASYNC
                 pos {14, 38}
 _cab6a7:
@@ -28264,7 +28264,7 @@ _cab6a7:
                 branch _cab6a7
                 end
         wait 3
-        sfx 200
+        sfx SFX_200
         obj_script NPC_13, ASYNC
                 pos {19, 38}
 _cab6b9:
@@ -28308,7 +28308,7 @@ _cab6fb:
                 switch $01B0=0
                 switch $01B4=0
                 goto EventReturn
-        sfx SFX::DOG_BARK
+        sfx DOG_BARK
         mod_bg_tiles BG1, {116, 25}, {1, 1}
                 .byte $87
         wait 8
@@ -28852,7 +28852,7 @@ _caba19:
                 move RIGHT, 1
                 end
         fade_out_song $80
-        sfx SFX::FALLING
+        sfx FALLING
         obj_script NPC_14, ASYNC
                 speed FASTER
                 move DOWN, 8
@@ -29457,7 +29457,7 @@ _cabd97:
         spc_cmd $84, $00, $00
         spc_cmd $85, $00, $00
         wait_2s
-        sfx 200
+        sfx SFX_200
         wait_1s
         return
 _cabdaf:
@@ -29469,7 +29469,7 @@ _cabdaf:
         fade_out
         wait_fade
 _cabdba:
-        sfx 221
+        sfx OPERA_FAIL
         wait_2s
         char_party LOCKE, 1
         char_party CELES, 1
@@ -29736,7 +29736,7 @@ _cabf4b:
                 action SURPRISED
                 end
         loop 4
-                sfx 13
+                sfx MISS
                 obj_script NPC_8, ASYNC
                         dir DOWN
                         end
@@ -29766,7 +29766,7 @@ _cabf4b:
                 end
         wait_30f
         lock_camera
-        sfx SFX::FALLING
+        sfx FALLING
         obj_script NPC_8, ASYNC
                 action NPC_SPECIAL_2
                 speed FASTER
@@ -29837,7 +29837,7 @@ _cabf4b:
                 move DOWN, 8
                 move DOWN, 4
                 end
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         shake ALL, 3, 0
         obj_script NPC_3, ASYNC
                 speed SLOW
@@ -29980,7 +29980,7 @@ _cabf4b:
                 end
         dlg DLG_1246
                 ; LOCKE: I, LOCKE, the world's premier adventurer, will save her!
-        sfx 208
+        sfx APPLAUSE
         wait_30f
         obj_script NPC_18
                 action NPC_SPECIAL_2
@@ -30008,7 +30008,7 @@ _cabf4b:
                 end
         dlg DLG_1248
                 ; ULTROS: Silence! You are in the presence of octopus royalty! A lowborn thug like you could never defeat me!
-        sfx 208
+        sfx APPLAUSE
         wait_45f
         obj_script NPC_18, ASYNC
                 move LEFT_DOWN_DOWN
@@ -30058,7 +30058,7 @@ _cac128:
                 dir DOWN
                 end
         wait_1s
-        sfx 208
+        sfx APPLAUSE
         loop 12
                 obj_script SLOT_1
                         action LAUGHING_1
@@ -30119,7 +30119,7 @@ _cac128:
                 end_loop
         dlg DLG_1251, TEXT_ONLY
                 ; What a performance!!
-        sfx SFX::FALLING
+        sfx FALLING
         obj_gfx CELES, CELES
         obj_pal CELES, CELES
         char_party CELES, 1
@@ -30141,7 +30141,7 @@ _cac128:
                 move DOWN, 6
                 action NEAR_FATAL_FLIP
                 end
-        sfx 181
+        sfx JUMP_LAND
         obj_script NPC_22
                 anim_on
                 wait 6
@@ -30225,7 +30225,7 @@ _cac2e2:
                 move LEFT_UP_UP, 4
                 anim_on
                 end
-        sfx 24
+        sfx DRAIN
         obj_script SLOT_1
                 wait 2
                 move UP, 2
@@ -30507,7 +30507,7 @@ _cac4b0:
         obj_script LOCKE
                 action HEAD_TURNED
                 end
-        sfx 94
+        sfx EL_NINO
         loop 2
                 loop 18
                         mod_sprite_pal INC, {RED, GREEN, BLUE}, 3, {96, 111}
@@ -31560,7 +31560,7 @@ _cacd5b:
         create_obj NPC_2
         show_obj NPC_2
         sort_obj
-        sfx 174
+        sfx OVERCAST
         obj_script NPC_1, ASYNC
                 dir DOWN
                 wait 2
@@ -31585,7 +31585,7 @@ _cacd5b:
                 end
         call _cacdd4, 3
         delete_obj NPC_2
-        sfx 174
+        sfx OVERCAST
         wait_15f 15
         obj_script NPC_1, ASYNC
                 move UP, 1
@@ -31610,7 +31610,7 @@ _cacd5b:
         switch $0024=1
         return
 _cacdd4:
-        sfx 173
+        sfx SFX_173
         wait_15f 11
         return
 _cacdd9:
@@ -31688,7 +31688,7 @@ _cacdd9:
                 wait 4
                 end_loop
         wait_obj NPC_1
-        sfx 39
+        sfx STARLET
         dlg DLG_462, TEXT_ONLY
                 ; CLYDE: Great train robbers of the century_
                 ; SHADOW_?
@@ -31716,7 +31716,7 @@ _cace51:
                 mod_sprite_pal INC, {RED, GREEN, BLUE}, 0, 17
                 end_loop
         wait_obj NPC_1
-        sfx 39
+        sfx STARLET
         dlg DLG_463, TEXT_ONLY
                 ; CLYDE: Open your eyes!
                 ; BARAM: I'm scared_hack, cough_
@@ -31764,7 +31764,7 @@ _cace51:
                 speed NORMAL
                 move DOWN, 2
                 end
-        sfx 39
+        sfx STARLET
         dlg DLG_466, TEXT_ONLY
                 ; BARAM: Before you go_
                 ; You have to use your knife_
@@ -31793,7 +31793,7 @@ _cace51:
                 speed FAST
                 move DOWN, 4
                 end
-        sfx 39
+        sfx STARLET
         dlg DLG_469, TEXT_ONLY
                 ; BARAM: Clyde!!!
         wait_15f 8
@@ -31809,7 +31809,7 @@ _cace51:
         loop 16
                 mod_bg_pal DEC, {RED, GREEN, BLUE}, 0
                 end_loop
-        sfx 174
+        sfx OVERCAST
         dlg DLG_471, TEXT_ONLY
                 ; BARAM: Clyde!
                 ; How dare you!?
@@ -31837,7 +31837,7 @@ _cacefe:
                         wait 2
                         end
                 end_loop
-        sfx SFX::DOG_BARK
+        sfx DOG_BARK
         obj_script NPC_5
                 dir LEFT
                 wait 4
@@ -31847,9 +31847,9 @@ _cacefe:
         obj_script NPC_7
                 move LEFT, 8
                 end
-        sfx SFX::DOG_BARK
+        sfx DOG_BARK
         wait_15f
-        sfx SFX::DOG_BARK
+        sfx DOG_BARK
         wait_2s
         obj_script NPC_6
                 move RIGHT, 3
@@ -31864,9 +31864,9 @@ _cacefe:
         obj_script NPC_7, ASYNC
                 move RIGHT, 8
                 end
-        sfx SFX::DOG_BARK
+        sfx DOG_BARK
         wait_30f
-        sfx SFX::DOG_BARK
+        sfx DOG_BARK
         wait_90f
         wait_obj NPC_7
         obj_script NPC_5
@@ -31877,7 +31877,7 @@ _cacefe:
                 ; CLYDE: Where_am_?
                 ; A small village called Thama_
                 ; Hang in there!
-        sfx SFX::DOG_BARK
+        sfx DOG_BARK
         obj_script NPC_6
                 move RIGHT, 1
                 end
@@ -32190,25 +32190,25 @@ _cad4be:
 _cad52b:
         if_switch $01F0=1, EventReturn
         switch $01F0=1
-        sfx 25
+        sfx FIRAGA
         call _cadb2b
         return
 _cad53a:
         if_switch $01F1=1, EventReturn
         switch $01F1=1
-        sfx 25
+        sfx FIRAGA
         call _cadb46
         wait_15f
-        sfx 25
+        sfx FIRAGA
         call _cadb6b
         return
 _cad550:
         if_switch $01F2=1, EventReturn
         switch $01F2=1
-        sfx 25
+        sfx FIRAGA
         call _cadb96
         wait_15f
-        sfx 25
+        sfx FIRAGA
         call _cadba3
         return
 _cad566:
@@ -32220,7 +32220,7 @@ _cad566:
                 speed FAST
                 move DOWN, 2
                 end
-        sfx 48
+        sfx GRAND_TRAIN
         hide_obj SLOT_1
         sort_obj
         return
@@ -32306,21 +32306,21 @@ _cad61d:
 _cad62f:
         if_switch $01F5=1, EventReturn
         switch $01F5=1
-        sfx 25
+        sfx FIRAGA
         call _cadbad
         wait_15f
-        sfx 25
+        sfx FIRAGA
         call _cadbbc
         return
 _cad645:
         if_switch $01F6=1, EventReturn
         switch $01F6=1
-        sfx 25
+        sfx FIRAGA
         call _cadbcd
         wait_15f
         call _cadbec
         wait_15f
-        sfx 25
+        sfx FIRAGA
         call _cadc05
         return
 _cad660:
@@ -32530,17 +32530,17 @@ _cad876:
 _cad888:
         if_switch $01F7=1, EventReturn
         lock_camera
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         call _cadc1e
         obj_script CAMERA
                 speed NORMAL
                 move DOWN, 5
                 end
         switch $01F7=1
-        sfx 25
+        sfx FIRAGA
         call _cadc26
         wait_15f
-        sfx 25
+        sfx FIRAGA
         call _cadc42
         obj_script CAMERA
                 move UP, 5
@@ -32550,7 +32550,7 @@ _cad888:
 _cad8af:
         if_switch $01F8=1, EventReturn
         lock_camera
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         call _cadc5e
         obj_script CAMERA
                 speed NORMAL
@@ -32558,7 +32558,7 @@ _cad8af:
                 move DOWN, 3
                 end
         switch $01F8=1
-        sfx 25
+        sfx FIRAGA
         call _cadc66
         obj_script CAMERA
                 move UP, 8
@@ -32569,19 +32569,19 @@ _cad8af:
 _cad8d1:
         if_switch $01F9=1, EventReturn
         lock_camera
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         call _cadcc1
         obj_script CAMERA
                 speed NORMAL
                 move RIGHT_RIGHT_UP, 2
                 end
         switch $01F9=1
-        sfx 25
+        sfx FIRAGA
         call _cadcc8
         wait 10
         call _cadcde
         wait 10
-        sfx 25
+        sfx FIRAGA
         call _cadcf4
         wait 10
         call _cadd04
@@ -32593,7 +32593,7 @@ _cad8d1:
 _cad907:
         if_switch $01FB=1, EventReturn
         switch $01FB=1
-        sfx 25
+        sfx FIRAGA
         call _cadd14
         return
 _cad916:
@@ -32622,7 +32622,7 @@ _cad916:
 _cad940:
         if_switch $01B5=1, EventReturn
         lock_camera
-        sfx 48
+        sfx GRAND_TRAIN
         obj_script SLOT_1
                 action ARMS_UP_DOWN
                 anim_off
@@ -33244,7 +33244,7 @@ _cadddd:
         obj_script NPC_13
                 dir DOWN
                 end
-        sfx 24
+        sfx DRAIN
         obj_script NPC_17, ASYNC
                 pos {0, 0}
                 end
@@ -33343,7 +33343,7 @@ _cadecb:
                 end
         dlg DLG_2141, BOTTOM
                 ; KEFKA: Kill the others and we'll overlook your treachery!
-        sfx SFX::KEFKA_LAUGH
+        sfx KEFKA_LAUGH
         loop 15
                 obj_script NPC_2
                         action LAUGHING_1
@@ -33469,7 +33469,7 @@ _cadecb:
                 anim_off
                 move UP, 1
                 end
-        sfx SFX::SWORD
+        sfx SWORD
         obj_script CELES, ASYNC
                 move UP, 1
                 end
@@ -33492,7 +33492,7 @@ _cadecb:
                 dir UP
                 end
         wait_2s
-        sfx 199
+        sfx SFX_199
         obj_script NPC_2
                 action DEAD_HORZ
                 wait 16
@@ -33581,7 +33581,7 @@ _cadecb:
                 action NEAR_FATAL
                 end
         wait_30f
-        sfx 80
+        sfx SHOCK_B
         shake ALL, 2, 0
         flash WHITE
         wait_15f
@@ -33686,7 +33686,7 @@ _cadecb:
         obj_script NPC_2
                 action CASTING_1
                 end
-        sfx SFX::FALLING
+        sfx FALLING
         obj_script NPC_13
                 action NPC_SPECIAL_1
                 speed FAST
@@ -33722,7 +33722,7 @@ _cadecb:
                 action JUMPING
                 end
         wait_30f
-        sfx 51
+        sfx PUNCH
         obj_script NPC_2, ASYNC
                 dir DOWN
                 wait 1
@@ -33757,7 +33757,7 @@ _cadecb:
                 dir DOWN
                 speed SLOWER
                 end
-        sfx 6
+        sfx QUAKE
         obj_script NPC_2, ASYNC
                 move LEFT_DOWN_DOWN
                 end
@@ -33805,7 +33805,7 @@ _cae13a:
                 move LEFT, 2
                 speed SLOWER
                 end
-        sfx 6
+        sfx QUAKE
         obj_script NPC_2, ASYNC
                 move DOWN_RIGHT
                 end
@@ -33830,7 +33830,7 @@ _cae13a:
                 speed SLOWER
                 end
         wait_30f
-        sfx 6
+        sfx QUAKE
         obj_script NPC_2, ASYNC
                 move LEFT_DOWN_DOWN
                 end
@@ -33854,7 +33854,7 @@ _cae13a:
                 anim_off
                 speed SLOWER
                 end
-        sfx 6
+        sfx QUAKE
         obj_script NPC_2, ASYNC
                 move DOWN_RIGHT
                 end
@@ -33898,7 +33898,7 @@ _cae1cd:
         pass_off NPC_12
         pass_off CELES
         wait_1s
-        sfx 184
+        sfx WHISTLE
         wait_45f
         obj_script NPC_2
                 dir RIGHT
@@ -33935,7 +33935,7 @@ _cae1cd:
                 speed SLOW
                 move LEFT, 3
                 end
-        sfx 24
+        sfx DRAIN
         obj_script NPC_12, ASYNC
                 speed FAST
                 action WAVING_1_DOWN
@@ -33969,7 +33969,7 @@ _cae1cd:
                 speed SLOWER
                 end
         wait_15f 5
-        sfx 6
+        sfx QUAKE
         obj_script NPC_12, ASYNC
                 move RIGHT_UP_UP
                 end
@@ -34003,7 +34003,7 @@ _cae1cd:
                 anim_off
                 action READY_FLIP
                 end
-        sfx 6
+        sfx QUAKE
         obj_script NPC_12, ASYNC
                 move RIGHT, 1
                 end
@@ -34019,12 +34019,12 @@ _cae1cd:
         obj_script NPC_8
                 move RIGHT, 1
                 end
-        sfx 25
+        sfx FIRAGA
         call _cad033, 2
         dlg DLG_2158, BOTTOM
                 ; KEFKA: Noooo!
         wait_1s
-        sfx 88
+        sfx SLEEP
         obj_script NPC_16, ASYNC
                 move RIGHT_UP_UP, 3
                 pos {0, 0}
@@ -34095,13 +34095,13 @@ _cae1cd:
                 end
         call _cad033
         loop 2
-                sfx 80
+                sfx SHOCK_B
                 mod_sprite_pal ADD, {RED, GREEN, BLUE}, 3, {112, 127}
                 wait 4
                 mod_sprite_pal RESTORE_ALT, {RED, GREEN, BLUE}, 3, {112, 127}
                 wait 4
                 end_loop
-        sfx 80
+        sfx SHOCK_B
         obj_script NPC_14, ASYNC
                 speed FASTER
                 pos {60, 5}
@@ -34180,7 +34180,7 @@ _cae37f:
                 ; Count on it!
                 ; KEFKA: You can't escape me!!
         wait_30f
-        sfx 38
+        sfx IFRIT
         call _cad033, 2
         wait_45f
         loop 31
@@ -34243,7 +34243,7 @@ _cae414:
         stop_timer 0
         stop_timer 2
         lock_camera
-        sfx 165
+        sfx RUMBLE
         shake ALL, 3, 1
         obj_script SLOT_1
                 action SURPRISED
@@ -34261,7 +34261,7 @@ _cae414:
         call GameOver
         return
 _cae437:
-        sfx 24
+        sfx DRAIN
         obj_script NPC_17
                 pos {58, 4}
                 move RIGHT_RIGHT_DOWN
@@ -34282,7 +34282,7 @@ _cae437:
                 end
         wait_15f
 _cae453:
-        sfx 24
+        sfx DRAIN
         obj_script NPC_18
                 pos {61, 3}
                 move DOWN_LEFT
@@ -34303,7 +34303,7 @@ _cae453:
                 end
         return
 _cae46f:
-        sfx 5
+        sfx ULTIMA
         loop 31
                 mod_sprite_pal INC, {RED, GREEN, BLUE}, 3, {112, 127}
                 end_loop
@@ -34313,7 +34313,7 @@ _cae46f:
         return
 _cae480:
         if_switch $01F0=1, EventReturn
-        sfx 18
+        sfx ALEXANDR_B
         call _cae580
         obj_script SLOT_1
                 speed NORMAL
@@ -34338,10 +34338,10 @@ _cae49d:
                 move RIGHT_DOWN_DOWN, 2
                 move DOWN_RIGHT
                 end
-        sfx 18
+        sfx ALEXANDR_B
         call _cad033, 2
         call _cae5cc
-        sfx 6
+        sfx QUAKE
         scroll_bg BG2, {0, 2}, ALT
         wait_45f
         scroll_bg BG2, {2, -16}, ALT
@@ -34360,7 +34360,7 @@ _cae4d4:
         return
 _cae4da:
         if_switch $01F2=1, EventReturn
-        sfx 18
+        sfx ALEXANDR_B
         call _cad033
         call _cae703
         obj_script SLOT_1
@@ -34372,10 +34372,10 @@ _cae4da:
         return
 _cae4f4:
         if_switch $01F3=1, EventReturn
-        sfx 18
+        sfx ALEXANDR_B
         call _cad033
         call _cae721
-        sfx 6
+        sfx QUAKE
         scroll_bg BG2, {0, 6}, ALT
         wait_30f
         scroll_bg BG2, {4, -36}, ALT
@@ -34385,16 +34385,16 @@ _cae4f4:
         return
 _cae51a:
         if_switch $01F4=1, EventReturn
-        sfx 18
+        sfx ALEXANDR_B
         call _cae802
         switch $01F4=1
         return
 _cae529:
         if_switch $01F5=1, EventReturn
-        sfx 18
+        sfx ALEXANDR_B
         call _cad033
         call _cae810
-        sfx 6
+        sfx QUAKE
         scroll_bg BG2, {0, 3}, ALT
         wait_45f
         scroll_bg BG2, {-1, -32}, ALT
@@ -34403,17 +34403,17 @@ _cae529:
         return
 _cae54b:
         if_switch $01F6=1, EventReturn
-        sfx 18
+        sfx ALEXANDR_B
         call _cad033
         call _cae841
         switch $01F6=1
         return
 _cae55e:
         if_switch $01F7=1, EventReturn
-        sfx 18
+        sfx ALEXANDR_B
         call _cad033
         call _cae869
-        sfx 6
+        sfx QUAKE
         scroll_bg BG2, {0, -1}, ALT
         wait_45f
         scroll_bg BG2, {0, -8}, ALT
@@ -36292,7 +36292,7 @@ _caf5ef:
         if_switch $0246=0, _caf5fb
         load_map BLACKJACK_INT, {40, 16}, UP, {ASYNC, NO_FADE_IN, STARTUP_EVENT}
 _caf5fb:
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         fade_in 4
         player_ctrl_on
         return
@@ -37599,7 +37599,7 @@ _cafdcb:
         create_obj NPC_10
         show_obj NPC_5
         sort_obj
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         obj_script NPC_5
                 pos {9, 29}
                 dir DOWN
@@ -37997,7 +37997,7 @@ _cb0052:
                 move UP, 1
                 action WAVING_1_UP
                 end
-        sfx 154
+        sfx SFX_154
         obj_script SLOT_1
                 wait 2
                 dir UP
@@ -38098,7 +38098,7 @@ _cb0080:
                 move UP, 1
                 action WAVING_1_UP
                 end
-        sfx 154
+        sfx SFX_154
         obj_script NPC_5
                 wait 2
                 move LEFT, 1
@@ -38279,7 +38279,7 @@ _cb0106:
         fade_out_song $80
         wait_30f
         spc_cmd $83, $00, $14
-        sfx 154
+        sfx SFX_154
         spc_cmd $83, $00, $80
         obj_script NPC_6, ASYNC
                 dir LEFT
@@ -38376,7 +38376,7 @@ _cb0106:
                 dir DOWN
                 action NPC_SPECIAL_2
                 end
-        sfx 199
+        sfx SFX_199
         obj_script NPC_6, ASYNC
                 speed FAST
                 move LEFT, 4
@@ -38785,7 +38785,7 @@ _cb04b7:
                 layer 2
                 end
         shake SPRITES, 1, 0
-        sfx 206
+        sfx SPLASH
         obj_script SLOT_1
                 jump_high
                 move UP, 2
@@ -38813,7 +38813,7 @@ _cb04e6:
                 layer 2
                 end
         shake SPRITES, 1, 0
-        sfx 206
+        sfx SPLASH
         obj_script SLOT_1
                 jump_high
                 move UP, 2
@@ -38842,7 +38842,7 @@ _cb051c:
         sort_obj
         hide_obj NPC_1
         call _cb050f
-        sfx 206
+        sfx SPLASH
         shake SPRITES, 1, 0
         call _cb2e2b
         wait_30f
@@ -38873,7 +38873,7 @@ _cb055c:
         sort_obj
         hide_obj NPC_2
         call _cb050f
-        sfx 206
+        sfx SPLASH
         shake SPRITES, 1, 0
         call _cb2e2b
         wait_30f
@@ -39334,7 +39334,7 @@ _cb0869:
                 move DOWN, 8
                 move DOWN, 2
                 end
-        sfx 206
+        sfx SPLASH
         obj_script CAMERA
                 speed NORMAL
                 move DOWN, 6
@@ -39693,7 +39693,7 @@ _cb0b07:
         return
 _cb0b10:
         if_switch $01B1=1, _cb0b2a
-        sfx SFX::DOG_BARK
+        sfx DOG_BARK
         obj_script SLOT_1, ASYNC
                 speed FAST
                 action SURPRISED
@@ -39710,7 +39710,7 @@ _cb0b10:
                 end
         return
 _cb0b2a:
-        sfx SFX::DOG_BARK
+        sfx DOG_BARK
         obj_script SLOT_1, ASYNC
                 speed FAST
                 action SURPRISED
@@ -40139,7 +40139,7 @@ _cb0d9b:
         return
 _cb0db3:
         if_switch $01B5=1, EventReturn
-        sfx SFX::DOG_BARK
+        sfx DOG_BARK
         switch $01B5=1
         return
 _cb0dbe:
@@ -40162,8 +40162,8 @@ _cb0dcc:
                 move UP, 2
                 anim_on
                 end
-        sfx 91
-        sfx 152
+        sfx STEAL
+        sfx SFX_152
         obj_script SLOT_1, ASYNC
                 dir LEFT
                 wait 1
@@ -40177,7 +40177,7 @@ _cb0dcc:
                 move LEFT, 2
                 move UP, 2
                 end
-        sfx SFX::DOG_BARK
+        sfx DOG_BARK
         dlg DLG_512
                 ; No! A sentry!
         obj_script NPC_11
@@ -40225,7 +40225,7 @@ _cb0e2d:
                 wait 1
                 action HEAD_DOWN_UP
                 end
-        sfx 152
+        sfx SFX_152
         obj_script SLOT_1, ASYNC
                 speed NORMAL
                 action HIT
@@ -40280,7 +40280,7 @@ _cb0e2d:
                 move LEFT, 5
                 wait 2
                 end
-        sfx 106
+        sfx JUMP
         obj_script NPC_12
                 speed NORMAL
                 layer 2
@@ -40301,7 +40301,7 @@ _cb0e2d:
                 wait 1
                 move DOWN, 2
                 end
-        sfx 106
+        sfx JUMP
         obj_script NPC_12
                 layer 2
                 jump_high
@@ -40360,7 +40360,7 @@ _cb0ef8:
         return
 _cb0f03:
         if_switch $01B0=0, EventReturn
-        sfx 106
+        sfx JUMP
         obj_script SLOT_1
                 layer 2
                 speed NORMAL
@@ -40376,7 +40376,7 @@ _cb0f19:
                 speed NORMAL
                 move DOWN, 1
                 end
-        sfx 106
+        sfx JUMP
         obj_script SLOT_1
                 layer 2
                 jump_high
@@ -41199,7 +41199,7 @@ _cb13eb:
         return
 _cb13ff:
         player_ctrl_on
-        sfx 71
+        sfx QUICK_A
         obj_script NPC_3
                 speed FASTER
                 action READY_FLIP
@@ -41209,7 +41209,7 @@ _cb13ff:
                 move LEFT, 1
                 anim_on
                 end
-        sfx 71
+        sfx QUICK_A
         return
 _cb140f:
         if_switch $01B5=1, EventReturn
@@ -41272,7 +41272,7 @@ _cb1460:
         switch $01F3=0
         return
 _cb1473:
-        sfx 71
+        sfx QUICK_A
         obj_script NPC_3
                 speed FASTER
                 move RIGHT, 1
@@ -41283,7 +41283,7 @@ _cb1473:
                 anim_on
                 dir RIGHT
                 end
-        sfx 71
+        sfx QUICK_A
         return
 _cb1483:
         if_switch $01B3=1, _cb18b3
@@ -41764,7 +41764,7 @@ _cb1743:
         obj_script SABIN, ASYNC
                 move RIGHT, 1
                 end
-        sfx 40
+        sfx EVENT_JUMP
         obj_script CYAN
                 jump_high
                 move RIGHT, 2
@@ -41809,7 +41809,7 @@ _cb1743:
                 ; SABIN: Now listen!
                 ; Just use those levers located by your hands.
         pass_off SABIN
-        sfx 40
+        sfx EVENT_JUMP
         obj_script SABIN
                 move RIGHT, 2
                 jump_high
@@ -41832,7 +41832,7 @@ _cb1743:
                         move DOWN, 1
                         move LEFT, 1
                         end
-                sfx 120
+                sfx MAGITEK_STEP
                 end_loop
         unlock_camera
         switch $0432=1
@@ -41877,9 +41877,9 @@ _cb1743:
                         speed FAST
                         move DOWN, 1
                         end
-                sfx 120
+                sfx MAGITEK_STEP
                 end_loop
-        sfx 45
+        sfx MONSTER_DEATH
         obj_script NPC_12, ASYNC
                 speed FASTEST
                 jump_high
@@ -41895,7 +41895,7 @@ _cb1743:
                         speed FAST
                         move DOWN, 1
                         end
-                sfx 120
+                sfx MAGITEK_STEP
                 end_loop
         switch $0435=0
         delete_obj NPC_12
@@ -41941,34 +41941,34 @@ _cb1743:
                         speed FAST
                         move DOWN, 1
                         end
-                sfx 120
+                sfx MAGITEK_STEP
                 end_loop
-        sfx 45
+        sfx MONSTER_DEATH
         loop 8
                 obj_script SABIN
                         speed FAST
                         move DOWN, 1
                         end
-                sfx 120
+                sfx MAGITEK_STEP
                 end_loop
         obj_script SABIN
                 move LEFT, 1
                 end
-        sfx 120
+        sfx MAGITEK_STEP
         obj_script SABIN
                 move DOWN_LEFT
                 end
-        sfx 120
+        sfx MAGITEK_STEP
         loop 5
                 obj_script SABIN
                         move DOWN, 1
                         end
-                sfx 120
+                sfx MAGITEK_STEP
                 end_loop
         obj_script SABIN
                 move DOWN, 1
                 end
-        sfx 120
+        sfx MAGITEK_STEP
         set_status SABIN, MAGITEK
         set_status CYAN, MAGITEK
         set_case PARTY_CHARS
@@ -42008,7 +42008,7 @@ _cb18b3:
                 action DEAD_HORZ
                 move DOWN, 2
                 end
-        sfx 45
+        sfx MONSTER_DEATH
         dlg DLG_578
                 ; CYAN: Eeoooa!
                 ; Be you friend or enemy?!
@@ -42250,7 +42250,7 @@ _cb1a5b:
                 pos {35, 13}
                 dir UP
                 end
-        sfx 40
+        sfx EVENT_JUMP
         obj_script SABIN
                 speed FAST
                 jump_high
@@ -42284,7 +42284,7 @@ _cb1a5b:
                 pos {37, 13}
                 dir UP
                 end
-        sfx 40
+        sfx EVENT_JUMP
         obj_script CYAN
                 speed FAST
                 jump_high
@@ -42295,7 +42295,7 @@ _cb1a5b:
         pass_off SHADOW
         switch $0438=1
         create_obj NPC_15
-        sfx 40
+        sfx EVENT_JUMP
         vehicle SHADOW, NONE
         obj_script NPC_15
                 pos {36, 14}
@@ -42366,7 +42366,7 @@ _cb1b46:
         char_party LOCKE, 0
         fade_in 8
         wait_fade
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         switch $005C=1
         mod_bg_tiles BG1, {109, 39}, {1, 2}
                 .byte $04
@@ -42387,7 +42387,7 @@ _cb1b46:
                 action NEAR_FATAL
                 anim_on
                 end
-        sfx 199
+        sfx SFX_199
         wait_obj CELES
         wait_15f
         obj_script NPC_1
@@ -42403,9 +42403,9 @@ _cb1b46:
         mod_bg_tiles BG1, {109, 39}, {1, 2}
                 .byte $05
                 .byte $15
-        sfx 152
+        sfx SFX_152
         wait_45f
-        sfx 150
+        sfx WALL_SWITCH
         obj_script CELES
                 action SURPRISED
                 wait 4
@@ -42414,7 +42414,7 @@ _cb1b46:
                 move UP, 3
                 end
         loop 3
-                sfx 154
+                sfx SFX_154
                 obj_script CELES
                         action WAVING_2_UP
                         wait 1
@@ -42423,7 +42423,7 @@ _cb1b46:
                 end_loop
         wait_30f
         loop 4
-                sfx 154
+                sfx SFX_154
                 obj_script CELES
                         action WAVING_2_UP
                         wait 1
@@ -42443,7 +42443,7 @@ _cb1b46:
                 move DOWN, 3
                 end
         unlock_camera
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         obj_script CELES
                 action WINKING_DOWN
                 wait 4
@@ -42470,7 +42470,7 @@ _cb1b46:
                 action HEAD_DOWN_UP
                 end
         spc_cmd $83, $00, $5A
-        sfx 40
+        sfx EVENT_JUMP
         wait_15f 7
         if_switch $01A2=0, _cb1c1f
         obj_script CYAN
@@ -42488,12 +42488,12 @@ _cb1b46:
                 move DOWN, 1
                 anim_on
                 end
-        sfx 106
+        sfx JUMP
         wait_obj CYAN
         obj_script CYAN, ASYNC
                 action NEAR_FATAL
                 end
-        sfx 181
+        sfx JUMP_LAND
         wait_obj CYAN
         obj_script CYAN
                 wait 6
@@ -42525,12 +42525,12 @@ _cb1c37:
                 move DOWN, 1
                 anim_on
                 end
-        sfx 106
+        sfx JUMP
         wait_obj EDGAR
         obj_script EDGAR, ASYNC
                 action NEAR_FATAL
                 end
-        sfx 181
+        sfx JUMP_LAND
         wait_obj EDGAR
         obj_script EDGAR
                 wait 6
@@ -42565,12 +42565,12 @@ _cb1c79:
                 move DOWN, 1
                 anim_on
                 end
-        sfx 106
+        sfx JUMP
         wait_obj SABIN
         obj_script SABIN, ASYNC
                 action NEAR_FATAL
                 end
-        sfx 181
+        sfx JUMP_LAND
         wait_obj SABIN
         obj_script SABIN
                 wait 6
@@ -42597,12 +42597,12 @@ _cb1ca1:
                 move DOWN, 1
                 anim_on
                 end
-        sfx 106
+        sfx JUMP
         wait_obj GAU
         obj_script GAU, ASYNC
                 action NEAR_FATAL
                 end
-        sfx 181
+        sfx JUMP_LAND
         wait_obj GAU
         obj_script GAU
                 wait 6
@@ -42635,12 +42635,12 @@ _cb1cd5:
                 move DOWN, 1
                 anim_on
                 end
-        sfx 106
+        sfx JUMP
         wait_obj LOCKE
         obj_script LOCKE, ASYNC
                 action NEAR_FATAL
                 end
-        sfx 181
+        sfx JUMP_LAND
         spc_cmd $83, $00, $80
         wait_obj LOCKE
         wait_45f
@@ -42712,10 +42712,10 @@ _cb1cd5:
                 ; CELES: He's coming.
         wait_90f
         spc_cmd $83, $00, $C8
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         show_obj NPC_1
         wait_30f
-        sfx 152
+        sfx SFX_152
         spc_cmd $83, $00, $80
         obj_script NPC_1
                 speed FAST
@@ -43377,7 +43377,7 @@ _cb2103:
         show_obj NPC_2
         sort_obj
         pass_off NPC_2
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         obj_script NPC_2
                 speed FAST
                 move UP, 1
@@ -43388,13 +43388,13 @@ _cb2103:
                 speed FAST
                 move DOWN, 2
                 end
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         obj_script NPC_2
                 speed SLOW
                 jump_low
                 move LEFT, 1
                 end
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         wait_1s
         obj_script CELES, ASYNC
                 action HEAD_DOWN_LEFT
@@ -43505,7 +43505,7 @@ _cb21ca:
                 end
         show_obj NPC_2
         pass_off NPC_2
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         obj_script NPC_2
                 speed FAST
                 layer 3
@@ -43517,13 +43517,13 @@ _cb21ca:
                 speed FAST
                 move DOWN, 2
                 end
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         obj_script NPC_2
                 speed SLOW
                 jump_low
                 move RIGHT, 1
                 end
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         wait_1s
         obj_script NPC_1, ASYNC
                 action HEAD_DOWN_RIGHT
@@ -43568,7 +43568,7 @@ _cb224b:
         obj_script NPC_21, ASYNC
                 move DOWN, 1
                 end
-        sfx 30
+        sfx FENIX_DOWN
         flash BLUE
         wait_90f
         and_status SLOT_1, {MAGITEK, INTERCEPTOR}
@@ -43797,7 +43797,7 @@ _cb23d8:
                         wait 1
                         dir DOWN
                         end
-                sfx 71
+                sfx QUICK_A
                 end_loop
         obj_script NPC_1, ASYNC
                 action HEAD_DOWN_DOWN
@@ -43817,7 +43817,7 @@ _cb23d8:
                         dir DOWN
                         end
                 wait_15f
-                sfx 150
+                sfx WALL_SWITCH
                 end_loop
         wait_45f
         obj_script NPC_1, ASYNC
@@ -43825,7 +43825,7 @@ _cb23d8:
                 wait 12
                 dir DOWN
                 end
-        sfx 74
+        sfx CHAINSAW
         dlg DLG_1875, BOTTOM
                 ; CID: Wow, what a ship!
                 ; SETZER: That landing really messed up the engine. It'll take a while to fix_
@@ -43847,13 +43847,13 @@ _cb23d8:
                 end
         show_obj NPC_1
         wait_30f
-        sfx 71
+        sfx QUICK_A
         dlg DLG_1877, BOTTOM
                 ; CID: I'll help.
                 ; No machine can stump me!
-        sfx 71
+        sfx QUICK_A
         wait_30f
-        sfx 74
+        sfx CHAINSAW
         dlg DLG_1879, BOTTOM
                 ; SETZER: Don't touch anything!
         loop 2
@@ -43863,7 +43863,7 @@ _cb23d8:
                         dir DOWN
                         end
                 wait_15f
-                sfx 150
+                sfx WALL_SWITCH
                 end_loop
         obj_script NPC_1
                 action NEAR_FATAL
@@ -43886,7 +43886,7 @@ _cb23d8:
                 action HEAD_DOWN_DOWN
                 end
         loop 5
-                sfx 150
+                sfx WALL_SWITCH
                 wait_15f
                 end_loop
         dlg DLG_1880, BOTTOM
@@ -43934,13 +43934,13 @@ _cb23d8:
                         wait 1
                         dir DOWN
                         end
-                sfx 71
+                sfx QUICK_A
                 end_loop
         wait_1s
         obj_script NPC_1
                 action NEAR_FATAL
                 end
-        sfx 74
+        sfx CHAINSAW
         wait_30f
         loop 2
                 obj_script NPC_1
@@ -43949,7 +43949,7 @@ _cb23d8:
                         dir DOWN
                         end
                 wait_15f
-                sfx 150
+                sfx WALL_SWITCH
                 end_loop
         party_chars TERRA, LOCKE
         call _cac6ac
@@ -43966,10 +43966,10 @@ _cb23d8:
                 move UP, 2
                 dir DOWN
                 end
-        sfx 74
+        sfx CHAINSAW
         wait_30f
         loop 6
-                sfx 150
+                sfx WALL_SWITCH
                 wait_15f
                 end_loop
         obj_script TERRA, ASYNC
@@ -43982,7 +43982,7 @@ _cb23d8:
                 ; SETZER: Actually, when I was young there was something I was mad about_
         loop 2
                 wait_30f
-                sfx 71
+                sfx QUICK_A
                 end_loop
         dlg DLG_1884
                 ; TERRA: _huh?
@@ -44584,21 +44584,21 @@ _cb2948:
         set_script_mode EVENT
         play_song FIRE_EXPLOSION
         spc_cmd $82, $00, $FF
-        sfx 165
+        sfx RUMBLE
         wait_90f
         loop 2
                 spc_cmd $83, $00, $1E
-                sfx 137
+                sfx BURNING_HOUSE
                 wait_sfx
                 wait_30f
                 spc_cmd $83, $00, $DC
-                sfx 137
+                sfx BURNING_HOUSE
                 wait_sfx
                 end_loop
         spc_cmd $83, $00, $80
         spc_cmd $81, $00, $FF
         wait_1s
-        sfx 137
+        sfx BURNING_HOUSE
         wait_2s
         switch $01CC=0
         fade_out_song $60
@@ -44788,7 +44788,7 @@ _cb2bb2:
         call _cb2b24
         switch $01F5=0
         switch $01F6=1
-        sfx 152
+        sfx SFX_152
         start_timer 1, 144, _cb2c57
         return
 _cb2bc9:
@@ -44827,7 +44827,7 @@ _cb2c57:
         call _cb2bc9
         switch $01F6=0
         switch $01F5=1
-        sfx 152
+        sfx SFX_152
         start_timer 2, 144, _cb2bb2
         return
 _cb2c6e:
@@ -44900,7 +44900,7 @@ _cb2d1e:
         call _cb2cbc
         switch $01F5=0
         switch $01F6=1
-        sfx 152
+        sfx SFX_152
         start_timer 1, 144, _cb2d97
         return
 _cb2d35:
@@ -44939,7 +44939,7 @@ _cb2d97:
         call _cb2d35
         switch $01F6=0
         switch $01F5=1
-        sfx 152
+        sfx SFX_152
         start_timer 2, 144, _cb2d1e
         return
 _cb2dae:
@@ -44953,7 +44953,7 @@ _cb2dbb:
         obj_script SLOT_1
                 action SURPRISED
                 end
-        sfx 80
+        sfx SHOCK_B
         flash RED
         call _cb2dae
         call _cb2e1b
@@ -44963,7 +44963,7 @@ _cb2dd2:
         obj_script SLOT_1
                 action SURPRISED
                 end
-        sfx 80
+        sfx SHOCK_B
         flash RED
         call _cb2dae
         call _cb2e1b
@@ -44972,7 +44972,7 @@ _cb2de9:
         obj_script SLOT_1
                 action SURPRISED
                 end
-        sfx 80
+        sfx SHOCK_B
         flash RED
         call _cb2dae
         call _cb2e1b
@@ -45070,7 +45070,7 @@ _cb2ebc:
         mod_bg_tiles BG2, {48, 12}, {3, 1}, ASYNC
                 .byte $15,$8F,$CE
         wait_bg
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         switch $01F9=0
         return
 _cb2eea:
@@ -45084,11 +45084,11 @@ _cb2f00:
         if_switch $01F9=1, EventReturn
         player_ctrl_on
         loop 29
-                sfx 150
+                sfx WALL_SWITCH
                 wait_15f
                 end_loop
         shake ALL, 2, 1
-        sfx 165
+        sfx RUMBLE
         wait_2s
         shake ALL, 0, 1
         wait_1s
@@ -45097,31 +45097,31 @@ _cb2f00:
         mod_bg_tiles BG2, {45, 11}, {1, 1}, ASYNC
                 .byte $8F
         wait_bg
-        sfx 152
+        sfx SFX_152
         mod_bg_tiles BG1, {44, 11}, {1, 1}, ASYNC
                 .byte $AB
         mod_bg_tiles BG2, {44, 11}, {1, 1}, ASYNC
                 .byte $8F
         wait_bg
-        sfx 152
+        sfx SFX_152
         mod_bg_tiles BG1, {43, 11}, {1, 1}, ASYNC
                 .byte $AB
         mod_bg_tiles BG2, {43, 11}, {1, 1}, ASYNC
                 .byte $8F
         wait_bg
-        sfx 152
+        sfx SFX_152
         mod_bg_tiles BG1, {42, 11}, {1, 1}, ASYNC
                 .byte $AB
         mod_bg_tiles BG2, {42, 11}, {1, 1}, ASYNC
                 .byte $8F
         wait_bg
-        sfx 152
+        sfx SFX_152
         mod_bg_tiles BG1, {41, 11}, {1, 1}, ASYNC
                 .byte $AB
         mod_bg_tiles BG2, {41, 11}, {1, 1}, ASYNC
                 .byte $8F
         wait_bg
-        sfx 152
+        sfx SFX_152
         switch $01F9=1
         switch $01FB=1
         return
@@ -45145,7 +45145,7 @@ _cb2f65:
                 .byte $D0,$8F,$D0,$8F,$D0,$7F
         wait_bg
         shake ALL, 3, 0
-        sfx 152
+        sfx SFX_152
         switch $01F9=0
         return
 _cb2fd1:
@@ -45162,11 +45162,11 @@ _cb2fe7:
                 goto EventReturn
         mod_bg_tiles BG1, {58, 17}, {1, 1}
                 .byte $8A
-        sfx 150
+        sfx WALL_SWITCH
         wait_30f
-        sfx SFX::UMARO_TACKLE
+        sfx UMARO_TACKLE
         call _cb2fd1
-        sfx SFX::FALLING
+        sfx FALLING
         obj_script SLOT_1
                 speed FAST
                 anim_off
@@ -45184,21 +45184,21 @@ _cb2fe7:
                 action DEAD_HORZ
                 move DOWN, 5
                 end
-        sfx 152
+        sfx SFX_152
         shake ALL, 3, 0
         obj_script SLOT_1
                 jump_low
                 move DOWN, 1
                 anim_on
                 end
-        sfx 199
+        sfx SFX_199
         wait_45f
         mod_bg_tiles BG1, {48, 12}, {3, 1}, ASYNC
                 .byte $1C,$AB,$1C
         mod_bg_tiles BG2, {48, 12}, {3, 1}, ASYNC
                 .byte $CB,$8F,$CE
         wait_bg
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         dlg DLG_1692
                 ;
                 ;     Heard a distant sound_
@@ -45225,11 +45225,11 @@ _cb3062:
                 goto EventReturn
         mod_bg_tiles BG1, {62, 10}, {1, 1}
                 .byte $8A
-        sfx 150
+        sfx WALL_SWITCH
         wait_30f
         call _cb303e
         shake ALL, 1, 0
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         switch $0173=1
         return
 _cb307e:
@@ -45240,13 +45240,13 @@ _cb307e:
                 goto EventReturn
         mod_bg_tiles BG1, {66, 10}, {1, 1}
                 .byte $8A
-        sfx 150
+        sfx WALL_SWITCH
         wait_30f
         switch $0485=1
         create_obj NPC_4
         sort_obj
         show_obj NPC_4
-        sfx SFX::FALLING
+        sfx FALLING
         pass_off NPC_4
         obj_script NPC_4, ASYNC
                 speed FAST
@@ -45256,7 +45256,7 @@ _cb307e:
                 dir RIGHT
                 end
         wait_45f
-        sfx 181
+        sfx JUMP_LAND
         wait_obj NPC_4
         obj_script SLOT_1
                 dir LEFT
@@ -45285,7 +45285,7 @@ _cb30cf:
                 ;
                 ; There's something under the ground_
         wait_45f
-        sfx 27
+        sfx TREASURE_POT
         dlg DLG_1694
                 ;
                 ; Got ``Inviz Edge.''
@@ -45300,7 +45300,7 @@ _cb30ed:
                 ;
                 ; There's something under the ground_
         wait_45f
-        sfx 27
+        sfx TREASURE_POT
         dlg DLG_1700
                 ;
                 ; Got ``Water Skean.''
@@ -45315,7 +45315,7 @@ _cb310b:
                 ;
                 ; There's something under the ground_
         wait_45f
-        sfx 27
+        sfx TREASURE_POT
         dlg DLG_289
                 ;
                 ; Found Remedy!
@@ -45330,7 +45330,7 @@ _cb3129:
                 ;
                 ; There's something under the ground_
         wait_45f
-        sfx 27
+        sfx TREASURE_POT
         dlg DLG_286
                 ;
                 ; 2000 GP inside!
@@ -45368,21 +45368,21 @@ _cb3176:
                 goto EventReturn
         mod_bg_tiles BG1, {71, 14}, {1, 1}
                 .byte $8A
-        sfx 150
+        sfx WALL_SWITCH
         wait_30f
         mod_bg_tiles BG1, {76, 16}, {1, 3}
                 .byte $97
                 .byte $B0
                 .byte $B0
         shake ALL, 1, 0
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         wait_30f
         mod_bg_tiles BG1, {76, 19}, {1, 3}
                 .byte $B0
                 .byte $B0
                 .byte $B0
         shake ALL, 1, 0
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         wait_30f
         mod_bg_tiles BG1, {76, 22}, {1, 3}, ASYNC
                 .byte $A0
@@ -45392,14 +45392,14 @@ _cb3176:
                 .byte $01
         wait_bg
         shake ALL, 1, 0
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         wait_30f
         mod_bg_tiles BG1, {76, 25}, {1, 3}
                 .byte $A1
                 .byte $A1
                 .byte $A1
         shake ALL, 1, 0
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         switch $0174=1
         return
 _cb31ca:
@@ -45426,7 +45426,7 @@ _cb31f0:
         if_switch $0175=1, EventReturn
         mod_bg_tiles BG2, {89, 29}, {1, 1}
                 .byte $7A
-        sfx 150
+        sfx WALL_SWITCH
         wait_30f
         mod_bg_tiles BG1, {94, 25}, {1, 2}, ASYNC
                 .byte $01
@@ -45436,7 +45436,7 @@ _cb31f0:
                 .byte $D0
         wait_bg
         shake ALL, 1, 0
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         wait_15f
         mod_bg_tiles BG1, {94, 24}, {1, 3}, ASYNC
                 .byte $01
@@ -45448,7 +45448,7 @@ _cb31f0:
                 .byte $D0
         wait_bg
         shake ALL, 1, 0
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         switch $01B5=1
         switch $0175=1
         return
@@ -45471,23 +45471,23 @@ _cb3251:
         if_switch $01F3=1, EventReturn
         mod_bg_tiles BG1, {96, 18}, {1, 1}
                 .byte $7A
-        sfx 150
+        sfx WALL_SWITCH
         wait_30f
         mod_bg_tiles BG1, {94, 16}, {1, 3}
                 .byte $A0
                 .byte $B1
                 .byte $B1
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         wait_30f
         mod_bg_tiles BG1, {94, 13}, {1, 3}
                 .byte $97
                 .byte $B0
                 .byte $A0
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         wait_30f
         mod_bg_tiles BG1, {97, 12}, {1, 1}
                 .byte $73
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         switch $01F3=1
         return
 _cb3281:
@@ -45501,11 +45501,11 @@ _cb328f:
         if_switch $01F4=1, EventReturn
         mod_bg_tiles BG1, {99, 18}, {1, 1}
                 .byte $7A
-        sfx 150
+        sfx WALL_SWITCH
         wait_30f
         mod_bg_tiles BG1, {99, 16}, {1, 1}
                 .byte $64
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         switch $01F4=1
         return
 _cb32a9:
@@ -45577,7 +45577,7 @@ _cb33c9:
         if_switch $01F5=1, _cb3506
         mod_bg_tiles BG1, {104, 16}, {1, 1}
                 .byte $09
-        sfx 150
+        sfx WALL_SWITCH
         wait_30f
         mod_bg_tiles BG1, {109, 10}, {5, 13}, ASYNC
                 .byte $11,$11,$11,$11,$AE
@@ -45609,7 +45609,7 @@ _cb33c9:
                 .byte $D0,$F3,$F5,$F5,$F6
         wait_bg
         shake ALL, 1, 0
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         wait_30f
         mod_bg_tiles BG1, {109, 10}, {5, 13}, ASYNC
                 .byte $11,$11,$11,$6E,$AE
@@ -45641,13 +45641,13 @@ _cb33c9:
                 .byte $D0,$F3,$F5,$F5,$F6
         wait_bg
         shake ALL, 1, 0
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         switch $01F5=1
         return
 _cb3506:
         mod_bg_tiles BG1, {104, 16}, {1, 1}
                 .byte $09
-        sfx 150
+        sfx WALL_SWITCH
         wait_30f
         mod_bg_tiles BG1, {109, 10}, {5, 13}, ASYNC
                 .byte $11,$11,$11,$11,$AE
@@ -45679,7 +45679,7 @@ _cb3506:
                 .byte $D0,$F3,$F5,$F5,$F6
         wait_bg
         shake ALL, 1, 0
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         wait_30f
         mod_bg_tiles BG1, {109, 11}, {5, 12}, ASYNC
                 .byte $11,$11,$11,$11,$11
@@ -45709,7 +45709,7 @@ _cb3506:
                 .byte $D0,$F3,$F5,$F5,$F6
         wait_bg
         shake ALL, 1, 0
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         switch $01F5=0
         return
 _cb362b:
@@ -45745,11 +45745,11 @@ _cb36b5:
                 goto EventReturn
         if_switch $01F6=1, _cb376b
         call _cb362b
-        sfx 150
+        sfx WALL_SWITCH
         wait_30f
         call _cb3632
         shake ALL, 1, 0
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         switch $01F6=1
         return
         if_switch $01F6=1, EventReturn
@@ -45780,7 +45780,7 @@ _cb36b5:
 _cb376b:
         mod_bg_tiles BG1, {112, 15}, {1, 1}
                 .byte $09
-        sfx 150
+        sfx WALL_SWITCH
         wait_30f
         mod_bg_tiles BG1, {102, 12}, {7, 9}, ASYNC
                 .byte $11,$11,$11,$11,$11,$11,$11
@@ -45804,7 +45804,7 @@ _cb376b:
                 .byte $8F,$C0,$F3,$00,$8F,$D0,$8F
         wait_bg
         shake ALL, 1, 0
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         switch $01F6=0
         return
 _cb3804:
@@ -45864,26 +45864,26 @@ _cb3867:
         return
 _cb386e:
         if_switch $01F7=1, _cb3882
-        sfx 150
+        sfx WALL_SWITCH
         wait_30f
         mod_bg_tiles BG1, {113, 10}, {1, 1}
                 .byte $11
-        sfx SFX::UMARO_TACKLE
+        sfx UMARO_TACKLE
         switch $01F7=1
         return
 _cb3882:
-        sfx 150
+        sfx WALL_SWITCH
         wait_30f
         mod_bg_tiles BG1, {113, 10}, {1, 1}
                 .byte $AB
-        sfx SFX::UMARO_TACKLE
+        sfx UMARO_TACKLE
         switch $01F7=0
         return
 _cb3890:
         spc_cmd $83, $00, $1E
         mod_bg_pal ADD, {RED, GREEN}, 0, 99
         spc_cmd $82, $00, $64
-        sfx 227
+        sfx SEALED_GATE_THUNDER
         mod_bg_pal RESTORE_ALT, {RED, GREEN}, 3, 99
         wait_sfx
         spc_cmd $82, $00, $FF
@@ -45893,7 +45893,7 @@ _cb38ac:
         spc_cmd $83, $00, $DC
         mod_bg_pal ADD, {RED, GREEN}, 0, 99
         spc_cmd $82, $00, $50
-        sfx 227
+        sfx SEALED_GATE_THUNDER
         mod_bg_pal RESTORE_ALT, {RED, GREEN}, 3, 99
         wait_sfx
         spc_cmd $82, $00, $FF
@@ -45903,7 +45903,7 @@ _cb38c8:
         loop 9
                 mod_sprite_pal DEC, RED, 3, {33, 47}
                 end_loop
-        sfx 64
+        sfx PRE_BUSHIDO
         wait_30f
         loop 9
                 mod_sprite_pal UNDEC, RED, 3, {33, 47}
@@ -45911,7 +45911,7 @@ _cb38c8:
         loop 9
                 mod_sprite_pal DEC, GREEN, 3, {33, 47}
                 end_loop
-        sfx 64
+        sfx PRE_BUSHIDO
         wait_30f
         loop 9
                 mod_sprite_pal UNDEC, GREEN, 3, {33, 47}
@@ -45919,7 +45919,7 @@ _cb38c8:
         loop 9
                 mod_sprite_pal DEC, BLUE, 3, {33, 47}
                 end_loop
-        sfx 64
+        sfx PRE_BUSHIDO
         wait_30f
         loop 9
                 mod_sprite_pal UNDEC, BLUE, 3, {33, 47}
@@ -45935,7 +45935,7 @@ _cb38c8:
         loop 9
                 mod_sprite_pal DEC, RED, 3, {97, 111}
                 end_loop
-        sfx 64
+        sfx PRE_BUSHIDO
         wait_30f
         loop 9
                 mod_sprite_pal UNDEC, RED, 3, {97, 111}
@@ -45943,7 +45943,7 @@ _cb38c8:
         loop 9
                 mod_sprite_pal DEC, GREEN, 3, {97, 111}
                 end_loop
-        sfx 64
+        sfx PRE_BUSHIDO
         wait_30f
         loop 9
                 mod_sprite_pal UNDEC, GREEN, 3, {97, 111}
@@ -45951,7 +45951,7 @@ _cb38c8:
         loop 9
                 mod_sprite_pal DEC, BLUE, 3, {97, 111}
                 end_loop
-        sfx 64
+        sfx PRE_BUSHIDO
         wait_30f
         loop 9
                 mod_sprite_pal UNDEC, BLUE, 3, {97, 111}
@@ -46139,7 +46139,7 @@ _cb39ca:
         lock_camera
         wait_1s
         spc_cmd $81, $00, $00
-        sfx SFX::KEFKA_LAUGH
+        sfx KEFKA_LAUGH
         wait_2s
         wait_sfx
         wait_15f
@@ -46228,7 +46228,7 @@ _cb39ca:
                 ; Please heed my call_
         wait_30f
         spc_cmd $82, $00, $64
-        sfx 165
+        sfx RUMBLE
         wait_2s
         obj_script NPC_1, ASYNC
                 speed SLOWER
@@ -46270,7 +46270,7 @@ _cb39ca:
         wait_90f
         shake ALL, 2, 1
         spc_cmd $82, $00, $FF
-        sfx 165
+        sfx RUMBLE
         wait_1s
         wait_90f
         clr_status VICKS, MAGITEK
@@ -46278,7 +46278,7 @@ _cb39ca:
         max_mp VICKS
         battle 122, DEFAULT, {NO_SFX, NO_BLUR}
         call _ca5ea9
-        sfx 199
+        sfx SFX_199
         delete_obj VICKS
         delete_obj NPC_8
         delete_obj NPC_9
@@ -46452,7 +46452,7 @@ _cb3c58:
                 move RIGHT_DOWN_DOWN
                 end
         wait_30f
-        sfx 240
+        sfx CAVE_IN
         create_obj NPC_16
         sort_obj
         show_obj NPC_16
@@ -46470,7 +46470,7 @@ _cb3c58:
                 move DOWN, 1
                 end
         wait_30f
-        sfx 240
+        sfx CAVE_IN
         create_obj NPC_18
         sort_obj
         show_obj NPC_18
@@ -46486,7 +46486,7 @@ _cb3c58:
                 move DOWN, 3
                 end
         wait_30f
-        sfx 240
+        sfx CAVE_IN
         create_obj NPC_14
         sort_obj
         show_obj NPC_14
@@ -46503,7 +46503,7 @@ _cb3c58:
                 move LEFT_DOWN_DOWN
                 end
         wait_30f
-        sfx 240
+        sfx CAVE_IN
         create_obj NPC_17
         sort_obj
         show_obj NPC_17
@@ -46520,7 +46520,7 @@ _cb3c58:
                 move DOWN, 2
                 end
         wait_30f
-        sfx 240
+        sfx CAVE_IN
         create_obj NPC_13
         sort_obj
         show_obj NPC_13
@@ -46537,7 +46537,7 @@ _cb3c58:
                 move DOWN, 3
                 end
         wait_30f
-        sfx 240
+        sfx CAVE_IN
         create_obj NPC_15
         sort_obj
         show_obj NPC_15
@@ -46554,7 +46554,7 @@ _cb3c58:
                 move DOWN, 4
                 end
         wait_45f
-        sfx 240
+        sfx CAVE_IN
         create_obj NPC_21
         sort_obj
         show_obj NPC_21
@@ -46570,7 +46570,7 @@ _cb3c58:
                 move DOWN_RIGHT
                 end
         wait_45f
-        sfx 240
+        sfx CAVE_IN
         create_obj NPC_19
         sort_obj
         show_obj NPC_19
@@ -46586,7 +46586,7 @@ _cb3c58:
                 move LEFT_LEFT_DOWN
                 end
         wait_30f
-        sfx 240
+        sfx CAVE_IN
         create_obj NPC_12
         sort_obj
         show_obj NPC_12
@@ -46603,7 +46603,7 @@ _cb3c58:
                 move DOWN, 1
                 end
         wait_30f
-        sfx 240
+        sfx CAVE_IN
         create_obj NPC_20
         sort_obj
         show_obj NPC_20
@@ -46622,7 +46622,7 @@ _cb3c58:
                 move DOWN, 1
                 end
         wait_30f
-        sfx 240
+        sfx CAVE_IN
         create_obj NPC_22
         sort_obj
         show_obj NPC_22
@@ -46637,7 +46637,7 @@ _cb3c58:
                 move DOWN, 3
                 end
         wait_30f
-        sfx 240
+        sfx CAVE_IN
         create_obj NPC_23
         sort_obj
         show_obj NPC_23
@@ -46656,7 +46656,7 @@ _cb3c58:
                 wait 4
                 end
         wait_45f
-        sfx 240
+        sfx CAVE_IN
         obj_script NPC_23, ASYNC
                 jump_low
                 move RIGHT_RIGHT_DOWN
@@ -46694,13 +46694,13 @@ _cb3dea:
                 jump_low
                 move DOWN, 1
                 end
-        sfx 243
+        sfx SFX_243
         obj_script NPC_24
                 speed SLOWER
                 jump_low
                 move DOWN_RIGHT
                 end
-        sfx 243
+        sfx SFX_243
         wait_sfx
         wait_15f 10
         lock_camera
@@ -46727,7 +46727,7 @@ _cb3dea:
         hide_obj NPC_4
         hide_obj NPC_5
         hide_obj NPC_6
-        sfx 240
+        sfx CAVE_IN
         obj_script NPC_23, ASYNC
                 speed FASTEST
                 move LEFT_UP_UP, 2
@@ -46759,7 +46759,7 @@ _cb3dea:
                 end
         wait_15f 10
         flash WHITE
-        sfx 240
+        sfx CAVE_IN
         obj_script NPC_15, ASYNC
                 speed FASTEST
                 jump_high
@@ -48058,7 +48058,7 @@ _cb47ce:
         dlg DLG_2690, BOTTOM
                 ;
                 ;    Picture of a lovely lady.
-        sfx 61
+        sfx THUNDARA
         flash RED
         obj_script SLOT_1
                 anim_off
@@ -48068,7 +48068,7 @@ _cb47ce:
         battle 146, OWZERS_HOUSE
         call _ca5ea9
         call _cb4728
-        sfx 45
+        sfx MONSTER_DEATH
         fade_in
         switch $0252=1
         switch $04AD=1
@@ -48092,7 +48092,7 @@ _cb481a:
                 ;     A still-life of flowers.
                 ;
                 ;     They almost look alive_
-        sfx 61
+        sfx THUNDARA
         flash RED
         battle 147, OWZERS_HOUSE
         call _ca5ea9
@@ -48264,7 +48264,7 @@ _cb4930:
                 switch $01B4=0
                 goto EventReturn
         if_switch $0251=1, _cb4956
-        sfx 150
+        sfx WALL_SWITCH
         switch $0243=1
         wait_15f
         mod_bg_pal RESTORE_ALT, {RED, GREEN, BLUE}, 3
@@ -48272,7 +48272,7 @@ _cb4930:
         switch $0251=1
         return
 _cb4956:
-        sfx 150
+        sfx WALL_SWITCH
         switch $0243=0
         wait_15f
         call _cb4928
@@ -48302,7 +48302,7 @@ _cb4987:
         wait_bg
         call _cb4761
         call _cb475a
-        sfx 152
+        sfx SFX_152
         switch $01FC=1
         switch $01FE=0
         start_timer 1, 160, _cb49ab
@@ -48317,7 +48317,7 @@ _cb49ab:
         wait_bg
         call _cb4768
         call _cb474c
-        sfx 152
+        sfx SFX_152
         switch $01FD=1
         switch $01FC=0
         start_timer 2, 160, _cb49cf
@@ -48332,7 +48332,7 @@ _cb49cf:
         wait_bg
         call _cb476f
         call _cb4753
-        sfx 152
+        sfx SFX_152
         switch $01FE=1
         switch $01FD=0
         start_timer 3, 160, _cb4987
@@ -48349,7 +48349,7 @@ _cb49f3:
                 jump_low
                 anim_on
                 end
-        sfx 199
+        sfx SFX_199
         obj_script SLOT_1
                 action SURPRISED
                 wait 2
@@ -48389,7 +48389,7 @@ _cb49f3:
                 layer 0
                 anim_on
                 end
-        sfx 199
+        sfx SFX_199
         wait_30f
         obj_script SLOT_1
                 action NEAR_FATAL
@@ -48424,7 +48424,7 @@ _cb4a4e:
         fade_in
         wait_fade
         wait_45f
-        sfx 166
+        sfx TREASURE_CHEST
         mod_bg_tiles BG1, {73, 54}, {1, 1}
                 .byte $12
         give_gil 293
@@ -48460,7 +48460,7 @@ _cb4a8e:
         fade_in
         wait_fade
         wait_45f
-        sfx 166
+        sfx TREASURE_CHEST
         mod_bg_tiles BG1, {75, 55}, {1, 1}
                 .byte $12
         give_item TONIC
@@ -48496,7 +48496,7 @@ _cb4acd:
         fade_in
         wait_fade
         wait_45f
-        sfx 166
+        sfx TREASURE_CHEST
         mod_bg_tiles BG1, {77, 54}, {1, 1}
                 .byte $12
         give_item TINCTURE
@@ -48532,7 +48532,7 @@ _cb4b0c:
         fade_in
         wait_fade
         wait_45f
-        sfx 166
+        sfx TREASURE_CHEST
         mod_bg_tiles BG1, {79, 55}, {1, 1}
                 .byte $12
         give_item SOFT
@@ -48566,7 +48566,7 @@ _cb4b62:
         return
 _cb4b74:
         if_switch $00A4=0, _cb4b82
-        sfx 27
+        sfx TREASURE_POT
         dlg DLG_2700, BOTTOM
                 ;
                 ; Received the
@@ -48589,7 +48589,7 @@ _cb4b86:
         mod_bg_tiles BG1, {113, 52}, {1, 2}
                 .byte $06
                 .byte $16
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         wait_30f
         show_obj SLOT_1
         obj_script SLOT_1
@@ -48606,7 +48606,7 @@ _cb4b86:
         mod_bg_tiles BG1, {113, 52}, {1, 2}
                 .byte $05
                 .byte $15
-        sfx 152
+        sfx SFX_152
         player_ctrl_on
         return
 _cb4bb5:
@@ -48620,7 +48620,7 @@ _cb4bb5:
         mod_bg_tiles BG1, {71, 48}, {1, 2}
                 .byte $06
                 .byte $16
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         wait_30f
         show_obj SLOT_1
         obj_script SLOT_1
@@ -48637,7 +48637,7 @@ _cb4bb5:
         mod_bg_tiles BG1, {71, 48}, {1, 2}
                 .byte $05
                 .byte $15
-        sfx 152
+        sfx SFX_152
         player_ctrl_on
         return
 _cb4bea:
@@ -48650,7 +48650,7 @@ _cb4bea:
         mod_bg_tiles BG1, {90, 55}, {1, 2}
                 .byte $06
                 .byte $16
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         wait_30f
         show_obj SLOT_1
         obj_script SLOT_1
@@ -48667,7 +48667,7 @@ _cb4bea:
         mod_bg_tiles BG1, {90, 55}, {1, 2}
                 .byte $05
                 .byte $15
-        sfx 152
+        sfx SFX_152
         player_ctrl_on
         return
 _cb4c1d:
@@ -48713,7 +48713,7 @@ _cb4c47:
                 .byte $F9,$BC,$F9
                 .byte $8A,$DA,$8A
         wait_bg
-        sfx 45
+        sfx MONSTER_DEATH
         fade_in
         switch $0254=1
         return
@@ -48868,7 +48868,7 @@ _cb4cfa:
                 move DOWN_LEFT
                 action NEAR_FATAL
                 end
-        sfx 181
+        sfx JUMP_LAND
         obj_script NPC_4
                 speed NORMAL
                 move DOWN, 1
@@ -48950,7 +48950,7 @@ _cb4dc6:
         dlg DLG_2723
                 ; ``This is Magicite_''
                 ; OWZER: Phew. I don't need any more bad luck. Just take it and go!
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         give_genju STARLET
         dlg DLG_2733
                 ;
@@ -49068,19 +49068,19 @@ _cb4e8e:
         switch $01F0=1
         return
 _cb4eb1:
-        sfx 29
+        sfx SMOKE_BOMB
         mod_bg_tiles BG1, {17, 15}, {1, 1}
                 .byte $13
         return
 _cb4eba:
-        sfx 166
+        sfx TREASURE_CHEST
         mod_bg_tiles BG1, {17, 15}, {1, 1}
                 .byte $12
         return
 _cb4ec3:
         mod_bg_tiles BG1, {17, 15}, {1, 1}
                 .byte $51
-        sfx 29
+        sfx SMOKE_BOMB
         return
 _cb4ecc:
         if_switch $00A4=1, _cb55b0
@@ -49211,9 +49211,9 @@ _cb4f73:
         dlg DLG_2743
                 ; Sold, to this lucky person.
                 ; Take it away, please!
-        sfx 184
+        sfx WHISTLE
         wait_sfx
-        sfx 225
+        sfx AUCTION_HOUSE
         obj_script NPC_7
                 speed FAST
                 layer 1
@@ -49231,7 +49231,7 @@ _cb4f73:
                 move RIGHT, 3
                 dir UP
                 end
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         call _cb4ec3
         wait_30f
         obj_script NPC_5, ASYNC
@@ -49248,7 +49248,7 @@ _cb4f73:
                 move DOWN, 6
                 hide_obj
                 end
-        sfx 255
+        sfx NONE
         dlg DLG_2745
                 ; Well, that's all for today!
                 ; Come back again real soon!
@@ -49282,7 +49282,7 @@ _cb4fc7:
         dlg DLG_2743
                 ; Sold, to this lucky person.
                 ; Take it away, please!
-        sfx 225
+        sfx AUCTION_HOUSE
         obj_script SLOT_1
                 speed FAST
                 jump_low
@@ -49311,13 +49311,13 @@ _cb4fc7:
                 dir UP
                 end
         wait_obj CAMERA
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         call _cb4ec3
         give_item CHERUB_DOWN
         dlg DLG_2630
                 ;
                 ;  Bought some ``Cherub Down''!
-        sfx 255
+        sfx NONE
         dlg DLG_2745
                 ; Well, that's all for today!
                 ; Come back again real soon!
@@ -49330,12 +49330,12 @@ _cb501d:
         dlg DLG_2727
                 ; Okay!
                 ; Here's our next item!
-        sfx 29
+        sfx SMOKE_BOMB
         create_obj NPC_8
         sort_obj
         show_obj NPC_8
         wait_90f
-        sfx 217
+        sfx CHOCOBO
         dlg DLG_2730
                 ; This is astounding!
                 ; A real, talking Chocobo!!
@@ -49448,7 +49448,7 @@ _cb50b2:
                 end
         dlg DLG_2739
                 ; PAPA: 500000 GP!
-        sfx 225
+        sfx AUCTION_HOUSE
         obj_script NPC_1, ASYNC
                 dir RIGHT
                 wait 1
@@ -49511,7 +49511,7 @@ _cb50b2:
                 ; Sold, to this lucky person.
                 ; Take it away, please!
         wait_obj NPC_5
-        sfx 255
+        sfx NONE
         obj_script NPC_11, ASYNC
                 speed FAST
                 jump_low
@@ -49558,7 +49558,7 @@ _cb50b2:
                 move RIGHT, 2
                 end
         wait_30f
-        sfx 217
+        sfx CHOCOBO
         wait_sfx
         obj_script NPC_8
                 jump_high
@@ -49624,7 +49624,7 @@ _cb5197:
                 move DOWN, 1
                 end
         wait_30f
-        sfx 29
+        sfx SMOKE_BOMB
         create_obj NPC_15
         sort_obj
         show_obj NPC_15
@@ -49722,7 +49722,7 @@ _cb522a:
         dlg DLG_2743
                 ; Sold, to this lucky person.
                 ; Take it away, please!
-        sfx 225
+        sfx AUCTION_HOUSE
         obj_script NPC_7
                 speed FAST
                 layer 1
@@ -49740,7 +49740,7 @@ _cb522a:
                 move RIGHT, 3
                 dir UP
                 end
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         delete_obj NPC_15
         sort_obj
         hide_obj NPC_15
@@ -49759,7 +49759,7 @@ _cb522a:
                 move DOWN, 6
                 hide_obj
                 end
-        sfx 255
+        sfx NONE
         dlg DLG_2745
                 ; Well, that's all for today!
                 ; Come back again real soon!
@@ -49794,7 +49794,7 @@ _cb527c:
         dlg DLG_2743
                 ; Sold, to this lucky person.
                 ; Take it away, please!
-        sfx 225
+        sfx AUCTION_HOUSE
         obj_script SLOT_1
                 speed FAST
                 jump_low
@@ -49826,14 +49826,14 @@ _cb527c:
         delete_obj NPC_15
         sort_obj
         hide_obj NPC_15
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         give_genju GOLEM
         dlg DLG_2756
                 ;
                 ; Received the Magicite
                 ; ``Golem.''
         switch $016D=1
-        sfx 255
+        sfx NONE
         dlg DLG_2745
                 ; Well, that's all for today!
                 ; Come back again real soon!
@@ -49892,7 +49892,7 @@ _cb5312:
                 move DOWN, 1
                 end
         wait_30f
-        sfx 29
+        sfx SMOKE_BOMB
         create_obj NPC_15
         sort_obj
         show_obj NPC_15
@@ -50023,7 +50023,7 @@ _cb53cc:
         dlg DLG_2743
                 ; Sold, to this lucky person.
                 ; Take it away, please!
-        sfx 225
+        sfx AUCTION_HOUSE
         obj_script NPC_7
                 move UP, 1
                 move RIGHT, 2
@@ -50049,7 +50049,7 @@ _cb53cc:
                 move DOWN, 6
                 hide_obj
                 end
-        sfx 255
+        sfx NONE
         dlg DLG_2745
                 ; Well, that's all for today!
                 ; Come back again real soon!
@@ -50079,7 +50079,7 @@ _cb5407:
         dlg DLG_2743
                 ; Sold, to this lucky person.
                 ; Take it away, please!
-        sfx 225
+        sfx AUCTION_HOUSE
         obj_script SLOT_1
                 speed FAST
                 jump_low
@@ -50110,7 +50110,7 @@ _cb5407:
         delete_obj NPC_15
         sort_obj
         hide_obj NPC_15
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         give_genju ZONESEEK
         dlg DLG_2755
                 ;
@@ -50118,7 +50118,7 @@ _cb5407:
                 ; ``ZoneSeek.''
         switch $016C=1
         wait_1s
-        sfx 255
+        sfx NONE
         dlg DLG_2745
                 ; Well, that's all for today!
                 ; Come back again real soon!
@@ -50259,7 +50259,7 @@ _cb5508:
         dlg DLG_2743
                 ; Sold, to this lucky person.
                 ; Take it away, please!
-        sfx 225
+        sfx AUCTION_HOUSE
         obj_script NPC_7
                 speed FAST
                 layer 1
@@ -50277,7 +50277,7 @@ _cb5508:
                 move RIGHT, 3
                 dir UP
                 end
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         call _cb4ec3
         wait_30f
         obj_script NPC_5, ASYNC
@@ -50294,7 +50294,7 @@ _cb5508:
                 move DOWN, 6
                 hide_obj
                 end
-        sfx 255
+        sfx NONE
         dlg DLG_2745
                 ; Well, that's all for today!
                 ; Come back again real soon!
@@ -50328,7 +50328,7 @@ _cb5559:
         dlg DLG_2743
                 ; Sold, to this lucky person.
                 ; Take it away, please!
-        sfx 225
+        sfx AUCTION_HOUSE
         obj_script SLOT_1
                 speed FAST
                 jump_low
@@ -50357,13 +50357,13 @@ _cb5559:
                 dir UP
                 end
         wait_obj CAMERA
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         call _cb4ec3
         give_item CURE_RING
         dlg DLG_2632
                 ;
                 ;     Bought a ``Cure Ring''!
-        sfx 255
+        sfx NONE
         dlg DLG_2745
                 ; Well, that's all for today!
                 ; Come back again real soon!
@@ -50513,7 +50513,7 @@ _cb566a:
         dlg DLG_2743
                 ; Sold, to this lucky person.
                 ; Take it away, please!
-        sfx 225
+        sfx AUCTION_HOUSE
         obj_script NPC_4
                 speed FAST
                 layer 1
@@ -50529,7 +50529,7 @@ _cb566a:
                 move RIGHT, 4
                 dir UP
                 end
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         call _cb4ec3
         wait_30f
         obj_script NPC_5, ASYNC
@@ -50546,7 +50546,7 @@ _cb566a:
                 move DOWN, 6
                 hide_obj
                 end
-        sfx 255
+        sfx NONE
         dlg DLG_2745
                 ; Well, that's all for today!
                 ; Come back again real soon!
@@ -50576,7 +50576,7 @@ _cb56b4:
         dlg DLG_2743
                 ; Sold, to this lucky person.
                 ; Take it away, please!
-        sfx 225
+        sfx AUCTION_HOUSE
         obj_script SLOT_1
                 speed FAST
                 jump_low
@@ -50605,13 +50605,13 @@ _cb56b4:
                 dir UP
                 end
         wait_obj CAMERA
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         call _cb4ec3
         give_item HERO_RING
         dlg DLG_2634
                 ;
                 ;     Bought a ``Hero Ring''!
-        sfx 255
+        sfx NONE
         dlg DLG_2745
                 ; Well, that's all for today!
                 ; Come back again real soon!
@@ -50625,7 +50625,7 @@ _cb570c:
         dlg DLG_2727
                 ; Okay!
                 ; Here's our next item!
-        sfx 29
+        sfx SMOKE_BOMB
         create_obj NPC_9
         sort_obj
         show_obj NPC_9
@@ -50830,7 +50830,7 @@ _cb581a:
                 end
         dlg DLG_2741
                 ; PAPA: 1000000 GP!
-        sfx 225
+        sfx AUCTION_HOUSE
         obj_script NPC_1, ASYNC
                 jump_low
                 dir RIGHT
@@ -50899,7 +50899,7 @@ _cb581a:
                 ; Sold, to this lucky person.
                 ; Take it away, please!
         wait_obj NPC_5
-        sfx 255
+        sfx NONE
         obj_script NPC_11, ASYNC
                 dir RIGHT
                 wait 4
@@ -51007,7 +51007,7 @@ _cb58fa:
                 move DOWN, 1
                 end
         wait_30f
-        sfx 29
+        sfx SMOKE_BOMB
         create_obj NPC_15
         sort_obj
         show_obj NPC_15
@@ -51105,7 +51105,7 @@ _cb598d:
         dlg DLG_2743
                 ; Sold, to this lucky person.
                 ; Take it away, please!
-        sfx 225
+        sfx AUCTION_HOUSE
         obj_script NPC_7
                 speed FAST
                 layer 1
@@ -51123,7 +51123,7 @@ _cb598d:
                 move RIGHT, 3
                 dir UP
                 end
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         delete_obj NPC_15
         sort_obj
         hide_obj NPC_15
@@ -51142,7 +51142,7 @@ _cb598d:
                 move DOWN, 6
                 hide_obj
                 end
-        sfx 255
+        sfx NONE
         dlg DLG_2745
                 ; Well, that's all for today!
                 ; Come back again real soon!
@@ -51177,7 +51177,7 @@ _cb59df:
         dlg DLG_2743
                 ; Sold, to this lucky person.
                 ; Take it away, please!
-        sfx 225
+        sfx AUCTION_HOUSE
         obj_script SLOT_1
                 speed FAST
                 jump_low
@@ -51209,14 +51209,14 @@ _cb59df:
         delete_obj NPC_15
         sort_obj
         hide_obj NPC_15
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         give_genju GOLEM
         dlg DLG_2756
                 ;
                 ; Received the Magicite
                 ; ``Golem.''
         switch $016D=1
-        sfx 255
+        sfx NONE
         dlg DLG_2745
                 ; Well, that's all for today!
                 ; Come back again real soon!
@@ -51236,7 +51236,7 @@ _cb5a39:
                 move DOWN, 1
                 end
         wait_30f
-        sfx 29
+        sfx SMOKE_BOMB
         create_obj NPC_15
         sort_obj
         show_obj NPC_15
@@ -51367,7 +51367,7 @@ _cb5af1:
         dlg DLG_2743
                 ; Sold, to this lucky person.
                 ; Take it away, please!
-        sfx 225
+        sfx AUCTION_HOUSE
         obj_script NPC_7
                 speed FAST
                 move RIGHT, 2
@@ -51393,7 +51393,7 @@ _cb5af1:
                 move DOWN, 6
                 hide_obj
                 end
-        sfx 255
+        sfx NONE
         dlg DLG_2745
                 ; Well, that's all for today!
                 ; Come back again real soon!
@@ -51423,7 +51423,7 @@ _cb5b2c:
         dlg DLG_2743
                 ; Sold, to this lucky person.
                 ; Take it away, please!
-        sfx 225
+        sfx AUCTION_HOUSE
         obj_script SLOT_1
                 speed FAST
                 jump_low
@@ -51454,7 +51454,7 @@ _cb5b2c:
         delete_obj NPC_15
         sort_obj
         hide_obj NPC_15
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         give_genju ZONESEEK
         dlg DLG_2755
                 ;
@@ -51462,7 +51462,7 @@ _cb5b2c:
                 ; ``ZoneSeek.''
         switch $016C=1
         wait_1s
-        sfx 255
+        sfx NONE
         dlg DLG_2745
                 ; Well, that's all for today!
                 ; Come back again real soon!
@@ -51482,7 +51482,7 @@ _cb5b85:
                 move DOWN, 1
                 end
         wait_30f
-        sfx 29
+        sfx SMOKE_BOMB
         call _cb4eb1
         wait_90f
         call _cb4eba
@@ -51582,7 +51582,7 @@ _cb5c1d:
         dlg DLG_2743
                 ; Sold, to this lucky person.
                 ; Take it away, please!
-        sfx 225
+        sfx AUCTION_HOUSE
         obj_script NPC_3
                 speed FAST
                 move LEFT, 1
@@ -51606,7 +51606,7 @@ _cb5c1d:
                 move DOWN, 6
                 hide_obj
                 end
-        sfx 255
+        sfx NONE
         dlg DLG_2745
                 ; Well, that's all for today!
                 ; Come back again real soon!
@@ -51636,7 +51636,7 @@ _cb5c57:
         dlg DLG_2743
                 ; Sold, to this lucky person.
                 ; Take it away, please!
-        sfx 225
+        sfx AUCTION_HOUSE
         obj_script SLOT_1
                 speed FAST
                 jump_low
@@ -51669,7 +51669,7 @@ _cb5c57:
         dlg DLG_2636
                 ; Bought a ``Zephyr Cape''!
         wait_1s
-        sfx 255
+        sfx NONE
         dlg DLG_2745
                 ; Well, that's all for today!
                 ; Come back again real soon!
@@ -51682,7 +51682,7 @@ _cb5cad:
         dlg DLG_2727
                 ; Okay!
                 ; Here's our next item!
-        sfx 29
+        sfx SMOKE_BOMB
         create_obj NPC_16
         sort_obj
         show_obj NPC_16
@@ -51905,7 +51905,7 @@ _cb5dcb:
                 end
         dlg DLG_2741
                 ; PAPA: 1000000 GP!
-        sfx 225
+        sfx AUCTION_HOUSE
         obj_script NPC_16, ASYNC
                 action SURPRISED
                 end
@@ -51980,7 +51980,7 @@ _cb5dcb:
                 ; Sold, to this lucky person.
                 ; Take it away, please!
         wait_obj NPC_5
-        sfx 255
+        sfx NONE
         obj_script NPC_11, ASYNC
                 speed FAST
                 jump_low
@@ -52035,12 +52035,12 @@ _cb5dcb:
                 jump_high
                 move DOWN, 2
                 end
-        sfx 199
+        sfx SFX_199
         obj_script NPC_16
                 action DEAD_HORZ
                 end
         wait_30f
-        sfx 57
+        sfx CONFUSE
         wait_sfx
         wait_30f
         obj_script NPC_16
@@ -52195,9 +52195,9 @@ _cb5f92:
                 wait 2
                 dir UP
                 end
-        sfx 154
+        sfx SFX_154
         wait_30f
-        sfx 154
+        sfx SFX_154
         wait_obj SLOT_1
         return
 _cb5faf:
@@ -52231,7 +52231,7 @@ _cb5faf:
                         wait 2
                         dir DOWN
                         end
-                sfx 147
+                sfx STONE_A
                 wait 8
                 end_loop
         wait_1s
@@ -52241,7 +52241,7 @@ _cb5faf:
                         wait 2
                         dir DOWN
                         end
-                sfx 147
+                sfx STONE_A
                 wait 8
                 end_loop
         wait_90f
@@ -52256,7 +52256,7 @@ _cb5faf:
                 dir DOWN
                 end
         wait_45f
-        sfx 219
+        sfx SFX_219
         obj_script GAU
                 action HEAD_DOWN_DOWN
                 action WALKING_LEFT_3
@@ -52410,7 +52410,7 @@ _cb60b2:
                 wait 3
                 action NEAR_FATAL
                 end
-        sfx 195
+        sfx ESPER_TERRA_ZOZO
         dlg DLG_2812
                 ; TERRA: Did you say something?
                 ; ``N_no! Nothing_
@@ -52567,7 +52567,7 @@ _cb61c8:
                 dir DOWN
                 end
         wait_30f
-        sfx 220
+        sfx PRE_DANCE_A
         obj_script GAU
                 dir LEFT
                 wait 4
@@ -52575,7 +52575,7 @@ _cb61c8:
                 wait 4
                 dir DOWN
                 end
-        sfx 220
+        sfx PRE_DANCE_A
         obj_script SABIN, ASYNC
                 action HEAD_TURNED_FLIP
                 end
@@ -52627,7 +52627,7 @@ _cb61c8:
                 wait 1
                 action ANGRY
                 end
-        sfx 195
+        sfx ESPER_TERRA_ZOZO
         dlg DLG_2822
                 ; LOCKE: HEY!
                 ; What do you mean by that?
@@ -52648,22 +52648,22 @@ _cb61c8:
                 anim_on
                 end
         fade_out
-        sfx 51
+        sfx PUNCH
         wait_15f
         loop 2
-                sfx 120
+                sfx MAGITEK_STEP
                 wait_15f
-                sfx 148
+                sfx THROW
                 wait_30f
                 end_loop
         loop 3
-                sfx 51
+                sfx PUNCH
                 wait 8
                 end_loop
         wait_30f
-        sfx 57
+        sfx CONFUSE
         wait_1s
-        sfx 199
+        sfx SFX_199
         hide_obj NPC_12
         delete_obj NPC_12
         sort_obj
@@ -53700,7 +53700,7 @@ _cb68f1:
         switch $01F0=0
         return
 _cb6902:
-        sfx 247
+        sfx FIRE_DMG
         flash RED
         obj_script SLOT_1
                 anim_off
@@ -53940,7 +53940,7 @@ _cb6a83:
                 anim_off
                 end
         wait_30f
-        sfx SFX::FALLING
+        sfx FALLING
         lock_camera
         obj_script SLOT_1, ASYNC
                 speed FAST
@@ -53964,7 +53964,7 @@ _cb6a9f:
                 move DOWN, 8
                 end
         shake ALL, 3, 2
-        sfx 199
+        sfx SFX_199
         obj_script SLOT_1, ASYNC
                 action NEAR_FATAL
                 jump_low
@@ -53980,7 +53980,7 @@ _cb6a9f:
         call _cb6a09
         return
 _cb6abf:
-        sfx SFX::DOG_BARK
+        sfx DOG_BARK
         wait_30f
         return
 _cb6ac3:
@@ -53989,12 +53989,12 @@ _cb6ac3:
                 wait 6
                 dir UP
                 end
-        sfx 150
+        sfx WALL_SWITCH
         return
 _cb6acd:
         shake ALL, 3, 2
         wait_15f
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         return
 _cb6ad3:
         bg_anim_rate 0, 0
@@ -54289,7 +54289,7 @@ _cb6ed7:
         call _cb6ef9
         return
 _cb6ee4:
-        sfx 133
+        sfx L4_FLARE
         flashlight 0
         fade_out
         wait 24
@@ -54301,7 +54301,7 @@ _cb6ee4:
         wait_fade
         return
 _cb6ef9:
-        sfx 133
+        sfx L4_FLARE
         flashlight 0
         fade_out
         wait 24
@@ -54466,14 +54466,14 @@ _cb70a4:
         wait 8
         mod_bg_tiles BG1, {23, 17}, {1, 1}
                 .byte $12
-        sfx 166
+        sfx TREASURE_CHEST
         wait 8
         mod_bg_tiles BG1, {23, 17}, {1, 1}
                 .byte $13
         wait 8
         mod_bg_tiles BG1, {23, 17}, {1, 1}
                 .byte $12
-        sfx 166
+        sfx TREASURE_CHEST
         return
 _cb70c7:
         if_switch $01F9=1, EventReturn
@@ -54573,7 +54573,7 @@ _cb714f:
                 ; Munch munch munch
                 ; G'nnnaa! What a feast!
                 ; I'm stuffed. Completely full!
-        sfx 166
+        sfx TREASURE_CHEST
         mod_bg_tiles BG1, {23, 17}, {1, 1}
                 .byte $13
         wait_15f 15
@@ -54608,7 +54608,7 @@ _cb714f:
         mod_bg_tiles BG1, {23, 17}, {1, 1}
                 .byte $0D
         wait_1s
-        sfx 106
+        sfx JUMP
         obj_script NPC_2
                 speed NORMAL
                 jump_low
@@ -54618,14 +54618,14 @@ _cb714f:
                 ; TREASURE: Eh!!
                 ; What the_!
         loop 3
-                sfx 106
+                sfx JUMP
                 obj_script NPC_2
                         speed NORMAL
                         jump_low
                         move UP, 1
                         end
                 end_loop
-        sfx 4
+        sfx ESCAPE
         hide_obj NPC_2
         delete_obj NPC_2
         sort_obj
@@ -54935,7 +54935,7 @@ _cb7341:
         mod_bg_tiles BG1, {29, 12}, {1, 2}
                 .byte $04
                 .byte $14
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         fade_in 4
         wait_fade
         wait_30f
@@ -55095,35 +55095,35 @@ _cb743e:
 _cb7446:
         if_switch $01FA=1, EventReturn
         switch $01FA=1
-        sfx 166
+        sfx TREASURE_CHEST
         call _cb752f
         call _cb7418
         return
 _cb7459:
         if_switch $01FB=1, EventReturn
         switch $01FB=1
-        sfx 166
+        sfx TREASURE_CHEST
         call _cb7536
         call _cb7418
         return
 _cb746c:
         if_switch $01FC=1, EventReturn
         switch $01FC=1
-        sfx 166
+        sfx TREASURE_CHEST
         call _cb753d
         call _cb7418
         return
 _cb747f:
         if_switch $01FD=1, EventReturn
         switch $01FD=1
-        sfx 166
+        sfx TREASURE_CHEST
         call _cb7544
         call _cb7418
         return
 _cb7492:
         if_switch $01FE=1, EventReturn
         switch $01FE=1
-        sfx 166
+        sfx TREASURE_CHEST
         call _cb754b
         call _cb7418
         return
@@ -55508,7 +55508,7 @@ _cb767e:
                 move LEFT, 1
                 move DOWN, 5
                 end
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         mod_bg_tiles BG1, {37, 16}, {1, 2}
                 .byte $04
                 .byte $14
@@ -55766,7 +55766,7 @@ _cb786f:
                 move LEFT, 4
                 move UP, 2
                 end
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         mod_bg_tiles BG1, {48, 14}, {1, 2}
                 .byte $06
                 .byte $16
@@ -56358,7 +56358,7 @@ _cb7be3:
                 wait 10
                 action HEAD_DOWN_DOWN
                 end
-        sfx SFX::DOG_BARK
+        sfx DOG_BARK
         wait_30f
         obj_script NPC_9
                 speed NORMAL
@@ -56585,13 +56585,13 @@ _cb7d97:
         return
 _cb7d9d:
         fade_out_song $20
-        sfx 209
+        sfx SAVE_POINT
         flash BLUE
         wait_45f
-        sfx 73
+        sfx WRENCH
         wait_45f
         call _cb6acd
-        sfx 114
+        sfx SURGE
         wait_15f 5
         mosaic 10
         fade_out 8
@@ -56992,41 +56992,41 @@ _cb7ff6:
 _cb8017:
         mod_bg_tiles BG1, {12, 54}, {1, 1}
                 .byte $13
-        sfx 166
+        sfx TREASURE_CHEST
         mod_bg_tiles BG1, {12, 54}, {1, 1}
                 .byte $12
         return
 _cb8026:
         mod_bg_tiles BG1, {4, 54}, {1, 1}
                 .byte $13
-        sfx 166
+        sfx TREASURE_CHEST
         mod_bg_tiles BG1, {4, 54}, {1, 1}
                 .byte $12
         return
 _cb8035:
         mod_bg_tiles BG1, {1, 50}, {1, 1}
                 .byte $13
-        sfx 166
+        sfx TREASURE_CHEST
         mod_bg_tiles BG1, {1, 50}, {1, 1}
                 .byte $12
         return
 _cb8044:
         mod_bg_tiles BG1, {8, 48}, {1, 1}
                 .byte $13
-        sfx 166
+        sfx TREASURE_CHEST
         mod_bg_tiles BG1, {8, 48}, {1, 1}
                 .byte $12
         return
 _cb8053:
         mod_bg_tiles BG1, {8, 50}, {1, 1}
                 .byte $13
-        sfx 166
+        sfx TREASURE_CHEST
         mod_bg_tiles BG1, {8, 50}, {1, 1}
                 .byte $12
         return
 _cb8062:
         if_switch $01F0=1, EventReturn
-        sfx 150
+        sfx WALL_SWITCH
         mod_bg_tiles BG1, {46, 17}, {1, 1}
                 .byte $09
         call _cb6acd
@@ -57037,7 +57037,7 @@ _cb8062:
         return
 _cb807e:
         if_switch $018C=1, EventReturn
-        sfx 150
+        sfx WALL_SWITCH
         mod_bg_tiles BG1, {12, 51}, {1, 1}
                 .byte $09
         call _cb6acd
@@ -57086,7 +57086,7 @@ _cb812c:
         scroll_bg BG2, {0, 16}
         wait_2s
         scroll_bg BG2, {0, 0}
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         shake ALL, 0, 2
         call _cb6a37
         start_timer 0, 256, _cb8149, FIELD_ONLY
@@ -57105,7 +57105,7 @@ _cb8149:
                 goto _cb818a
         wait_15f
         scroll_bg BG2, {0, 0}
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         shake ALL, 0, 2
         wait_1s
         fade_out 1
@@ -57119,7 +57119,7 @@ _cb8170:
                 action NEAR_FATAL
                 end
         scroll_bg BG2, {0, 0}
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         wait_obj SLOT_1
         wait_30f
         shake ALL, 0, 2
@@ -57132,7 +57132,7 @@ _cb818a:
                 action NEAR_FATAL
                 end
         scroll_bg BG2, {0, 0}
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         wait_obj SLOT_1
         wait_30f
         shake ALL, 0, 2
@@ -57241,7 +57241,7 @@ _cb824d:
         char_party GOGO, 0
         return
 _cb8251:
-        sfx 45
+        sfx MONSTER_DEATH
         obj_script SLOT_1, ASYNC
                 action SURPRISED
                 anim_off
@@ -57415,7 +57415,7 @@ _cb82b1:
                 anim_on
                 end
         loop 5
-                sfx 106
+                sfx JUMP
                 obj_script NPC_5
                         speed NORMAL
                         jump_low
@@ -57435,7 +57435,7 @@ _cb8383:
         sort_obj
         show_obj NPC_6
         loop 4
-                sfx 106
+                sfx JUMP
                 obj_script NPC_6
                         speed NORMAL
                         jump_low
@@ -58729,10 +58729,10 @@ _cb8b9d:
                 ; Back off!
                 ; I'm not gonna mess with ya unless my brothers are here!
                 ; See ya!
-        sfx 69
+        sfx SHELL
         flash BLUE
         wait_30f
-        sfx 69
+        sfx SHELL
         flash BLUE
         return
 _cb8baa:
@@ -58772,7 +58772,7 @@ _cb8bd1:
                 pos {46, 56}
                 dir DOWN
                 end
-        sfx 85
+        sfx KITTY
         show_obj NPC_27
         pass_off NPC_27
         obj_script NPC_27
@@ -58783,7 +58783,7 @@ _cb8bd1:
         wait_30f
         show_obj NPC_28
         show_obj NPC_29
-        sfx 85
+        sfx KITTY
         obj_script NPC_28, ASYNC
                 speed NORMAL
                 jump_low
@@ -58799,7 +58799,7 @@ _cb8bd1:
         wait_45f
         dlg DLG_2761, BOTTOM
                 ; We're the 3 Dream Stooges!
-        sfx 85
+        sfx KITTY
         obj_script NPC_27, ASYNC
                 speed NORMAL
                 anim_off
@@ -59096,7 +59096,7 @@ _cb8ec1:
         mod_bg_tiles BG1, {9, 3}, {1, 1}
                 .byte $2E
         shake ALL, 3, 2
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         mod_bg_tiles BG1, {4, 4}, {2, 5}, ASYNC
                 .byte $97,$F6
                 .byte $97,$9B
@@ -59115,14 +59115,14 @@ _cb8f07:
         mod_bg_tiles BG1, {9, 3}, {1, 1}
                 .byte $2E
         wait_45f
-        sfx 150
+        sfx WALL_SWITCH
         mod_bg_tiles BG1, {9, 3}, {1, 1}
                 .byte $3D
         return
 _cb8f17:
         if_switch $01B0=0, EventReturn
         if_switch $01B4=0, EventReturn
-        sfx 166
+        sfx TREASURE_CHEST
         if_switch $01F1=1, _cb8f36
         mod_bg_tiles BG1, {8, 6}, {1, 1}
                 .byte $13
@@ -59140,7 +59140,7 @@ _cb8f36:
 _cb8f41:
         if_switch $01B0=0, EventReturn
         if_switch $01B4=0, EventReturn
-        sfx 166
+        sfx TREASURE_CHEST
         if_switch $01F2=1, _cb8f60
         mod_bg_tiles BG1, {9, 6}, {1, 1}
                 .byte $13
@@ -59158,7 +59158,7 @@ _cb8f60:
 _cb8f6b:
         if_switch $01B0=0, EventReturn
         if_switch $01B4=0, EventReturn
-        sfx 166
+        sfx TREASURE_CHEST
         if_switch $01F3=1, _cb8f8a
         mod_bg_tiles BG1, {10, 6}, {1, 1}
                 .byte $13
@@ -59176,7 +59176,7 @@ _cb8f8a:
 _cb8f95:
         if_switch $01B0=0, EventReturn
         if_switch $01B4=0, EventReturn
-        sfx 166
+        sfx TREASURE_CHEST
         if_switch $01F4=1, _cb8fb4
         mod_bg_tiles BG1, {8, 8}, {1, 1}
                 .byte $13
@@ -59194,7 +59194,7 @@ _cb8fb4:
 _cb8fbf:
         if_switch $01B0=0, EventReturn
         if_switch $01B4=0, EventReturn
-        sfx 166
+        sfx TREASURE_CHEST
         if_switch $01F5=1, _cb8fde
         mod_bg_tiles BG1, {9, 8}, {1, 1}
                 .byte $13
@@ -59212,7 +59212,7 @@ _cb8fde:
 _cb8fe9:
         if_switch $01B0=0, EventReturn
         if_switch $01B4=0, EventReturn
-        sfx 166
+        sfx TREASURE_CHEST
         if_switch $01F6=1, _cb9008
         mod_bg_tiles BG1, {10, 8}, {1, 1}
                 .byte $13
@@ -59345,7 +59345,7 @@ _cb911a:
         mod_bg_tiles BG1, {9, 3}, {1, 1}
                 .byte $2E
         wait_15f
-        sfx 166
+        sfx TREASURE_CHEST
         mod_bg_tiles BG1, {8, 6}, {1, 1}, ASYNC
                 .byte $12
         mod_bg_tiles BG1, {9, 6}, {1, 1}, ASYNC
@@ -59373,7 +59373,7 @@ _cb916b:
         mod_bg_tiles BG1, {9, 3}, {1, 1}
                 .byte $3D
         wait_15f
-        sfx 166
+        sfx TREASURE_CHEST
         mod_bg_tiles BG1, {8, 6}, {1, 1}, ASYNC
                 .byte $12
         mod_bg_tiles BG1, {9, 6}, {1, 1}, ASYNC
@@ -59412,7 +59412,7 @@ _cb91b6:
                 switch $01B4=0
                 switch $01B0=0
                 goto EventReturn
-        sfx 166
+        sfx TREASURE_CHEST
         call _cb91cc
         dlg DLG_2801, BOTTOM
                 ;
@@ -59507,7 +59507,7 @@ _cb926c:
                 wait 5
                 dir UP
                 end
-        sfx 218
+        sfx FLAIL
         shake ALL, 3, 2
         switch $054A=0
         switch $0187=1
@@ -59534,7 +59534,7 @@ _cb9297:
                 .byte $2E
         wait_30f
         shake ALL, 3, 2
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         mod_bg_tiles BG1, {24, 5}, {1, 2}, ASYNC
                 .byte $1A
                 .byte $34
@@ -59554,7 +59554,7 @@ _cb92db:
                 .byte $3D
         wait_30f
         shake ALL, 3, 2
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         mod_bg_tiles BG1, {24, 5}, {1, 2}, ASYNC
                 .byte $34
                 .byte $2C
@@ -59574,7 +59574,7 @@ _cb9300:
                 .byte $3D
         wait_30f
         shake ALL, 3, 2
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         mod_bg_tiles BG1, {24, 5}, {1, 2}, ASYNC
                 .byte $34
                 .byte $2C
@@ -59623,7 +59623,7 @@ _cb9335:
                 end
         mod_bg_tiles BG1, {83, 5}, {1, 1}
                 .byte $98
-        sfx SFX::UMARO_TACKLE
+        sfx UMARO_TACKLE
         obj_script NPC_2, ASYNC
                 speed NORMAL
                 move LEFT, 8
@@ -59701,29 +59701,29 @@ _cb93bf:
         wait_fade
         wait_2s
         loop 6
-                sfx 152
+                sfx SFX_152
                 obj_script SLOT_1
                         speed NORMAL
                         move DOWN, 1
                         end
                 end_loop
         wait_1s
-        sfx 152
+        sfx SFX_152
         obj_script SLOT_1
                 dir LEFT
                 wait 6
                 end
-        sfx 152
+        sfx SFX_152
         obj_script SLOT_1
                 dir RIGHT
                 wait 6
                 end
-        sfx 152
+        sfx SFX_152
         obj_script SLOT_1
                 dir UP
                 wait 6
                 end
-        sfx 152
+        sfx SFX_152
         obj_script SLOT_1
                 dir DOWN
                 wait 8
@@ -59854,13 +59854,13 @@ _cb94b2:
         pass_on NPC_1
         return
 _cb94e7:
-        sfx SFX::UMARO_TACKLE
+        sfx UMARO_TACKLE
         mod_bg_tiles BG1, {13, 25}, {4, 1}
                 .byte $F8,$F9,$FA,$FB
         lock_camera
         wait_30f
         switch $0187=0
-        sfx SFX::FALLING
+        sfx FALLING
         obj_script SLOT_1
                 speed FASTER
                 move DOWN, 8
@@ -59886,7 +59886,7 @@ _cb94e7:
         call _cb6a09
         player_ctrl_off
         wait_15f 5
-        sfx 24
+        sfx DRAIN
         obj_script SLOT_1
                 dir LEFT
                 wait 4
@@ -59910,11 +59910,11 @@ _cb94e7:
         call _cb6a55
         mosaic 14
         flash RED
-        sfx 2
+        sfx PRE_WHITE_EFFECT
         show_obj NPC_2
         mosaic 14
         flash RED
-        sfx 2
+        sfx PRE_WHITE_EFFECT
         wait_30f
         obj_script SLOT_1
                 action SURPRISED
@@ -59922,7 +59922,7 @@ _cb94e7:
                 end
         mosaic 14
         flash RED
-        sfx 2
+        sfx PRE_WHITE_EFFECT
         show_obj NPC_3
         flash RED
         wait_1s
@@ -60015,7 +60015,7 @@ _cb95b8:
         create_obj NPC_4
         sort_obj
         mosaic 13
-        sfx 209
+        sfx SAVE_POINT
         show_obj NPC_4
         wait_45f
         dlg DLG_2774, {TEXT_ONLY, BOTTOM}
@@ -60088,7 +60088,7 @@ _cb9643:
         pass_off NPC_4
         wait_45f
         loop 4
-                sfx 71
+                sfx QUICK_A
                 obj_script NPC_4
                         speed FASTER
                         move RIGHT, 1
@@ -60098,7 +60098,7 @@ _cb9643:
                         move LEFT, 1
                         wait 5
                         end
-                sfx 71
+                sfx QUICK_A
                 obj_script NPC_3
                         speed FASTER
                         move LEFT, 1
@@ -60454,7 +60454,7 @@ _cb97d6:
         call _cb6a55
         mosaic 14
         flash RED
-        sfx 2
+        sfx PRE_WHITE_EFFECT
         obj_script SLOT_2, ASYNC
                 anim_off
                 action SURPRISED
@@ -60481,7 +60481,7 @@ _cb97d6:
         wait_45f
         mosaic 14
         flash RED
-        sfx 2
+        sfx PRE_WHITE_EFFECT
         show_obj NPC_10
         show_obj NPC_11
         wait_45f
@@ -60623,13 +60623,13 @@ _cb98bb:
         wait_15f 5
         mosaic 14
         flash WHITE
-        sfx 2
+        sfx PRE_WHITE_EFFECT
         dlg DLG_729, {ASYNC, BOTTOM}
                 ; CYAN: Please, wait!
         wait_15f 5
         mosaic 14
         flash WHITE
-        sfx 2
+        sfx PRE_WHITE_EFFECT
         obj_script CYAN, ASYNC
                 speed SLOW
                 move UP, 1
@@ -60638,7 +60638,7 @@ _cb98bb:
         hide_obj NPC_11
         wait_15f
         flash WHITE
-        sfx 2
+        sfx PRE_WHITE_EFFECT
         create_obj NPC_13
         create_obj NPC_14
         sort_obj
@@ -60659,7 +60659,7 @@ _cb98bb:
         wait_obj NPC_14
         loop 2
                 flash WHITE
-                sfx 109
+                sfx MAGICITE
                 wait_15f
                 end_loop
         fade_out_song $F0
@@ -60798,7 +60798,7 @@ _cb98bb:
         obj_script CYAN, ASYNC
                 action ANGRY
                 end
-        sfx 109
+        sfx MAGICITE
         flash WHITE
         wait_30f
         dlg DLG_2798
@@ -60833,7 +60833,7 @@ _cb98bb:
                 end
         return
 _cb9a7a:
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         give_genju ALEXANDR
         hide_obj NPC_8
         hide_obj NPC_9
@@ -61240,7 +61240,7 @@ _cb9c58:
         mod_bg_tiles BG1, {16, 32}, {1, 2}
                 .byte $06
                 .byte $16
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         party_chars CYAN
         obj_script CYAN
                 pos {16, 31}
@@ -61520,7 +61520,7 @@ _cb9e37:
         mod_bg_tiles BG1, {32, 45}, {3, 2}
                 .byte $08,$09,$0A
                 .byte $18,$19,$1A
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         wait_45f
         obj_script CYAN, ASYNC
                 speed NORMAL
@@ -61543,7 +61543,7 @@ _cb9e37:
         mod_bg_tiles BG1, {32, 45}, {3, 2}
                 .byte $0B,$0C,$0D
                 .byte $1B,$1C,$1D
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         wait_45f
         obj_script NPC_13, ASYNC
                 move DOWN, 1
@@ -62236,7 +62236,7 @@ _cba29f:
         mod_bg_tiles BG1, {9, 34}, {3, 2}
                 .byte $08,$09,$0A
                 .byte $18,$19,$1A
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         obj_script CYAN
                 speed FAST
                 move UP, 2
@@ -62444,7 +62444,7 @@ _cba3e4:
                 switch $01B4=0
                 goto EventReturn
 _cba3ec:
-        sfx SFX::RECOVERY_SPRING
+        sfx RECOVERY_SPRING
         flash WHITE
         wait_30f
         call _cacfbd
@@ -62585,7 +62585,7 @@ _cba5d6:
 _cba5e5:
         if_switch $01FF=1, EventReturn
         switch $01FF=1
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         mod_bg_tiles BG1, {56, 4}, {1, 4}
                 .byte $09
                 .byte $19
@@ -62713,7 +62713,7 @@ _cba709:
                 wait 3
                 end
         pass_off SLOT_1
-        sfx SFX::FALLING
+        sfx FALLING
         obj_script SLOT_1
                 speed FAST
                 move DOWN, 2
@@ -62846,7 +62846,7 @@ _cba852:
         mod_bg_tiles BG2, {24, 10}, {1, 2}
                 .byte $02
                 .byte $12
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         switch $01F0=1
         return
 _cba864:
@@ -63014,7 +63014,7 @@ _cba8f1:
                 end
         dlg DLG_722
                 ; SABIN: Don't worry!
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         mod_bg_tiles BG1, {72, 7}, {1, 2}
                 .byte $06
                 .byte $16
@@ -63109,9 +63109,9 @@ _cba8f1:
                 ; CYAN: Let me off!
                 ; This train's haunted!
         wait_45f
-        sfx 146
+        sfx TRAIN_WHISTLE
         wait_2s
-        sfx 146
+        sfx TRAIN_WHISTLE
         wait_45f
         play_song PHANTOM_TRAIN
         switch $01CC=0
@@ -63879,7 +63879,7 @@ _cbaf12:
                 action LAUGHING_2
                 end
         wait_obj SABIN
-        sfx 150
+        sfx WALL_SWITCH
         mod_bg_tiles BG1, {25, 5}, {1, 1}
                 .byte $2E
         obj_script SABIN
@@ -63915,7 +63915,7 @@ _cbaf12:
                 wait 2
                 dir UP
                 end
-        sfx 150
+        sfx WALL_SWITCH
         mod_bg_tiles BG1, {25, 5}, {1, 1}
                 .byte $3D
         wait_dlg
@@ -64206,7 +64206,7 @@ _cbb140:
         dlg DLG_660, BOTTOM
                 ; Gobble_ snarf_ snap_
         wait_1s
-        sfx SFX::RECOVERY_SPRING
+        sfx RECOVERY_SPRING
         flash BLUE
         obj_script SLOT_1
                 action READY
@@ -64921,7 +64921,7 @@ _cbb4d5:
                 speed FAST
                 move LEFT, 7
                 end
-        sfx 106
+        sfx JUMP
         obj_script SABIN
                 speed FAST
                 action JUMPING
@@ -64935,7 +64935,7 @@ _cbb4d5:
                 speed FAST
                 move LEFT, 7
                 end
-        sfx 106
+        sfx JUMP
         obj_script SABIN
                 speed FAST
                 move LEFT, 1
@@ -64952,7 +64952,7 @@ _cbb4d5:
         switch $017D=0
         mod_bg_tiles BG1, {11, 5}, {1, 1}
                 .byte $98
-        sfx SFX::UMARO_TACKLE
+        sfx UMARO_TACKLE
         obj_script SABIN
                 anim_off
                 move DOWN, 1
@@ -65118,12 +65118,12 @@ _cbb645:
                 .byte $E3,$00,$E5,$E6,$E7,$ED,$EE,$ED
                 .byte $00,$00,$00,$84,$85,$86,$84,$85
         wait_1s
-        sfx SFX::SWORD
+        sfx SWORD
         mod_bg_tiles BG1, {120, 7}, {2, 2}
                 .byte $B3,$B4
                 .byte $C3,$C4
         wait_1s
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         mod_bg_tiles BG1, {121, 5}, {7, 7}
                 .byte $00,$00,$00,$00,$99,$9A,$90
                 .byte $00,$00,$A5,$A6,$A7,$A9,$A0
@@ -65133,7 +65133,7 @@ _cbb645:
                 .byte $00,$E4,$E5,$E6,$E7,$ED,$EE
                 .byte $00,$00,$00,$84,$85,$86,$84
         wait_45f
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         mod_bg_tiles BG1, {122, 5}, {6, 7}
                 .byte $00,$00,$00,$00,$99,$9A
                 .byte $00,$00,$A5,$A6,$A7,$A9
@@ -65143,7 +65143,7 @@ _cbb645:
                 .byte $00,$E4,$E5,$E6,$E7,$ED
                 .byte $00,$00,$00,$84,$85,$86
         wait_45f
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         mod_bg_tiles BG1, {122, 5}, {6, 7}
                 .byte $00,$00,$00,$00,$00,$99
                 .byte $00,$00,$00,$A5,$A6,$A7
@@ -65153,7 +65153,7 @@ _cbb645:
                 .byte $00,$00,$E4,$E5,$E6,$E7
                 .byte $00,$00,$00,$00,$84,$85
         wait_45f
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         mod_bg_tiles BG1, {123, 5}, {5, 7}
                 .byte $00,$00,$00,$00,$00
                 .byte $00,$00,$00,$A5,$A6
@@ -65163,7 +65163,7 @@ _cbb645:
                 .byte $00,$00,$E4,$E5,$E6
                 .byte $00,$00,$00,$00,$84
         wait_45f
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         mod_bg_tiles BG1, {122, 5}, {6, 7}
                 .byte $00,$00,$00,$00,$00,$00
                 .byte $00,$00,$00,$00,$00,$00
@@ -65275,7 +65275,7 @@ _cbb7f8:
                 wait 4
                 dir RIGHT
                 end
-        sfx SFX::FALLING
+        sfx FALLING
         wait_30f
         obj_script NPC_1
                 anim_off
@@ -65283,7 +65283,7 @@ _cbb7f8:
                 move DOWN, 8
                 anim_on
                 end
-        sfx 181
+        sfx JUMP_LAND
         wait 10
         obj_script SLOT_3, ASYNC
                 dir RIGHT
@@ -65367,7 +65367,7 @@ _cbb7f8:
                 dir UP
                 end
         wait 3
-        sfx 166
+        sfx TREASURE_CHEST
         mod_bg_tiles BG1, {5, 24}, {1, 1}
                 .byte $12
         wait 8
@@ -65510,9 +65510,9 @@ _cbb9d4:
                 goto _cbb9d0
         dlg DLG_707
                 ; Press this switch and the train'll stop.
-        sfx 150
+        sfx WALL_SWITCH
         wait_45f
-        sfx 137
+        sfx BURNING_HOUSE
         shake {BG1, BG3, SPRITES}, 2, 2
         wait_1s
         shake {BG1, BG3, SPRITES}, 0, 2
@@ -65522,7 +65522,7 @@ _cbb9d4:
         switch $003A=1
         switch $0179=0
         wait_45f
-        sfx 146
+        sfx TRAIN_WHISTLE
         wait_2s
         battle 68, TRAIN_TRACKS
         call _ca5ea9
@@ -65546,11 +65546,11 @@ _cbb9d4:
         bg_anim_rate 3, 8
         bg_anim_rate 4, 8
         wait_2s
-        sfx 146
+        sfx TRAIN_WHISTLE
         wait_1s
         fade_in 8
         wait_fade
-        sfx 146
+        sfx TRAIN_WHISTLE
         wait_15f 5
         play_song SILENCE
         wait_15f 5
@@ -65587,9 +65587,9 @@ _cbb9d4:
         wait_1s
         scroll_bg BG1, {0, 0}, ALT
         wait_2s
-        sfx 146
+        sfx TRAIN_WHISTLE
         wait_1s
-        sfx 146
+        sfx TRAIN_WHISTLE
         wait_15f 7
         play_song SILENCE
         load_map PHANTOM_TRAIN_SMALL_ROOMS, {8, 9}, UP, NO_FADE_IN
@@ -65706,7 +65706,7 @@ _cbb9d4:
         mod_bg_tiles BG1, {48, 7}, {1, 2}
                 .byte $06
                 .byte $16
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         create_obj NPC_17
         sort_obj
         obj_script NPC_17
@@ -65794,7 +65794,7 @@ _cbb9d4:
                 dir DOWN
                 end
         wait_15f 7
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         wait_90f
         obj_script NPC_18
                 dir DOWN
@@ -66004,7 +66004,7 @@ _cbbce0:
         obj_script NPC_17
                 dir LEFT
                 end
-        sfx 146
+        sfx TRAIN_WHISTLE
         wait_1s
         obj_script NPC_18, ASYNC
                 action SURPRISED
@@ -66222,7 +66222,7 @@ _cbbd4e:
         fade_out_song $30
         scroll_bg BG1, {0, 0}, ALT
         wait_2s
-        sfx 146
+        sfx TRAIN_WHISTLE
         wait_45f
         scroll_bg BG1, {0, 0}, ALT
         wait_1s
@@ -67276,7 +67276,7 @@ _cbc4df:
         obj_script SABIN
                 action SURPRISED
                 end
-        sfx SFX::FALLING
+        sfx FALLING
         wait_15f 5
         obj_script SABIN
                 action ATTACKING_2
@@ -67501,7 +67501,7 @@ _cbc5fb:
         switch $05F7=1
         create_obj NPC_4
         sort_obj
-        sfx 27
+        sfx TREASURE_POT
         show_obj NPC_4
         obj_script CYAN, ASYNC
                 action SURPRISED
@@ -67783,9 +67783,9 @@ _cbc6c0:
                 jump_high
                 move DOWN, 8
                 end
-        sfx 206
+        sfx SPLASH
         wait_15f
-        sfx 206
+        sfx SPLASH
         wait_2s
         obj_script GAU
                 speed SLOW
@@ -67814,7 +67814,7 @@ _cbc6c0:
                 move DOWN, 8
                 end
         wait_30f
-        sfx 206
+        sfx SPLASH
         obj_script GAU, ASYNC
                 pos {1, 5}
                 anim_on
@@ -68861,7 +68861,7 @@ _cbcfce:
         sort_obj
         show_obj NPC_15
         wait_15f 15
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         wait_45f
         obj_script SLOT_1
                 action HEAD_TURNED_FLIP
@@ -69775,7 +69775,7 @@ _cbd89f:
         dlg DLG_1952, BOTTOM
                 ; FIRE!!
         wait_30f
-        sfx 22
+        sfx FIRE
         create_obj NPC_6
         show_obj NPC_6
         wait_15f
@@ -69783,7 +69783,7 @@ _cbd89f:
         wait_1s
         dlg DLG_1952, BOTTOM
                 ; FIRE!!
-        sfx 22
+        sfx FIRE
         show_obj NPC_6
         wait_45f
         hide_obj NPC_6
@@ -70054,7 +70054,7 @@ _cbd982:
                 move RIGHT, 1
                 move DOWN, 3
                 end
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         mod_bg_tiles BG1, {37, 16}, {1, 2}
                 .byte $04
                 .byte $14
@@ -70303,7 +70303,7 @@ _cbdb1f:
         mod_bg_tiles BG1, {37, 16}, {1, 2}
                 .byte $05
                 .byte $15
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         fade_out_song $06
         wait_song
         wait_1s
@@ -70419,7 +70419,7 @@ _cbdb1f:
                 ; Come!
         wait_30f
         call _cb6abf
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         mod_bg_tiles BG1, {37, 16}, {1, 2}
                 .byte $04
                 .byte $14
@@ -70547,7 +70547,7 @@ _cbdcc7:
         call _cb6a03
         fade_in
         wait_15f 5
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         wait_15f 5
         obj_script NPC_2
                 speed FAST
@@ -70586,7 +70586,7 @@ _cbdcc7:
                 anim_on
                 end
         wait_45f
-        sfx 199
+        sfx SFX_199
         wait_30f
         wait_obj LOCKE
         obj_script LOCKE
@@ -70716,7 +70716,7 @@ _cbdd9a:
                 end
         call _cacb95
         player_ctrl_off
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         wait_2s
         switch $0190=1
         switch $008E=1
@@ -70791,7 +70791,7 @@ _cbde44:
                 end
         wait_15f 5
         shake {BG1, BG2}, 3, 3
-        sfx 137
+        sfx BURNING_HOUSE
         mod_bg_tiles BG1, {40, 18}, {1, 2}, ASYNC
                 .byte $1A
                 .byte $2A
@@ -70913,7 +70913,7 @@ _cbdf3a:
                 move UP, 1
                 action ARMS_UP_UP
                 end
-        sfx 1
+        sfx PRE_BLACK
         show_obj NPC_13
         show_obj NPC_15
         show_obj NPC_21
@@ -70921,7 +70921,7 @@ _cbdf3a:
         pass_off NPC_15
         pass_off NPC_21
         wait_15f
-        sfx 23
+        sfx BLIZZARD
         lock_camera
         obj_script CAMERA, ASYNC
                 speed NORMAL
@@ -70954,7 +70954,7 @@ _cbdf3a:
         pass_off NPC_19
         pass_off NPC_20
         wait_15f
-        sfx 24
+        sfx DRAIN
         obj_script NPC_13, ASYNC
                 speed FAST
                 jump_high
@@ -71115,7 +71115,7 @@ _cbe057:
         obj_script NPC_5
                 action ARMS_UP_UP
                 end
-        sfx 1
+        sfx PRE_BLACK
         obj_script NPC_13
                 pos {41, 23}
                 end
@@ -71127,7 +71127,7 @@ _cbe057:
         dlg DLG_1991
                 ; Flames be GONE!!!
         wait_15f
-        sfx 23
+        sfx BLIZZARD
         lock_camera
         obj_script CAMERA, ASYNC
                 speed NORMAL
@@ -71170,7 +71170,7 @@ _cbe057:
         show_obj NPC_20
         show_obj NPC_21
         wait_15f
-        sfx 24
+        sfx DRAIN
         obj_script NPC_13, ASYNC
                 speed FAST
                 jump_high
@@ -71350,7 +71350,7 @@ _cbe057:
         obj_script NPC_5
                 action ARMS_UP_UP
                 end
-        sfx 1
+        sfx PRE_BLACK
         create_obj NPC_13
         create_obj NPC_15
         obj_script NPC_13
@@ -71364,7 +71364,7 @@ _cbe057:
         dlg DLG_1991
                 ; Flames be GONE!!!
         wait_15f
-        sfx 23
+        sfx BLIZZARD
         lock_camera
         obj_script CAMERA, ASYNC
                 speed NORMAL
@@ -71416,7 +71416,7 @@ _cbe057:
         show_obj NPC_20
         show_obj NPC_21
         wait_15f
-        sfx 24
+        sfx DRAIN
         obj_script NPC_13, ASYNC
                 speed FAST
                 jump_high
@@ -71485,7 +71485,7 @@ _cbe057:
         hide_obj NPC_18
         hide_obj NPC_21
         sort_obj
-        sfx 1
+        sfx PRE_BLACK
         obj_script NPC_13
                 pos {40, 23}
                 end
@@ -71497,7 +71497,7 @@ _cbe057:
         dlg DLG_1991
                 ; Flames be GONE!!!
         wait_15f
-        sfx 23
+        sfx BLIZZARD
         lock_camera
         obj_script NPC_13, ASYNC
                 speed FAST
@@ -71543,7 +71543,7 @@ _cbe057:
         show_obj NPC_20
         show_obj NPC_21
         wait_15f
-        sfx 24
+        sfx DRAIN
         obj_script NPC_13, ASYNC
                 speed FAST
                 jump_high
@@ -71612,7 +71612,7 @@ _cbe057:
         hide_obj NPC_18
         hide_obj NPC_21
         sort_obj
-        sfx 1
+        sfx PRE_BLACK
         obj_script NPC_13
                 pos {43, 24}
                 end
@@ -71624,7 +71624,7 @@ _cbe057:
         dlg DLG_1991
                 ; Flames be GONE!!!
         wait_15f
-        sfx 23
+        sfx BLIZZARD
         lock_camera
         obj_script NPC_13, ASYNC
                 speed FAST
@@ -71670,7 +71670,7 @@ _cbe057:
         show_obj NPC_20
         show_obj NPC_21
         wait_15f
-        sfx 24
+        sfx DRAIN
         obj_script NPC_13, ASYNC
                 speed FAST
                 jump_high
@@ -71749,7 +71749,7 @@ _cbe057:
         pass_on NPC_20
         pass_on NPC_21
         wait_1s
-        sfx 137
+        sfx BURNING_HOUSE
         shake ALL, 3, 3
         mod_bg_tiles BG3, {35, 11}, {13, 9}, ASYNC
                 .byte $00,$00,$00,$00,$01,$00,$00,$00,$00,$00,$00,$00,$00
@@ -71763,7 +71763,7 @@ _cbe057:
                 .byte $00,$03,$00,$00,$00,$00,$00,$04,$43,$04,$00,$03,$00
         wait_bg
         shake ALL, 0, 3
-        sfx 137
+        sfx BURNING_HOUSE
         obj_script NPC_5, ASYNC
                 jump_high
                 end
@@ -71791,7 +71791,7 @@ _cbe057:
         obj_script TERRA, ASYNC
                 jump_high
                 end
-        sfx 137
+        sfx BURNING_HOUSE
         shake ALL, 3, 2
         wait_15f 5
         shake ALL, 0, 2
@@ -71886,7 +71886,7 @@ _cbe538:
         max_hp STRAGO
         max_mp STRAGO
         sort_obj
-        sfx 137
+        sfx BURNING_HOUSE
         shake ALL, 3, 2
         wait_1s
         shake ALL, 0, 2
@@ -71924,7 +71924,7 @@ _cbe538:
                 speed FAST
                 move UP, 2
                 end
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         mod_bg_tiles BG1, {41, 18}, {1, 2}
                 .byte $04
                 .byte $14
@@ -71995,7 +71995,7 @@ _cbe622:
         pass_off SLOT_1
         dlg DLG_2004, {ASYNC, BOTTOM}
                 ; Huh!?
-        sfx 137
+        sfx BURNING_HOUSE
         obj_script SLOT_1
                 anim_off
                 jump_high
@@ -72052,7 +72052,7 @@ _cbe622:
         wait_obj NPC_6
         wait_obj NPC_7
         wait_30f
-        sfx 137
+        sfx BURNING_HOUSE
         obj_script NPC_4, ASYNC
                 speed FAST
                 jump_high
@@ -72396,7 +72396,7 @@ _cbe88a:
                 end
         wait_90f
         wait_dlg
-        sfx 137
+        sfx BURNING_HOUSE
         obj_script TERRA, ASYNC
                 action SURPRISED
                 end
@@ -72412,11 +72412,11 @@ _cbe88a:
         shake ALL, 3, 2
         wait_15f 10
         shake ALL, 0, 2
-        sfx 137
+        sfx BURNING_HOUSE
         fade_out 8
         play_song SILENCE
-        sfx 137
-        sfx 137
+        sfx BURNING_HOUSE
+        sfx BURNING_HOUSE
         shake ALL, 3, 2
         wait_15f 10
         shake ALL, 0, 2
@@ -72523,9 +72523,9 @@ _cbe88a:
                 move RIGHT, 1
                 end
         wait_15f 5
-        sfx 154
+        sfx SFX_154
         wait_30f
-        sfx SFX::FALLING
+        sfx FALLING
         obj_script NPC_14
                 action WAVING_1_DOWN
                 anim_off
@@ -72535,7 +72535,7 @@ _cbe88a:
                 move DOWN, 3
                 action NEAR_FATAL
                 end
-        sfx 181
+        sfx JUMP_LAND
         wait_1s
         obj_script NPC_14
                 wait 3
@@ -72599,25 +72599,25 @@ _cbe88a:
                 speed NORMAL
                 move LEFT, 3
                 end
-        sfx 164
+        sfx SWORD_SLASH
         wait_15f
-        sfx 164
+        sfx SWORD_SLASH
         wait_15f
-        sfx 164
+        sfx SWORD_SLASH
         wait_2s
-        sfx 45
+        sfx MONSTER_DEATH
         hide_obj NPC_10
         wait_45f
-        sfx 45
+        sfx MONSTER_DEATH
         hide_obj NPC_2
         wait_15f
-        sfx 45
+        sfx MONSTER_DEATH
         hide_obj NPC_3
         wait_15f
-        sfx 45
+        sfx MONSTER_DEATH
         hide_obj NPC_1
         wait_15f
-        sfx 45
+        sfx MONSTER_DEATH
         hide_obj NPC_8
         wait_90f
         obj_script NPC_14
@@ -72676,7 +72676,7 @@ _cbe88a:
                 dir DOWN
                 end
         mosaic 5
-        sfx 133
+        sfx L4_FLARE
         fade_out 5
         wait_fade
         switch $0507=0
@@ -73213,7 +73213,7 @@ _cbec92:
                 ; LOCKE: Going somewhere?
                 ; SHADOW: I'll search for the Espers in my own way.
         wait_45f
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         mod_bg_tiles BG1, {29, 12}, {1, 2}
                 .byte $04
                 .byte $14
@@ -73332,7 +73332,7 @@ _cbec92:
                 move UP, 2
                 end
         wait_30f
-        sfx SFX::DOG_BARK
+        sfx DOG_BARK
         wait_15f 5
         obj_script NPC_25
                 speed FAST
@@ -73361,7 +73361,7 @@ _cbec92:
         mod_bg_tiles BG1, {29, 12}, {1, 2}
                 .byte $05
                 .byte $15
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         hide_obj NPC_26
         sort_obj
         wait_15f 5
@@ -73401,7 +73401,7 @@ _cbec92:
         player_ctrl_on
         return
 _cbee62:
-        sfx 106
+        sfx JUMP
         obj_script SLOT_1
                 speed NORMAL
                 anim_off
@@ -73415,7 +73415,7 @@ _cbee62:
                 end
         return
 _cbee71:
-        sfx 106
+        sfx JUMP
         obj_script SLOT_1
                 speed NORMAL
                 anim_off
@@ -73429,7 +73429,7 @@ _cbee71:
                 end
         return
 _cbee80:
-        sfx 106
+        sfx JUMP
         obj_script SLOT_1
                 speed NORMAL
                 anim_off
@@ -73444,7 +73444,7 @@ _cbee80:
         return
 _cbee8f:
         if_switch $0097=0, EventReturn
-        sfx SFX::UMARO_TACKLE
+        sfx UMARO_TACKLE
         mod_bg_tiles BG1, {11, 51}, {1, 3}, ASYNC
                 .byte $55
                 .byte $01
@@ -73464,7 +73464,7 @@ _cbee8f:
         return
 _cbeebe:
         if_switch $0097=0, EventReturn
-        sfx SFX::UMARO_TACKLE
+        sfx UMARO_TACKLE
         mod_bg_tiles BG1, {12, 46}, {1, 3}, ASYNC
                 .byte $55
                 .byte $01
@@ -73483,7 +73483,7 @@ _cbeebe:
         return
 _cbeeec:
         if_switch $0097=0, EventReturn
-        sfx SFX::UMARO_TACKLE
+        sfx UMARO_TACKLE
         mod_bg_tiles BG1, {17, 49}, {1, 3}, ASYNC
                 .byte $55
                 .byte $01
@@ -73587,7 +73587,7 @@ _cbefa5:
         sort_obj
         show_obj NPC_1
         pass_off NPC_1
-        sfx SFX::FALLING
+        sfx FALLING
         obj_script NPC_1
                 speed FASTER
                 move DOWN, 8
@@ -73595,7 +73595,7 @@ _cbefa5:
         lock_camera
         call _cac6ac
         shake ALL, 3, 2
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         obj_script LOCKE, ASYNC
                 speed NORMAL
                 anim_off
@@ -74207,7 +74207,7 @@ _cbf2b5:
                 end
         wait_dlg
         wait_1s
-        sfx 195
+        sfx ESPER_TERRA_ZOZO
         obj_script NPC_3, ASYNC
                 dir LEFT
                 speed SLOW
@@ -74863,7 +74863,7 @@ _cbf63d:
         wait_obj LOCKE
         wait_obj STRAGO
         wait_2s
-        sfx 24
+        sfx DRAIN
         wait_45f
         obj_script LOCKE, ASYNC
                 dir DOWN
@@ -74917,10 +74917,10 @@ _cbf63d:
                 ; RELM: What is it?
                 ; STRAGO: I sense some immense magical power in TERRA_ It_frightens me_
         flash BLUE
-        sfx 23
+        sfx BLIZZARD
         wait_15f 5
         flash BLUE
-        sfx 23
+        sfx BLIZZARD
         wait_90f
         fixed_clr_off
         obj_script LOCKE, ASYNC
@@ -74933,19 +74933,19 @@ _cbf63d:
                 end
         wait_45f
         fixed_clr BLUE, 3, 2
-        sfx 54
+        sfx BLIZZARA_A
         wait_90f
         fixed_clr_off
         wait_45f
         fixed_clr BLUE, 3, 5
-        sfx 54
+        sfx BLIZZARA_A
         wait_2s
         fixed_clr_off
         wait_45f
         fixed_clr BLUE, 3, 7
-        sfx 54
+        sfx BLIZZARA_A
         wait_1s
-        sfx 70
+        sfx PRE_GENJU_B
         wait_30f
         fade_out 2
         wait_fade
@@ -75549,7 +75549,7 @@ _cbfa16:
         switch $051D=1
         switch $05F7=1
         wait_15f 5
-        sfx SFX::KEFKA_LAUGH
+        sfx KEFKA_LAUGH
         wait_15f 5
         obj_script TERRA, ASYNC
                 dir DOWN
@@ -75659,12 +75659,12 @@ _cbfadd:
                 end
         wait_obj CAMERA
         wait_45f
-        sfx 106
+        sfx JUMP
         obj_script NPC_3
                 jump_high
                 move DOWN, 2
                 end
-        sfx 106
+        sfx JUMP
         obj_script NPC_3
                 jump_high
                 move DOWN, 2
@@ -75697,7 +75697,7 @@ _cbfadd:
         show_obj NPC_8
         show_obj NPC_9
         loop 9
-                sfx 120
+                sfx MAGITEK_STEP
                 obj_script NPC_7, ASYNC
                         speed NORMAL
                         move DOWN, 1
@@ -75711,7 +75711,7 @@ _cbfadd:
                         move DOWN, 1
                         end
                 end_loop
-        sfx 120
+        sfx MAGITEK_STEP
         obj_script NPC_7, ASYNC
                 speed NORMAL
                 move LEFT, 1
@@ -75724,7 +75724,7 @@ _cbfadd:
                 speed NORMAL
                 move DOWN, 1
                 end
-        sfx 45
+        sfx MONSTER_DEATH
         obj_script NPC_3, ASYNC
                 action DEAD_HORZ
                 anim_off
@@ -75745,7 +75745,7 @@ _cbfadd:
                 move DOWN, 1
                 end
         loop 2
-                sfx 120
+                sfx MAGITEK_STEP
                 obj_script NPC_7, ASYNC
                         speed NORMAL
                         move LEFT, 1
@@ -75759,7 +75759,7 @@ _cbfadd:
                         move DOWN, 1
                         end
                 end_loop
-        sfx 120
+        sfx MAGITEK_STEP
         obj_script NPC_7, ASYNC
                 speed NORMAL
                 dir DOWN
@@ -75773,7 +75773,7 @@ _cbfadd:
                 dir DOWN
                 end
         wait_1s
-        sfx 120
+        sfx MAGITEK_STEP
         obj_script NPC_7, ASYNC
                 speed NORMAL
                 move DOWN, 1
@@ -75786,7 +75786,7 @@ _cbfadd:
                 speed NORMAL
                 move DOWN, 1
                 end
-        sfx 120
+        sfx MAGITEK_STEP
         wait_30f
         obj_script NPC_3, ASYNC
                 anim_on
@@ -75829,11 +75829,11 @@ _cbfadd:
                 action JUMPING_FLIP
                 end
         wait_45f
-        sfx 120
+        sfx MAGITEK_STEP
         obj_script NPC_9
                 move RIGHT, 1
                 end
-        sfx 120
+        sfx MAGITEK_STEP
         obj_script NPC_9
                 move RIGHT, 1
                 end
@@ -75841,7 +75841,7 @@ _cbfadd:
                 dir RIGHT
                 end
         loop 3
-                sfx 120
+                sfx MAGITEK_STEP
                 obj_script NPC_9
                         move DOWN, 1
                         end
@@ -75860,7 +75860,7 @@ _cbfadd:
                 dir DOWN
                 end
         wait_45f
-        sfx 21
+        sfx THUNDAGA
         flash RED
         shake ALL, 2, 2
         flash RED
@@ -75896,11 +75896,11 @@ _cbfc26:
                 branch _cbfc26
                 end
         wait_30f
-        sfx 120
+        sfx MAGITEK_STEP
         obj_script NPC_9
                 move LEFT, 1
                 end
-        sfx 120
+        sfx MAGITEK_STEP
         obj_script NPC_9
                 move DOWN, 1
                 end
@@ -75915,7 +75915,7 @@ _cbfc26:
                 speed NORMAL
                 move DOWN, 2
                 end
-        sfx 21
+        sfx THUNDAGA
         flash RED
         shake ALL, 2, 2
         flash RED
@@ -76021,7 +76021,7 @@ _cbfc26:
                 action ARMS_UP_DOWN
                 end
         wait_30f
-        sfx 1
+        sfx PRE_BLACK
         create_obj NPC_12
         sort_obj
         show_obj NPC_12
@@ -76043,7 +76043,7 @@ _cbfc26:
         hide_obj NPC_4
         delete_obj NPC_4
         sort_obj
-        sfx 109
+        sfx MAGICITE
         flash {RED, GREEN}
         create_obj NPC_13
         show_obj NPC_13
@@ -76052,7 +76052,7 @@ _cbfc26:
         hide_obj NPC_12
         delete_obj NPC_12
         sort_obj
-        sfx 109
+        sfx MAGICITE
         flash {RED, GREEN}
         pass_off NPC_13
         wait_15f
@@ -76121,7 +76121,7 @@ _cbfd20:
                 action ARMS_UP_DOWN
                 end
         wait_30f
-        sfx 1
+        sfx PRE_BLACK
         create_obj NPC_12
         sort_obj
         obj_script NPC_12
@@ -76145,7 +76145,7 @@ _cbfd20:
         hide_obj NPC_6
         delete_obj NPC_6
         sort_obj
-        sfx 109
+        sfx MAGICITE
         flash BLUE
         create_obj NPC_13
         obj_script NPC_13
@@ -76157,7 +76157,7 @@ _cbfd20:
         hide_obj NPC_12
         delete_obj NPC_12
         sort_obj
-        sfx 109
+        sfx MAGICITE
         flash BLUE
         wait_15f
         flash BLUE
@@ -76208,7 +76208,7 @@ _cbfdb2:
                 action ARMS_UP_DOWN
                 end
         wait_30f
-        sfx 1
+        sfx PRE_BLACK
         create_obj NPC_12
         sort_obj
         obj_script NPC_12
@@ -76232,7 +76232,7 @@ _cbfdb2:
         hide_obj NPC_5
         delete_obj NPC_5
         sort_obj
-        sfx 109
+        sfx MAGICITE
         flash RED
         create_obj NPC_13
         obj_script NPC_13
@@ -76244,7 +76244,7 @@ _cbfdb2:
         hide_obj NPC_12
         delete_obj NPC_12
         sort_obj
-        sfx 109
+        sfx MAGICITE
         flash RED
         wait_15f
         flash RED
@@ -76299,7 +76299,7 @@ _cbfdb2:
         obj_script NPC_3
                 dir UP
                 end
-        sfx 120
+        sfx MAGITEK_STEP
         obj_script NPC_7, ASYNC
                 speed NORMAL
                 move LEFT, 1
@@ -76308,12 +76308,12 @@ _cbfdb2:
                 speed NORMAL
                 move DOWN, 1
                 end
-        sfx 120
+        sfx MAGITEK_STEP
         obj_script NPC_7, ASYNC
                 move LEFT, 1
                 end
         loop 4
-                sfx 120
+                sfx MAGITEK_STEP
                 obj_script NPC_7, ASYNC
                         move LEFT, 1
                         end
@@ -76321,23 +76321,23 @@ _cbfdb2:
                         move DOWN, 1
                         end
                 end_loop
-        sfx 120
+        sfx MAGITEK_STEP
         wait_1s
         loop 2
-                sfx 21
+                sfx THUNDAGA
                 flash RED
                 shake ALL, 2, 3
                 flash RED
                 wait_1s
                 flash RED
                 shake ALL, 0, 3
-                sfx 25
+                sfx FIRAGA
                 flash RED
                 wait_1s
                 end_loop
         flash RED
         shake ALL, 2, 2
-        sfx 25
+        sfx FIRAGA
         shake ALL, 0, 3
         loop 6
                 obj_script NPC_3
@@ -76355,7 +76355,7 @@ _cbfdb2:
                 end
         wait_dlg
         shake ALL, 2, 2
-        sfx 25
+        sfx FIRAGA
         shake ALL, 0, 3
         obj_script NPC_3
                 speed NORMAL
@@ -76374,12 +76374,12 @@ _cbfdb2:
                 move RIGHT, 2
                 action ARMS_UP_UP
                 end
-        sfx 120
+        sfx MAGITEK_STEP
         obj_script NPC_8
                 speed NORMAL
                 move LEFT, 1
                 end
-        sfx 120
+        sfx MAGITEK_STEP
         obj_script NPC_3, ASYNC
                 dir DOWN
                 end
@@ -76387,12 +76387,12 @@ _cbfdb2:
                 speed NORMAL
                 move LEFT, 1
                 end
-        sfx 120
+        sfx MAGITEK_STEP
         obj_script NPC_8, ASYNC
                 move DOWN, 1
                 end
         wait_1s
-        sfx 21
+        sfx THUNDAGA
         flash RED
         shake ALL, 2, 2
         flash RED
@@ -76412,7 +76412,7 @@ _cbfdb2:
                 end
         wait_1s
         fade_out 2
-        sfx SFX::KEFKA_LAUGH
+        sfx KEFKA_LAUGH
         loop 8
                 obj_script NPC_3
                         action LAUGHING_1
@@ -76579,14 +76579,14 @@ _cbfff4:
                 end
         wait_obj NPC_18
         wait_45f
-        sfx 106
+        sfx JUMP
         obj_script NPC_18
                 speed SLOW
                 jump_high
                 move DOWN, 1
                 end
         wait_45f
-        sfx SFX::KEFKA_LAUGH
+        sfx KEFKA_LAUGH
         loop 9
                 obj_script NPC_18
                         action LAUGHING_1
@@ -76596,9 +76596,9 @@ _cbfff4:
                         end
                 end_loop
         wait_2s
-        sfx 24
+        sfx DRAIN
         call _cb6a03, 2
-        sfx 24
+        sfx DRAIN
         mod_bg_pal RESTORE_ALT, {RED, GREEN}, 3
         obj_script NPC_18
                 dir DOWN
@@ -76627,11 +76627,11 @@ _cbfff4:
                         end
                 end_loop
         wait_1s
-        sfx 24
+        sfx DRAIN
         call _cb6a03, 2
         mod_bg_pal RESTORE_ALT, {RED, GREEN, BLUE}, 3
         call _cb6a03, 2
-        sfx 24
+        sfx DRAIN
         mod_bg_pal RESTORE_ALT, {RED, GREEN, BLUE}, 3
         wait_1s
         obj_script NPC_18, ASYNC
@@ -76642,24 +76642,24 @@ _cbfff4:
                 jump_high
                 wait 3
                 end
-        sfx 163
+        sfx BLASTER
         flash RED
         wait_15f
-        sfx 163
+        sfx BLASTER
         flash {RED, GREEN}
         wait_15f
-        sfx 163
+        sfx BLASTER
         flash {GREEN, BLUE}
         wait_15f
-        sfx 163
+        sfx BLASTER
         flash {RED, BLUE}
         wait_15f
-        sfx 163
+        sfx BLASTER
         flash RED
         wait_15f
         wait_obj NPC_18
         shake ALL, 2, 3
-        sfx 165
+        sfx RUMBLE
         obj_script NPC_18, ASYNC
                 jump_low
                 move UP, 1
@@ -76782,10 +76782,10 @@ _cc0163:
         dlg DLG_2077, BOTTOM
                 ; KEFKA: First, let's neutralize your abilities.
         wait_45f
-        sfx 11
+        sfx RASP_B
         flash WHITE
         wait_30f
-        sfx 11
+        sfx RASP_B
         flash WHITE
         wait_30f
         obj_script NPC_7
@@ -76798,7 +76798,7 @@ _cc0163:
                 dir DOWN
                 end
         wait_15f
-        sfx 11
+        sfx RASP_B
         flash WHITE
         hide_obj NPC_7
         hide_obj NPC_8
@@ -76810,7 +76810,7 @@ _cc0163:
         wait_15f
         wait_45f
         fixed_clr WHITE, 3, 5
-        sfx 11
+        sfx RASP_B
         loop 2
                 hide_obj NPC_7
                 hide_obj NPC_8
@@ -76824,7 +76824,7 @@ _cc0163:
         fixed_clr_off
         wait_30f
         fixed_clr WHITE, 3, 5
-        sfx 11
+        sfx RASP_B
         loop 2
                 hide_obj NPC_7
                 hide_obj NPC_8
@@ -76843,10 +76843,10 @@ _cc0163:
         delete_obj NPC_9
         sort_obj
         wait_30f
-        sfx 11
+        sfx RASP_B
         fixed_clr_off
         wait_15f
-        sfx 11
+        sfx RASP_B
         flash WHITE
         wait_30f
         shake ALL, 1, 3
@@ -76876,7 +76876,7 @@ _cc0163:
                 action ARMS_UP_DOWN
                 end
         wait_30f
-        sfx 1
+        sfx PRE_BLACK
         switch $05F7=1
         create_obj NPC_12
         sort_obj
@@ -76902,7 +76902,7 @@ _cc0163:
         flash {RED, GREEN}
         wait_15f
         loop 2
-                sfx 109
+                sfx MAGICITE
                 flash {RED, GREEN}
                 wait_15f
                 end_loop
@@ -76941,7 +76941,7 @@ _cc0163:
                 action ARMS_UP_DOWN
                 end
         wait_30f
-        sfx 1
+        sfx PRE_BLACK
         switch $05F7=1
         obj_script NPC_12
                 pos {24, 18}
@@ -76969,7 +76969,7 @@ _cc0163:
         flash {RED, BLUE}
         wait_15f
         loop 2
-                sfx 109
+                sfx MAGICITE
                 flash {RED, BLUE}
                 wait_15f
                 end_loop
@@ -77007,19 +77007,19 @@ _cc0163:
                         end
                 end_loop
         wait_1s
-        sfx 163
+        sfx BLASTER
         flash RED
         wait_15f
-        sfx 163
+        sfx BLASTER
         flash {RED, GREEN}
         wait_15f
-        sfx 163
+        sfx BLASTER
         flash {GREEN, BLUE}
         wait_15f
-        sfx 163
+        sfx BLASTER
         flash {RED, BLUE}
         wait_15f
-        sfx 163
+        sfx BLASTER
         flash RED
         wait_1s
         obj_script NPC_18
@@ -77067,7 +77067,7 @@ _cc0163:
         obj_script NPC_12
                 pos {24, 18}
                 end
-        sfx 1
+        sfx PRE_BLACK
         show_obj NPC_12
         show_obj NPC_19
         show_obj NPC_20
@@ -77079,7 +77079,7 @@ _cc0163:
         obj_script NPC_18
                 dir DOWN
                 end
-        sfx 70
+        sfx PRE_GENJU_B
         obj_script NPC_12, ASYNC
                 speed FASTER
                 move RIGHT_DOWN_DOWN
@@ -77145,25 +77145,25 @@ _cc0163:
                 end
         wait_30f
         flash RED
-        sfx 109
+        sfx MAGICITE
         wait_15f
         flash GREEN
-        sfx 109
+        sfx MAGICITE
         wait_15f
         flash {RED, GREEN}
-        sfx 109
+        sfx MAGICITE
         wait_15f
         flash BLUE
-        sfx 109
+        sfx MAGICITE
         wait_15f
         flash {RED, BLUE}
-        sfx 109
+        sfx MAGICITE
         wait_15f
         flash {GREEN, BLUE}
-        sfx 109
+        sfx MAGICITE
         wait_15f
         flash WHITE
-        sfx 109
+        sfx MAGICITE
         wait_45f
         shake ALL, 0, 2
         obj_script NPC_18
@@ -77266,7 +77266,7 @@ _cc0163:
                 end
         wait_15f 5
         flash WHITE
-        sfx 23
+        sfx BLIZZARD
         hide_obj NPC_13
         hide_obj NPC_23
         hide_obj NPC_24
@@ -77304,7 +77304,7 @@ _cc0163:
         dlg DLG_1717, BOTTOM
                 ; KEFKA: I don't believe this!
         fade_out 2
-        sfx SFX::KEFKA_LAUGH
+        sfx KEFKA_LAUGH
         loop 9
                 obj_script NPC_18
                         action LAUGHING_1
@@ -77465,7 +77465,7 @@ _cc0163:
                 move UP, 1
                 dir RIGHT
                 end
-        sfx SFX::DOG_BARK
+        sfx DOG_BARK
         wait_30f
         obj_script NPC_2, ASYNC
                 action SURPRISED
@@ -78274,7 +78274,7 @@ _cc0a22:
                         end
                 wait 2
                 end_loop
-        sfx 166
+        sfx TREASURE_CHEST
         wait_15f
         obj_script LOCKE
                 dir UP
@@ -78388,7 +78388,7 @@ _cc0b1e:
         create_obj NPC_2
         sort_obj
         wait_30f
-        sfx 103
+        sfx BERSERK
         call _cc9ad5
         show_obj NPC_2
         call _cc9ad5
@@ -78405,18 +78405,18 @@ _cc0b1e:
 _cc0b42:
         dlg DLG_1520
                 ; Right.
-        sfx 103
+        sfx BERSERK
         call _cc9ad5
         hide_obj NPC_2
         call _cc9ad5
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         give_genju RAGNAROK
         switch $00B6=1
         return
 _cc0b58:
         dlg DLG_1520
                 ; Right.
-        sfx 103
+        sfx BERSERK
         call _cc9ad5
         hide_obj NPC_2
         call _cc9ad5
@@ -78434,7 +78434,7 @@ _cc0b70:
                 ; Cough_
                 ; Take_this_
         wait_30f
-        sfx 103
+        sfx BERSERK
         call _cc9ae0
         dlg DLG_1523
                 ; ``Cursed Shld''_
@@ -78516,7 +78516,7 @@ _cc0bd8:
         fade_out_song $A0
         create_obj NPC_1
         sort_obj
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         mod_bg_tiles BG1, {7, 8}, {1, 2}
                 .byte $04
                 .byte $14
@@ -78600,7 +78600,7 @@ _cc0bd8:
                 ; SABIN: Duncan_
                 ; I'm so glad you're safe!!!
         wait_1s
-        sfx 106
+        sfx JUMP
         obj_script NPC_1
                 speed NORMAL
                 layer 2
@@ -78611,7 +78611,7 @@ _cc0bd8:
                 dir UP
                 end
         wait_30f
-        sfx 106
+        sfx JUMP
         obj_script NPC_1
                 action LAUGHING_2
                 jump_low
@@ -78619,7 +78619,7 @@ _cc0bd8:
                 dir LEFT
                 end
         wait_30f
-        sfx 106
+        sfx JUMP
         obj_script NPC_1
                 action WINKING_DOWN
                 jump_low
@@ -78627,7 +78627,7 @@ _cc0bd8:
                 dir UP
                 end
         wait_30f
-        sfx 106
+        sfx JUMP
         obj_script NPC_1
                 action ARMS_UP_DOWN
                 jump_low
@@ -78648,7 +78648,7 @@ _cc0bd8:
                 action NEAR_FATAL
                 end
         wait_15f
-        sfx 106
+        sfx JUMP
         obj_script NPC_1
                 action ARMS_UP_DOWN
                 speed FASTER
@@ -78742,7 +78742,7 @@ _cc0bd8:
                 end
         wait_30f
         flash WHITE
-        sfx 96
+        sfx EVENT_HIT
         obj_script SLOT_2, ASYNC
                 action SURPRISED
                 end
@@ -78955,7 +78955,7 @@ _cc0bd8:
                         end_loop
                 end_loop
         wait_30f
-        sfx 106
+        sfx JUMP
         obj_script CAMERA, ASYNC
                 speed NORMAL
                 move UP, 4
@@ -78981,7 +78981,7 @@ _cc0bd8:
                 end
         flash WHITE
         loop 16
-                sfx 96
+                sfx EVENT_HIT
                 obj_script SABIN
                         action WALKING_UP_1
                         end
@@ -78990,9 +78990,9 @@ _cc0bd8:
                         end
                 end_loop
         flash WHITE
-        sfx 66
+        sfx FIRA
         wait_1s
-        sfx SFX::FALLING
+        sfx FALLING
         obj_script NPC_1, ASYNC
                 layer 2
                 anim_off
@@ -79011,7 +79011,7 @@ _cc0bd8:
                 move DOWN, 4
                 action NEAR_FATAL
                 end
-        sfx 181
+        sfx JUMP_LAND
         wait_30f
         obj_script NPC_1, ASYNC
                 anim_on
@@ -79127,7 +79127,7 @@ _cc0bd8:
         player_ctrl_on
         return
 _cc0f2e:
-        sfx 96
+        sfx EVENT_HIT
         obj_script SABIN, ASYNC
                 action HIT
                 end
@@ -79139,7 +79139,7 @@ _cc0f2e:
                 end
         return
 _cc0f3d:
-        sfx 96
+        sfx EVENT_HIT
         obj_script NPC_1, ASYNC
                 action HIT
                 end
@@ -79628,7 +79628,7 @@ _cc1326:
                 action ARMS_UP_DOWN
                 layer 2
                 end
-        sfx SFX::FALLING
+        sfx FALLING
         fade_in 8
         wait_fade
         obj_script SLOT_1
@@ -79638,7 +79638,7 @@ _cc1326:
                 anim_on
                 layer 0
                 end
-        sfx 181
+        sfx JUMP_LAND
         unlock_camera
         player_ctrl_on
         return
@@ -79665,7 +79665,7 @@ _cc135c:
                 action ARMS_UP_DOWN
                 end
         wait 4
-        sfx SFX::FALLING
+        sfx FALLING
         obj_script SLOT_1
                 layer 2
                 anim_off
@@ -79673,7 +79673,7 @@ _cc135c:
                 move DOWN, 6
                 action NEAR_FATAL
                 end
-        sfx 181
+        sfx JUMP_LAND
         obj_script SLOT_1
                 layer 0
                 anim_on
@@ -79779,7 +79779,7 @@ _cc1418:
                 action ARMS_UP_DOWN
                 end
         wait 4
-        sfx SFX::FALLING
+        sfx FALLING
         obj_script SLOT_1
                 layer 2
                 anim_off
@@ -79787,7 +79787,7 @@ _cc1418:
                 move DOWN, 2
                 action NEAR_FATAL
                 end
-        sfx 181
+        sfx JUMP_LAND
         obj_script SLOT_1
                 layer 0
                 anim_on
@@ -79796,7 +79796,7 @@ _cc1418:
         return
 _cc1447:
         if_switch $0062=1, EventReturn
-        sfx 150
+        sfx WALL_SWITCH
         wait_30f
         if_switch $02C8=1, EventReturn
         mod_bg_tiles BG1, {81, 13}, {3, 3}, ASYNC
@@ -79808,10 +79808,10 @@ _cc1447:
                 .byte $4D,$4A,$4D
                 .byte $6D,$00,$00
         wait_bg
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         wait 2
         call _cc1305
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         switch $0062=1
         return
 _cc1480:
@@ -79821,7 +79821,7 @@ _cc1480:
                 switch $01B4=0
                 goto EventReturn
         call _cc14a6
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         switch $007F=1
         return
 _cc1493:
@@ -79831,7 +79831,7 @@ _cc1493:
                 switch $01B4=0
                 goto EventReturn
         call _cc14a6
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         switch $007F=1
         return
 _cc14a6:
@@ -79842,13 +79842,13 @@ _cc14a6:
         return
 _cc14af:
         if_switch $02C8=1, EventReturn
-        sfx 150
+        sfx WALL_SWITCH
         switch $02C8=1
         call _cc14cd
         return
 _cc14be:
         if_switch $02CC=1, EventReturn
-        sfx 150
+        sfx WALL_SWITCH
         switch $02CC=1
         call _cc14cd
         return
@@ -79860,7 +79860,7 @@ _cc14cd:
                 goto EventReturn
         wait_30f
         call _cc1229
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         hide_obj NPC_7
         switch $06A6=0
         switch $0080=1
@@ -79891,12 +79891,12 @@ _cc14f4:
                 speed SLOWER
                 move DOWN, 1
                 end
-        sfx SFX::FALLING
+        sfx FALLING
         obj_script NPC_3
                 speed FAST
                 move DOWN, 4
                 end
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         create_obj NPC_5
         sort_obj
         show_obj NPC_5
@@ -79912,7 +79912,7 @@ _cc14f4:
                 move DOWN, 8
                 end
         call _cc1241
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         obj_script CAMERA
                 speed NORMAL
                 move UP, 8
@@ -79945,12 +79945,12 @@ _cc1548:
                 speed SLOWER
                 move DOWN, 1
                 end
-        sfx SFX::FALLING
+        sfx FALLING
         obj_script NPC_4
                 speed FAST
                 move DOWN, 4
                 end
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         create_obj NPC_6
         sort_obj
         show_obj NPC_6
@@ -79966,7 +79966,7 @@ _cc1548:
                 move DOWN, 8
                 end
         call _cc125b
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         obj_script CAMERA
                 speed NORMAL
                 move UP, 8
@@ -79985,7 +79985,7 @@ _cc1598:
         mod_bg_tiles BG2, {36, 9}, {1, 1}, ASYNC
                 .byte $11
         wait_bg
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         switch $0065=1
         return
 _cc15b2:
@@ -79997,7 +79997,7 @@ _cc15b2:
         mod_bg_tiles BG2, {42, 9}, {1, 1}, ASYNC
                 .byte $11
         wait_bg
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         switch $0066=1
         return
 _cc15cc:
@@ -80006,7 +80006,7 @@ _cc15cc:
                 switch $01A1=0
                 switch $02C5=1
                 goto _cc15d9
-        sfx 150
+        sfx WALL_SWITCH
         switch $02C5=1
 _cc15d9:
         set_case CURR_PARTY
@@ -80014,7 +80014,7 @@ _cc15d9:
                 switch $01A2=0
                 switch $02C9=1
                 goto _cc15e6
-        sfx 150
+        sfx WALL_SWITCH
         switch $02C9=1
 _cc15e6:
         set_case CURR_PARTY
@@ -80022,7 +80022,7 @@ _cc15e6:
                 switch $01A3=0
                 switch $02CD=1
                 goto _cc15f3
-        sfx 150
+        sfx WALL_SWITCH
         switch $02CD=1
 _cc15f3:
         call _cc15f8
@@ -80035,19 +80035,19 @@ _cc15f8:
                 goto EventReturn
         if_switch $0067=1, _cc1618
         call _cc1275
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         wait_15f
         call _cc1293
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         wait_30f
         switch $0067=1
 _cc1618:
         if_switch $0071=1, _cc1636
         call _cc12b1
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         wait_30f
         call _cc12db
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         wait_30f
         switch $0071=1
         switch $02C5=0
@@ -80071,7 +80071,7 @@ _cc1636:
                 .byte $00,$00,$00
                 .byte $00,$00,$00
         wait_bg
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         wait_15f
         mod_bg_tiles BG1, {38, 14}, {3, 5}, ASYNC
                 .byte $46,$47,$48
@@ -80086,7 +80086,7 @@ _cc1636:
                 .byte $CE,$00,$CF
                 .byte $DE,$00,$DF
         wait_bg
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         wait_30f
         switch $0071=0
         player_ctrl_on
@@ -80106,7 +80106,7 @@ _cc16ac:
         mod_bg_tiles BG2, {14, 4}, {1, 1}, ASYNC
                 .byte $01
         wait_bg
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         wait_30f
         mod_bg_tiles BG1, {2, 4}, {1, 2}, ASYNC
                 .byte $05
@@ -80114,7 +80114,7 @@ _cc16ac:
         mod_bg_tiles BG2, {2, 4}, {1, 1}, ASYNC
                 .byte $01
         wait_bg
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         switch $00D0=1
         return
 _cc16d6:
@@ -80146,7 +80146,7 @@ _cc16d6:
                 anim_on
                 end
         wait_30f
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         show_obj NPC_7
         switch $06B8=1
         switch $0072=1
@@ -80177,7 +80177,7 @@ _cc1716:
                 action READY
                 end
         wait_30f
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         show_obj NPC_4
         switch $06B9=1
         switch $0073=1
@@ -80190,13 +80190,13 @@ _cc174f:
         call _ca5ea9
         fade_in
         wait_fade
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         shake ALL, 2, 1
         wait_30f
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         loop 24
                 mod_sprite_pal DEC, {RED, GREEN, BLUE}, 3, {240, 255}
-                sfx 10
+                sfx RASP_A
                 wait 8
                 end_loop
         loop 31
@@ -80240,15 +80240,15 @@ _cc174f:
         player_ctrl_on
         return
 _cc17b2:
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         call _cc9ae0
         shake ALL, 2, 1
         wait_30f
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         call _cc9ae0
         loop 24
                 mod_sprite_pal DEC, {RED, GREEN, BLUE}, 3, {240, 255}
-                sfx 10
+                sfx RASP_A
                 wait 8
                 end_loop
         loop 31
@@ -80314,7 +80314,7 @@ _cc1815:
         return
 _cc1827:
         if_switch $00BC=1, EventReturn
-        sfx 108
+        sfx MAGITEK_BARRIER
         call _cc9ae0
         obj_script NPC_1, ASYNC
                 speed SLOWER
@@ -80329,7 +80329,7 @@ _cc1827:
                 move DOWN, 1
                 end
         wait_30f
-        sfx 108
+        sfx MAGITEK_BARRIER
         call _cc9ae0
         wait_30f
         battle 140
@@ -80378,7 +80378,7 @@ _cc1872:
         obj_script SLOT_1
                 dir UP
                 end
-        sfx SFX::FALLING
+        sfx FALLING
         pass_off NPC_1
         obj_script NPC_1
                 speed FAST
@@ -80428,7 +80428,7 @@ _cc18d9:
                         move UP_RIGHT
                         move UP_LEFT
                         end
-                sfx 239
+                sfx BOSS_DEATH_A
                 end_loop
         obj_script NPC_1
                 speed NORMAL
@@ -80456,7 +80456,7 @@ _cc1906:
                         move UP_RIGHT
                         move UP_LEFT
                         end
-                sfx 239
+                sfx BOSS_DEATH_A
                 end_loop
         obj_script NPC_5
                 speed NORMAL
@@ -80486,7 +80486,7 @@ _cc193f:
                 switch $01A1=0
                 switch $02C6=1
                 goto _cc194c
-        sfx 150
+        sfx WALL_SWITCH
         switch $02C6=1
 _cc194c:
         set_case CURR_PARTY
@@ -80494,7 +80494,7 @@ _cc194c:
                 switch $01A2=0
                 switch $02CA=1
                 goto _cc1959
-        sfx 150
+        sfx WALL_SWITCH
         switch $02CA=1
 _cc1959:
         set_case CURR_PARTY
@@ -80502,7 +80502,7 @@ _cc1959:
                 switch $01A3=0
                 switch $02CE=1
                 goto _cc1966
-        sfx 150
+        sfx WALL_SWITCH
         switch $02CE=1
 _cc1966:
         if_any
@@ -80511,7 +80511,7 @@ _cc1966:
                 switch $02CE=0
                 goto EventReturn
         fade_out_song $C0
-        sfx 103
+        sfx BERSERK
         call _cc9ad5
         scroll_bg BG3, {0, -10}, ALT
         loop 31
@@ -80549,13 +80549,13 @@ _cc1966:
                 end_loop
         scroll_bg BG3, {0, 0}, ALT
         wait_30f
-        sfx 103
+        sfx BERSERK
         loop 8
                 mod_bg_pal DEC, {RED, GREEN}, 3, {1, 3}
                 mod_bg_pal DEC, {RED, GREEN}, 3, {12, 127}
                 wait_15f
                 end_loop
-        sfx 39
+        sfx STARLET
         wait_30f
         fade_out 2
         wait_fade
@@ -80709,7 +80709,7 @@ _cc1a60:
         show_obj NPC_6
         show_obj NPC_7
         show_obj NPC_8
-        sfx 26
+        sfx METEOR
         obj_script NPC_4, ASYNC
                 speed FASTER
                 move RIGHT_RIGHT_DOWN, 4
@@ -80773,7 +80773,7 @@ _cc1a60:
                 end
         wait_15f
         loop 3
-                sfx 26
+                sfx METEOR
                 obj_script NPC_4, ASYNC
                         move RIGHT_RIGHT_DOWN, 4
                         wait 4
@@ -80994,7 +80994,7 @@ _cc1a60:
         dlg DLG_2418, {ASYNC, TEXT_ONLY}
                 ; Atom Edge!
         wait_45f
-        sfx 127
+        sfx ODIN
         wait_1s
         obj_script NPC_4
                 speed FASTER
@@ -81032,7 +81032,7 @@ _cc1a60:
                 wait 2
                 end
         wait_30f
-        sfx 103
+        sfx BERSERK
         loop 31
                 mod_sprite_pal INC, {RED, GREEN, BLUE}, 3, 197
                 end_loop
@@ -81043,27 +81043,27 @@ _cc1a60:
         wait_1s
         hide_obj NPC_5
         hide_obj NPC_6
-        sfx 45
+        sfx MONSTER_DEATH
         wait 5
         hide_obj NPC_7
         hide_obj NPC_8
-        sfx 45
+        sfx MONSTER_DEATH
         wait 5
         hide_obj NPC_9
         hide_obj NPC_10
-        sfx 45
+        sfx MONSTER_DEATH
         wait 5
         hide_obj NPC_11
         hide_obj NPC_12
-        sfx 45
+        sfx MONSTER_DEATH
         wait 5
         hide_obj NPC_13
         hide_obj NPC_14
-        sfx 45
+        sfx MONSTER_DEATH
         wait 5
         hide_obj NPC_15
         hide_obj NPC_16
-        sfx 45
+        sfx MONSTER_DEATH
         wait_90f
         obj_script NPC_17
                 speed FAST
@@ -81097,7 +81097,7 @@ _cc1a60:
                 speed FASTER
                 move RIGHT, 2
                 end
-        sfx 101
+        sfx RETORT
         flash RED
         obj_script NPC_4, ASYNC
                 speed FAST
@@ -81127,7 +81127,7 @@ _cc1a60:
                 speed FASTER
                 move RIGHT, 2
                 end
-        sfx 101
+        sfx RETORT
         flash RED
         obj_script NPC_4, ASYNC
                 speed FAST
@@ -81147,12 +81147,12 @@ _cc1a60:
         dlg DLG_2418, {ASYNC, TEXT_ONLY}
                 ; Atom Edge!
         wait_45f
-        sfx 127
+        sfx ODIN
         obj_script NPC_4
                 speed FASTER
                 move DOWN, 4
                 end
-        sfx 13
+        sfx MISS
         wait_30f
         obj_script NPC_4
                 speed NORMAL
@@ -81192,7 +81192,7 @@ _cc1a60:
                 action ARMS_UP_UP
                 end
         wait_30f
-        sfx 101
+        sfx RETORT
         obj_script NPC_17
                 speed FASTER
                 anim_off
@@ -81206,28 +81206,28 @@ _cc1a60:
                 move DOWN, 3
                 end
         wait_1s
-        sfx 9
+        sfx SCAN
         filter_pal {RED, GREEN, BLUE}, {224, 225}
         wait_15f
-        sfx 9
+        sfx SCAN
         filter_pal {RED, GREEN, BLUE}, {226, 227}
         wait_15f
-        sfx 9
+        sfx SCAN
         filter_pal {RED, GREEN, BLUE}, {228, 229}
         wait_15f
-        sfx 9
+        sfx SCAN
         filter_pal {RED, GREEN, BLUE}, {230, 231}
         wait_15f
-        sfx 9
+        sfx SCAN
         filter_pal {RED, GREEN, BLUE}, {232, 233}
         wait_15f
-        sfx 9
+        sfx SCAN
         filter_pal {RED, GREEN, BLUE}, {234, 235}
         wait_15f
-        sfx 9
+        sfx SCAN
         filter_pal {RED, GREEN, BLUE}, {236, 237}
         wait_15f
-        sfx 9
+        sfx SCAN
         filter_pal {RED, GREEN, BLUE}, {238, 239}
         wait_1s
         dlg DLG_2410, {TEXT_ONLY, BOTTOM}
@@ -81294,12 +81294,12 @@ _cc1a60:
         player_ctrl_on
         return
 _cc1ea5:
-        sfx 103
+        sfx BERSERK
         flash BLUE
         wait_1s
         loop 24
                 mod_sprite_pal DEC, {RED, GREEN, BLUE}, 3, {224, 239}
-                sfx 10
+                sfx RASP_A
                 wait 8
                 end_loop
         loop 31
@@ -81321,7 +81321,7 @@ _cc1ea5:
         give_genju ODIN
         switch $00C8=1
         wait_30f
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         call _cc9ad5
         player_ctrl_on
         return
@@ -81427,14 +81427,14 @@ _cc1f49:
                 speed FASTER
                 move DOWN, 1
                 end
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         hide_obj NPC_1
         wait_30f
         dlg DLG_2415, BOTTOM
                 ; A tear comes_
                 ; From the stone_?
         wait_1s
-        sfx 103
+        sfx BERSERK
         call _cc9ad5
         wait_1s
         dlg DLG_2416, BOTTOM
@@ -81445,17 +81445,17 @@ _cc1f49:
                 ;    and becomes the Magicite
                 ; ``Raiden!''
         take_genju ODIN
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         give_genju RAIDEN
         switch $02DD=1
         player_ctrl_on
         return
 _cc1f8b:
         if_switch $01B4=0, EventReturn
-        sfx 150
+        sfx WALL_SWITCH
         wait_45f
         shake ALL, 2, 0
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         wait_30f
         shake ALL, 2, 0
         switch $02DE=1
@@ -81518,7 +81518,7 @@ _cc201d:
                 ;     Dragon Seal broken!!
         sub_var 6, 1
         wait_1s
-        sfx 134
+        sfx CRUSADER
         shake ALL, 2, 1
         loop 3
                 call _cc9ae0
@@ -81531,7 +81531,7 @@ _cc201d:
                 ;
                 ; Received the Magicite
                 ; ``Crusader''!!
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         give_genju CRUSADER
         player_ctrl_on
         return
@@ -81594,7 +81594,7 @@ _cc2090:
         update_party
         fade_in
         wait_fade
-        sfx SFX::FALLING
+        sfx FALLING
         obj_script SLOT_1
                 speed FASTER
                 anim_off
@@ -81604,13 +81604,13 @@ _cc2090:
                 anim_on
                 speed NORMAL
                 end
-        sfx 181
+        sfx JUMP_LAND
         wait_30f
         update_party
         activate_party 2
         sort_obj
         update_party
-        sfx SFX::FALLING
+        sfx FALLING
         obj_script SLOT_1
                 speed FASTER
                 anim_off
@@ -81620,7 +81620,7 @@ _cc2090:
                 anim_on
                 speed NORMAL
                 end
-        sfx 181
+        sfx JUMP_LAND
         update_party
         activate_party 1
         sort_obj
@@ -81702,7 +81702,7 @@ _cc215e:
                 dir UP
                 end
         wait_30f
-        sfx 81
+        sfx XFER
         mosaic 4
         wait_1s
         fade_out
@@ -82443,7 +82443,7 @@ _cc2705:
                 switch $02A2=1
                 goto _cc2717
         switch $02A2=1
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         call _cc251b
         return
 _cc2717:
@@ -82453,7 +82453,7 @@ _cc2717:
                 switch $02A6=1
                 goto EventReturn
         switch $02A6=1
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         call _cc251b
         return
 _cc2729:
@@ -82462,7 +82462,7 @@ _cc2729:
                 switch $01A1=0
                 switch $02A2=0
                 goto _cc273b
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         call _cc2523
         switch $02A2=0
         return
@@ -82472,7 +82472,7 @@ _cc273b:
                 switch $01A2=0
                 switch $02A6=0
                 goto EventReturn
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         call _cc2523
         switch $02A6=0
         return
@@ -82483,7 +82483,7 @@ _cc274d:
                 switch $02A3=1
                 goto _cc275f
         switch $02A3=1
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         call _cc252b
         return
 _cc275f:
@@ -82493,7 +82493,7 @@ _cc275f:
                 switch $02A7=1
                 goto EventReturn
         switch $02A7=1
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         call _cc252b
         return
 _cc2771:
@@ -82502,7 +82502,7 @@ _cc2771:
                 switch $01A1=0
                 switch $02A3=0
                 goto _cc2783
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         call _cc2533
         switch $02A3=0
         return
@@ -82512,20 +82512,20 @@ _cc2783:
                 switch $01A2=0
                 switch $02A7=0
                 goto EventReturn
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         call _cc2533
         switch $02A7=0
         return
 _cc2795:
         if_switch $02A4=1, EventReturn
         switch $02A4=1
-        sfx SFX::SWORD
+        sfx SWORD
         call _cc253b
         return
 _cc27a4:
         if_switch $02A4=0, EventReturn
         switch $02A4=0
-        sfx SFX::SWORD
+        sfx SWORD
         call _cc254d
         return
 _cc27b3:
@@ -82549,7 +82549,7 @@ _cc27c4:
         player_ctrl_on
         return
 _cc27d7:
-        sfx 139
+        sfx CLAW
         obj_script SLOT_1
                 anim_off
                 jump_low
@@ -82578,7 +82578,7 @@ _cc27d7:
 _cc280e:
         if_switch $02A5=1, EventReturn
         shake ALL, 2, 0
-        sfx SFX::UMARO_TACKLE
+        sfx UMARO_TACKLE
         mod_bg_tiles BG1, {24, 44}, {1, 1}, ASYNC
                 .byte $F1
         mod_bg_tiles BG2, {24, 45}, {1, 1}, ASYNC
@@ -82611,12 +82611,12 @@ _cc280e:
 _cc284b:
         if_switch $02A5=1, EventReturn
         switch $02A5=1
-        sfx SFX::UMARO_TACKLE
+        sfx UMARO_TACKLE
         mod_bg_tiles BG1, {24, 46}, {1, 2}
                 .byte $6E
                 .byte $7E
         wait_15f
-        sfx SFX::UMARO_TACKLE
+        sfx UMARO_TACKLE
         mod_bg_tiles BG1, {24, 44}, {1, 4}
                 .byte $6E
                 .byte $7E
@@ -82651,7 +82651,7 @@ _cc288a:
                 .byte $AF
         wait_bg
         shake ALL, 2, 0
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         wait_30f
         mod_bg_tiles BG1, {40, 35}, {1, 1}, ASYNC
                 .byte $34
@@ -82659,7 +82659,7 @@ _cc288a:
                 .byte $AF
         wait_bg
         shake ALL, 2, 0
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         wait_30f
         mod_bg_tiles BG1, {42, 35}, {1, 1}, ASYNC
                 .byte $34
@@ -82667,19 +82667,19 @@ _cc288a:
                 .byte $AF
         wait_bg
         shake ALL, 2, 0
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         player_ctrl_on
         return
 _cc28c9:
         if_switch $02A9=1, EventReturn
         switch $02A9=1
-        sfx SFX::SWORD
+        sfx SWORD
         call _cc25b2
         return
 _cc28d8:
         if_switch $02A9=0, EventReturn
         switch $02A9=0
-        sfx SFX::SWORD
+        sfx SWORD
         call _cc2596
         return
 _cc28e7:
@@ -82709,7 +82709,7 @@ _cc290b:
         switch $02AA=1
         call _cc25fe
         shake ALL, 2, 0
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         set_case CURR_PARTY
         if_switch $01A1=0, _cc2931
         switch $02C7=1
@@ -82722,18 +82722,18 @@ _cc2934:
         switch $02AA=0
         call _cc25ce
         shake ALL, 2, 0
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         return
 _cc2945:
         if_switch $02D1=1, EventReturn
         switch $02D1=1
-        sfx SFX::SWORD
+        sfx SWORD
         call _cc264f
         return
 _cc2954:
         if_switch $02D1=0, EventReturn
         switch $02D1=0
-        sfx SFX::SWORD
+        sfx SWORD
         call _cc262e
         return
 _cc2963:
@@ -82763,7 +82763,7 @@ _cc2987:
                 switch $02D2=1
                 goto _cc2999
         switch $02D2=1
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         call _cc2670
         return
 _cc2999:
@@ -82773,7 +82773,7 @@ _cc2999:
                 switch $02D3=1
                 goto EventReturn
         switch $02D3=1
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         call _cc2670
         return
 _cc29ab:
@@ -82782,7 +82782,7 @@ _cc29ab:
                 switch $01A1=0
                 switch $02D2=0
                 goto _cc29bd
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         call _cc268e
         switch $02D2=0
         return
@@ -82792,7 +82792,7 @@ _cc29bd:
                 switch $01A2=0
                 switch $02D3=0
                 goto EventReturn
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         call _cc268e
         switch $02D3=0
         return
@@ -82804,7 +82804,7 @@ _cc29cf:
                 goto _cc29e3
         switch $02D4=1
         switch $02AA=1
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         call _cc26ac
         return
 _cc29e3:
@@ -82815,7 +82815,7 @@ _cc29e3:
                 goto EventReturn
         switch $02D5=1
         switch $02AA=1
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         call _cc26ac
         return
 _cc29f7:
@@ -82824,7 +82824,7 @@ _cc29f7:
                 switch $01A1=0
                 switch $02D4=0
                 goto _cc2a0b
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         call _cc26b9
         switch $02D4=0
         switch $02AA=0
@@ -82835,7 +82835,7 @@ _cc2a0b:
                 switch $01A2=0
                 switch $02D5=0
                 goto EventReturn
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         call _cc26b9
         switch $02D5=0
         switch $02AA=0
@@ -82849,14 +82849,14 @@ _cc2a1f:
         obj_script SLOT_1
                 action ARMS_UP_UP
                 end
-        sfx 150
+        sfx WALL_SWITCH
         lock_camera
         obj_script CAMERA
                 speed NORMAL
                 move DOWN, 8
                 move DOWN, 1
                 end
-        sfx 234
+        sfx DRAINING_WATER
         loop 8
                 mod_bg_pal DEC, {RED, GREEN, BLUE}, 3, {5, 7}
                 wait_15f
@@ -82876,7 +82876,7 @@ _cc2a1f:
         hide_obj SLOT_1
         fade_in
         wait_fade
-        sfx 95
+        sfx CLEANSWEEP
         loop 8
                 mod_bg_pal DEC, {RED, GREEN, BLUE}, 3, {96, 111}
                 wait_15f
@@ -82916,7 +82916,7 @@ _cc2aac:
                 switch $02C5=1
                 goto _cc2abf
         switch $02C5=1
-        sfx 150
+        sfx WALL_SWITCH
         if_switch $022F=0, _cc2acc
 _cc2abf:
         set_case CURR_PARTY
@@ -82925,12 +82925,12 @@ _cc2abf:
                 switch $02C9=1
                 goto EventReturn
         switch $02C9=1
-        sfx 150
+        sfx WALL_SWITCH
 _cc2acc:
         if_switch $02C6=0, _cc2ade
         call _cc26db
         shake ALL, 2, 0
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         switch $02D6=1
         player_ctrl_on
         return
@@ -82938,7 +82938,7 @@ _cc2ade:
         if_switch $02CA=0, EventReturn
         call _cc26db
         shake ALL, 2, 0
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         switch $02D6=1
         player_ctrl_on
         return
@@ -82949,7 +82949,7 @@ _cc2af0:
                 switch $02C6=1
                 goto _cc2b03
         switch $02C6=1
-        sfx 150
+        sfx WALL_SWITCH
         if_switch $022F=0, _cc2b10
 _cc2b03:
         set_case CURR_PARTY
@@ -82958,12 +82958,12 @@ _cc2b03:
                 switch $02CA=1
                 goto EventReturn
         switch $02CA=1
-        sfx 150
+        sfx WALL_SWITCH
 _cc2b10:
         if_switch $02C5=0, _cc2b22
         call _cc26db
         shake ALL, 2, 0
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         switch $02D6=1
         player_ctrl_on
         return
@@ -82971,7 +82971,7 @@ _cc2b22:
         if_switch $02C9=0, EventReturn
         call _cc26db
         shake ALL, 2, 0
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         switch $02D6=1
         player_ctrl_on
         return
@@ -83014,11 +83014,11 @@ _cc2b43:
                 wait 6
                 end
         wait_90f
-        sfx 166
+        sfx TREASURE_CHEST
         mod_bg_tiles BG1, {6, 47}, {1, 1}
                 .byte $12
         wait_30f
-        sfx 103
+        sfx BERSERK
         wait_1s
         dlg DLG_2592, BOTTOM
                 ; LOCKE!!
@@ -83040,7 +83040,7 @@ _cc2b43:
                 ; A legendary relic that can restore life_
         wait_30f
         show_obj NPC_2
-        sfx 103
+        sfx BERSERK
         wait_1s
         dlg DLG_2594, BOTTOM
                 ; That looks like_
@@ -83236,7 +83236,7 @@ _cc2baf:
         obj_script LOCKE
                 action ANGRY
                 end
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         obj_script NPC_14
                 pos {9, 57}
                 speed SLOW
@@ -83279,7 +83279,7 @@ _cc2baf:
                 ; PATRIARCH: If only the Magicite didn't bear those deep cracks_
                 ; I think you've been wasting your time, young man!
         wait_30f
-        sfx 103
+        sfx BERSERK
         obj_script LOCKE, ASYNC
                 dir LEFT
                 end
@@ -83290,7 +83290,7 @@ _cc2baf:
                 mod_sprite_pal UNINC, {RED, GREEN}, 3, {32, 47}
                 end_loop
         wait_30f
-        sfx 103
+        sfx BERSERK
         loop 31
                 mod_sprite_pal INC, {RED, GREEN}, 3, {32, 47}
                 end_loop
@@ -83313,7 +83313,7 @@ _cc2baf:
                 move UP, 1
                 end
         wait_1s
-        sfx 103
+        sfx BERSERK
         call _cc3297
         wait_15f
         call _cc32b9
@@ -83331,7 +83331,7 @@ _cc2baf:
                 pos {0, 0}
                 end
         wait_15f
-        sfx 108
+        sfx MAGITEK_BARRIER
         obj_script NPC_5, ASYNC
                 pos {8, 53}
                 jump_low
@@ -83480,7 +83480,7 @@ _cc2baf:
         wait_1s
         play_song FOREVER_RACHEL
         wait_2s
-        sfx 103
+        sfx BERSERK
         loop 2
                 mod_bg_pal INC, RED, 3, 7
                 end_loop
@@ -83533,7 +83533,7 @@ _cc2baf:
                 action NPC_SPECIAL_2
                 end
         wait_30f
-        sfx 103
+        sfx BERSERK
         call _cc32b9
         obj_script LOCKE
                 speed FAST
@@ -83604,7 +83604,7 @@ _cc2baf:
                 wait 1
                 end_loop
         hide_obj NPC_4
-        sfx 39
+        sfx STARLET
         obj_script NPC_7, ASYNC
                 pos {8, 54}
                 end
@@ -84234,7 +84234,7 @@ _cc330f:
         dlg DLG_1752
                 ; The Chocobo is the noblest of creatures!
         wait_15f
-        sfx 106
+        sfx JUMP
         obj_script NPC_2, ASYNC
                 layer 2
                 jump_high
@@ -84303,7 +84303,7 @@ _cc3365:
         set_script_mode EVENT
         return
 _cc338b:
-        sfx 217
+        sfx CHOCOBO
         wait_30f
         return
 _cc338f:
@@ -84327,7 +84327,7 @@ _cc33aa:
         return
 _cc33ae:
         flash BLUE
-        sfx SFX::RECOVERY_SPRING
+        sfx RECOVERY_SPRING
         call RestoreParty
         player_ctrl_on
         return
@@ -84346,7 +84346,7 @@ _cc33b8:
                 dir UP
                 end
         wait_15f
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         mod_bg_tiles BG1, {33, 54}, {1, 2}
                 .byte $04
                 .byte $14
@@ -84546,9 +84546,9 @@ _cc3510:
         return
 _cc351e:
         player_ctrl_off
-        sfx 79
+        sfx LAGOMORPH
         wait_30f
-        sfx 79
+        sfx LAGOMORPH
         wait_30f
         set_case AVAIL_CHARS
         if_switch $01A0=0, _cc352e
@@ -84606,9 +84606,9 @@ _cc3591:
         return
 _cc359d:
         player_ctrl_off
-        sfx 79
+        sfx LAGOMORPH
         wait_30f
-        sfx 79
+        sfx LAGOMORPH
         wait_30f
         set_case AVAIL_CHARS
         if_switch $01A0=0, _cc35b4
@@ -84844,12 +84844,12 @@ _cc3719:
         obj_script SLOT_1
                 dir UP
                 end
-        sfx 103
+        sfx BERSERK
         call _cc9ad5
         wait_90f
-        sfx 103
+        sfx BERSERK
         call _cc9ad5
-        sfx 103
+        sfx BERSERK
         loop 20
                 mod_bg_pal INC, BLUE, 3
                 end_loop
@@ -84878,7 +84878,7 @@ _cc3719:
                 ; I can tell that you want to put a stop to the madness_
                 ; Let's see if you are worthy!
         wait_90f
-        sfx 103
+        sfx BERSERK
         loop 20
                 mod_bg_pal UNINC, BLUE, 3
                 end_loop
@@ -84892,7 +84892,7 @@ _cc3719:
                 speed NORMAL
                 move DOWN, 2
                 end
-        sfx 103
+        sfx BERSERK
         call _cc9ad5
         hide_obj NPC_2
         wait_1s
@@ -84907,7 +84907,7 @@ _cc3719:
                 dir DOWN
                 end
         wait_1s
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         shake ALL, 3, 0
         obj_script SLOT_1
                 action SURPRISED
@@ -84981,12 +84981,12 @@ _cc37fe:
         sort_obj
         switch $01CC=1
         fade_out_song $80
-        sfx SFX::FALLING
+        sfx FALLING
         fade_out 8
         wait_fade
         wait_4s
         load_map UMAROS_CAVE_OTHER_CAVES, {14, 55}, DOWN, {ASYNC, NO_FADE_IN}
-        sfx SFX::FALLING
+        sfx FALLING
         call _ccd9a6
         wait_30f
         play_song UMARO
@@ -85011,7 +85011,7 @@ _cc3839:
                         dir DOWN
                         end
                 end_loop
-        sfx SFX::FALLING
+        sfx FALLING
         obj_script SLOT_1
                 anim_off
                 action ARMS_UP_DOWN
@@ -85019,7 +85019,7 @@ _cc3839:
                 move DOWN, 6
                 action NEAR_FATAL
                 end
-        sfx 181
+        sfx JUMP_LAND
         obj_script SLOT_1
                 anim_on
                 layer 0
@@ -85064,7 +85064,7 @@ _cc388f:
                 .byte $DB,$DB,$DB
                 .byte $DB,$FB,$F0
         wait_bg
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         shake ALL, 3, 0
         wait_30f
         switch $01F0=1
@@ -85144,7 +85144,7 @@ _cc396c:
                 ; I thought you were all feeding the worms, kupo!
                 ; Kupohoho! Let's go!
         wait_30f
-        sfx 220
+        sfx PRE_DANCE_A
         obj_script SLOT_1, ASYNC
                 dir LEFT
                 end
@@ -85156,12 +85156,12 @@ _cc396c:
         obj_script SLOT_1, ASYNC
                 dir DOWN
                 end
-        sfx 220
+        sfx PRE_DANCE_A
         obj_script NPC_1
                 jump_low
                 move DOWN_RIGHT
                 end
-        sfx 220
+        sfx PRE_DANCE_A
         obj_script NPC_1
                 jump_low
                 move UP_RIGHT
@@ -85169,7 +85169,7 @@ _cc396c:
         obj_script SLOT_1, ASYNC
                 dir UP
                 end
-        sfx 220
+        sfx PRE_DANCE_A
         obj_script NPC_1
                 jump_low
                 move UP, 1
@@ -85188,7 +85188,7 @@ _cc396c:
                 action ANGRY
                 end
         wait_30f
-        sfx 220
+        sfx PRE_DANCE_A
         obj_script NPC_1
                 anim_off
                 action LAUGHING_1
@@ -85217,7 +85217,7 @@ _cc396c:
                 ; Besides, he'd be helpless here without me!
                 ; He's somewhere in the mines. Once we find him, I'll order him to join us!
         wait_30f
-        sfx 220
+        sfx PRE_DANCE_A
         obj_script NPC_1
                 anim_off
                 action LAUGHING_1
@@ -85232,7 +85232,7 @@ _cc396c:
         obj_script SLOT_1, ASYNC
                 dir RIGHT
                 end
-        sfx 220
+        sfx PRE_DANCE_A
         obj_script NPC_1
                 speed NORMAL
                 jump_low
@@ -85241,13 +85241,13 @@ _cc396c:
         obj_script SLOT_1, ASYNC
                 dir DOWN
                 end
-        sfx 220
+        sfx PRE_DANCE_A
         obj_script NPC_1
                 jump_low
                 move DOWN_LEFT
                 dir UP
                 end
-        sfx 220
+        sfx PRE_DANCE_A
         obj_script NPC_1
                 anim_off
                 jump_low
@@ -85491,19 +85491,19 @@ _cc3b71:
                 branch _cc3b71
                 end
         wait_30f
-        sfx SFX::BIRD_CHIRP
+        sfx BIRD_CHIRP
         wait_15f
-        sfx SFX::BIRD_CHIRP
+        sfx BIRD_CHIRP
         wait_1s
-        sfx SFX::BIRD_CHIRP
+        sfx BIRD_CHIRP
         wait_15f
-        sfx SFX::BIRD_CHIRP
+        sfx BIRD_CHIRP
         wait_15f
-        sfx SFX::BIRD_CHIRP
+        sfx BIRD_CHIRP
         wait_30f
-        sfx SFX::BIRD_CHIRP
+        sfx BIRD_CHIRP
         wait_15f
-        sfx SFX::BIRD_CHIRP
+        sfx BIRD_CHIRP
         wait_90f
         fade_out 4
         wait_fade
@@ -86132,9 +86132,9 @@ _cc3f12:
         switch $01D7=0
         switch $0298=1
         switch $0384=1
-        sfx SFX::BIRD_CHIRP
+        sfx BIRD_CHIRP
         wait_15f
-        sfx SFX::BIRD_CHIRP
+        sfx BIRD_CHIRP
         wait_15f
         pass_off NPC_18
         pass_off NPC_19
@@ -86227,9 +86227,9 @@ _cc3fa7:
                 action CASTING_2
                 end
         wait_1s
-        sfx SFX::BIRD_CHIRP
+        sfx BIRD_CHIRP
         wait_15f
-        sfx SFX::BIRD_CHIRP
+        sfx BIRD_CHIRP
         obj_script NPC_1
                 speed NORMAL
                 jump_low
@@ -86241,9 +86241,9 @@ _cc3fa7:
                 dir LEFT
                 end
         wait_15f
-        sfx SFX::BIRD_CHIRP
+        sfx BIRD_CHIRP
         wait_15f
-        sfx SFX::BIRD_CHIRP
+        sfx BIRD_CHIRP
         obj_script NPC_2, ASYNC
                 speed NORMAL
                 move UP, 6
@@ -86264,9 +86264,9 @@ _cc3fe8:
                 move RIGHT_UP_UP, 2
                 move UP_RIGHT, 4
                 end
-        sfx SFX::BIRD_CHIRP
+        sfx BIRD_CHIRP
         wait_15f
-        sfx SFX::BIRD_CHIRP
+        sfx BIRD_CHIRP
         wait_1s
         play_song CYAN
         wait_15f 10
@@ -86789,7 +86789,7 @@ _cc42bf:
         return
 _cc42c9:
         call _caca8d
-        sfx 166
+        sfx TREASURE_CHEST
         mod_bg_tiles BG1, {42, 54}, {1, 1}
                 .byte $12
         wait_30f
@@ -86882,7 +86882,7 @@ _cc434c:
         player_ctrl_on
         return
 _cc4355:
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         dlg DLG_2572
                 ; Found the key to CYAN's treasure chest.
         hide_obj NPC_4
@@ -86895,14 +86895,14 @@ _cc4362:
                 switch $0299=1
                 switch $029A=1
                 goto EventReturn
-        sfx 166
+        sfx TREASURE_CHEST
         mod_bg_tiles BG1, {47, 6}, {1, 1}
                 .byte $12
         create_obj NPC_1
         sort_obj
         wait_30f
         show_obj NPC_1
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         switch $0686=1
         switch $0299=1
         wait_1s
@@ -86968,12 +86968,12 @@ _cc43e2:
                 move DOWN_RIGHT
                 move RIGHT, 2
                 end
-        sfx SFX::DOG_BARK
+        sfx DOG_BARK
         wait_30f
-        sfx SFX::DOG_BARK
+        sfx DOG_BARK
         wait_15f
-        sfx SFX::DOG_BARK
-        sfx SFX::DOG_BARK
+        sfx DOG_BARK
+        sfx DOG_BARK
         lock_camera
         obj_script CAMERA
                 speed SLOW
@@ -86983,7 +86983,7 @@ _cc43e2:
         mod_bg_tiles BG1, {16, 15}, {1, 2}
                 .byte $04
                 .byte $14
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         create_obj NPC_3
         obj_script NPC_3
                 pos {16, 16}
@@ -87040,7 +87040,7 @@ _cc4447:
         mod_bg_tiles BG1, {50, 51}, {1, 2}
                 .byte $04
                 .byte $14
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         wait_15f
         obj_script NPC_2
                 move DOWN, 2
@@ -87580,7 +87580,7 @@ _cc4565:
         mod_bg_tiles BG1, {50, 51}, {1, 2}
                 .byte $04
                 .byte $14
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         wait_15f
         obj_script CAMERA, ASYNC
                 speed SLOW
@@ -87740,7 +87740,7 @@ _cc4990:
         wait_fade
         loop 4
                 shake ALL, 3, 0
-                sfx SFX::BIG_FOOTSTEP
+                sfx BIG_FOOTSTEP
                 wait_1s
                 end_loop
         mod_bg_tiles BG1, {16, 15}, {1, 2}
@@ -87761,10 +87761,10 @@ _cc4990:
                 end
         wait_1s
         shake ALL, 3, 0
-        sfx SFX::BIG_FOOTSTEP
+        sfx BIG_FOOTSTEP
         wait_1s
         shake ALL, 3, 0
-        sfx SFX::BIG_FOOTSTEP
+        sfx BIG_FOOTSTEP
         wait_1s
         obj_script SLOT_1
                 action ARMS_UP_DOWN
@@ -87894,7 +87894,7 @@ _cc4abd:
                 ;
                 ; Received the Magicite
                 ; ``Fenrir.''
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         wait_30f
         obj_script NPC_1
                 speed FAST
@@ -88056,7 +88056,7 @@ _cc4b4b:
         fade_out_song $A0
         wait_2s
         shake ALL, 3, 0
-        sfx SFX::BIG_FOOTSTEP
+        sfx BIG_FOOTSTEP
         obj_script SLOT_1
                 action SURPRISED
                 end
@@ -88078,7 +88078,7 @@ _cc4b4b:
                 end
         loop 2
                 shake ALL, 3, 0
-                sfx SFX::BIG_FOOTSTEP
+                sfx BIG_FOOTSTEP
                 wait_1s
                 end_loop
         wait_15f
@@ -88160,7 +88160,7 @@ _cc4c1b:
         wait_30f
         loop 4
                 shake ALL, 3, 0
-                sfx SFX::BIG_FOOTSTEP
+                sfx BIG_FOOTSTEP
                 wait_1s
                 end_loop
         wait_30f
@@ -88179,7 +88179,7 @@ _cc4c1b:
         wait_30f
         loop 2
                 shake ALL, 3, 0
-                sfx SFX::BIG_FOOTSTEP
+                sfx BIG_FOOTSTEP
                 wait_1s
                 end_loop
         switch $01CC=0
@@ -88225,7 +88225,7 @@ _cc4c1b:
                 end
         wait_30f
         loop 2
-                sfx 103
+                sfx BERSERK
                 loop 31
                         mod_sprite_pal INC, {RED, GREEN}, 3, {32, 47}
                         end_loop
@@ -88235,7 +88235,7 @@ _cc4c1b:
                 wait_30f
                 end_loop
         wait_15f
-        sfx 81
+        sfx XFER
         flash WHITE
         show_obj NPC_13
         hide_obj NPC_14
@@ -88292,7 +88292,7 @@ _cc4c1b:
         mod_bg_tiles BG1, {16, 15}, {1, 2}
                 .byte $04
                 .byte $14
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         obj_script SLOT_1
                 dir UP
                 end
@@ -88339,7 +88339,7 @@ _cc4c1b:
         mod_bg_tiles BG1, {6, 19}, {1, 2}
                 .byte $04
                 .byte $14
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         create_obj NPC_7
         create_obj NPC_8
         create_obj NPC_9
@@ -88367,7 +88367,7 @@ _cc4c1b:
                 end
         wait_2s
         spc_cmd $82, $01, $40
-        sfx 185
+        sfx ESPER_TERRA_SCREAM
         obj_script NPC_3
                 dir UP
                 end
@@ -88746,7 +88746,7 @@ _cc4c1b:
                 ; ``Love!''
                 ; I now realize that we must fight for the future of our children.
         wait_1s
-        sfx 39
+        sfx STARLET
         create_obj NPC_1
         create_obj NPC_11
         create_obj NPC_12
@@ -88790,7 +88790,7 @@ _cc4c1b:
         show_obj NPC_10
         show_obj NPC_11
         show_obj NPC_12
-        sfx 39
+        sfx STARLET
         pass_off NPC_10
         pass_off NPC_11
         pass_off NPC_12
@@ -89294,7 +89294,7 @@ _cc52eb:
                 end
         wait_15f
         fade_out_song $80
-        sfx 106
+        sfx JUMP
         obj_script NPC_4
                 speed FAST
                 anim_off
@@ -89306,13 +89306,13 @@ _cc52eb:
                 dir UP
                 end
         wait_30f
-        sfx SFX::FALLING
+        sfx FALLING
         obj_script NPC_4
                 pos {7, 0}
                 move DOWN, 6
                 anim_on
                 end
-        sfx 25
+        sfx FIRAGA
         shake ALL, 3, 0
         obj_script RELM
                 dir LEFT
@@ -89415,7 +89415,7 @@ _cc52eb:
                 dir DOWN
                 end
         wait_30f
-        sfx 106
+        sfx JUMP
         obj_script RELM
                 dir LEFT
                 end
@@ -89427,7 +89427,7 @@ _cc52eb:
                 action ARMS_UP_DOWN
                 end
         wait_30f
-        sfx 106
+        sfx JUMP
         obj_script RELM
                 dir DOWN
                 end
@@ -89438,7 +89438,7 @@ _cc52eb:
                 action ARMS_UP_DOWN
                 end
         wait_30f
-        sfx 106
+        sfx JUMP
         obj_script NPC_4
                 speed FASTER
                 jump_high
@@ -89447,7 +89447,7 @@ _cc52eb:
                 action ARMS_UP_DOWN
                 end
         wait_30f
-        sfx 106
+        sfx JUMP
         obj_script NPC_4
                 speed FAST
                 jump_high
@@ -89774,9 +89774,9 @@ _cc55a6:
                 switch $01B0=0
                 switch $01B4=0
                 goto EventReturn
-        sfx 150
+        sfx WALL_SWITCH
         wait_45f
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         shake ALL, 3, 0
         switch $02DC=1
         player_ctrl_on
@@ -89940,7 +89940,7 @@ _cc583e:
         play_song SILENCE
         loop 3
                 flash WHITE
-                sfx 183
+                sfx FLARE_STAR
                 shake ALL, 3, 0
                 wait_15f
                 obj_script NPC_6, ASYNC
@@ -90223,12 +90223,12 @@ _cc5980:
                 wait 10
                 end
         call _cc55bb
-        sfx 165
+        sfx RUMBLE
         shake ALL, 3, 1
         flash WHITE
         wait_2s
         call _cc565e
-        sfx 165
+        sfx RUMBLE
         flash WHITE
         wait_2s
         shake ALL, 3, 0
@@ -90518,7 +90518,7 @@ _cc5b79:
         player_ctrl_on
         return
 _cc5bca:
-        sfx 22
+        sfx FIRE
         obj_script SLOT_1
                 anim_off
                 action SURPRISED
@@ -90644,7 +90644,7 @@ _cc5c8d:
                 switch $028A=1
                 goto _cc5ca3
         flash BLUE
-        sfx SFX::RECOVERY_SPRING
+        sfx RECOVERY_SPRING
         wait_30f
         dlg DLG_2227
                 ; All I can do now is restore your health.
@@ -90870,7 +90870,7 @@ _cc5dff:
         if_switch $01BE=1, _cb69ff
         give_genju SRAPHIM
         switch $027C=1
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         dlg DLG_1572
                 ;
                 ; Received the Magicite
@@ -90882,7 +90882,7 @@ _cc5e13:
         if_switch $01BE=1, _cb69ff
         give_genju SRAPHIM
         switch $027C=1
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         dlg DLG_1572
                 ;
                 ; Received the Magicite
@@ -91268,10 +91268,10 @@ _cc608a:
                 ; Since the soldiers are leaving, business is bound to pick up. Oops_better keep my mouth shut.
         return
 _cc608e:
-        sfx 184
+        sfx WHISTLE
         dlg DLG_1608
                 ; Sure! No problem!
-        sfx 184
+        sfx WHISTLE
         return
         dlg DLG_1902
                 ; LOCKE: Come on_!
@@ -91640,7 +91640,7 @@ _cc62f2:
                 dir LEFT
                 end
         shake ALL, 2, 0
-        sfx 45
+        sfx MONSTER_DEATH
         obj_script SLOT_1
                 speed NORMAL
                 anim_off
@@ -91682,7 +91682,7 @@ _cc632d:
                 dir RIGHT
                 end
         shake ALL, 2, 0
-        sfx 45
+        sfx MONSTER_DEATH
         obj_script SLOT_1
                 speed NORMAL
                 anim_off
@@ -92398,9 +92398,9 @@ _cc675d:
                 ; The entrance to the Serpent Trench is south of Crescent Mountain.
         return
 _cc6761:
-        sfx SFX::BIRD_CHIRP
+        sfx BIRD_CHIRP
         wait_15f
-        sfx SFX::BIRD_CHIRP
+        sfx BIRD_CHIRP
         wait_15f
         return
 _cc6768:
@@ -93879,7 +93879,7 @@ _cc707b:
                 ; SHADOW: Leave me alone_
         return
 _cc707f:
-        sfx SFX::DOG_BARK
+        sfx DOG_BARK
         wait_15f
         return
 _cc7083:
@@ -94420,7 +94420,7 @@ _cc73da:
         return
 _cc73e1:
         if_switch $005F=1, EventReturn
-        sfx SFX::KEFKA_LAUGH
+        sfx KEFKA_LAUGH
         obj_script SLOT_1
                 dir DOWN
                 end
@@ -94444,7 +94444,7 @@ _cc73e1:
         return
 _cc7409:
         if_switch $005F=1, EventReturn
-        sfx SFX::KEFKA_LAUGH
+        sfx KEFKA_LAUGH
         obj_script SLOT_1
                 dir DOWN
                 end
@@ -94468,7 +94468,7 @@ _cc7409:
         return
 _cc7431:
         if_switch $005F=1, EventReturn
-        sfx SFX::KEFKA_LAUGH
+        sfx KEFKA_LAUGH
         obj_script SLOT_1
                 dir DOWN
                 end
@@ -94509,7 +94509,7 @@ _cc7451:
                 ; I'm extracting magic!
                 ; And_ _ _
                 ; I'll restore the_Statues!
-        sfx SFX::KEFKA_LAUGH
+        sfx KEFKA_LAUGH
         loop 12
                 obj_script NPC_8
                         action LAUGHING_1
@@ -94522,7 +94522,7 @@ _cc7451:
                 dir DOWN
                 end
         wait_dlg
-        sfx SFX::KEFKA_LAUGH
+        sfx KEFKA_LAUGH
         loop 6
                 obj_script NPC_8
                         action LAUGHING_1
@@ -94535,7 +94535,7 @@ _cc7451:
                 dir DOWN
                 end
         wait_15f
-        sfx SFX::KEFKA_LAUGH
+        sfx KEFKA_LAUGH
         loop 12
                 obj_script NPC_8
                         action LAUGHING_1
@@ -94666,7 +94666,7 @@ _cc7451:
                 move DOWN_LEFT, 3
                 move LEFT, 1
                 end
-        sfx SFX::FALLING
+        sfx FALLING
         obj_script NPC_9
                 speed FASTER
                 move DOWN, 1
@@ -94677,7 +94677,7 @@ _cc7451:
                 speed SLOW
                 move UP, 5
                 end
-        sfx SFX::KEFKA_LAUGH
+        sfx KEFKA_LAUGH
         loop 12
                 obj_script NPC_8
                         action LAUGHING_1
@@ -94734,7 +94734,7 @@ _cc7588:
                 move DOWN_LEFT, 3
                 move LEFT, 1
                 end
-        sfx SFX::FALLING
+        sfx FALLING
         obj_script SLOT_1
                 action ARMS_UP_DOWN
                 speed FASTER
@@ -94821,7 +94821,7 @@ _cc75f6:
                 anim_off
                 action WAVING_2_UP
                 end
-        sfx SFX::ELEVATOR
+        sfx ELEVATOR
         obj_script SLOT_1, ASYNC
                 speed SLOW
                 move UP, 5
@@ -94847,7 +94847,7 @@ _cc75f6:
                 end
         fade_in
         wait_fade
-        sfx SFX::ELEVATOR
+        sfx ELEVATOR
         obj_script NPC_11, ASYNC
                 speed SLOW
                 move UP, 2
@@ -94904,7 +94904,7 @@ _cc7666:
         player_ctrl_on
         return
 _cc7682:
-        sfx SFX::ELEVATOR
+        sfx ELEVATOR
         obj_script SLOT_1, ASYNC
                 anim_off
                 speed SLOW
@@ -94921,7 +94921,7 @@ _cc7682:
                 jump_low
                 move DOWN, 1
                 end
-        sfx SFX::ELEVATOR
+        sfx ELEVATOR
         obj_script NPC_12
                 speed NORMAL
                 move UP, 3
@@ -94930,7 +94930,7 @@ _cc7682:
         player_ctrl_on
         return
 _cc76a7:
-        sfx SFX::ELEVATOR
+        sfx ELEVATOR
         obj_script SLOT_1, ASYNC
                 anim_off
                 speed SLOW
@@ -94947,7 +94947,7 @@ _cc76a7:
                 jump_low
                 move UP, 1
                 end
-        sfx SFX::ELEVATOR
+        sfx ELEVATOR
         obj_script NPC_11
                 speed NORMAL
                 move DOWN, 3
@@ -95276,7 +95276,7 @@ _cc78d0:
         player_ctrl_on
         return
 _cc78e0:
-        sfx SFX::ELEVATOR
+        sfx ELEVATOR
         obj_script SLOT_1, ASYNC
                 anim_off
                 speed SLOW
@@ -95293,7 +95293,7 @@ _cc78e0:
                 jump_low
                 move UP, 1
                 end
-        sfx SFX::ELEVATOR
+        sfx ELEVATOR
         obj_script NPC_13
                 speed NORMAL
                 move DOWN, 2
@@ -95302,7 +95302,7 @@ _cc78e0:
         player_ctrl_on
         return
 _cc7905:
-        sfx SFX::FALLING
+        sfx FALLING
         obj_script SLOT_1
                 anim_off
                 action ARMS_UP_DOWN
@@ -95340,7 +95340,7 @@ _cc7905:
         return
 _cc7937:
         if_switch $0060=1, _cc7986
-        sfx 245
+        sfx SFX_245
         flash RED
         pass_off SLOT_1
         obj_script SLOT_1
@@ -95414,14 +95414,14 @@ _cc79a4:
         dlg DLG_1378
                 ; We will follow Ramuh's lead, and give to you our power_
         flash WHITE
-        sfx 80
+        sfx SHOCK_B
         create_obj NPC_7
         hide_obj NPC_5
         show_obj NPC_7
         sort_obj
         wait_1s
         flash WHITE
-        sfx 80
+        sfx SHOCK_B
         create_obj NPC_8
         show_obj NPC_8
         hide_obj NPC_6
@@ -95442,7 +95442,7 @@ _cc79cd:
                 ;
                 ; Received the Magicite
                 ; ``Ifrit.''
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         flash WHITE
         switch $0647=0
         hide_obj NPC_7
@@ -95455,7 +95455,7 @@ _cc79dd:
                 ;
                 ; Received the Magicite
                 ; ``Shiva.''
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         flash WHITE
         switch $0648=0
         hide_obj NPC_8
@@ -95540,7 +95540,7 @@ _cc7a60:
                 switch $01B4=0
                 switch $0068=1
                 goto EventReturn
-        sfx 150
+        sfx WALL_SWITCH
         obj_script NPC_1
                 speed NORMAL
                 end
@@ -95566,7 +95566,7 @@ _cc7a60:
                 ; I'll give to you my power_
         wait_90f
         flash BLUE
-        sfx 80
+        sfx SHOCK_B
         create_obj NPC_7
         create_obj NPC_8
         create_obj NPC_9
@@ -95751,11 +95751,11 @@ _cc7a60:
                 .byte $10,$11,$12
                 .byte $13,$14,$15
         wait_bg
-        sfx SFX::THUNDAGA
+        sfx THUNDAGA
         flash BLUE
         wait_1s
         flash BLUE
-        sfx SFX::REVERSE_POLARITY
+        sfx REVERSE_POLARITY
         wait_1s
         obj_script NPC_13, ASYNC
                 speed NORMAL
@@ -95837,7 +95837,7 @@ _cc7a60:
                 end
         wait_45f
         flash BLUE
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         hide_obj NPC_7
         hide_obj NPC_8
         hide_obj NPC_9
@@ -95933,9 +95933,9 @@ _cc7a60:
                 ; LOCKE: !?
                 ; CELES_?
         wait_90f
-        sfx SFX::KEFKA_LAUGH
+        sfx KEFKA_LAUGH
         wait_1s
-        sfx SFX::KEFKA_LAUGH
+        sfx KEFKA_LAUGH
         obj_script CELES, ASYNC
                 dir DOWN
                 end
@@ -96005,7 +96005,7 @@ _cc7d27:
                 dir DOWN
                 end
         wait_30f
-        sfx SFX::KEFKA_LAUGH
+        sfx KEFKA_LAUGH
         loop 12
                 obj_script NPC_14
                         action LAUGHING_1
@@ -96076,7 +96076,7 @@ _cc7d27:
         obj_script NPC_14
                 action ARMS_UP_UP
                 end
-        sfx SFX::TORNADO
+        sfx TORNADO
         flash RED
         wait_90f
         obj_script NPC_13, ASYNC
@@ -96102,7 +96102,7 @@ _cc7d27:
                 speed FASTER
                 move UP, 3
                 end
-        sfx 114
+        sfx SURGE
         flash RED
         shake ALL, 3, 0
         call _cb2e34
@@ -96142,7 +96142,7 @@ _cc7d27:
         loop 2
                 flash RED
                 shake ALL, 3, 0
-                sfx 25
+                sfx FIRAGA
                 wait_15f
                 end_loop
         loop 31
@@ -96182,7 +96182,7 @@ _cc7d27:
         obj_script CELES
                 action ARMS_UP_DOWN
                 end
-        sfx 2
+        sfx PRE_WHITE_EFFECT
         loop 31
                 mod_bg_pal UNDEC, {GREEN, BLUE}, 3
                 mod_sprite_pal UNDEC, {GREEN, BLUE}, 3
@@ -96198,7 +96198,7 @@ _cc7d27:
                 ; Stop it!!!
         wait_90f
         flash BLUE
-        sfx 81
+        sfx XFER
         mosaic 1
         wait_90f
         pass_off NPC_14
@@ -96310,7 +96310,7 @@ _cc7d27:
                 ; CID: Ooh, ooh_
                 ; What happened?
         wait_2s
-        sfx 165
+        sfx RUMBLE
         shake ALL, 2, 2
         obj_script SLOT_2, ASYNC
                 dir DOWN
@@ -96421,7 +96421,7 @@ _cc7f43:
         play_song SILENCE
         load_map MAGITEK_RESEARCH_FACILITY_ELEVATOR, {7, 0}, RIGHT, NO_FADE_IN
         spc_cmd $82, $10, $A0
-        sfx 165
+        sfx RUMBLE
         shake ALL, 0, 2
         obj_script SLOT_1
                 layer 0
@@ -96504,7 +96504,7 @@ _cc7fbe:
         load_pal 15, MACHINERY_2
         pass_off SLOT_1
         pass_off NPC_1
-        sfx SFX::ELEVATOR
+        sfx ELEVATOR
         obj_script SLOT_1, ASYNC
                 move DOWN, 4
                 end
@@ -96551,7 +96551,7 @@ _cc8022:
                 ; If I could only talk to her_
                 ; I'd apologize for the way her life has turned out.
         wait_30f
-        sfx SFX::KEFKA_LAUGH
+        sfx KEFKA_LAUGH
         wait_30f
         obj_script SLOT_1, ASYNC
                 speed FAST
@@ -96592,7 +96592,7 @@ _cc8022:
         dlg DLG_1409
                 ; CID: GO!!
         wait_30f
-        sfx 214
+        sfx BLIZZARD_FIST
         obj_script NPC_6, ASYNC
                 speed SLOWER
                 move RIGHT, 1
@@ -96676,7 +96676,7 @@ _cc8022:
                 end
         fade_in
         wait_fade
-        sfx 222
+        sfx MINE_CART_BRAKE
         obj_script NPC_2
                 speed FAST
                 end
@@ -96706,7 +96706,7 @@ _cc8022:
                 move LEFT, 2
                 end
         shake ALL, 3, 0
-        sfx 25
+        sfx FIRAGA
         create_obj NPC_10
         sort_obj
         flash RED
@@ -97007,10 +97007,10 @@ _cc818c:
                 move UP, 1
                 end
         wait_30f
-        sfx 150
+        sfx WALL_SWITCH
         wait_30f
         spc_cmd $82, $01, $A0
-        sfx 165
+        sfx RUMBLE
         shake ALL, 2, 2
         wait_1s
         load_map VECTOR_UPPER_CASTLE_EXT_CRANES, {18, 7}, UP, NO_FADE_IN
@@ -97085,7 +97085,7 @@ _cc8321:
                 goto EventReturn
         flash RED
         shake SPRITES, 1, 1
-        sfx 50
+        sfx SOUL_OUT
         wait_1s
         battle 75
         call _ca5ea9
@@ -97109,7 +97109,7 @@ _cc8342:
                 action NEAR_FATAL
                 end
         wait_2s
-        sfx 95
+        sfx CLEANSWEEP
         wait_1s
         obj_script SLOT_1
                 jump_low
@@ -97242,7 +97242,7 @@ _cc8415:
                         dir DOWN
                         wait 2
                         end
-                sfx SFX::KEFKA_LAUGH
+                sfx KEFKA_LAUGH
                 obj_script NPC_11
                         action LAUGHING_1
                         end
@@ -97342,7 +97342,7 @@ _cc8490:
                 action NPC_HEAD_DOWN_DOWN
                 end
         wait_90f
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         mod_bg_tiles BG1, {53, 9}, {1, 2}
                 .byte $04
                 .byte $14
@@ -97435,7 +97435,7 @@ _cc8490:
                 dir UP
                 end
         wait_30f
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         mod_bg_tiles BG1, {55, 9}, {1, 2}
                 .byte $04
                 .byte $14
@@ -97444,7 +97444,7 @@ _cc8490:
                 end
         hide_obj NPC_6
         sort_obj
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         mod_bg_tiles BG1, {55, 9}, {1, 2}
                 .byte $05
                 .byte $15
@@ -97463,7 +97463,7 @@ _cc8490:
                 end
         hide_obj NPC_7
         sort_obj
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         mod_bg_tiles BG1, {53, 9}, {1, 2}
                 .byte $05
                 .byte $15
@@ -99536,7 +99536,7 @@ _cc93c0:
                 ; Young people_
                 ; Hang in there!
         flash BLUE
-        sfx SFX::RECOVERY_SPRING
+        sfx RECOVERY_SPRING
         call RestoreParty
         wait_30f
         fixed_clr_off
@@ -99605,7 +99605,7 @@ _cc941e:
 _cc942f:
         dlg DLG_1337
                 ; And_CURE!!!
-        sfx SFX::CURE_B
+        sfx CURE_B
         flash BLUE
         inc_hp SLOT_1, HP_1
         inc_hp SLOT_2, HP_1
@@ -100569,16 +100569,16 @@ _cc985b:
                 wait 16
                 end
         loop 6
-                sfx SFX::SNOW_FOOTSTEP
+                sfx SNOW_FOOTSTEP
                 wait_15f
                 end_loop
         loop 4
-                sfx SFX::SNOW_FOOTSTEP
+                sfx SNOW_FOOTSTEP
                 wait_30f
                 end_loop
-        sfx SFX::SNOW_FOOTSTEP
+        sfx SNOW_FOOTSTEP
         wait_45f
-        sfx SFX::SNOW_FOOTSTEP
+        sfx SNOW_FOOTSTEP
         wait_obj WEDGE
         wait_1s
         unlock_camera
@@ -100588,9 +100588,9 @@ _cc985b:
                 speed SLOW
                 move LEFT, 1
                 end
-        sfx SFX::SNOW_FOOTSTEP
+        sfx SNOW_FOOTSTEP
         wait_45f
-        sfx SFX::SNOW_FOOTSTEP
+        sfx SNOW_FOOTSTEP
         wait_obj WEDGE
         wait_90f
         lock_camera
@@ -100602,9 +100602,9 @@ _cc985b:
                 speed SLOW
                 move LEFT, 1
                 end
-        sfx SFX::SNOW_FOOTSTEP
+        sfx SNOW_FOOTSTEP
         wait_15f
-        sfx SFX::SNOW_FOOTSTEP
+        sfx SNOW_FOOTSTEP
         wait_obj VICKS
         wait_1s
         dlg DLG_2
@@ -100626,11 +100626,11 @@ _cc985b:
         obj_script VICKS, ASYNC
                 move RIGHT, 2
                 end
-        sfx SFX::SNOW_FOOTSTEP
+        sfx SNOW_FOOTSTEP
         wait_30f
-        sfx SFX::SNOW_FOOTSTEP
+        sfx SNOW_FOOTSTEP
         wait_30f
-        sfx SFX::SNOW_FOOTSTEP
+        sfx SNOW_FOOTSTEP
         wait_obj VICKS
         wait_30f
         dlg DLG_3
@@ -100640,7 +100640,7 @@ _cc985b:
         obj_script WEDGE, ASYNC
                 move RIGHT, 1
                 end
-        sfx SFX::SNOW_FOOTSTEP
+        sfx SNOW_FOOTSTEP
         wait_obj WEDGE
         wait_30f
         dlg DLG_4
@@ -100656,11 +100656,11 @@ _cc985b:
                 move DOWN, 1
                 end
         loop 4
-                sfx SFX::SNOW_FOOTSTEP
+                sfx SNOW_FOOTSTEP
                 wait_15f
                 end_loop
         wait_30f
-        sfx SFX::SNOW_FOOTSTEP
+        sfx SNOW_FOOTSTEP
         wait_obj WEDGE
         wait_30f
         dlg DLG_5
@@ -100691,26 +100691,26 @@ _cc985b:
                 move DOWN, 8
                 move DOWN, 2
                 end
-        sfx SFX::SNOW_FOOTSTEP
-        sfx SFX::SNOW_FOOTSTEP
+        sfx SNOW_FOOTSTEP
+        sfx SNOW_FOOTSTEP
         loop 14
-                sfx SFX::SNOW_FOOTSTEP
+                sfx SNOW_FOOTSTEP
                 wait_15f
                 end_loop
         spc_cmd $82, $20, $80
-        sfx SFX::SNOW_FOOTSTEP
+        sfx SNOW_FOOTSTEP
         wait_15f
-        sfx SFX::SNOW_FOOTSTEP
+        sfx SNOW_FOOTSTEP
         wait_15f
         spc_cmd $82, $20, $40
-        sfx SFX::SNOW_FOOTSTEP
+        sfx SNOW_FOOTSTEP
         wait_15f
-        sfx SFX::SNOW_FOOTSTEP
+        sfx SNOW_FOOTSTEP
         wait_15f
         spc_cmd $82, $10, $10
-        sfx SFX::SNOW_FOOTSTEP
+        sfx SNOW_FOOTSTEP
         wait_15f
-        sfx SFX::SNOW_FOOTSTEP
+        sfx SNOW_FOOTSTEP
         wait_obj TERRA
         hide_obj TERRA
         hide_obj WEDGE
@@ -100830,7 +100830,7 @@ _cc9ae0:
 .proc SavePoint
         if_switch $01B5=1, EventReturn
         if_switch $0133=0, query_save_info
-        sfx 209
+        sfx SAVE_POINT
         flash BLUE
         switch $01B5=1
         switch $01BF=1
@@ -100838,7 +100838,7 @@ _cc9ae0:
         return
 
 query_save_info:
-        sfx 209
+        sfx SAVE_POINT
         flash BLUE
         wait_1s
         switch $01B5=1
@@ -100999,9 +100999,9 @@ _cc9bb3:
                 dir LEFT
                 end
         wait_30f
-        sfx SFX::DOG_BARK
+        sfx DOG_BARK
         wait_15f
-        sfx SFX::DOG_BARK
+        sfx DOG_BARK
         obj_script NPC_3
                 move LEFT, 2
                 end
@@ -101070,7 +101070,7 @@ _cc9c08:
         dlg DLG_15
                 ; GUARD: Narshe's freedom depends on us!
         wait_30f
-        sfx SFX::DOG_BARK
+        sfx DOG_BARK
         obj_script NPC_3, ASYNC
                 move LEFT, 4
                 end
@@ -101156,9 +101156,9 @@ _cc9c94:
                 end
         dlg DLG_18
                 ; GUARD: We've got 'em trapped, now!
-        sfx SFX::DOG_BARK
+        sfx DOG_BARK
         wait_15f
-        sfx SFX::DOG_BARK
+        sfx DOG_BARK
         obj_script NPC_3, ASYNC
                 move DOWN, 3
                 end
@@ -101451,7 +101451,7 @@ _cc9e23:
                 .byte $1C,$87,$0C
                 .byte $87,$87,$1C
                 .byte $92,$92,$92
-        sfx 25
+        sfx FIRAGA
         wait_bg
         shake ALL, 3, 0
         obj_script VICKS, ASYNC
@@ -101594,7 +101594,7 @@ _cc9f6d:
         dlg DLG_2925, BOTTOM
                 ; This is the frozen Esper_
         wait_1s
-        sfx 103
+        sfx BERSERK
         call _cc9ad5
         wait_30f
         obj_script WEDGE, ASYNC
@@ -101606,11 +101606,11 @@ _cc9f6d:
                 dir UP
                 end
         wait_30f
-        sfx 103
+        sfx BERSERK
         call _cc9ad5
         wait_30f
         fixed_clr_off
-        sfx 103
+        sfx BERSERK
         loop 28
                 mod_bg_pal INC, BLUE, 3
                 end_loop
@@ -101658,7 +101658,7 @@ _cc9f6d:
         obj_script NPC_2
                 move UP, 2
                 end
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         mod_bg_tiles BG1, {66, 33}, {1, 2}
                 .byte $04
                 .byte $14
@@ -101878,15 +101878,15 @@ _cca06f:
                 wait 4
                 end
         wait_1s
-        sfx SFX::DOG_BARK
+        sfx DOG_BARK
         wait_15f
-        sfx SFX::DOG_BARK
+        sfx DOG_BARK
         wait_1s
-        sfx SFX::DOG_BARK
+        sfx DOG_BARK
         wait_15f
-        sfx SFX::DOG_BARK
+        sfx DOG_BARK
         wait_15f
-        sfx SFX::DOG_BARK
+        sfx DOG_BARK
         wait_obj NPC_4
         obj_script NPC_1
                 pos {50, 22}
@@ -101912,11 +101912,11 @@ _cca06f:
                 move UP, 7
                 wait 4
                 end
-        sfx SFX::DOOR_KNOCK
+        sfx DOOR_KNOCK
         wait_15f
-        sfx SFX::DOOR_KNOCK
+        sfx DOOR_KNOCK
         wait_15f
-        sfx SFX::DOOR_KNOCK
+        sfx DOOR_KNOCK
         dlg DLG_26
                 ; SOLDIER: Open up!
                 ; Give us back the girl and the Empire's Magitek Armor!!
@@ -101942,7 +101942,7 @@ _cca06f:
         obj_script NPC_2
                 move DOWN, 4
                 end
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         mod_bg_tiles BG1, {66, 33}, {1, 2}
                 .byte $04
                 .byte $14
@@ -101958,11 +101958,11 @@ _cca06f:
         obj_script NPC_2
                 move LEFT, 6
                 end
-        sfx SFX::DOOR_KNOCK
+        sfx DOOR_KNOCK
         wait_15f
-        sfx SFX::DOOR_KNOCK
+        sfx DOOR_KNOCK
         wait_15f
-        sfx SFX::DOOR_KNOCK
+        sfx DOOR_KNOCK
         dlg DLG_27
                 ; SOLDIER: Open this door!
                 ; We want that girl!
@@ -102026,11 +102026,11 @@ _cca25e:
                 ; Locked.
         return
 _cca268:
-        sfx SFX::DOOR_KNOCK
+        sfx DOOR_KNOCK
         wait_15f
-        sfx SFX::DOOR_KNOCK
+        sfx DOOR_KNOCK
         wait_15f
-        sfx SFX::DOOR_KNOCK
+        sfx DOOR_KNOCK
         dlg DLG_27
                 ; SOLDIER: Open this door!
                 ; We want that girl!
@@ -102252,7 +102252,7 @@ _cca2e5:
                 .byte $92,$92,$92
         wait_bg
         shake ALL, 3, 0
-        sfx 240
+        sfx CAVE_IN
         obj_script TERRA
                 speed FASTER
                 anim_off
@@ -102698,7 +102698,7 @@ _cca5ed:
         fade_in 4
         wait_fade
         wait_90f
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         mod_bg_tiles BG1, {67, 26}, {1, 2}
                 .byte $04
                 .byte $14
@@ -102707,7 +102707,7 @@ _cca5ed:
                 move DOWN_LEFT
                 move DOWN, 3
                 end
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         mod_bg_tiles BG1, {66, 33}, {1, 2}
                 .byte $04
                 .byte $14
@@ -102891,7 +102891,7 @@ _cca5ed:
         fade_in 2
         wait_fade
         wait_2s
-        sfx SFX::FALLING
+        sfx FALLING
         obj_script LOCKE
                 action WAVING_1_DOWN
                 anim_off
@@ -102899,7 +102899,7 @@ _cca5ed:
                 anim_on
                 action NEAR_FATAL
                 end
-        sfx 181
+        sfx JUMP_LAND
         wait_45f
         obj_script LOCKE
                 speed NORMAL
@@ -103398,7 +103398,7 @@ _ccaadf:
 _ccaaec:
         fade_in
         wait_fade
-        sfx 45
+        sfx MONSTER_DEATH
         hide_obj NPC_4
         sort_obj
         switch $060A=0
@@ -103412,7 +103412,7 @@ _ccaaf7:
 _ccab04:
         fade_in
         wait_fade
-        sfx 45
+        sfx MONSTER_DEATH
         hide_obj NPC_5
         sort_obj
         switch $060B=0
@@ -103426,7 +103426,7 @@ _ccab0f:
 _ccab1c:
         fade_in
         wait_fade
-        sfx 45
+        sfx MONSTER_DEATH
         hide_obj NPC_6
         sort_obj
         switch $060C=0
@@ -103440,7 +103440,7 @@ _ccab27:
 _ccab34:
         fade_in
         wait_fade
-        sfx 45
+        sfx MONSTER_DEATH
         hide_obj NPC_7
         sort_obj
         switch $060D=0
@@ -103454,7 +103454,7 @@ _ccab3f:
 _ccab4c:
         fade_in
         wait_fade
-        sfx 45
+        sfx MONSTER_DEATH
         hide_obj NPC_8
         sort_obj
         switch $060E=0
@@ -103468,7 +103468,7 @@ _ccab57:
 _ccab64:
         fade_in
         wait_fade
-        sfx 45
+        sfx MONSTER_DEATH
         hide_obj NPC_9
         sort_obj
         switch $060F=0
@@ -104061,7 +104061,7 @@ _ccadbf:
                 action ARMS_UP_UP
                 end
         wait_30f
-        sfx 150
+        sfx WALL_SWITCH
         load_map NARSHE_SOUTH_EXT_WOB, {15, 55}, DOWN, {NO_FADE_IN, STARTUP_EVENT}
         hide_obj SLOT_1
         sort_obj
@@ -104069,7 +104069,7 @@ _ccadbf:
         wait_fade
         wait_1s
         call _ccb1e7
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         shake ALL, 3, 0
         wait_1s
         load_map NARSHE_WHELK_CAVE_INTRO, {5, 29}, DOWN, NO_FADE_IN
@@ -104250,7 +104250,7 @@ _ccadbf:
                 .byte $DB,$DB,$DB
                 .byte $DB,$FB,$F0
         wait_bg
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         shake ALL, 3, 0
         wait_1s
         switch $012F=1
@@ -104430,7 +104430,7 @@ _ccb133:
 _ccb148:
         call _ccb1e7
         shake ALL, 3, 0
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         wait_30f
         switch $01F0=1
         return
@@ -104515,7 +104515,7 @@ _ccb154:
         wait_30f
         call _ccb1e7
         shake ALL, 3, 0
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         wait_30f
         obj_script TERRA, ASYNC
                 move UP, 1
@@ -104649,7 +104649,7 @@ _ccb230:
                 ; Get out of here!
                 ; If you don't_
         wait_30f
-        sfx SFX::DOOR_KNOCK
+        sfx DOOR_KNOCK
         obj_script WEDGE
                 anim_off
                 action HIT
@@ -104668,7 +104668,7 @@ _ccb230:
                 ; I'm King EDGAR of Figaro_
                 ; GUARD: Liar!!!
         wait_30f
-        sfx SFX::DOOR_KNOCK
+        sfx DOOR_KNOCK
         obj_script EDGAR
                 anim_off
                 action HIT
@@ -104846,7 +104846,7 @@ _ccb37f:
                 ; If you don't_
         wait_30f
         lock_camera
-        sfx SFX::DOOR_KNOCK
+        sfx DOOR_KNOCK
         obj_script SLOT_1
                 anim_off
                 action HIT
@@ -105180,7 +105180,7 @@ _ccb4da:
                 ; Can this really be happening?
                 ; ELDER: People will never learn_
         wait_2s
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         wait_30f
         dlg DLG_869
                 ; SABIN: Brother!
@@ -105323,7 +105323,7 @@ _ccb4da:
                 action NPC_HEAD_DOWN_DOWN
                 end
         wait_2s
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         wait_30f
         dlg DLG_849
                 ; LOCKE: That's nonsense!!
@@ -105446,7 +105446,7 @@ _ccb4da:
                 action SURPRISED
                 pos {108, 19}
                 end
-        sfx 219
+        sfx SFX_219
         obj_script GAU
                 speed FASTER
                 move LEFT, 5
@@ -106469,10 +106469,10 @@ _ccbcb1:
         obj_script NPC_1
                 dir DOWN
                 end
-        sfx 45
+        sfx MONSTER_DEATH
         hide_obj NPC_1
         wait_30f
-        sfx 45
+        sfx MONSTER_DEATH
         hide_obj NPC_10
         hide_obj NPC_11
         hide_obj NPC_12
@@ -106622,10 +106622,10 @@ _ccbcb1:
                 action HEAD_DOWN_UP
                 end
         wait_90f
-        sfx 103
+        sfx BERSERK
         call _cc9ad5
         wait_30f
-        sfx 245
+        sfx SFX_245
         flash WHITE
         obj_script LOCKE, ASYNC
                 anim_off
@@ -106639,7 +106639,7 @@ _ccbcb1:
                 speed NORMAL
                 end
         wait_obj LOCKE
-        sfx 103
+        sfx BERSERK
         call _cc9ad5
         obj_script CELES
                 move DOWN, 1
@@ -106690,7 +106690,7 @@ _ccbcb1:
                 end
         wait_1s
         shake ALL, 2, 0
-        sfx 245
+        sfx SFX_245
         flash WHITE
         obj_script SABIN, ASYNC
                 anim_off
@@ -106751,28 +106751,28 @@ _ccbcb1:
                 move DOWN, 1
                 end
         shake ALL, 2, 0
-        sfx 25
+        sfx FIRAGA
         flash WHITE
         wait_90f
         obj_script TERRA
                 speed SLOW
                 move UP, 1
                 end
-        sfx 103
+        sfx BERSERK
         call _cc9ad5
         wait_30f
         obj_script TERRA
                 speed SLOW
                 move UP, 1
                 end
-        sfx 103
+        sfx BERSERK
         call _cc9ad5
         wait_30f
         obj_script TERRA
                 speed SLOW
                 move UP, 1
                 end
-        sfx 103
+        sfx BERSERK
         call _cc9ad5
         wait_1s
         dlg DLG_892
@@ -106782,7 +106782,7 @@ _ccbcb1:
         play_song ESPER_WORLD
         switch $01CC=1
         wait_1s
-        sfx 103
+        sfx BERSERK
         call _cc9ad5
         wait_1s
         battle 78, DEFAULT, {NO_SFX, NO_BLUR}
@@ -106813,7 +106813,7 @@ _ccbcb1:
                 end_loop
         play_song SILENCE
         pass_off NPC_2
-        sfx 185
+        sfx ESPER_TERRA_SCREAM
         obj_script NPC_2, ASYNC
                 speed FASTER
                 move UP, 7
@@ -107080,7 +107080,7 @@ _ccbcb1:
         obj_script EDGAR
                 move UP, 2
                 end
-        sfx SFX::DOOR_OPEN
+        sfx DOOR_OPEN
         mod_bg_tiles BG1, {66, 33}, {1, 2}
                 .byte $04
                 .byte $14
@@ -107783,7 +107783,7 @@ _ccc547:
 _ccc581:
         if_switch $0132=1, EventReturn
         if_switch $01B5=1, EventReturn
-        sfx 209
+        sfx SAVE_POINT
         flash BLUE
         hide_obj SLOT_1
         sort_obj
@@ -108027,7 +108027,7 @@ _ccc645:
                 wait 1
                 dir DOWN
                 end
-        sfx SFX::KEFKA_LAUGH
+        sfx KEFKA_LAUGH
         loop 12
                 obj_script NPC_1
                         action LAUGHING_1
@@ -108543,7 +108543,7 @@ _ccca63:
         fade_in
         wait_fade
         wait_30f
-        sfx 45
+        sfx MONSTER_DEATH
         hide_obj NPC_16
         sort_obj
         switch $0623=0
@@ -110404,7 +110404,7 @@ _ccd551:
                 action NEAR_FATAL
                 anim_off
                 end
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         shake ALL, 3, 0
         wait_1s
         dlg DLG_1765, {TEXT_ONLY, BOTTOM}
@@ -110439,7 +110439,7 @@ _ccd594:
                 move LEFT, 1
                 end
         wait_30f
-        sfx SFX::FALLING
+        sfx FALLING
         obj_script NPC_13
                 layer 2
                 speed FASTER
@@ -110458,7 +110458,7 @@ _ccd594:
         dlg DLG_1753
                 ; WOLF: Hmmm_if this is how it's gonna be then_take this!
         pass_off NPC_12
-        sfx SFX::FALLING
+        sfx FALLING
         obj_script NPC_12
                 layer 3
                 anim_off
@@ -110605,7 +110605,7 @@ _ccd5df:
         dlg DLG_1753
                 ; WOLF: Hmmm_if this is how it's gonna be then_take this!
         pass_off NPC_12
-        sfx SFX::FALLING
+        sfx FALLING
         obj_script NPC_12
                 layer 3
                 anim_off
@@ -110678,7 +110678,7 @@ _ccd6eb:
                 ; Something_in that eye_
                 ; _ Magicite?!
         wait_30f
-        sfx 103
+        sfx BERSERK
         flash BLUE
         wait_1s
         dlg DLG_1525
@@ -110693,7 +110693,7 @@ _ccd709:
         show_obj NPC_3
         sort_obj
         pass_off NPC_3
-        sfx 103
+        sfx BERSERK
         flash BLUE
         obj_script NPC_3
                 speed NORMAL
@@ -110702,7 +110702,7 @@ _ccd709:
         obj_script SLOT_1
                 action ARMS_UP_UP
                 end
-        sfx 103
+        sfx BERSERK
         flash BLUE
         obj_script NPC_3
                 speed FAST
@@ -110714,13 +110714,13 @@ _ccd709:
         hide_obj NPC_3
         sort_obj
         wait_30f
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         dlg DLG_1526
                 ;
                 ; Received the Magicite
                 ; ``Terrato''
         wait_30f
-        sfx SFX::FLOOR_SWITCH
+        sfx FLOOR_SWITCH
         shake ALL, 3, 0
         obj_script SLOT_1
                 speed NORMAL
@@ -110743,7 +110743,7 @@ _ccd709:
                 move UP, 1
                 end
         loop 4
-                sfx SFX::FLOOR_SWITCH
+                sfx FLOOR_SWITCH
                 shake ALL, 3, 0
                 wait_45f
                 end_loop
@@ -110760,7 +110760,7 @@ _ccd709:
                 move DOWN, 5
                 end
         loop 6
-                sfx SFX::FLOOR_SWITCH
+                sfx FLOOR_SWITCH
                 shake ALL, 3, 0
                 wait_30f
                 end_loop
@@ -110971,7 +110971,7 @@ _ccd8a7:
         switch $01B5=1
         return
 _ccd8b2:
-        sfx SFX::UMARO_TACKLE
+        sfx UMARO_TACKLE
         shake ALL, 2, 0
         mod_bg_tiles BG1, {10, 54}, {1, 2}, ASYNC
                 .byte $F1
@@ -110985,7 +110985,7 @@ _ccd8b2:
         call _ccd9a6
         return
 _ccd8d4:
-        sfx SFX::UMARO_TACKLE
+        sfx UMARO_TACKLE
         shake ALL, 2, 0
         mod_bg_tiles BG1, {11, 53}, {1, 2}, ASYNC
                 .byte $F1
@@ -110999,7 +110999,7 @@ _ccd8d4:
         call _ccd9a6
         return
 _ccd8f6:
-        sfx SFX::UMARO_TACKLE
+        sfx UMARO_TACKLE
         shake ALL, 2, 0
         mod_bg_tiles BG1, {14, 30}, {1, 2}, ASYNC
                 .byte $F1
@@ -111013,7 +111013,7 @@ _ccd8f6:
         call _ccd9a6
         return
 _ccd918:
-        sfx SFX::UMARO_TACKLE
+        sfx UMARO_TACKLE
         shake ALL, 2, 0
         mod_bg_tiles BG1, {33, 26}, {1, 2}, ASYNC
                 .byte $F1
@@ -111031,9 +111031,9 @@ _ccd93a:
                 switch $01B0=0
                 switch $01B4=0
                 goto EventReturn
-        sfx 150
+        sfx WALL_SWITCH
         wait_30f
-        sfx SFX::UMARO_TACKLE
+        sfx UMARO_TACKLE
         shake ALL, 2, 0
         mod_bg_tiles BG1, {31, 9}, {1, 2}, ASYNC
                 .byte $F1
@@ -111051,9 +111051,9 @@ _ccd967:
                 switch $01B0=0
                 switch $01B4=0
                 goto EventReturn
-        sfx 150
+        sfx WALL_SWITCH
         wait_30f
-        sfx SFX::UMARO_TACKLE
+        sfx UMARO_TACKLE
         shake ALL, 2, 0
         mod_bg_tiles BG1, {40, 12}, {1, 2}, ASYNC
                 .byte $F1
@@ -111077,7 +111077,7 @@ _ccd994:
         hide_obj SLOT_1
         sort_obj
         switch $01CC=1
-        sfx SFX::FALLING
+        sfx FALLING
         wait_15f
         return
 _ccd9a6:
@@ -111099,7 +111099,7 @@ _ccd9a6:
                 anim_on
                 layer 0
                 end
-        sfx 181
+        sfx JUMP_LAND
         unlock_camera
         switch $01CC=0
         player_ctrl_on
@@ -111112,7 +111112,7 @@ _ccd9c4:
                 move UP, 7
                 end
         wait_30f
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         obj_script NPC_1
                 pos {111, 24}
                 speed FAST
@@ -111139,7 +111139,7 @@ _ccd9c4:
         obj_script NPC_1
                 pos {0, 0}
                 end
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         wait_30f
         obj_script CAMERA
                 speed FAST
@@ -111196,7 +111196,7 @@ _ccda4a:
         if_switch $01A0=1, _ccdacd
         if_switch $01B5=1, EventReturn
         call _cce405
-        sfx SFX::ELEVATOR
+        sfx ELEVATOR
         obj_script NPC_1, ASYNC
                 pos {109, 22}
                 speed FAST
@@ -111292,7 +111292,7 @@ _ccdad5:
         if_switch $01A0=1, _ccdb58
         if_switch $01B5=1, EventReturn
         call _cce405
-        sfx SFX::ELEVATOR
+        sfx ELEVATOR
         obj_script NPC_1, ASYNC
                 pos {112, 22}
                 speed FAST
@@ -111388,7 +111388,7 @@ _ccdb60:
         if_switch $01A0=1, _ccdbe3
         if_switch $01B5=1, EventReturn
         call _cce405
-        sfx SFX::ELEVATOR
+        sfx ELEVATOR
         obj_script NPC_1, ASYNC
                 pos {105, 19}
                 speed FAST
@@ -111484,7 +111484,7 @@ _ccdbeb:
         if_switch $01A0=1, _ccdc6e
         if_switch $01B5=1, EventReturn
         call _cce405
-        sfx SFX::ELEVATOR
+        sfx ELEVATOR
         obj_script NPC_1, ASYNC
                 pos {108, 19}
                 speed FAST
@@ -111578,7 +111578,7 @@ _ccdc6e:
 _ccdc76:
         if_switch $01B5=1, EventReturn
         call _cce405
-        sfx SFX::ELEVATOR
+        sfx ELEVATOR
         obj_script NPC_1, ASYNC
                 pos {109, 19}
                 speed FAST
@@ -111673,7 +111673,7 @@ _ccdcf7:
         if_switch $01A0=1, _ccdd7a
         if_switch $01B5=1, EventReturn
         call _cce405
-        sfx SFX::ELEVATOR
+        sfx ELEVATOR
         obj_script NPC_1, ASYNC
                 pos {111, 19}
                 speed FAST
@@ -111769,7 +111769,7 @@ _ccdd82:
         if_switch $01A0=1, _ccde05
         if_switch $01B5=1, EventReturn
         call _cce405
-        sfx SFX::ELEVATOR
+        sfx ELEVATOR
         obj_script NPC_1, ASYNC
                 pos {112, 19}
                 speed FAST
@@ -111869,7 +111869,7 @@ _ccde11:
 _ccde25:
         if_switch $01B5=1, EventReturn
         call _cce405
-        sfx SFX::ELEVATOR
+        sfx ELEVATOR
         obj_script NPC_1, ASYNC
                 pos {115, 19}
                 speed FAST
@@ -111965,7 +111965,7 @@ _ccdea6:
         if_switch $01A0=1, _ccdf29
         if_switch $01B5=1, EventReturn
         call _cce405
-        sfx SFX::ELEVATOR
+        sfx ELEVATOR
         obj_script NPC_1, ASYNC
                 pos {108, 16}
                 speed FAST
@@ -112061,7 +112061,7 @@ _ccdf31:
         if_switch $01A0=1, _ccdfb4
         if_switch $01B5=1, EventReturn
         call _cce405
-        sfx SFX::ELEVATOR
+        sfx ELEVATOR
         obj_script NPC_1, ASYNC
                 pos {111, 16}
                 speed FAST
@@ -112157,7 +112157,7 @@ _ccdfbc:
         if_switch $01A0=1, _cce03f
         if_switch $01B5=1, EventReturn
         call _cce405
-        sfx SFX::ELEVATOR
+        sfx ELEVATOR
         obj_script NPC_1, ASYNC
                 pos {111, 15}
                 speed FAST
@@ -112256,7 +112256,7 @@ _cce047:
 _cce05b:
         if_switch $01B5=1, EventReturn
         call _cce405
-        sfx SFX::ELEVATOR
+        sfx ELEVATOR
         obj_script NPC_1, ASYNC
                 pos {115, 15}
                 speed FAST
@@ -112350,7 +112350,7 @@ _cce0d4:
 _cce0dc:
         if_switch $01B5=1, EventReturn
         call _cce405
-        sfx SFX::ELEVATOR
+        sfx ELEVATOR
         obj_script NPC_1, ASYNC
                 pos {108, 14}
                 speed FAST
@@ -112445,7 +112445,7 @@ _cce15d:
         if_switch $01A0=1, _cce1e0
         if_switch $01B5=1, EventReturn
         call _cce405
-        sfx SFX::ELEVATOR
+        sfx ELEVATOR
         obj_script NPC_1, ASYNC
                 pos {111, 12}
                 speed FAST
@@ -112539,7 +112539,7 @@ _cce1e0:
 _cce1e8:
         if_switch $01B5=1, EventReturn
         call _cce405
-        sfx SFX::ELEVATOR
+        sfx ELEVATOR
         obj_script NPC_1, ASYNC
                 pos {108, 12}
                 speed FAST
@@ -112631,7 +112631,7 @@ _cce258:
 _cce265:
         if_switch $01B5=1, EventReturn
         call _cce405
-        sfx SFX::ELEVATOR
+        sfx ELEVATOR
         obj_script NPC_1, ASYNC
                 pos {115, 12}
                 speed FAST
@@ -112723,7 +112723,7 @@ _cce2d5:
 _cce2e2:
         if_switch $01B5=1, EventReturn
         call _cce405
-        sfx SFX::ELEVATOR
+        sfx ELEVATOR
         obj_script NPC_1, ASYNC
                 pos {105, 14}
                 speed FAST
@@ -112820,7 +112820,7 @@ _cce35f:
 _cce373:
         if_switch $01B5=1, EventReturn
         call _cce405
-        sfx SFX::ELEVATOR
+        sfx ELEVATOR
         obj_script NPC_1, ASYNC
                 pos {115, 22}
                 speed FAST
@@ -112928,7 +112928,7 @@ _cce405:
         pass_off NPC_8
         return
 _cce416:
-        sfx 204
+        sfx SECURITY_CHECKPOINT
         obj_script NPC_1, ASYNC
                 move DOWN, 1
                 speed FAST
@@ -113002,7 +113002,7 @@ _cce416:
                 pos {0, 0}
                 wait 1
                 end
-        sfx SFX::MAGICITE_PICKUP
+        sfx MAGICITE_PICKUP
         player_ctrl_on
         return
 _cce486:

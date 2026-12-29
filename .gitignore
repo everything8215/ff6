@@ -17,6 +17,9 @@ pretty/*
 *.smc
 *.sfc
 
+assets/data/
+assets/gfx/
+assets/sound/
 build/
 vanilla/*
 !vanilla/README.md
