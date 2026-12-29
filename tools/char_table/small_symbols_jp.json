@@ -55,7 +55,7 @@
   "0xF2": "{tool}",
   "0xF3": "{scroll}",
   "0xF4": "{relic}",
-  "0xF5": "{white}",
-  "0xF6": "{black}",
-  "0xF7": "{effect}"
+  "0xF5": "{black}",
+  "0xF6": "{effect}",
+  "0xF7": "{white}"
 }
